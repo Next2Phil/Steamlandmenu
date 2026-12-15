@@ -1,0 +1,510 @@
+{
+  "title": "&6&lCityBuild",
+  "subtitle": "&7Wirtschaft & Create",
+  "footer": "&7Menü: Taste &e%key% &7| Inhalte anpassen: config/citybuild-menu.json",
+  "showOnFirstJoin": true,
+  "firstJoinTab": "Start",
+  "inventoryButton": true,
+  "onlyOnServers": [],
+  "tabs": [
+    {
+      "name": "&eStart",
+      "icon": "minecraft:compass",
+      "title": "Willkommen auf CityBuild!",
+      "text": [
+        "Schön, dass du da bist! So legst du los:",
+        "",
+        "&e1. &fFreies Land finden &7(Button unten) - du landest in unberührter Landschaft.",
+        "&e2. &fDrücke &eM &ffür die Claim-Karte und klicke Chunks an, um dein Grundstück zu sichern.",
+        "&e3. &fSetze dein Zuhause, damit du jederzeit zurückkommst.",
+        "&e4. &fHol dir Ressourcen in der &aFarmwelt &f- die wird regelmäßig erneuert.",
+        "&e5. &fBaue mit &6Create &fMaschinen, Fabriken und Züge.",
+        "&e6. &fVerkaufe deine Waren in der &bShopwelt &fund verdiene Zahnräder.",
+        "",
+        "&7Tipp: Dieses Menü öffnest du immer mit der Taste &eB &7oder dem Button im Inventar."
+      ],
+      "buttons": [
+        {
+          "label": "&aFreies Land finden",
+          "type": "command",
+          "value": "trigger cb_land",
+          "tooltip": "Teleport in freie Landschaft (3x möglich)"
+        },
+        {
+          "label": "Home setzen",
+          "type": "command",
+          "value": "sethome",
+          "tooltip": "Aktuellen Ort als Zuhause speichern"
+        },
+        {
+          "label": "Zum Spawn",
+          "type": "command",
+          "value": "spawn",
+          "tooltip": "Zurück in die Stadt"
+        },
+        {
+          "label": "&6Tutorial: Claims",
+          "type": "tab",
+          "value": "Grundstück"
+        },
+        {
+          "label": "&6Tutorial: Geld",
+          "type": "tab",
+          "value": "Geld & Bank"
+        },
+        {
+          "label": "&6Tutorial: Create",
+          "type": "tab",
+          "value": "Create"
+        }
+      ]
+    },
+    {
+      "name": "Welten",
+      "icon": "minecraft:grass_block",
+      "title": "Welten & Teleport",
+      "text": [
+        "&eStadt/Spawn: &fHier triffst du andere Spieler, Admin-Shop und Infos.",
+        "&aFarmwelt: &fNormale Landschaft zum Abbauen. &cWird regelmäßig zurückgesetzt - baue dort nichts Dauerhaftes!",
+        "&cFarm-Nether: &fNether-Ressourcen wie Quarz, Gold und antiker Schutt.",
+        "&bShopwelt: &fFlache Welt für Läden. Ein Chunk = ein Laden.",
+        "&7Zufalls-TP bringt dich an einen zufälligen Ort in der Welt, in der du gerade bist."
+      ],
+      "buttons": [
+        {
+          "label": "Spawn / Stadt",
+          "type": "command",
+          "value": "spawn"
+        },
+        {
+          "label": "&aFarmwelt",
+          "type": "command",
+          "value": "trigger cb_farmwelt",
+          "tooltip": "Ressourcen farmen"
+        },
+        {
+          "label": "&cFarm-Nether",
+          "type": "command",
+          "value": "trigger cb_nether"
+        },
+        {
+          "label": "&bShopwelt",
+          "type": "command",
+          "value": "trigger cb_shop"
+        },
+        {
+          "label": "Zufalls-TP",
+          "type": "command",
+          "value": "rtp",
+          "tooltip": "Abklingzeit: einige Minuten"
+        },
+        {
+          "label": "Warps",
+          "type": "command",
+          "value": "listwarps",
+          "tooltip": "Öffentliche Orte anzeigen"
+        }
+      ]
+    },
+    {
+      "name": "Grundstück",
+      "icon": "minecraft:oak_door",
+      "title": "Tutorial: Grundstück & Claims",
+      "text": [
+        "&eSo sicherst du dein Land:",
+        "&f1. Drücke &eM&f, um die Claim-Karte zu öffnen.",
+        "&f2. &eLinksklick &f(gedrückt halten und ziehen) claimt Chunks (16x16 Blöcke).",
+        "&f3. &eRechtsklick &fgibt einen Chunk wieder frei.",
+        "&f4. &eShift + Klick &flädt einen Chunk dauerhaft - wichtig für Create-Anlagen.",
+        "",
+        "&eLimits: &fWie viele Chunks du claimen darfst, hängt von deinem Rang ab.",
+        "&eMit Freunden bauen: &fGründe ein Team und lade sie ein - dann teilt ihr alle Claims.",
+        "&7Bitte halte mindestens 2 Chunks Abstand zu fremden Grundstücken."
+      ],
+      "buttons": [
+        {
+          "label": "&aFreies Land finden",
+          "type": "command",
+          "value": "trigger cb_land"
+        },
+        {
+          "label": "Team gründen",
+          "type": "chat",
+          "value": "/ftbteams party create ",
+          "tooltip": "Name eingeben + Enter"
+        },
+        {
+          "label": "Spieler einladen",
+          "type": "chat",
+          "value": "/ftbteams party invite ",
+          "tooltip": "Spielername eingeben + Enter"
+        },
+        {
+          "label": "Home setzen",
+          "type": "command",
+          "value": "sethome"
+        },
+        {
+          "label": "Mein Team",
+          "type": "command",
+          "value": "ftbteams info",
+          "tooltip": "Infos zu deinem Team"
+        }
+      ]
+    },
+    {
+      "name": "Zuhause & TP",
+      "icon": "minecraft:red_bed",
+      "title": "Zuhause & Teleport",
+      "text": [
+        "&fMit &eHome setzen &fspeicherst du deinen aktuellen Ort.",
+        "&fMehrere Homes? Gib einen Namen an, z.B. &e/sethome farm&f.",
+        "&fWie viele Homes du haben darfst, hängt von deinem Rang ab.",
+        "",
+        "&eTPA: &fSchicke einem Spieler eine Teleport-Anfrage. Er nimmt sie per Klick im Chat an.",
+        "&eZurück: &fbringt dich an den Ort vor dem letzten Teleport oder Tod."
+      ],
+      "buttons": [
+        {
+          "label": "Nach Hause",
+          "type": "command",
+          "value": "home"
+        },
+        {
+          "label": "Home setzen",
+          "type": "command",
+          "value": "sethome"
+        },
+        {
+          "label": "Meine Homes",
+          "type": "command",
+          "value": "listhomes"
+        },
+        {
+          "label": "Home mit Name...",
+          "type": "chat",
+          "value": "/sethome ",
+          "tooltip": "Namen eingeben + Enter"
+        },
+        {
+          "label": "Zu Home...",
+          "type": "chat",
+          "value": "/home ",
+          "tooltip": "Namen eingeben + Enter"
+        },
+        {
+          "label": "Zurück",
+          "type": "command",
+          "value": "back"
+        },
+        {
+          "label": "&dTPA senden...",
+          "type": "chat",
+          "value": "/tpa ",
+          "tooltip": "Spielernamen eingeben + Enter"
+        },
+        {
+          "label": "TPA hierher...",
+          "type": "chat",
+          "value": "/tpahere ",
+          "tooltip": "Spieler zu dir holen"
+        }
+      ]
+    },
+    {
+      "name": "Geld & Bank",
+      "icon": "numismatics:cog",
+      "title": "Tutorial: Geld & Bank",
+      "text": [
+        "&fUnsere Währung sind &6Zahnräder &f(Create: Numismatics):",
+        "&7Spur = 1 | Bevel = 8 | Sprocket = 16 | &6Cog = 64 &7| Crown = 512 | Sun = 4096 Spurs",
+        "",
+        "&eBankkonto: &fStelle ein &eBank-Terminal &fauf (oder nutze das am Spawn) und zahle Münzen ein.",
+        "&eBankkarte: &fMit einer Karte zahlst du bargeldlos an Vendoren.",
+        "&eID-Karten: &fGeben Geschäftspartnern Zugriff auf deine Vendoren und Depositoren.",
+        "",
+        "&eSo verdienst du Geld:",
+        "&f- Waren verkaufen (Admin-Shop & eigener Laden)",
+        "&f- Aktivitätsbelohnung, Tagesbonus, Aufgaben, Gemeinschaftsziel"
+      ],
+      "buttons": [
+        {
+          "label": "&6Mein Status",
+          "type": "command",
+          "value": "trigger cb_info",
+          "tooltip": "Spielzeit, Tagesbonus-Serie, Gemeinschaftsziel"
+        },
+        {
+          "label": "Zur Shopwelt",
+          "type": "command",
+          "value": "trigger cb_shop"
+        },
+        {
+          "label": "Geld senden...",
+          "type": "chat",
+          "value": "/msg ",
+          "tooltip": "Tipp: Geld per Bankkarte oder Vendor übertragen"
+        }
+      ]
+    },
+    {
+      "name": "Shop & Handel",
+      "icon": "minecraft:emerald",
+      "title": "Tutorial: Eigener Laden",
+      "text": [
+        "&eSo eröffnest du einen Laden:",
+        "&f1. Geh in die &bShopwelt &fund claime einen freien Chunk (Taste M).",
+        "&f2. Baue deinen Laden und stelle einen &eVendor &f(Numismatics) auf.",
+        "&f3. Lege die Ware hinein und stelle den &ePreis &fein.",
+        "&f4. Käufer zahlen mit Münzen oder Bankkarte - das Geld landet bei dir.",
+        "",
+        "&eTipps für gute Preise:",
+        "&f- Schau dir die Preise im Admin-Shop am Spawn an.",
+        "&f- Create-Produkte (Messing, Bauteile, Züge) sind besonders gefragt!",
+        "&f- Lieferverträge mit anderen Spielern lohnen sich: Rohstoffe gegen Fertigteile."
+      ],
+      "buttons": [
+        {
+          "label": "&bZur Shopwelt",
+          "type": "command",
+          "value": "trigger cb_shop"
+        },
+        {
+          "label": "Zum Spawn-Shop",
+          "type": "command",
+          "value": "spawn"
+        },
+        {
+          "label": "Auktionshaus",
+          "type": "chat",
+          "value": "/auction ",
+          "tooltip": "Nur falls das Auktionshaus-Addon installiert ist"
+        }
+      ]
+    },
+    {
+      "name": "Create",
+      "icon": "create:cogwheel",
+      "title": "Tutorial: Create auf dem Server",
+      "text": [
+        "&fCreate-Anlagen sind ausdrücklich erwünscht - mit ein paar Regeln:",
+        "",
+        "&e1. Nur im eigenen Claim bauen. &fAußerhalb ist dein Werk ungeschützt.",
+        "&e2. Deployer & Co.: &fÖffne die Karte (M) > Team-Einstellungen und erlaube &eFake-Spieler&f, sonst dürfen Maschinen in deinem Claim nichts abbauen oder setzen.",
+        "&e3. Offline laufen lassen: &fChunks mit Shift + Klick dauerhaft laden (Limit je Rang).",
+        "&e4. Züge: &fGleise über fremdes Land nur mit Erlaubnis. Öffentliche Bahnlinien plant das Team.",
+        "&e5. Keine Lag-Maschinen: &fkeine endlosen Item-Ströme, keine riesigen Kontraptionen im Dauerbetrieb.",
+        "",
+        "&7Belohnungen für Create-Meilensteine findest du unter Aufgaben (Taste L)."
+      ],
+      "buttons": [
+        {
+          "label": "&6Aufgaben öffnen",
+          "type": "advancements",
+          "value": "",
+          "tooltip": "Fortschritt & Belohnungen"
+        }
+      ]
+    },
+    {
+      "name": "Belohnungen",
+      "icon": "minecraft:clock",
+      "title": "Belohnungen & Aufgaben",
+      "text": [
+        "&e Aktiv spielen: &f2 Sprockets alle 30 Minuten (nicht AFK!)",
+        "&e Tagesbonus: &fjeden Tag einloggen, die Serie steigt. Jeder 7. Tag: &6eine Krone!",
+        "&e Spielzeit-Meilensteine: &f1h bis 250h - bis zu &62 Sonnen&f.",
+        "&e Gemeinschaftsziel: &fAlle bauen zusammen Erz ab (Leiste oben). Ab 50 eigenen Erzen bekommst du 4 Cogs.",
+        "&e Aufgaben: &fTaste L > Reiter CityBuild. Jede erledigte Aufgabe gibt Münzen.",
+        "&e Events: &fAm Wochenende oft doppelte Belohnungen!"
+      ],
+      "buttons": [
+        {
+          "label": "&6Mein Status",
+          "type": "command",
+          "value": "trigger cb_info"
+        },
+        {
+          "label": "&6Aufgaben öffnen",
+          "type": "advancements",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "name": "Befehle",
+      "icon": "minecraft:command_block",
+      "title": "Alle Befehle per Klick",
+      "text": [
+        "&7Alles, was du sonst in den Chat tippen müsstest.",
+        "&7Buttons mit ... öffnen den Chat, damit du noch einen Namen eintragen kannst."
+      ],
+      "buttons": [
+        {
+          "label": "Spawn",
+          "type": "command",
+          "value": "spawn"
+        },
+        {
+          "label": "Home",
+          "type": "command",
+          "value": "home"
+        },
+        {
+          "label": "Zurück",
+          "type": "command",
+          "value": "back"
+        },
+        {
+          "label": "Zufalls-TP",
+          "type": "command",
+          "value": "rtp"
+        },
+        {
+          "label": "Meine Homes",
+          "type": "command",
+          "value": "listhomes"
+        },
+        {
+          "label": "Warps",
+          "type": "command",
+          "value": "listwarps"
+        },
+        {
+          "label": "Mülleimer",
+          "type": "command",
+          "value": "trashcan",
+          "tooltip": "Items darin werden gelöscht"
+        },
+        {
+          "label": "Nachricht...",
+          "type": "chat",
+          "value": "/msg "
+        },
+        {
+          "label": "Chat-Menü",
+          "type": "command",
+          "value": "trigger cb_menu"
+        },
+        {
+          "label": "Handbuch-Buch",
+          "type": "command",
+          "value": "trigger cb_buch"
+        },
+        {
+          "label": "Mein Status",
+          "type": "command",
+          "value": "trigger cb_info"
+        },
+        {
+          "label": "Regeln",
+          "type": "tab",
+          "value": "Regeln"
+        }
+      ]
+    },
+    {
+      "name": "Regeln",
+      "icon": "minecraft:writable_book",
+      "title": "Serverregeln",
+      "text": [
+        "&e1. &fRespektvoller Umgang, kein Spam, keine Beleidigungen.",
+        "&e2. &fKein Griefing, Stehlen oder Betrug beim Handel.",
+        "&e3. &fKeine Hacks, X-Ray, Dupes oder Bug-Ausnutzung. Bugs bitte melden!",
+        "&e4. &fIn Farmwelt und Farm-Nether nichts Dauerhaftes bauen.",
+        "&e5. &fKeine Lag-Maschinen, Chunkloading nur im eigenen Claim.",
+        "&e6. &fMindestens 2 Chunks Abstand zu fremden Grundstücken.",
+        "&e7. &fAnweisungen des Teams &4[I] &c[A] &5[M] &fsind zu befolgen.",
+        "",
+        "&7Ränge: &4[I] Inhaber &c[A] Admin &5[M] Mod &9[U] Unterstützer &d[O] Ordensschwester &b[D] Discord &e[S] Spieler"
+      ],
+      "buttons": [
+        {
+          "label": "&9Discord beitreten",
+          "type": "url",
+          "value": "https://discord.gg/DEIN-LINK",
+          "tooltip": "Link in der Config anpassen!"
+        }
+      ]
+    },
+    {
+      "name": "&cAdmin",
+      "icon": "minecraft:netherite_sword",
+      "title": "Admin-Werkzeuge",
+      "adminOnly": true,
+      "text": [
+        "&7Nur für Spieler mit OP sichtbar.",
+        "&fRänge: inhaber, admin, mod, unterstuetzer, ordensschwester, discord",
+        "&fMenü-Inhalte ändern: &econfig/citybuild-menu.json &f(wird beim Öffnen neu geladen)."
+      ],
+      "buttons": [
+        {
+          "label": "&cAdmin-Chat-Menü",
+          "type": "command",
+          "value": "function citybuild:admin/menu"
+        },
+        {
+          "label": "Rang geben...",
+          "type": "chat",
+          "value": "/ftbranks add ",
+          "tooltip": "Spieler + Rang"
+        },
+        {
+          "label": "Rang nehmen...",
+          "type": "chat",
+          "value": "/ftbranks remove ",
+          "tooltip": "Spieler + Rang"
+        },
+        {
+          "label": "Ränge neu laden",
+          "type": "command",
+          "value": "ftbranks reload",
+          "close": false
+        },
+        {
+          "label": "Spawn hier setzen",
+          "type": "command",
+          "value": "function citybuild:admin/set_spawn"
+        },
+        {
+          "label": "Farmwelten räumen",
+          "type": "command",
+          "value": "function citybuild:admin/farm_evacuate",
+          "tooltip": "Vor dem Reset!"
+        },
+        {
+          "label": "&d2x-Event AN",
+          "type": "command",
+          "value": "function citybuild:admin/double_on"
+        },
+        {
+          "label": "&52x-Event AUS",
+          "type": "command",
+          "value": "function citybuild:admin/double_off"
+        },
+        {
+          "label": "Tagesbonus jetzt",
+          "type": "command",
+          "value": "function citybuild:daily/new_day"
+        },
+        {
+          "label": "Claim-Schutz umgehen",
+          "type": "chat",
+          "value": "/ftbchunks admin bypass_protection",
+          "tooltip": "Befehl prüfen + Enter"
+        },
+        {
+          "label": "Geld geben...",
+          "type": "chat",
+          "value": "/give ",
+          "tooltip": "z.B. NAME numismatics:cog 5"
+        },
+        {
+          "label": "Datapack neu laden",
+          "type": "command",
+          "value": "reload"
+        }
+      ]
+    }
+  ]
+}
