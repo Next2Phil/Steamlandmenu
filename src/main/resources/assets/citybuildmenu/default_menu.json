@@ -1,412 +1,1212 @@
 {
-  "title": "&6&lCityBuild",
-  "subtitle": "&7Wirtschaft & Create",
-  "footer": "&7Menü: Taste &e%key% &7| Inhalte anpassen: config/citybuild-menu.json",
+  "configVersion": 16,
+  "title": "&6&lSteamland",
+  "subtitle": "&7Community Edition",
+  "accentColor": "#E8A33D",
+  "footer": "&7Menü: Taste &e%key% &8| &7Steamland – Community Edition",
   "showOnFirstJoin": true,
-  "firstJoinTab": "Start",
+  "firstJoinTab": "Starthilfe",
   "inventoryButton": true,
+  "serverAddress": "steamland.ddns.net:25565",
+  "serverName": "Steamland",
+  "serverListName": "§6Steamland §7– Community Edition",
+  "addToServerList": true,
   "onlyOnServers": [],
   "tabs": [
     {
       "name": "&eStart",
       "icon": "minecraft:compass",
-      "title": "Willkommen auf CityBuild!",
+      "type": "info",
+      "title": "Willkommen auf Steamland!",
       "text": [
-        "Schön, dass du da bist! So legst du los:",
+        "Schön, dass du da bist! Die wichtigsten Schritte:",
         "",
-        "&e1. &fFreies Land finden &7(Button unten) - du landest in unberührter Landschaft.",
-        "&e2. &fDrücke &eM &ffür die Claim-Karte und klicke Chunks an, um dein Grundstück zu sichern.",
-        "&e3. &fSetze dein Zuhause, damit du jederzeit zurückkommst.",
-        "&e4. &fHol dir Ressourcen in der &aFarmwelt &f- die wird regelmäßig erneuert.",
-        "&e5. &fBaue mit &6Create &fMaschinen, Fabriken und Züge.",
-        "&e6. &fVerkaufe deine Waren in der &bShopwelt &fund verdiene Zahnräder.",
+        "&e1. &fSuch dir in der &aStadtwelt &fein Stück Land &7(Freies Land finden).",
+        "&e2. &fÖffne mit &eM &fdie Karte und claime es – das kostet einmalig etwas Geld.",
+        "&e3. &fWähle einen &aJob &f– dann verdienst du bei jeder Arbeit Geld.",
+        "&e4. &fRohstoffe holst du dir in der &aFarmwelt&f.",
+        "&e5. &fErledige &eTagesaufgaben &ffür Geld und Kalender-Belohnungen.",
         "",
-        "&7Tipp: Dieses Menü öffnest du immer mit der Taste &eB &7oder dem Button im Inventar."
+        "&7Ausführlich erklärt: Tab &eStarthilfe&7. Alle Befehle: Tab &eInfo&7.",
+        "&7Dieses Menü öffnest du mit der Taste &e%key% &7oder dem Knopf im Inventar."
       ],
       "buttons": [
         {
           "label": "&aFreies Land finden",
           "type": "command",
           "value": "trigger cb_land",
-          "tooltip": "Teleport in freie Landschaft (3x möglich)"
+          "icon": "minecraft:filled_map",
+          "tooltip": "Teleport in freie Landschaft der Stadtwelt"
         },
         {
-          "label": "Home setzen",
+          "label": "&aMein Grundstück",
           "type": "command",
-          "value": "sethome",
-          "tooltip": "Aktuellen Ort als Zuhause speichern"
+          "value": "gs",
+          "icon": "minecraft:grass_block",
+          "tooltip": "Teleport zu deinem Claim"
+        },
+        {
+          "label": "&aJob wählen",
+          "type": "command",
+          "value": "job",
+          "icon": "minecraft:iron_pickaxe",
+          "tooltip": "Beruf wählen und Geld verdienen"
+        },
+        {
+          "label": "&eTagesaufgaben",
+          "type": "command",
+          "value": "aufgaben",
+          "icon": "minecraft:writable_book",
+          "tooltip": "3 Aufgaben pro Tag + Wochenaufgaben"
         },
         {
           "label": "Zum Spawn",
           "type": "command",
           "value": "spawn",
-          "tooltip": "Zurück in die Stadt"
+          "icon": "minecraft:compass",
+          "tooltip": ""
         },
         {
-          "label": "&6Tutorial: Claims",
+          "label": "&6Starthilfe lesen",
           "type": "tab",
-          "value": "Grundstück"
+          "value": "Starthilfe",
+          "icon": "minecraft:writable_book",
+          "tooltip": ""
         },
         {
-          "label": "&6Tutorial: Geld",
+          "label": "&bInfo: alle Befehle",
           "type": "tab",
-          "value": "Geld & Bank"
+          "value": "Info",
+          "icon": "minecraft:book",
+          "tooltip": ""
+        }
+      ]
+    },
+    {
+      "name": "&aStarthilfe",
+      "icon": "minecraft:writable_book",
+      "type": "info",
+      "title": "Starthilfe – Schritt für Schritt",
+      "text": [
+        "&6&l1. Die Welten",
+        "&fDu startest am &eSpawn&f – dort bist du sicher (keine Monster, kein Schaden, kein Item-Verlust).",
+        "&fGebaut wird in der &aStadtwelt&f. Rohstoffe gibt es in der &aFarmwelt &fund im &cFarm-Nether&f – die werden regelmäßig erneuert, also dort nichts Dauerhaftes bauen!",
+        "&fIn der &bShopwelt &fstehen fertige &bLadenlokale &ffür deinen Laden. In der &4Arena &fkämpft ihr gemeinsam gegen Monsterwellen.",
+        "",
+        "&6&l2. Dein Grundstück",
+        "&fIn der Stadtwelt kannst du ohne Claim nur Bäume fällen und Setzlinge pflanzen. Zum Bauen brauchst du ein &eGrundstück&f:",
+        "&f• Drücke &eM&f, wähle Chunks per Linksklick (16×16 Blöcke).",
+        "&f• Jeder Chunk kostet &eeinmalig &feinen Preis – je weiter vom Stadtzentrum, desto teurer. Der Preis steht oben im Bildschirm, wenn du Wildnis betrittst.",
+        "&f• Danach zahlst du eine &etägliche Grundgebühr &ffür dein gesamtes Land (nicht pro Chunk) – automatisch vom Bankkonto.",
+        "&f• Kannst du nicht zahlen, entstehen Schulden. Nach &e7 Tagen &fohne Zahlung geht das Land an die Stadt. Du hast dann &e7 Tage&f, es mit &e/gs zurueckkaufen &fzurückzuholen. Danach wird es zurückgesetzt – Kisteninhalte landen in deinem &eAbholfach&f.",
+        "&f• &e/kosten &fzeigt alle deine laufenden Kosten auf einen Blick.",
+        "&f• &e/gs &fbringt dich immer zu deinem Grundstück, &e/gs setzen &flegt den Ankunftspunkt fest.",
+        "",
+        "&6&l3. Geld verdienen",
+        "&fGeld sind &6Zahnräder &f(Numismatics): Spur = 1, &6Cog = 64&f, Crown = 512, Sun = 4096. Am besten liegt es auf dem &eBankkonto &f(&e/bank&f, &e/einzahlen&f).",
+        "&f• &aJob&f: Lohn für Abbauen, Ernten, Fischen, Herstellen … kommt automatisch aufs Konto, mit Level mehr.",
+        "&f• &eTagesaufgaben &f(3 pro Tag) und &eWochenaufgaben &fgeben Geld und Kalender-Punkte.",
+        "&f• &6Admin-Shop &fkauft viele Waren an, &bAuktionshaus &fund eigene Läden verkaufen an Spieler.",
+        "&f• &dAufträge &fund &dVerträge&f: Arbeit für andere Spieler gegen Bezahlung.",
+        "&f• &7Restposten&f: Krimskrams, den sonst keiner will, für ein paar Spurs loswerden.",
+        "&f• Wer aktiv spielt (nicht AFK), bekommt regelmäßig einen kleinen Bonus aufs Konto.",
+        "",
+        "&6&l4. Sterben",
+        "&fIn der &aStadtwelt &fund den &aFarmwelten &fverlierst du beim Tod deine Items (sie fallen auf den Boden). Am Spawn, in der Shopwelt und in der Arena behältst du alles.",
+        "",
+        "&6&l5. Mit Freunden spielen",
+        "&fGründe ein &eTeam &f– dann teilt ihr alle Grundstücke und Rechte. Größere Projekte laufen als &6Firma &fmit gemeinsamer Kasse.",
+        "",
+        "&6&l6. Create",
+        "&fMaschinen sind erwünscht – aber nur im eigenen Claim. Damit Deployer & Co. arbeiten dürfen, in der Karte (M) unter Team-Einstellungen &eFake-Spieler &ferlauben. Chunks mit Shift+Klick dauerhaft laden (Limit je Rang). Keine Lag-Maschinen!",
+        "",
+        "&6&l7. Aufsteigen",
+        "&fMit Spielzeit steigst du auf: Bürger → Händler → Unternehmer → Magnat → Stadtlegende. Jede Stufe bringt mehr Claims, Angebote und Lohn. Der &dMonatskalender &fbelohnt dich jeden Monat neu.",
+        "",
+        "&7Fragen? Schreib das Team an oder schau in den Tab &eInfo&7."
+      ],
+      "buttons": [
+        {
+          "label": "&aFreies Land finden",
+          "type": "command",
+          "value": "trigger cb_land",
+          "icon": "minecraft:filled_map",
+          "tooltip": ""
         },
         {
-          "label": "&6Tutorial: Create",
+          "label": "&eMeine Kosten",
+          "type": "command",
+          "value": "kosten",
+          "icon": "minecraft:paper",
+          "tooltip": "Grundgebühr, Ladenlokale, Schulden"
+        },
+        {
+          "label": "&aJob wählen",
+          "type": "command",
+          "value": "job",
+          "icon": "minecraft:iron_pickaxe",
+          "tooltip": ""
+        },
+        {
+          "label": "&6Bank",
+          "type": "command",
+          "value": "bank",
+          "icon": "minecraft:gold_block",
+          "tooltip": ""
+        },
+        {
+          "label": "&eTagesaufgaben",
+          "type": "command",
+          "value": "aufgaben",
+          "icon": "minecraft:writable_book",
+          "tooltip": ""
+        },
+        {
+          "label": "&bInfo: alle Befehle",
           "type": "tab",
-          "value": "Create"
+          "value": "Info",
+          "icon": "minecraft:book",
+          "tooltip": ""
         }
       ]
     },
     {
       "name": "Welten",
       "icon": "minecraft:grass_block",
+      "type": "info",
       "title": "Welten & Teleport",
       "text": [
-        "&eStadt/Spawn: &fHier triffst du andere Spieler, Admin-Shop und Infos.",
-        "&aFarmwelt: &fNormale Landschaft zum Abbauen. &cWird regelmäßig zurückgesetzt - baue dort nichts Dauerhaftes!",
-        "&cFarm-Nether: &fNether-Ressourcen wie Quarz, Gold und antiker Schutt.",
-        "&bShopwelt: &fFlache Welt für Läden. Ein Chunk = ein Laden.",
-        "&7Zufalls-TP bringt dich an einen zufälligen Ort in der Welt, in der du gerade bist."
+        "&eSpawn: &fsichere Flachwelt – Treffpunkt, Infos, kein Schaden, kein Item-Verlust.",
+        "&aStadtwelt: &fnatürliche Landschaft zum Bauen. Ohne Claim nur Bäume fällen & Setzlinge pflanzen. &7Begrenzt durch eine Weltgrenze.",
+        "&aFarmwelt: &fRohstoffe abbauen. &cWird regelmäßig erneuert!",
+        "&cFarm-Nether: &fQuarz, Gold, antiker Schutt.",
+        "&bShopwelt: &fLadenlokale für Läden, kein Item-Verlust.",
+        "&4Arena: &fWellenkampf, kein Item-Verlust, Beute nur bei Sieg.",
+        "&7Jede Welt hat ihre eigene Weltgrenze."
       ],
       "buttons": [
         {
-          "label": "Spawn / Stadt",
+          "label": "&eSpawn",
           "type": "command",
-          "value": "spawn"
+          "value": "spawn",
+          "icon": "minecraft:compass",
+          "tooltip": "Sicher, keine Monster, kein Schaden"
+        },
+        {
+          "label": "&aStadtwelt",
+          "type": "command",
+          "value": "stadt",
+          "icon": "minecraft:grass_block",
+          "tooltip": "Hier baust du – erst Land claimen (Taste M)"
         },
         {
           "label": "&aFarmwelt",
           "type": "command",
-          "value": "trigger cb_farmwelt",
+          "value": "farmwelt",
+          "icon": "minecraft:iron_pickaxe",
           "tooltip": "Ressourcen farmen"
         },
         {
           "label": "&cFarm-Nether",
           "type": "command",
-          "value": "trigger cb_nether"
+          "value": "farmnether",
+          "icon": "minecraft:netherrack",
+          "tooltip": ""
         },
         {
           "label": "&bShopwelt",
           "type": "command",
-          "value": "trigger cb_shop"
+          "value": "trigger cb_shop",
+          "icon": "minecraft:emerald",
+          "tooltip": ""
+        },
+        {
+          "label": "&4Arena",
+          "type": "command",
+          "value": "arena",
+          "icon": "minecraft:iron_sword",
+          "tooltip": "Wellen, Mini-Bosse & Endboss"
         },
         {
           "label": "Zufalls-TP",
           "type": "command",
           "value": "rtp",
-          "tooltip": "Abklingzeit: einige Minuten"
+          "icon": "minecraft:ender_pearl",
+          "tooltip": "Zufälliger Ort in der Stadtwelt"
         },
         {
           "label": "Warps",
           "type": "command",
-          "value": "listwarps",
-          "tooltip": "Öffentliche Orte anzeigen"
+          "value": "warps",
+          "icon": "minecraft:lodestone",
+          "tooltip": "Warp-Menü mit Kategorien"
         }
       ]
     },
     {
       "name": "Grundstück",
-      "icon": "minecraft:oak_door",
-      "title": "Tutorial: Grundstück & Claims",
+      "icon": "minecraft:golden_shovel",
+      "type": "info",
+      "title": "Grundstück & Claims",
       "text": [
-        "&eSo sicherst du dein Land:",
-        "&f1. Drücke &eM&f, um die Claim-Karte zu öffnen.",
-        "&f2. &eLinksklick &f(gedrückt halten und ziehen) claimt Chunks (16x16 Blöcke).",
-        "&f3. &eRechtsklick &fgibt einen Chunk wieder frei.",
-        "&f4. &eShift + Klick &flädt einen Chunk dauerhaft - wichtig für Create-Anlagen.",
-        "",
-        "&eLimits: &fWie viele Chunks du claimen darfst, hängt von deinem Rang ab.",
-        "&eMit Freunden bauen: &fGründe ein Team und lade sie ein - dann teilt ihr alle Claims.",
-        "&7Bitte halte mindestens 2 Chunks Abstand zu fremden Grundstücken."
+        "&fClaimen: &eM &fdrücken, Chunks mit Linksklick wählen, Rechtsklick gibt frei.",
+        "&eKaufpreis: &fjeder Chunk kostet einmalig – je weiter vom Zentrum, desto teurer. Beim Freigeben gibt es einen Teil zurück.",
+        "&eGrundgebühr: &ftäglich für dein gesamtes Land, automatisch vom Konto.",
+        "&eSchulden: &fnach 7 Tagen ohne Zahlung geht das Land an die Stadt. 7 Tage Rückkauf mit &e/gs zurueckkaufen&f, danach wird es zurückgesetzt (Kisteninhalte → Abholfach).",
+        "&eShift + Klick &fauf der Karte lädt einen Chunk dauerhaft (Create-Anlagen).",
+        "&eMit Freunden: &fTeam gründen und einladen – ihr teilt alle Claims.",
+        "&7Bitte mindestens 2 Chunks Abstand zu fremden Grundstücken halten."
       ],
       "buttons": [
         {
-          "label": "&aFreies Land finden",
+          "label": "&aZu meinem Grundstück",
           "type": "command",
-          "value": "trigger cb_land"
+          "value": "gs",
+          "icon": "minecraft:grass_block",
+          "tooltip": ""
         },
         {
-          "label": "Team gründen",
+          "label": "Ankunftspunkt setzen",
+          "type": "command",
+          "value": "gs setzen",
+          "icon": "minecraft:red_bed",
+          "tooltip": "Auf deinem Land stehen"
+        },
+        {
+          "label": "Alle Grundstücke",
+          "type": "command",
+          "value": "gs liste",
+          "icon": "minecraft:map",
+          "tooltip": ""
+        },
+        {
+          "label": "&eMeine Kosten",
+          "type": "command",
+          "value": "kosten",
+          "icon": "minecraft:paper",
+          "tooltip": "Übersicht aller Grundkosten"
+        },
+        {
+          "label": "&aSchulden bezahlen",
+          "type": "command",
+          "value": "gs bezahlen",
+          "icon": "minecraft:gold_ingot",
+          "tooltip": ""
+        },
+        {
+          "label": "&6Land zurückkaufen",
+          "type": "command",
+          "value": "gs zurueckkaufen",
+          "icon": "minecraft:golden_shovel",
+          "tooltip": "Innerhalb von 7 Tagen nach Verlust",
+          "confirm": true
+        },
+        {
+          "label": "&aFreies Land finden",
+          "type": "command",
+          "value": "trigger cb_land",
+          "icon": "minecraft:filled_map",
+          "tooltip": ""
+        },
+        {
+          "label": "Team gründen...",
           "type": "chat",
           "value": "/ftbteams party create ",
+          "icon": "minecraft:white_banner",
           "tooltip": "Name eingeben + Enter"
         },
         {
-          "label": "Spieler einladen",
+          "label": "Spieler einladen...",
           "type": "chat",
           "value": "/ftbteams party invite ",
-          "tooltip": "Spielername eingeben + Enter"
-        },
-        {
-          "label": "Home setzen",
-          "type": "command",
-          "value": "sethome"
+          "icon": "minecraft:name_tag",
+          "tooltip": "Spielername + Enter"
         },
         {
           "label": "Mein Team",
           "type": "command",
           "value": "ftbteams info",
-          "tooltip": "Infos zu deinem Team"
+          "icon": "minecraft:shield",
+          "tooltip": ""
+        }
+      ]
+    },
+    {
+      "name": "Wirtschaft",
+      "icon": "numismatics:cog",
+      "type": "info",
+      "title": "Geld, Bank & Jobs",
+      "text": [
+        "&fGeld sind &6Zahnräder&f: &7Spur = 1 | Bevel = 8 | Sprocket = 16 | &6Cog = 64 &7| Crown = 512 | Sun = 4096",
+        "&eBank: &f/einzahlen legt alle Münzen aufs Konto, /abheben <Spurs> gibt sie zurück.",
+        "&aJobs: &f16 Berufe – Lohn kommt automatisch aufs Konto, mit Level mehr. Jeden Tag gibt es &e3 Job-Aufträge &ffür deinen Beruf (Geld + XP, Bonus für alle 3).",
+        "&6Saison: &fJede Jahreszeit hat ein Fest mit Lohn-Bonus für passende Berufe und eigenen Shop-Preisen (&e/saison&f).",
+        "&6Admin-Shop: &fkauft & verkauft zu Tagespreisen (Preise reagieren auf Angebot).",
+        "&7Restposten: &fWas der Shop nicht nimmt, gibt es hier für sehr wenig Geld weg (Tageslimit)."
+      ],
+      "buttons": [
+        {
+          "label": "&6Bank & Geld",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:gold_block",
+          "tooltip": "Kontostand, einzahlen, abheben, Geld senden",
+          "buttons": [
+            {
+              "label": "&6Bank",
+              "type": "command",
+              "value": "bank",
+              "icon": "minecraft:gold_block",
+              "tooltip": ""
+            },
+            {
+              "label": "&aAlle Münzen einzahlen",
+              "type": "command",
+              "value": "einzahlen",
+              "icon": "minecraft:hopper",
+              "tooltip": ""
+            },
+            {
+              "label": "Abheben...",
+              "type": "chat",
+              "value": "/abheben ",
+              "icon": "numismatics:cog",
+              "tooltip": "Betrag in Spurs (64 = 1 Cog)"
+            },
+            {
+              "label": "Geld senden...",
+              "type": "chat",
+              "value": "/pay ",
+              "icon": "minecraft:paper",
+              "tooltip": "Spieler + Betrag in Spurs"
+            },
+            {
+              "label": "&eMeine Kosten",
+              "type": "command",
+              "value": "kosten",
+              "icon": "minecraft:paper",
+              "tooltip": ""
+            },
+            {
+              "label": "Reichste Spieler",
+              "type": "command",
+              "value": "baltop",
+              "icon": "minecraft:diamond",
+              "tooltip": ""
+            }
+          ],
+          "text": []
+        },
+        {
+          "label": "&aJobs",
+          "type": "command",
+          "value": "job",
+          "icon": "minecraft:iron_pickaxe",
+          "tooltip": "Beruf wählen – 16 Berufe"
+        },
+        {
+          "label": "&eJob-Aufträge",
+          "type": "command",
+          "value": "job auftraege",
+          "icon": "minecraft:writable_book",
+          "tooltip": "3 tägliche Aufträge für deinen Beruf"
+        },
+        {
+          "label": "&cJob verlassen",
+          "type": "command",
+          "value": "job verlassen",
+          "icon": "minecraft:barrier",
+          "tooltip": "Beruf aufgeben",
+          "confirm": true
+        },
+        {
+          "label": "&6Shop & Markt",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:gold_ingot",
+          "tooltip": "Admin-Shop, Restposten, Wochenware",
+          "buttons": [
+            {
+              "label": "&6Admin-Shop",
+              "type": "command",
+              "value": "shop",
+              "icon": "minecraft:gold_ingot",
+              "tooltip": ""
+            },
+            {
+              "label": "&7Restposten",
+              "type": "command",
+              "value": "restposten",
+              "icon": "minecraft:composter",
+              "tooltip": "Krimskrams für wenig Geld loswerden"
+            },
+            {
+              "label": "&dWochenware",
+              "type": "command",
+              "value": "wochenware",
+              "icon": "minecraft:amethyst_shard",
+              "tooltip": "Dieses Item zahlt der Shop doppelt"
+            }
+          ],
+          "text": []
+        },
+        {
+          "label": "&6Saison & Feste",
+          "type": "command",
+          "value": "saison",
+          "icon": "minecraft:sunflower",
+          "tooltip": "Aktuelles Fest, Lohn-Bonus & Saisonpreise"
+        },
+        {
+          "label": "Stadtkasse",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:emerald_block",
+          "tooltip": "Stand der Stadtkasse, spenden",
+          "buttons": [
+            {
+              "label": "Stadtkasse",
+              "type": "command",
+              "value": "stadtkasse",
+              "icon": "minecraft:emerald_block",
+              "tooltip": ""
+            },
+            {
+              "label": "Spenden...",
+              "type": "chat",
+              "value": "/stadtkasse spenden ",
+              "icon": "minecraft:sunflower",
+              "tooltip": "Betrag in die Stadtkasse"
+            }
+          ],
+          "text": []
+        }
+      ]
+    },
+    {
+      "name": "Handel",
+      "icon": "minecraft:emerald",
+      "type": "info",
+      "title": "Handel, Läden & Verträge",
+      "text": [
+        "&bAuktionshaus: &fItem in die Hand, &e/ah verkaufen <Preis>&f (Gebühr geht an die Stadtkasse).",
+        "&bLäden & Ladenlokale: &fSpielerläden im Verzeichnis, fertige Ladenlokale in der Shopwelt.",
+        "&dVerträge: &fGeld wird sicher hinterlegt. Vorher legt ihr eine &cVertragsstrafe &ffest: Wer die Frist verpasst oder aufgibt, zahlt sie. Bei Streit entscheidet das Team.",
+        "&6Schwarzes Brett: &fGesuche, Angebote und Aufträge aushängen – mit Kontakt- und Vertrags-Knopf.",
+        "&aUntervermietung: &fTeil deines Grundstücks an andere vermieten – automatische Miete, danach gehört es wieder dir."
+      ],
+      "buttons": [
+        {
+          "label": "&bAuktionshaus",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:chest",
+          "tooltip": "Kaufen, verkaufen, Abholfach",
+          "buttons": [
+            {
+              "label": "&bAuktionshaus",
+              "type": "command",
+              "value": "ah",
+              "icon": "minecraft:chest",
+              "tooltip": ""
+            },
+            {
+              "label": "Item verkaufen...",
+              "type": "chat",
+              "value": "/ah verkaufen ",
+              "icon": "minecraft:name_tag",
+              "tooltip": "Item in die Hand, Preis in Spurs"
+            },
+            {
+              "label": "Abholfach",
+              "type": "command",
+              "value": "ah abholen",
+              "icon": "minecraft:hopper_minecart",
+              "tooltip": "Abgelaufene Angebote & Rückgaben"
+            }
+          ],
+          "text": []
+        },
+        {
+          "label": "&bLäden & Ladenlokale",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:barrel",
+          "tooltip": "Spielerläden & Ladenlokale in der Shopwelt",
+          "buttons": [
+            {
+              "label": "&bSpielerläden",
+              "type": "command",
+              "value": "laeden",
+              "icon": "minecraft:barrel",
+              "tooltip": ""
+            },
+            {
+              "label": "Laden eintragen...",
+              "type": "chat",
+              "value": "/laden setzen ",
+              "icon": "minecraft:oak_sign",
+              "tooltip": "Name Beschreibung (vor dem Laden stehen)"
+            },
+            {
+              "label": "&bLadenlokale",
+              "type": "command",
+              "value": "ladenlokal",
+              "icon": "minecraft:oak_door",
+              "tooltip": "Markt der Ladenlokale"
+            },
+            {
+              "label": "Ladenlokal hier kaufen",
+              "type": "command",
+              "value": "haus kaufen",
+              "icon": "minecraft:emerald",
+              "tooltip": "Im Ladenlokal stehen"
+            },
+            {
+              "label": "Zu meinem Ladenlokal",
+              "type": "command",
+              "value": "haus home",
+              "icon": "minecraft:red_bed",
+              "tooltip": ""
+            },
+            {
+              "label": "&cLadenlokal zurückgeben",
+              "type": "command",
+              "value": "haus verkaufen",
+              "icon": "minecraft:barrier",
+              "tooltip": "Sachen vorher abbauen!",
+              "confirm": true
+            }
+          ],
+          "text": []
+        },
+        {
+          "label": "&dAufträge & Verträge",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:writable_book",
+          "tooltip": "Auftragsbrett und Verträge zwischen Spielern",
+          "buttons": [
+            {
+              "label": "&dAuftragsbrett",
+              "type": "command",
+              "value": "auftrag",
+              "icon": "minecraft:writable_book",
+              "tooltip": ""
+            },
+            {
+              "label": "Auftrag erstellen...",
+              "type": "chat",
+              "value": "/auftrag erstellen ",
+              "icon": "minecraft:paper",
+              "tooltip": "Item in die Hand: Menge Belohnung [Stunden]"
+            },
+            {
+              "label": "&dMeine Verträge",
+              "type": "command",
+              "value": "vertraege",
+              "icon": "minecraft:book",
+              "tooltip": ""
+            },
+            {
+              "label": "Vertrag anbieten...",
+              "type": "chat",
+              "value": "/vertrag anbieten ",
+              "icon": "minecraft:feather",
+              "tooltip": "Spieler Betrag Stunden(0 = ohne Frist) Vertragsstrafe(0 = keine) Aufgabe"
+            }
+          ],
+          "text": []
+        },
+        {
+          "label": "&6Schwarzes Brett",
+          "type": "command",
+          "value": "brett",
+          "icon": "minecraft:oak_sign",
+          "tooltip": "Gesuche, Angebote & Aufträge der Spieler"
+        },
+        {
+          "label": "&6Aushang machen",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:paper",
+          "tooltip": "Etwas am Schwarzen Brett aushängen",
+          "buttons": [
+            {
+              "label": "Ich biete...",
+              "type": "chat",
+              "value": "/brett biete ",
+              "icon": "minecraft:paper",
+              "tooltip": "Preis Text – z. B. 500 Baue dir ein Haus"
+            },
+            {
+              "label": "Ich suche...",
+              "type": "chat",
+              "value": "/brett suche ",
+              "icon": "minecraft:spyglass",
+              "tooltip": "Preis Text – z. B. 300 Suche 500 Eisen"
+            },
+            {
+              "label": "Auftrag vergeben...",
+              "type": "chat",
+              "value": "/brett auftrag ",
+              "icon": "minecraft:writable_book",
+              "tooltip": "Lohn Text – z. B. 800 Mauer um mein Grundstück"
+            }
+          ],
+          "text": []
+        },
+        {
+          "label": "&aUntervermietung",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:oak_door",
+          "tooltip": "Grundstück vermieten oder mieten",
+          "buttons": [
+            {
+              "label": "&aMeine Mietverträge",
+              "type": "command",
+              "value": "mietvertrag",
+              "icon": "minecraft:oak_door",
+              "tooltip": ""
+            },
+            {
+              "label": "Grundstück vermieten...",
+              "type": "chat",
+              "value": "/vermieten ",
+              "icon": "minecraft:oak_sign",
+              "tooltip": "Auf dem Grundstück stehen: Spieler Miete-pro-Tag Tage"
+            }
+          ],
+          "text": []
+        },
+        {
+          "label": "&6Firma",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:gold_block",
+          "tooltip": "Gemeinsame Kasse und Mitglieder",
+          "buttons": [
+            {
+              "label": "&6Firma",
+              "type": "command",
+              "value": "firma",
+              "icon": "minecraft:gold_block",
+              "tooltip": ""
+            },
+            {
+              "label": "Firma gründen...",
+              "type": "chat",
+              "value": "/firma gruenden ",
+              "icon": "minecraft:oak_sign",
+              "tooltip": "Name Kürzel"
+            }
+          ],
+          "text": []
+        },
+        {
+          "label": "Handelschat...",
+          "type": "chat",
+          "value": "/handel ",
+          "icon": "minecraft:emerald",
+          "tooltip": "Kaufe/Verkaufe an alle"
+        }
+      ]
+    },
+    {
+      "name": "Stadtleben",
+      "icon": "minecraft:nether_star",
+      "type": "info",
+      "title": "Aufgaben, Kalender & Titel",
+      "text": [
+        "&eTagesaufgaben: &f3 neue jeden Tag, passend zu deinem Fortschritt. Alle 3 = Bonus und Serie.",
+        "&eWochenaufgaben: &fgrößere Ziele für die ganze Woche.",
+        "&dMonatskalender: &fjeden Monat neue Stufen mit Geld und seltenen Items.",
+        "&6Ranglisten: &fdie Reichsten, Fleißigsten, besten Kopfgeldjäger und größten Firmen.",
+        "&eTitel: &fwerden hinter deinem Namen angezeigt. &eBürgermeister: &fwird gewählt."
+      ],
+      "buttons": [
+        {
+          "label": "&aTagesaufgaben",
+          "type": "command",
+          "value": "aufgaben",
+          "icon": "minecraft:writable_book",
+          "tooltip": ""
+        },
+        {
+          "label": "&dMonatskalender",
+          "type": "command",
+          "value": "kalender",
+          "icon": "minecraft:clock",
+          "tooltip": ""
+        },
+        {
+          "label": "&6Ranglisten",
+          "type": "command",
+          "value": "rangliste",
+          "icon": "minecraft:gold_block",
+          "tooltip": "Top 10 in 8 Kategorien"
+        },
+        {
+          "label": "&6Titel wählen",
+          "type": "command",
+          "value": "titel",
+          "icon": "minecraft:name_tag",
+          "tooltip": ""
+        },
+        {
+          "label": "Aufstieg",
+          "type": "command",
+          "value": "aufstieg",
+          "icon": "minecraft:experience_bottle",
+          "tooltip": ""
+        },
+        {
+          "label": "&6Wahl & Wettbewerb",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:golden_helmet",
+          "tooltip": "Bürgermeisterwahl und Bauwettbewerb",
+          "buttons": [
+            {
+              "label": "&6Bürgermeisterwahl",
+              "type": "command",
+              "value": "wahl",
+              "icon": "minecraft:golden_helmet",
+              "tooltip": ""
+            },
+            {
+              "label": "Kandidieren...",
+              "type": "chat",
+              "value": "/wahl kandidieren ",
+              "icon": "minecraft:oak_sign",
+              "tooltip": "Dein Wahl-Slogan"
+            },
+            {
+              "label": "&bBauwettbewerb",
+              "type": "command",
+              "value": "wettbewerb",
+              "icon": "minecraft:bricks",
+              "tooltip": ""
+            },
+            {
+              "label": "Teilnehmen (hier)",
+              "type": "command",
+              "value": "wettbewerb teilnehmen",
+              "icon": "minecraft:scaffolding",
+              "tooltip": "Am eigenen Bauwerk stehen",
+              "confirm": true
+            }
+          ],
+          "text": []
+        },
+        {
+          "label": "&eSaison & Feste",
+          "type": "command",
+          "value": "saison",
+          "icon": "minecraft:sunflower",
+          "tooltip": ""
+        },
+        {
+          "label": "Spielzeit",
+          "type": "command",
+          "value": "spielzeit",
+          "icon": "minecraft:clock",
+          "tooltip": ""
+        },
+        {
+          "label": "Erfolge",
+          "type": "advancements",
+          "value": "",
+          "icon": "minecraft:knowledge_book",
+          "tooltip": ""
+        }
+      ]
+    },
+    {
+      "name": "&4Arena",
+      "icon": "minecraft:iron_sword",
+      "type": "info",
+      "title": "Arena – Wellenkampf",
+      "text": [
+        "&fGemeinsam gegen Monsterwellen, Mini-Bosse und einen Endboss.",
+        "&e• &fDie Schwierigkeit passt sich an eure &eRüstung &fund die &eSpielerzahl &fan.",
+        "&e• &fWährend einer Welle kannst du die Arena &cnicht verlassen &f– in der Pause schon (dann ist deine Beute weg).",
+        "&e• &fTod in der Arena: &akein Item-Verlust&f, du schaust von der Tribüne zu – aber deine Beute dieses Laufs ist weg.",
+        "&e• &fBeute gibt es &enur&f, wenn alle Wellen geschafft sind: Übersicht im Fenster und im Chat.",
+        "&e• &fNach jedem Lauf wird die Arena wieder aufgebaut."
+      ],
+      "buttons": [
+        {
+          "label": "&4Arena-Menü",
+          "type": "command",
+          "value": "arena",
+          "icon": "minecraft:iron_sword",
+          "tooltip": ""
+        },
+        {
+          "label": "&aBeitreten",
+          "type": "command",
+          "value": "arena beitreten",
+          "icon": "minecraft:iron_door",
+          "tooltip": ""
+        },
+        {
+          "label": "&cVerlassen",
+          "type": "command",
+          "value": "arena verlassen",
+          "icon": "minecraft:oak_door",
+          "tooltip": ""
+        }
+      ]
+    },
+    {
+      "name": "&9Polizei",
+      "icon": "minecraft:iron_bars",
+      "type": "info",
+      "title": "Polizei, Kopfgeld & Gefängnis",
+      "text": [
+        "&fWer Regeln bricht, bekommt &cVerwarnungen &f– vom Team oder automatisch (Beleidigungen im Chat, Spieler ohne Grund töten). Ungerecht? &e/einspruch&f.",
+        "&e• &fAb &c3 Verwarnungen &fwirst du &c&lgesucht&f: Kopfgeldjäger dürfen dich jagen, Teleportieren ist gesperrt. &e/stellen &fbeendet die Jagd.",
+        "&e• &fIm &4Gefängnis &fbekommst du ein eigenes Inventar mit Essen, die Strafe läuft in Echtzeit &e(auch offline)&f. Dein Inventar kommt bei der Entlassung zurück. Früher raus: &e/kaution&f.",
+        "",
+        "&6&lBeruf Kopfgeldjäger &7(/job)&f: Aufträge vom Polizeibrett.",
+        "&e• &fNPC-Verbrecher in der &2Farmwelt &faufspüren, &ctöten &foder mit &6Handschellen &ffesseln und abgeben (mehr Geld). Nah dran leuchten sie.",
+        "&e• &4Banden: &fAnführer + 3–5 Mitglieder in einem Versteck – alle erledigen, Anführer am besten lebend.",
+        "&e• &4Bandenkrieg: &fab und zu überfällt eine große Bande die Farmwelt – alle Kopfgeldjäger kassieren pro Gegner.",
+        "&e• &fGesuchte Spieler &ctöten &f(Kopfgeld) oder unter 35 % Leben &6fesseln &fund mit &e/kopfgeld abgeben <Name> &fins Gefängnis bringen (×1,5)."
+      ],
+      "buttons": [
+        {
+          "label": "&6Kopfgeldjäger",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:crossbow",
+          "tooltip": "Polizeibrett, Aufträge, Handschellen",
+          "buttons": [
+            {
+              "label": "&9Polizeibrett",
+              "type": "command",
+              "value": "kopfgeld",
+              "icon": "minecraft:crossbow",
+              "tooltip": "Gesuchte Spieler, NPC- & Banden-Aufträge"
+            },
+            {
+              "label": "Mein Auftrag",
+              "type": "command",
+              "value": "kopfgeld info",
+              "icon": "minecraft:compass",
+              "tooltip": "Ort aktualisieren & Fahndungskompass"
+            },
+            {
+              "label": "&aGefangenen abgeben",
+              "type": "command",
+              "value": "kopfgeld abgeben",
+              "icon": "minecraft:chain",
+              "tooltip": "Gefesselten NPC-Verbrecher übergeben"
+            },
+            {
+              "label": "Spieler abgeben...",
+              "type": "chat",
+              "value": "/kopfgeld abgeben ",
+              "icon": "minecraft:iron_bars",
+              "tooltip": "Name des gefesselten Spielers"
+            },
+            {
+              "label": "Handschellen kaufen",
+              "type": "command",
+              "value": "kopfgeld handschellen",
+              "icon": "minecraft:chain",
+              "tooltip": ""
+            },
+            {
+              "label": "Kopfgeld erhöhen...",
+              "type": "chat",
+              "value": "/kopfgeld erhoehen ",
+              "icon": "minecraft:gold_ingot",
+              "tooltip": "Name + Betrag in Spurs"
+            },
+            {
+              "label": "&cAuftrag aufgeben",
+              "type": "command",
+              "value": "kopfgeld aufgeben",
+              "icon": "minecraft:barrier",
+              "tooltip": "",
+              "confirm": true
+            }
+          ],
+          "text": []
+        },
+        {
+          "label": "&4Bandenkrieg",
+          "type": "command",
+          "value": "bandenkrieg",
+          "icon": "minecraft:tnt",
+          "tooltip": "Läuft gerade ein Bandenkrieg? Wo?"
+        },
+        {
+          "label": "&cFahndungsliste",
+          "type": "command",
+          "value": "fahndung",
+          "icon": "minecraft:skeleton_skull",
+          "tooltip": ""
+        },
+        {
+          "label": "Meine Verwarnungen",
+          "type": "command",
+          "value": "verwarnungen",
+          "icon": "minecraft:paper",
+          "tooltip": ""
+        },
+        {
+          "label": "&eEinspruch einlegen",
+          "type": "command",
+          "value": "einspruch",
+          "icon": "minecraft:writable_book",
+          "tooltip": "Gegen eine Verwarnung – das Team entscheidet"
+        },
+        {
+          "label": "&eMich stellen",
+          "type": "command",
+          "value": "stellen",
+          "icon": "minecraft:white_banner",
+          "tooltip": "Wenn du gesucht wirst: normale Strafe statt Jagd",
+          "confirm": true
+        },
+        {
+          "label": "Gefängnis",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:iron_bars",
+          "tooltip": "Restzeit und Kaution",
+          "buttons": [
+            {
+              "label": "Restzeit",
+              "type": "command",
+              "value": "strafe",
+              "icon": "minecraft:clock",
+              "tooltip": ""
+            },
+            {
+              "label": "Kaution zahlen",
+              "type": "command",
+              "value": "kaution",
+              "icon": "minecraft:gold_nugget",
+              "tooltip": "Früher frei – kostet pro Restminute",
+              "confirm": true
+            }
+          ],
+          "text": []
         }
       ]
     },
     {
       "name": "Zuhause & TP",
       "icon": "minecraft:red_bed",
+      "type": "info",
       "title": "Zuhause & Teleport",
       "text": [
-        "&fMit &eHome setzen &fspeicherst du deinen aktuellen Ort.",
-        "&fMehrere Homes? Gib einen Namen an, z.B. &e/sethome farm&f.",
-        "&fWie viele Homes du haben darfst, hängt von deinem Rang ab.",
-        "",
-        "&eTPA: &fSchicke einem Spieler eine Teleport-Anfrage. Er nimmt sie per Klick im Chat an.",
-        "&eZurück: &fbringt dich an den Ort vor dem letzten Teleport oder Tod."
+        "&fMit &eHome setzen &fspeicherst du deinen Ort, mehrere Homes mit Namen: &e/sethome farm&f.",
+        "&eTPA: &fTeleport-Anfrage an einen Spieler. &eZurück: &fOrt vor dem letzten Teleport oder Tod."
       ],
       "buttons": [
         {
           "label": "Nach Hause",
           "type": "command",
-          "value": "home"
+          "value": "home",
+          "icon": "minecraft:red_bed",
+          "tooltip": ""
         },
         {
           "label": "Home setzen",
           "type": "command",
-          "value": "sethome"
+          "value": "sethome",
+          "icon": "minecraft:white_bed",
+          "tooltip": ""
         },
         {
           "label": "Meine Homes",
           "type": "command",
-          "value": "listhomes"
+          "value": "listhomes",
+          "icon": "minecraft:map",
+          "tooltip": ""
         },
         {
           "label": "Home mit Name...",
           "type": "chat",
           "value": "/sethome ",
+          "icon": "minecraft:white_bed",
           "tooltip": "Namen eingeben + Enter"
         },
         {
           "label": "Zu Home...",
           "type": "chat",
           "value": "/home ",
+          "icon": "minecraft:red_bed",
           "tooltip": "Namen eingeben + Enter"
         },
         {
           "label": "Zurück",
           "type": "command",
-          "value": "back"
+          "value": "back",
+          "icon": "minecraft:recovery_compass",
+          "tooltip": ""
         },
         {
           "label": "&dTPA senden...",
           "type": "chat",
           "value": "/tpa ",
+          "icon": "minecraft:ender_eye",
           "tooltip": "Spielernamen eingeben + Enter"
         },
         {
           "label": "TPA hierher...",
           "type": "chat",
           "value": "/tpahere ",
+          "icon": "minecraft:lead",
           "tooltip": "Spieler zu dir holen"
         }
       ]
     },
     {
-      "name": "Geld & Bank",
-      "icon": "numismatics:cog",
-      "title": "Tutorial: Geld & Bank",
+      "name": "Spieler",
+      "icon": "minecraft:player_head",
+      "type": "players",
+      "title": "Spieler online",
       "text": [
-        "&fUnsere Währung sind &6Zahnräder &f(Create: Numismatics):",
-        "&7Spur = 1 | Bevel = 8 | Sprocket = 16 | &6Cog = 64 &7| Crown = 512 | Sun = 4096 Spurs",
-        "",
-        "&eBankkonto: &fStelle ein &eBank-Terminal &fauf (oder nutze das am Spawn) und zahle Münzen ein.",
-        "&eBankkarte: &fMit einer Karte zahlst du bargeldlos an Vendoren.",
-        "&eID-Karten: &fGeben Geschäftspartnern Zugriff auf deine Vendoren und Depositoren.",
-        "",
-        "&eSo verdienst du Geld:",
-        "&f- Waren verkaufen (Admin-Shop & eigener Laden)",
-        "&f- Aktivitätsbelohnung, Tagesbonus, Aufgaben, Gemeinschaftsziel"
+        "&7Klicke einen Spieler an und wähle dann eine Aktion."
       ],
       "buttons": [
         {
-          "label": "&6Mein Status",
+          "label": "&dTPA senden",
           "type": "command",
-          "value": "trigger cb_info",
-          "tooltip": "Spielzeit, Tagesbonus-Serie, Gemeinschaftsziel"
+          "value": "tpa %player%",
+          "icon": "minecraft:ender_eye",
+          "tooltip": ""
         },
         {
-          "label": "Zur Shopwelt",
+          "label": "Zu mir holen",
           "type": "command",
-          "value": "trigger cb_shop"
+          "value": "tpahere %player%",
+          "icon": "minecraft:lead",
+          "tooltip": ""
         },
         {
-          "label": "Geld senden...",
+          "label": "Nachricht",
           "type": "chat",
-          "value": "/msg ",
-          "tooltip": "Tipp: Geld per Bankkarte oder Vendor übertragen"
-        }
-      ]
-    },
-    {
-      "name": "Shop & Handel",
-      "icon": "minecraft:emerald",
-      "title": "Tutorial: Eigener Laden",
-      "text": [
-        "&eSo eröffnest du einen Laden:",
-        "&f1. Geh in die &bShopwelt &fund claime einen freien Chunk (Taste M).",
-        "&f2. Baue deinen Laden und stelle einen &eVendor &f(Numismatics) auf.",
-        "&f3. Lege die Ware hinein und stelle den &ePreis &fein.",
-        "&f4. Käufer zahlen mit Münzen oder Bankkarte - das Geld landet bei dir.",
-        "",
-        "&eTipps für gute Preise:",
-        "&f- Schau dir die Preise im Admin-Shop am Spawn an.",
-        "&f- Create-Produkte (Messing, Bauteile, Züge) sind besonders gefragt!",
-        "&f- Lieferverträge mit anderen Spielern lohnen sich: Rohstoffe gegen Fertigteile."
-      ],
-      "buttons": [
-        {
-          "label": "&bZur Shopwelt",
-          "type": "command",
-          "value": "trigger cb_shop"
+          "value": "/msg %player% ",
+          "icon": "minecraft:paper",
+          "tooltip": ""
         },
         {
-          "label": "Zum Spawn-Shop",
-          "type": "command",
-          "value": "spawn"
-        },
-        {
-          "label": "Auktionshaus",
+          "label": "Geld senden",
           "type": "chat",
-          "value": "/auction ",
-          "tooltip": "Nur falls das Auktionshaus-Addon installiert ist"
-        }
-      ]
-    },
-    {
-      "name": "Create",
-      "icon": "create:cogwheel",
-      "title": "Tutorial: Create auf dem Server",
-      "text": [
-        "&fCreate-Anlagen sind ausdrücklich erwünscht - mit ein paar Regeln:",
-        "",
-        "&e1. Nur im eigenen Claim bauen. &fAußerhalb ist dein Werk ungeschützt.",
-        "&e2. Deployer & Co.: &fÖffne die Karte (M) > Team-Einstellungen und erlaube &eFake-Spieler&f, sonst dürfen Maschinen in deinem Claim nichts abbauen oder setzen.",
-        "&e3. Offline laufen lassen: &fChunks mit Shift + Klick dauerhaft laden (Limit je Rang).",
-        "&e4. Züge: &fGleise über fremdes Land nur mit Erlaubnis. Öffentliche Bahnlinien plant das Team.",
-        "&e5. Keine Lag-Maschinen: &fkeine endlosen Item-Ströme, keine riesigen Kontraptionen im Dauerbetrieb.",
-        "",
-        "&7Belohnungen für Create-Meilensteine findest du unter Aufgaben (Taste L)."
-      ],
-      "buttons": [
-        {
-          "label": "&6Aufgaben öffnen",
-          "type": "advancements",
-          "value": "",
-          "tooltip": "Fortschritt & Belohnungen"
-        }
-      ]
-    },
-    {
-      "name": "Belohnungen",
-      "icon": "minecraft:clock",
-      "title": "Belohnungen & Aufgaben",
-      "text": [
-        "&e Aktiv spielen: &f2 Sprockets alle 30 Minuten (nicht AFK!)",
-        "&e Tagesbonus: &fjeden Tag einloggen, die Serie steigt. Jeder 7. Tag: &6eine Krone!",
-        "&e Spielzeit-Meilensteine: &f1h bis 250h - bis zu &62 Sonnen&f.",
-        "&e Gemeinschaftsziel: &fAlle bauen zusammen Erz ab (Leiste oben). Ab 50 eigenen Erzen bekommst du 4 Cogs.",
-        "&e Aufgaben: &fTaste L > Reiter CityBuild. Jede erledigte Aufgabe gibt Münzen.",
-        "&e Events: &fAm Wochenende oft doppelte Belohnungen!"
-      ],
-      "buttons": [
-        {
-          "label": "&6Mein Status",
-          "type": "command",
-          "value": "trigger cb_info"
+          "value": "/pay %player% ",
+          "icon": "numismatics:cog",
+          "tooltip": "Betrag in Spurs"
         },
         {
-          "label": "&6Aufgaben öffnen",
-          "type": "advancements",
-          "value": ""
-        }
-      ]
-    },
-    {
-      "name": "Befehle",
-      "icon": "minecraft:command_block",
-      "title": "Alle Befehle per Klick",
-      "text": [
-        "&7Alles, was du sonst in den Chat tippen müsstest.",
-        "&7Buttons mit ... öffnen den Chat, damit du noch einen Namen eintragen kannst."
-      ],
-      "buttons": [
-        {
-          "label": "Spawn",
-          "type": "command",
-          "value": "spawn"
-        },
-        {
-          "label": "Home",
-          "type": "command",
-          "value": "home"
-        },
-        {
-          "label": "Zurück",
-          "type": "command",
-          "value": "back"
-        },
-        {
-          "label": "Zufalls-TP",
-          "type": "command",
-          "value": "rtp"
-        },
-        {
-          "label": "Meine Homes",
-          "type": "command",
-          "value": "listhomes"
-        },
-        {
-          "label": "Warps",
-          "type": "command",
-          "value": "listwarps"
-        },
-        {
-          "label": "Mülleimer",
-          "type": "command",
-          "value": "trashcan",
-          "tooltip": "Items darin werden gelöscht"
-        },
-        {
-          "label": "Nachricht...",
+          "label": "Vertrag anbieten",
           "type": "chat",
-          "value": "/msg "
+          "value": "/vertrag anbieten %player% ",
+          "icon": "minecraft:feather",
+          "tooltip": "Betrag Stunden Vertragsstrafe Aufgabe"
         },
         {
-          "label": "Chat-Menü",
+          "label": "Ins Team einladen",
           "type": "command",
-          "value": "trigger cb_menu"
-        },
+          "value": "ftbteams party invite %player%",
+          "icon": "minecraft:name_tag",
+          "tooltip": ""
+        }
+      ]
+    },
+    {
+      "name": "&bInfo",
+      "icon": "minecraft:book",
+      "type": "info",
+      "title": "Info – alles erklärt",
+      "text": [
+        "&6&lAlle Funktionen & Befehle",
+        "&7<...> = Pflichtangabe, [...] = optional. Geldbeträge immer in Spurs (64 = 1 Cog).",
+        "",
+        "&e&lWelten",
+        "&e/spawn &f– zum Spawn  &e/stadt &f– Stadtwelt  &e/farmwelt &f– Farmwelt  &e/farmnether &f– Farm-Nether",
+        "&e/rtp &f– zufälliger Ort  &e/warps &f– Warp-Menü  &e/arena &f– Arena-Menü",
+        "",
+        "&e&lGrundstück",
+        "&e/gs &f– zu deinem Grundstück  &e/gs setzen &f– Ankunftspunkt  &e/gs liste &f– alle Flächen",
+        "&e/gs bezahlen &f– Schulden der Grundgebühr bezahlen",
+        "&e/gs zurueckkaufen &f– verlorenes Land innerhalb von 7 Tagen zurückholen",
+        "&e/kosten &f– Übersicht: Grundgebühr, Ladenlokale, Schulden, Rückkauf",
+        "&eTaste M &f– Claim-Karte (Linksklick claimen, Rechtsklick freigeben, Shift = Chunk laden)",
+        "",
+        "&e&lGeld",
+        "&e/bank &f– Konto  &e/einzahlen &f– alle Münzen aufs Konto  &e/abheben <Spurs>",
+        "&e/pay <Spieler> <Spurs> &f– Geld senden  &e/baltop &f– Reichste",
+        "&e/stadtkasse &f– Stadtkasse  &e/stadtkasse spenden <Spurs>",
+        "",
+        "&e&lJobs",
+        "&e/job &f– Beruf wählen, Level & Vorteile  &e/job verlassen &f– Beruf aufgeben",
+        "",
+        "&e&lHandel",
+        "&e/shop &f– Admin-Shop  &e/wochenware &f– doppelter Ankauf diese Woche",
+        "&e/restposten &f– Krimskrams gegen wenig Geld abgeben (Tageslimit)",
+        "&e/ah &f– Auktionshaus  &e/ah verkaufen <Preis> &f– Item in der Hand anbieten  &e/ah abholen &f– Abholfach",
+        "&e/laeden &f– Spielerläden  &e/laden setzen <Name> <Beschreibung> &f– eigenen Laden eintragen",
+        "&e/ladenlokal &f– Ladenlokale ansehen  &e/haus kaufen | home | info | verkaufen",
+        "&e/auftrag &f– Auftragsbrett  &e/auftrag erstellen <Menge> <Belohnung> [Stunden]",
+        "&e/vertraege &f– deine Verträge",
+        "&e/vertrag anbieten <Spieler> <Betrag> <Stunden> <Strafe> <Aufgabe> &f– 0 Stunden = ohne Frist, Strafe = Vertragsstrafe bei Bruch (0 = keine). Der Auftragnehmer hinterlegt sie beim Annehmen und bekommt sie bei Erfüllung zurück.",
+        "&e/vertrag annehmen | ablehnen | erfuellt | abbrechen | streit &f– jeweils mit Vertragsnummer",
+        "&e/firma &f– Firma  &e/firma gruenden <Name> <Kürzel>  &e/handel <Text> &f– Handelschat",
+        "",
+        "&e&lStadtleben",
+        "&e/aufgaben &f– Tages- & Wochenaufgaben  &e/kalender &f– Monatskalender",
+        "&e/titel &f– Titel wählen  &e/aufstieg &f– Stufe & Vorteile  &e/spielzeit",
+        "&e/wahl &f– Bürgermeisterwahl  &e/wettbewerb &f– Bauwettbewerb",
+        "",
+        "&e&lZuhause & Teleport",
+        "&e/home [Name]  /sethome [Name]  /listhomes  /back  /tpa <Spieler>  /tpahere <Spieler>",
+        "",
+        "&e&lSonstiges",
+        "&e/sidebar &f– Seitenleiste an/aus  &e/hilfe &f– alle Befehle anklickbar im Chat",
+        "&eTaste %key% &f– dieses Menü (änderbar unter Optionen → Steuerung → Steamland)",
+        "",
+        "&e&lWichtige Regeln im Spiel",
+        "&f• Item-Verlust beim Tod nur in &aStadtwelt &fund &aFarmwelten&f.",
+        "&f• Farmwelten werden regelmäßig erneuert – dort nichts Dauerhaftes bauen.",
+        "&f• Kisten in Bauwerken der Wildnis haben begrenzte Beute (kein Endgame-Loot) und füllen sich für jeden Spieler einzeln."
+      ],
+      "buttons": [
         {
-          "label": "Handbuch-Buch",
+          "label": "Alle Befehle im Chat",
           "type": "command",
-          "value": "trigger cb_buch"
+          "value": "hilfe",
+          "icon": "minecraft:book",
+          "tooltip": ""
         },
         {
-          "label": "Mein Status",
+          "label": "Seitenleiste an/aus",
           "type": "command",
-          "value": "trigger cb_info"
+          "value": "sidebar",
+          "icon": "minecraft:item_frame",
+          "tooltip": ""
         },
         {
-          "label": "Regeln",
+          "label": "&6Starthilfe",
           "type": "tab",
-          "value": "Regeln"
+          "value": "Starthilfe",
+          "icon": "minecraft:writable_book",
+          "tooltip": ""
         }
       ]
     },
     {
       "name": "Regeln",
       "icon": "minecraft:writable_book",
-      "title": "Serverregeln",
+      "type": "info",
+      "title": "Regeln – Steamland",
       "text": [
         "&e1. &fRespektvoller Umgang, kein Spam, keine Beleidigungen.",
         "&e2. &fKein Griefing, Stehlen oder Betrug beim Handel.",
@@ -423,88 +1223,894 @@
           "label": "&9Discord beitreten",
           "type": "url",
           "value": "https://discord.gg/DEIN-LINK",
+          "icon": "minecraft:amethyst_shard",
           "tooltip": "Link in der Config anpassen!"
         }
       ]
     },
     {
-      "name": "&cAdmin",
-      "icon": "minecraft:netherite_sword",
-      "title": "Admin-Werkzeuge",
-      "adminOnly": true,
+      "name": "&dDesign",
+      "icon": "minecraft:painting",
+      "type": "info",
+      "title": "Design des Menüs",
       "text": [
-        "&7Nur für Spieler mit OP sichtbar.",
-        "&fRänge: inhaber, admin, mod, unterstuetzer, ordensschwester, discord",
-        "&fMenü-Inhalte ändern: &econfig/citybuild-menu.json &f(wird beim Öffnen neu geladen)."
+        "&fWähle, wie dieses Menü aussehen soll. Die Einstellung gilt nur für dich und bleibt bei Updates erhalten.",
+        "",
+        "&eDunkel &f– Standard, ruhig und kontrastreich.",
+        "&eHell &f– heller Hintergrund, Texte werden automatisch dunkler.",
+        "&eKupfer &f– warmes Steampunk-Braun passend zu Steamland.",
+        "",
+        "&fDie &eAkzentfarbe &fbestimmt Linien, Markierungen und Hover-Effekte.",
+        "&7Menütaste ändern: Optionen → Steuerung → Tastenbelegung → &fSteamland – Community Edition&7. Scoreboard und Hinweise zeigen dann automatisch die neue Taste."
       ],
       "buttons": [
         {
-          "label": "&cAdmin-Chat-Menü",
-          "type": "command",
-          "value": "function citybuild:admin/menu"
+          "label": "&6■ &dAbendrot &7(Standard)",
+          "type": "theme",
+          "value": "abend",
+          "icon": "minecraft:purple_concrete",
+          "tooltip": ""
         },
         {
-          "label": "Rang geben...",
-          "type": "chat",
-          "value": "/ftbranks add ",
-          "tooltip": "Spieler + Rang"
+          "label": "&8■ &fDunkel",
+          "type": "theme",
+          "value": "dunkel",
+          "icon": "minecraft:black_concrete",
+          "tooltip": ""
         },
         {
-          "label": "Rang nehmen...",
-          "type": "chat",
-          "value": "/ftbranks remove ",
-          "tooltip": "Spieler + Rang"
+          "label": "&f■ Hell",
+          "type": "theme",
+          "value": "hell",
+          "icon": "minecraft:white_concrete",
+          "tooltip": ""
         },
         {
-          "label": "Ränge neu laden",
-          "type": "command",
-          "value": "ftbranks reload",
-          "close": false
+          "label": "&6■ Kupfer",
+          "type": "theme",
+          "value": "kupfer",
+          "icon": "minecraft:copper_block",
+          "tooltip": ""
         },
         {
-          "label": "Spawn hier setzen",
-          "type": "command",
-          "value": "function citybuild:admin/set_spawn"
+          "label": "&6● Akzent: Messing",
+          "type": "theme",
+          "value": "#E8A33D",
+          "icon": "minecraft:gold_ingot",
+          "tooltip": ""
         },
         {
-          "label": "Farmwelten räumen",
-          "type": "command",
-          "value": "function citybuild:admin/farm_evacuate",
-          "tooltip": "Vor dem Reset!"
+          "label": "&b● Akzent: Blau",
+          "type": "theme",
+          "value": "#4FC3F7",
+          "icon": "minecraft:light_blue_dye",
+          "tooltip": ""
         },
         {
-          "label": "&d2x-Event AN",
-          "type": "command",
-          "value": "function citybuild:admin/double_on"
+          "label": "&a● Akzent: Grün",
+          "type": "theme",
+          "value": "#81C784",
+          "icon": "minecraft:lime_dye",
+          "tooltip": ""
         },
         {
-          "label": "&52x-Event AUS",
-          "type": "command",
-          "value": "function citybuild:admin/double_off"
+          "label": "&c● Akzent: Rot",
+          "type": "theme",
+          "value": "#E57373",
+          "icon": "minecraft:red_dye",
+          "tooltip": ""
         },
         {
-          "label": "Tagesbonus jetzt",
-          "type": "command",
-          "value": "function citybuild:daily/new_day"
+          "label": "&d● Akzent: Lila",
+          "type": "theme",
+          "value": "#BA68C8",
+          "icon": "minecraft:purple_dye",
+          "tooltip": ""
         },
         {
-          "label": "Claim-Schutz umgehen",
-          "type": "chat",
-          "value": "/ftbchunks admin bypass_protection",
-          "tooltip": "Befehl prüfen + Enter"
-        },
-        {
-          "label": "Geld geben...",
-          "type": "chat",
-          "value": "/give ",
-          "tooltip": "z.B. NAME numismatics:cog 5"
-        },
-        {
-          "label": "Datapack neu laden",
-          "type": "command",
-          "value": "reload"
+          "label": "&7Akzent: Server-Standard",
+          "type": "theme",
+          "value": "reset",
+          "icon": "minecraft:barrier",
+          "tooltip": ""
         }
       ]
+    },
+    {
+      "name": "&cAdmin: Spieler",
+      "icon": "minecraft:netherite_sword",
+      "type": "info",
+      "title": "Admin – Spieler & Ränge",
+      "text": [
+        "&7Sichtbar für OPs und die Ränge &4Inhaber &7und &cAdmin&7. Jeder Knopf öffnet einen Bereich.",
+        "&fRänge: &4inhaber &cadmin &5mod &9unterstuetzer &dordensschwester &bdiscord &8– Beispiel: &e/ftbranks add Name mod"
+      ],
+      "buttons": [
+        {
+          "label": "&eSpieler verwalten",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:player_head",
+          "tooltip": "Akte, Zurücksetzen, Geld, Titel, Ränge",
+          "buttons": [
+            {
+              "label": "&eSpieler-Akte öffnen...",
+              "type": "chat",
+              "value": "/steamland spieler ",
+              "icon": "minecraft:player_head",
+              "tooltip": "Name: Spieler ganz oder nach Kategorie zurücksetzen"
+            },
+            {
+              "label": "Geld aufs Konto...",
+              "type": "chat",
+              "value": "/geld geben ",
+              "icon": "numismatics:cog",
+              "tooltip": "Spieler Betrag in Spurs"
+            },
+            {
+              "label": "Titel vergeben...",
+              "type": "chat",
+              "value": "/titel geben ",
+              "icon": "minecraft:name_tag",
+              "tooltip": "Spieler Titel"
+            },
+            {
+              "label": "Rang geben...",
+              "type": "chat",
+              "value": "/ftbranks add ",
+              "icon": "minecraft:golden_helmet",
+              "tooltip": "Spielername + Rang"
+            },
+            {
+              "label": "Rang nehmen...",
+              "type": "chat",
+              "value": "/ftbranks remove ",
+              "icon": "minecraft:leather_helmet",
+              "tooltip": "Spielername + Rang"
+            },
+            {
+              "label": "Ränge neu laden",
+              "type": "command",
+              "value": "ftbranks reload",
+              "icon": "minecraft:golden_helmet",
+              "tooltip": ""
+            }
+          ],
+          "text": [
+            "Hier verwaltest du einzelne Spieler.",
+            "&eSpieler-Akte: &fGeld, Job, Grundstücke, Ladenlokale, Handel, Firma, Aufgaben, Titel, Aufstieg, Arena, Quests, Polizei, Inventar – einzeln oder alles zurücksetzen (Shift+Klick 2×)."
+          ]
+        },
+        {
+          "label": "&9Verwarnungen & Einsprüche",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:paper",
+          "tooltip": "Verwarnen, ansehen, Einsprüche entscheiden",
+          "buttons": [
+            {
+              "label": "&9Verwarnen...",
+              "type": "chat",
+              "value": "/verwarnen ",
+              "icon": "minecraft:paper",
+              "tooltip": "Name + Grund (ab 3 Verwarnungen: gesucht)"
+            },
+            {
+              "label": "Verwarnungen ansehen...",
+              "type": "chat",
+              "value": "/verwarnungen ",
+              "icon": "minecraft:book",
+              "tooltip": "Name (danach optional: loeschen)"
+            },
+            {
+              "label": "&eOffene Einsprüche",
+              "type": "command",
+              "value": "einspruch liste",
+              "icon": "minecraft:writable_book",
+              "tooltip": "Mit Knöpfen: stattgeben oder ablehnen"
+            }
+          ],
+          "text": []
+        },
+        {
+          "label": "&4Gefängnis",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:iron_bars",
+          "tooltip": "Einsperren, freilassen, Übersicht",
+          "buttons": [
+            {
+              "label": "&4Spieler einsperren...",
+              "type": "chat",
+              "value": "/gefaengnis ",
+              "icon": "minecraft:iron_bars",
+              "tooltip": "Name Minuten [Grund]"
+            },
+            {
+              "label": "&aSpieler freilassen...",
+              "type": "chat",
+              "value": "/gefaengnis frei ",
+              "icon": "minecraft:iron_door",
+              "tooltip": "Name"
+            },
+            {
+              "label": "Wer sitzt gerade?",
+              "type": "command",
+              "value": "gefaengnis liste",
+              "icon": "minecraft:chain",
+              "tooltip": ""
+            },
+            {
+              "label": "Gefängnis besuchen",
+              "type": "command",
+              "value": "gefaengnis besuchen",
+              "icon": "minecraft:ender_pearl",
+              "tooltip": ""
+            },
+            {
+              "label": "Gefängnis neu bauen",
+              "type": "command",
+              "value": "gefaengnis neubauen",
+              "icon": "minecraft:stone_bricks",
+              "tooltip": "Zellen neu erzeugen",
+              "confirm": true
+            }
+          ],
+          "text": []
+        },
+        {
+          "label": "&cFahndung & Banden",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:skeleton_skull",
+          "tooltip": "Fahndung, Bandenkrieg",
+          "buttons": [
+            {
+              "label": "&cZur Fahndung ausschreiben...",
+              "type": "chat",
+              "value": "/fahndung ausschreiben ",
+              "icon": "minecraft:skeleton_skull",
+              "tooltip": "Name Kopfgeld [Grund]"
+            },
+            {
+              "label": "Fahndung aufheben...",
+              "type": "chat",
+              "value": "/fahndung aufheben ",
+              "icon": "minecraft:lime_dye",
+              "tooltip": "Name"
+            },
+            {
+              "label": "Fahndungsliste",
+              "type": "command",
+              "value": "fahndung",
+              "icon": "minecraft:paper",
+              "tooltip": ""
+            },
+            {
+              "label": "&4Bandenkrieg starten",
+              "type": "command",
+              "value": "bandenkrieg start",
+              "icon": "minecraft:tnt",
+              "tooltip": "Große Bande in der Farmwelt",
+              "confirm": true
+            },
+            {
+              "label": "Bandenkrieg beenden",
+              "type": "command",
+              "value": "bandenkrieg stopp",
+              "icon": "minecraft:water_bucket",
+              "tooltip": "",
+              "confirm": true
+            },
+            {
+              "label": "Bandenkrieg-Status",
+              "type": "command",
+              "value": "bandenkrieg",
+              "icon": "minecraft:clock",
+              "tooltip": ""
+            }
+          ],
+          "text": []
+        },
+        {
+          "label": "&eStreitfälle & Mieten",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:writable_book",
+          "tooltip": "Vertrags-Streitfälle und Mietverträge",
+          "buttons": [
+            {
+              "label": "&eVertrags-Streitfälle",
+              "type": "command",
+              "value": "vertrag admin liste",
+              "icon": "minecraft:writable_book",
+              "tooltip": "Offene Streitfälle mit Entscheidungs-Knöpfen (auch Vertragsstrafe)"
+            },
+            {
+              "label": "Alle Mietverträge",
+              "type": "command",
+              "value": "mietvertrag liste",
+              "icon": "minecraft:oak_door",
+              "tooltip": ""
+            },
+            {
+              "label": "Mietvertrag beenden...",
+              "type": "chat",
+              "value": "/mietvertrag admin beenden ",
+              "icon": "minecraft:barrier",
+              "tooltip": "Nummer des Vertrags"
+            }
+          ],
+          "text": []
+        },
+        {
+          "label": "&dKreativ & Schutz",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:command_block",
+          "tooltip": "Schutz umgehen (wird protokolliert)",
+          "buttons": [
+            {
+              "label": "&eKreativ-Schutz umgehen",
+              "type": "command",
+              "value": "kreativschutz umgehen",
+              "icon": "minecraft:command_block",
+              "tooltip": "An/aus, wird protokolliert"
+            },
+            {
+              "label": "Kreativ-Schutz Status",
+              "type": "command",
+              "value": "kreativschutz",
+              "icon": "minecraft:observer",
+              "tooltip": ""
+            },
+            {
+              "label": "Claim-Schutz umgehen",
+              "type": "chat",
+              "value": "/ftbchunks admin bypass_protection",
+              "icon": "minecraft:structure_void",
+              "tooltip": "In fremden Claims bauen (an/aus)"
+            }
+          ],
+          "text": []
+        },
+        {
+          "label": "&6Events & Wahlen",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:nether_star",
+          "tooltip": "2x-Event, Tagesbonus, Bürgermeisterwahl",
+          "buttons": [
+            {
+              "label": "&d2x-Event AN",
+              "type": "command",
+              "value": "function citybuild:admin/double_on",
+              "icon": "minecraft:experience_bottle",
+              "tooltip": "Doppelte Aktivitätsbelohnung",
+              "confirm": true
+            },
+            {
+              "label": "&52x-Event AUS",
+              "type": "command",
+              "value": "function citybuild:admin/double_off",
+              "icon": "minecraft:glass_bottle",
+              "tooltip": "",
+              "confirm": true
+            },
+            {
+              "label": "Tagesbonus jetzt",
+              "type": "command",
+              "value": "function citybuild:daily/new_day",
+              "icon": "minecraft:sunflower",
+              "tooltip": "",
+              "confirm": true
+            },
+            {
+              "label": "Wahl starten",
+              "type": "command",
+              "value": "wahl start",
+              "icon": "minecraft:golden_helmet",
+              "tooltip": "",
+              "confirm": true
+            },
+            {
+              "label": "Wahl beenden",
+              "type": "command",
+              "value": "wahl ende",
+              "icon": "minecraft:iron_helmet",
+              "tooltip": "",
+              "confirm": true
+            }
+          ],
+          "text": []
+        }
+      ],
+      "adminOnly": true
+    },
+    {
+      "name": "&cAdmin: Stadt",
+      "icon": "minecraft:beacon",
+      "type": "info",
+      "title": "Admin – Stadt & Ladenlokale",
+      "text": [
+        "&eSpawn schützen: &fam Spawn stehen, &e/steamland stadt claim 4 &f(Radius in Chunks).",
+        "&eLadenlokal anlegen: &fim Gebäude stehen, &e/haus admin erstellen <Name> <Preis>&f, weitere Chunks mit &e/haus admin erweitern <Name>&f.",
+        "&eRanglisten-Tafel: &fdort hinstellen, wo sie schweben soll (z. B. am Spawn) – sie zeigt abwechselnd alle Ranglisten."
+      ],
+      "buttons": [
+        {
+          "label": "&eSpawn & Warps",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:beacon",
+          "tooltip": "Spawn setzen, schützen, Warps",
+          "buttons": [
+            {
+              "label": "Spawn hier setzen",
+              "type": "command",
+              "value": "function citybuild:admin/set_spawn",
+              "icon": "minecraft:beacon",
+              "tooltip": "Spawn-Punkt (/spawn) auf deine Position"
+            },
+            {
+              "label": "Stadt-Ankunft hier",
+              "type": "command",
+              "value": "setworldspawn",
+              "icon": "minecraft:grass_block",
+              "tooltip": "Ankunftspunkt für /stadt",
+              "confirm": true
+            },
+            {
+              "label": "Spawn schützen...",
+              "type": "chat",
+              "value": "/steamland stadt claim ",
+              "icon": "minecraft:shield",
+              "tooltip": "Radius in Chunks"
+            },
+            {
+              "label": "Warp setzen...",
+              "type": "chat",
+              "value": "/warps setzen ",
+              "icon": "minecraft:lodestone",
+              "tooltip": "Name Kategorie"
+            },
+            {
+              "label": "Warp löschen...",
+              "type": "chat",
+              "value": "/warps loeschen ",
+              "icon": "minecraft:barrier",
+              "tooltip": ""
+            }
+          ],
+          "text": []
+        },
+        {
+          "label": "&bLadenlokale",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:oak_door",
+          "tooltip": "Ladenlokale anlegen und verwalten",
+          "buttons": [
+            {
+              "label": "Ladenlokal erstellen...",
+              "type": "chat",
+              "value": "/haus admin erstellen ",
+              "icon": "minecraft:oak_door",
+              "tooltip": "Name + Preis in Spurs"
+            },
+            {
+              "label": "Ladenlokal erweitern...",
+              "type": "chat",
+              "value": "/haus admin erweitern ",
+              "icon": "minecraft:oak_planks",
+              "tooltip": ""
+            },
+            {
+              "label": "Ladenlokal-Liste",
+              "type": "command",
+              "value": "haus admin liste",
+              "icon": "minecraft:book",
+              "tooltip": ""
+            },
+            {
+              "label": "Ladenlokal zurücknehmen...",
+              "type": "chat",
+              "value": "/haus admin zuruecknehmen ",
+              "icon": "minecraft:barrier",
+              "tooltip": ""
+            }
+          ],
+          "text": []
+        },
+        {
+          "label": "&6Stadtkasse & Aufträge",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:gold_block",
+          "tooltip": "Stadtaufträge, Auszahlungen, Gemeinschaftsziel",
+          "buttons": [
+            {
+              "label": "Stadtauftrag...",
+              "type": "chat",
+              "value": "/auftrag stadt ",
+              "icon": "minecraft:writable_book",
+              "tooltip": "Menge Belohnung (aus Stadtkasse)"
+            },
+            {
+              "label": "Stadtkasse auszahlen...",
+              "type": "chat",
+              "value": "/stadtkasse auszahlen ",
+              "icon": "minecraft:gold_block",
+              "tooltip": "Spieler + Betrag"
+            },
+            {
+              "label": "Gemeinschaftsziel 0",
+              "type": "command",
+              "value": "function citybuild:community/reset",
+              "icon": "minecraft:raw_iron",
+              "tooltip": "",
+              "confirm": true
+            }
+          ],
+          "text": []
+        },
+        {
+          "label": "&bBauwettbewerb",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:bricks",
+          "tooltip": "Wettbewerb starten und beenden",
+          "buttons": [
+            {
+              "label": "Wettbewerb starten...",
+              "type": "chat",
+              "value": "/wettbewerb start ",
+              "icon": "minecraft:bricks",
+              "tooltip": "Thema"
+            },
+            {
+              "label": "Wettbewerb beenden",
+              "type": "command",
+              "value": "wettbewerb ende",
+              "icon": "minecraft:brick",
+              "tooltip": "",
+              "confirm": true
+            }
+          ],
+          "text": []
+        },
+        {
+          "label": "&6Ranglisten-Tafeln",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:oak_sign",
+          "tooltip": "Schwebende Ranglisten-Anzeigen aufstellen",
+          "buttons": [
+            {
+              "label": "&aTafel hier (wechselnd)",
+              "type": "command",
+              "value": "rangliste tafel setzen",
+              "icon": "minecraft:oak_sign",
+              "tooltip": "Zeigt alle Ranglisten abwechselnd"
+            },
+            {
+              "label": "Tafel mit fester Liste...",
+              "type": "chat",
+              "value": "/rangliste tafel setzen ",
+              "icon": "minecraft:spruce_sign",
+              "tooltip": "reich, spielzeit, beruf, auftraege, kopfgeld, firma, verdient, arena"
+            },
+            {
+              "label": "&cNächste Tafel entfernen",
+              "type": "command",
+              "value": "rangliste tafel entfernen",
+              "icon": "minecraft:barrier",
+              "tooltip": "",
+              "confirm": true
+            },
+            {
+              "label": "Alle Tafeln neu aufstellen",
+              "type": "command",
+              "value": "rangliste tafel neu",
+              "icon": "minecraft:repeater",
+              "tooltip": ""
+            }
+          ],
+          "text": []
+        }
+      ],
+      "adminOnly": true
+    },
+    {
+      "name": "&cAdmin: Server",
+      "icon": "minecraft:comparator",
+      "type": "info",
+      "title": "Admin – Server & Einstellungen",
+      "text": [
+        "&6&lEinstellungen: &falles aus der Steamland-Config direkt im Spiel ändern – Preise, Gebühren, Jobs, Polizei, Banden, Saison, Miete … Änderungen gelten sofort.",
+        "&cWartung: &fNur Team und OPs kommen rein, die Serverliste zeigt Wartungsarbeiten und 0 Plätze.",
+        "&dWorldEdit: &fnur für OPs. Auswahl mit der Holzaxt (&e//wand&f), dann füllen, ersetzen, kopieren …"
+      ],
+      "buttons": [
+        {
+          "label": "&6⚙ Einstellungen",
+          "type": "command",
+          "value": "einstellungen",
+          "icon": "minecraft:comparator",
+          "tooltip": "Alle Server-Einstellungen ingame"
+        },
+        {
+          "label": "&cWartung",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:barrier",
+          "tooltip": "Wartungsmodus an/aus",
+          "buttons": [
+            {
+              "label": "&cWartung AN (60 s)",
+              "type": "command",
+              "value": "wartung an 60",
+              "icon": "minecraft:barrier",
+              "tooltip": "Countdown 60 s, dann nur noch Team auf dem Server",
+              "confirm": true
+            },
+            {
+              "label": "&cWartung mit Grund...",
+              "type": "chat",
+              "value": "/wartung an 60 ",
+              "icon": "minecraft:writable_book",
+              "tooltip": "Grund eingeben (wird Spielern angezeigt)"
+            },
+            {
+              "label": "&aWartung AUS",
+              "type": "command",
+              "value": "wartung aus",
+              "icon": "minecraft:lime_dye",
+              "tooltip": "Server wieder für alle öffnen",
+              "confirm": true
+            },
+            {
+              "label": "Wartung Status",
+              "type": "command",
+              "value": "wartung status",
+              "icon": "minecraft:clock",
+              "tooltip": ""
+            },
+            {
+              "label": "Ausnahme hinzufügen...",
+              "type": "chat",
+              "value": "/wartung ausnahme ",
+              "icon": "minecraft:player_head",
+              "tooltip": "Name darf trotz Wartung joinen"
+            }
+          ],
+          "text": []
+        },
+        {
+          "label": "&eNeu laden & Prüfen",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:repeater",
+          "tooltip": "Config, Rezepte, Datapacks, Info",
+          "buttons": [
+            {
+              "label": "Config neu laden",
+              "type": "command",
+              "value": "steamland reload",
+              "icon": "minecraft:repeater",
+              "tooltip": "Nach Änderungen an der Datei"
+            },
+            {
+              "label": "Rezeptkonflikte prüfen",
+              "type": "command",
+              "value": "steamland rezepte",
+              "icon": "minecraft:crafting_table",
+              "tooltip": ""
+            },
+            {
+              "label": "Datapacks neu laden",
+              "type": "command",
+              "value": "reload",
+              "icon": "minecraft:filled_map",
+              "tooltip": "/reload – Rezepte, Loot, Skripte",
+              "confirm": true
+            },
+            {
+              "label": "Server-Info",
+              "type": "command",
+              "value": "steamland info",
+              "icon": "minecraft:spyglass",
+              "tooltip": ""
+            },
+            {
+              "label": "Wirtschaft",
+              "type": "command",
+              "value": "wirtschaft",
+              "icon": "minecraft:gold_ingot",
+              "tooltip": "Geldkreislauf & Faktor"
+            }
+          ],
+          "text": []
+        },
+        {
+          "label": "&2Farmwelt",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:grass_block",
+          "tooltip": "Farmwelt zurücksetzen",
+          "buttons": [
+            {
+              "label": "&cFarmwelt-Reset",
+              "type": "command",
+              "value": "steamland farm reset",
+              "icon": "minecraft:tnt",
+              "tooltip": "Countdown, dann frische Farmwelt",
+              "confirm": true
+            },
+            {
+              "label": "Farmwelt-Status",
+              "type": "command",
+              "value": "steamland farm status",
+              "icon": "minecraft:clock",
+              "tooltip": ""
+            },
+            {
+              "label": "Reset abbrechen",
+              "type": "command",
+              "value": "steamland farm abbrechen",
+              "icon": "minecraft:water_bucket",
+              "tooltip": "",
+              "confirm": true
+            }
+          ],
+          "text": []
+        },
+        {
+          "label": "&4Arena",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:iron_sword",
+          "tooltip": "Arena aufbauen, zurücksetzen, stoppen",
+          "buttons": [
+            {
+              "label": "Arena aufbauen",
+              "type": "command",
+              "value": "arena aufbauen",
+              "icon": "minecraft:stone_bricks",
+              "tooltip": "",
+              "confirm": true
+            },
+            {
+              "label": "Arena zurücksetzen",
+              "type": "command",
+              "value": "steamland arena_reset",
+              "icon": "minecraft:mossy_stone_bricks",
+              "tooltip": "",
+              "confirm": true
+            },
+            {
+              "label": "Arena stoppen",
+              "type": "command",
+              "value": "arena stopp",
+              "icon": "minecraft:barrier",
+              "tooltip": "",
+              "confirm": true
+            }
+          ],
+          "text": []
+        },
+        {
+          "label": "&6Shop & Markt",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:emerald",
+          "tooltip": "Wochenware, Preise",
+          "buttons": [
+            {
+              "label": "Neue Wochenware",
+              "type": "command",
+              "value": "steamland wochenware_neu",
+              "icon": "minecraft:amethyst_shard",
+              "tooltip": "",
+              "confirm": true
+            },
+            {
+              "label": "Shop-Preise zurücksetzen",
+              "type": "command",
+              "value": "steamland markt_reset",
+              "icon": "minecraft:emerald",
+              "tooltip": "",
+              "confirm": true
+            }
+          ],
+          "text": []
+        },
+        {
+          "label": "&dWorldEdit",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:wooden_axe",
+          "tooltip": "Bauen im großen Stil (nur OPs)",
+          "buttons": [
+            {
+              "label": "&dAuswahl-Werkzeug",
+              "type": "command",
+              "value": "//wand",
+              "icon": "minecraft:wooden_axe",
+              "tooltip": "Holzaxt: Links = Punkt 1, Rechts = Punkt 2"
+            },
+            {
+              "label": "Auswahl füllen...",
+              "type": "chat",
+              "value": "//set ",
+              "icon": "minecraft:stone",
+              "tooltip": "Block, z. B. stone_bricks"
+            },
+            {
+              "label": "Ersetzen...",
+              "type": "chat",
+              "value": "//replace ",
+              "icon": "minecraft:cobblestone",
+              "tooltip": "alt neu – z. B. dirt grass_block"
+            },
+            {
+              "label": "Rückgängig",
+              "type": "command",
+              "value": "//undo",
+              "icon": "minecraft:clock",
+              "tooltip": ""
+            },
+            {
+              "label": "Wiederholen",
+              "type": "command",
+              "value": "//redo",
+              "icon": "minecraft:repeater",
+              "tooltip": ""
+            },
+            {
+              "label": "Kopieren",
+              "type": "command",
+              "value": "//copy",
+              "icon": "minecraft:paper",
+              "tooltip": ""
+            },
+            {
+              "label": "Einfügen",
+              "type": "command",
+              "value": "//paste",
+              "icon": "minecraft:map",
+              "tooltip": ""
+            },
+            {
+              "label": "Schematic laden...",
+              "type": "chat",
+              "value": "//schem load ",
+              "icon": "minecraft:book",
+              "tooltip": "Name der Schematic"
+            },
+            {
+              "label": "Schematics anzeigen",
+              "type": "command",
+              "value": "//schem list",
+              "icon": "minecraft:bookshelf",
+              "tooltip": ""
+            },
+            {
+              "label": "Auswahl aufheben",
+              "type": "command",
+              "value": "//sel",
+              "icon": "minecraft:barrier",
+              "tooltip": ""
+            }
+          ],
+          "text": [
+            "&dWorldEdit &f– nur für OPs.",
+            "&e1. &fAuswahl-Werkzeug holen, &e2. &fEcken mit Links/Rechts markieren, &e3. &ffüllen, ersetzen oder kopieren.",
+            "&7Fehler? &e//undo&7. Schematics liegen in config/worldedit/schematics."
+          ]
+        }
+      ],
+      "adminOnly": true
     }
   ]
 }
