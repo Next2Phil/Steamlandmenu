@@ -13,5 +13,5 @@ jobs:
       - run: chmod +x gradlew && ./gradlew build
       - uses: actions/upload-artifact@v4
         with:
-          name: citybuildmenu-mod
+          name: steamland-menu
           path: build/libs/*.jar

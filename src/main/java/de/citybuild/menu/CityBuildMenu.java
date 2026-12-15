@@ -6,7 +6,13 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.gui.screens.ConnectScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.multiplayer.ServerData;
+import net.minecraft.client.multiplayer.resolver.ServerAddress;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.minecraft.network.chat.Component;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -17,7 +23,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 import net.neoforged.neoforge.common.NeoForge;
-import org.lwjgl.glfw.GLFW;
+
 import org.slf4j.Logger;
 
 /**
@@ -31,7 +37,7 @@ public class CityBuildMenu {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public static final KeyMapping OPEN_KEY = new KeyMapping(
-            "key.citybuildmenu.open", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_B, "key.categories.citybuildmenu");
+            "key.citybuildmenu.open", InputConstants.Type.KEYSYM, InputConstants.KEY_B, "key.categories.citybuildmenu");
 
     private static MenuConfig config;
     /** Ticks bis das Menü nach dem ersten Join automatisch aufgeht (-1 = aus). */
@@ -40,14 +46,22 @@ public class CityBuildMenu {
 
     public CityBuildMenu(IEventBus modBus, ModContainer container) {
         modBus.addListener(this::onRegisterKeys);
+        modBus.addListener(this::onRegisterPayloads);
         NeoForge.EVENT_BUS.addListener(this::onClientTick);
         NeoForge.EVENT_BUS.addListener(this::onScreenInit);
+        NeoForge.EVENT_BUS.addListener(CityBuildMenu::onScreenPre);
         NeoForge.EVENT_BUS.addListener(this::onLogin);
     }
 
+    private static String configLang = "";
+
     public static MenuConfig config() {
-        if (config == null) {
+        // Sprache gewechselt? Dann das passende Menü (Deutsch/Englisch) laden
+        boolean de = Lang.german();
+        String want = de ? "de" : "en";
+        if (config == null || !want.equals(configLang)) {
             config = MenuConfig.load();
+            configLang = want;
         }
         return config;
     }
@@ -58,8 +72,49 @@ public class CityBuildMenu {
         Minecraft.getInstance().setScreen(new MenuScreen(config, tabName));
     }
 
+    private static void onScreenPre(net.neoforged.neoforge.client.event.ScreenEvent.Init.Pre event) {
+        if (event.getScreen() instanceof net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen) {
+            ServerEntry.ensure();
+        }
+    }
+
     private void onRegisterKeys(RegisterKeyMappingsEvent event) {
         event.register(OPEN_KEY);
+    }
+
+    private void onRegisterPayloads(RegisterPayloadHandlersEvent event) {
+        // optional: Server ohne Steamland Core stört das nicht
+        event.registrar("1").optional().playToServer(MenuKeyPayload.TYPE, MenuKeyPayload.CODEC, (payload, ctx) -> {
+        });
+    }
+
+    /** Name der aktuell eingestellten Menütaste, z. B. "B" oder "M". */
+    public static String keyName() {
+        return OPEN_KEY.getTranslatedKeyMessage().getString();
+    }
+
+    private static String sentKey = null;
+    private static int keyCheck = 0;
+
+    /** Schickt dem Server die Menütaste, sobald sie sich ändert (Scoreboard & Tipps zeigen dann die richtige Taste). */
+    private static void syncKey(Minecraft mc) {
+        if (++keyCheck < 40) {
+            return;
+        }
+        keyCheck = 0;
+        String key = keyName();
+        if (key.equals(sentKey) || mc.getConnection() == null) {
+            return;
+        }
+        try {
+            if (mc.getConnection().hasChannel(MenuKeyPayload.TYPE)) {
+                PacketDistributor.sendToServer(new MenuKeyPayload(key));
+            }
+            sentKey = key;
+        } catch (Exception e) {
+            LOGGER.debug("Menütaste nicht gesendet", e);
+            sentKey = key;
+        }
     }
 
     private void onClientTick(ClientTickEvent.Post event) {
@@ -67,6 +122,7 @@ public class CityBuildMenu {
         if (mc.player == null) {
             return;
         }
+        syncKey(mc);
         while (OPEN_KEY.consumeClick()) {
             if (mc.screen == null) {
                 openMenu(null);
@@ -87,16 +143,133 @@ public class CityBuildMenu {
 
     private void onScreenInit(ScreenEvent.Init.Post event) {
         if (event.getScreen() instanceof InventoryScreen && config().inventoryButton) {
-            Button button = Button.builder(Component.literal("☰ Menü"), b -> openMenu(null))
+            Button button = Button.builder(Component.translatable("citybuildmenu.inventory.button"), b -> openMenu(null))
                     .bounds(4, 4, 64, 20)
-                    .tooltip(Tooltip.create(Component.literal("CityBuild-Menü öffnen (Taste " + OPEN_KEY.getTranslatedKeyMessage().getString() + ")")))
+                    .tooltip(Tooltip.create(Component.translatable("citybuildmenu.inventory.tooltip", keyName())))
                     .build();
             event.addListener(button);
         }
+        if (event.getScreen() instanceof TitleScreen) {
+            ServerEntry.ensure();
+        }
+        if (event.getScreen() instanceof TitleScreen title) {
+            String address = Theme.settings().joinAddress;
+            if (address == null || address.isBlank()) {
+                address = config().serverAddress;
+            }
+            if (address != null && !address.isBlank()) {
+                final String addr = address.trim();
+                String name = config().serverName == null || config().serverName.isBlank() ? "Steamland" : config().serverName;
+                // Position relativ zur echten Knopfreihe (auch wenn andere Mods sie verschieben):
+                // mit deutlichem Abstand ÜBER "Einzelspieler", sonst UNTER der ganzen Reihe.
+                int top = -1;
+                int bottom = -1;
+                int cx = title.width / 2;
+                for (var w : event.getListenersList()) {
+                    if (w instanceof net.minecraft.client.gui.components.AbstractWidget aw && aw.visible
+                            && aw.getX() <= cx && aw.getX() + aw.getWidth() >= cx && aw.getY() > 40) {
+                        if (top < 0 || aw.getY() < top) {
+                            top = aw.getY();
+                        }
+                        bottom = Math.max(bottom, aw.getY() + aw.getHeight());
+                    }
+                    if (w instanceof Button btn && btn.getMessage().getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents tc
+                            && tc.getKey().equals("menu.singleplayer")) {
+                        top = btn.getY();
+                    }
+                }
+                if (top < 0) {
+                    top = title.height / 4 + 48;
+                }
+                int y = top - 20 - 14;
+                int bx = cx - 100;
+                int bw = 200;
+                if (fancyLayout()) {
+                    // Steamland-Startmenü (FancyMenu): erster Knopf der Messing-Leiste unten links
+                    SteamButton join = new SteamButton(18, title.height - 62, 144, 20, Component.translatable("citybuildmenu.join", name), b -> {
+                        ServerData data = new ServerData(name, addr, ServerData.Type.OTHER);
+                        ConnectScreen.startConnecting(title, Minecraft.getInstance(), ServerAddress.parseString(addr), data, false, null);
+                    });
+                    join.setTooltip(Tooltip.create(Component.translatable("citybuildmenu.join.tooltip", addr)));
+                    event.addListener(join);
+                    return;
+                }
+                if (y < 78) {
+                    // zu wenig Platz unter dem Logo -> unter die Knopfreihe
+                    y = (bottom > 0 ? bottom : top + 96) + 10;
+                    if (y + 20 > title.height - 12) {
+                        y = Math.max(4, top - 24);
+                    }
+                }
+                Button join = Button.builder(Component.translatable("citybuildmenu.join", name).withStyle(net.minecraft.ChatFormatting.GOLD), b -> {
+                            ServerData data = new ServerData(name, addr, ServerData.Type.OTHER);
+                            ConnectScreen.startConnecting(title, Minecraft.getInstance(), ServerAddress.parseString(addr), data, false, null);
+                        })
+                        .bounds(bx, y, bw, 20)
+                        .tooltip(Tooltip.create(Component.translatable("citybuildmenu.join.tooltip", addr)))
+                        .build();
+                event.addListener(join);
+            }
+        }
+    }
+
+    /** Knopf im Stil der Steamland-Startmenü-Leiste (Pflaume/Messing, wie die FancyMenu-Texturen). */
+    static final class SteamButton extends Button {
+        SteamButton(int x, int y, int w, int h, Component msg, OnPress press) {
+            super(x, y, w, h, msg, press, DEFAULT_NARRATION);
+        }
+
+        @Override
+        protected void renderWidget(net.minecraft.client.gui.GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+            boolean hov = isHoveredOrFocused() && this.active;
+            int x = getX(), y = getY(), w = getWidth(), h = getHeight();
+            int top = hov ? 0xFFE3A64E : 0xFF5B3550, bot = hov ? 0xFFA9652A : 0xFF3E2238;
+            int hi = hov ? 0xFFFFE6A6 : 0xFFD9A24C, lo = hov ? 0xFF6E3A18 : 0xFF7A4A24, ol = 0xFF1E0F22;
+            g.fillGradient(x + 1, y + 1, x + w - 1, y + h - 1, top, bot);
+            g.fill(x + 1, y, x + w - 1, y + 1, ol);
+            g.fill(x + 1, y + h - 1, x + w - 1, y + h, ol);
+            g.fill(x, y + 1, x + 1, y + h - 1, ol);
+            g.fill(x + w - 1, y + 1, x + w, y + h - 1, ol);
+            g.fill(x + 1, y + 1, x + w - 1, y + 2, hi);
+            g.fill(x + 1, y + 1, x + 2, y + h - 1, hi);
+            g.fill(x + 1, y + h - 2, x + w - 1, y + h - 1, lo);
+            g.fill(x + w - 2, y + 1, x + w - 1, y + h - 1, lo);
+            net.minecraft.client.gui.Font font = Minecraft.getInstance().font;
+            String label = getMessage().getString();
+            int tw = font.width(label);
+            int tx = x + (w - tw) / 2, ty = y + (h - 8) / 2;
+            if (hov) {
+                g.drawString(font, label, tx, ty, 0xFF2A1530, false);
+            } else {
+                g.drawString(font, label, tx, ty, 0xFFFFD66E, true);
+            }
+        }
+    }
+
+    private static Boolean fancyLayout;
+
+    /** Ist FancyMenu da und unser Steamland-Startmenü-Layout aktiv? */
+    static boolean fancyLayout() {
+        if (fancyLayout == null) {
+            java.nio.file.Path f = net.neoforged.fml.loading.FMLPaths.CONFIGDIR.get().resolve("fancymenu/customization/steamland_titlescreen.txt");
+            boolean on = false;
+            if (net.neoforged.fml.ModList.get().isLoaded("fancymenu") && java.nio.file.Files.exists(f)) {
+                try {
+                    on = java.nio.file.Files.readString(f).contains("is_enabled = true");
+                } catch (Exception e) {
+                    on = false;
+                }
+            }
+            fancyLayout = on;
+        }
+        return fancyLayout;
     }
 
     private void onLogin(ClientPlayerNetworkEvent.LoggingIn event) {
+        sentKey = null;
+        keyCheck = 35;
         config = MenuConfig.load();
+        configLang = Lang.german() ? "de" : "en";
         String server = MenuState.currentServerKey();
         if (!config.serverMatches(server)) {
             return;

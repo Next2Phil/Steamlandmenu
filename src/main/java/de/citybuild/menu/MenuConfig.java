@@ -10,6 +10,7 @@ import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -20,15 +21,31 @@ import java.util.Locale;
  */
 public class MenuConfig {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
-    private static final String DEFAULT_RESOURCE = "/assets/citybuildmenu/default_menu.json";
-    public static final String FILE_NAME = "citybuild-menu.json";
+    private static String defaultResource() {
+        return Lang.german() ? "/assets/citybuildmenu/default_menu.json" : "/assets/citybuildmenu/default_menu_en.json";
+    }
 
+    public static String fileName() {
+        return Lang.german() ? "citybuild-menu.json" : "citybuild-menu-en.json";
+    }
+
+    /** Wird die mitgelieferte Version höher, ersetzt die Mod die alte Datei automatisch (Backup: .bak). */
+    public int configVersion = 0;
     public String title = "&6&lCityBuild";
     public String subtitle = "";
     public String footer = "";
+    /** Akzentfarbe als Hex, z.B. "#E8A33D". */
+    public String accentColor = "#E8A33D";
     public boolean showOnFirstJoin = true;
     public String firstJoinTab = "";
     public boolean inventoryButton = true;
+    /** Adresse für den Knopf "▶ … beitreten" im Hauptmenü (leer = kein Knopf). */
+    public String serverAddress = "";
+    public String serverName = "Steamland";
+    /** Name in der Multiplayer-Liste. */
+    public String serverListName = "§6Steamland §7– Community Edition";
+    /** Server automatisch in die Multiplayer-Liste eintragen. */
+    public boolean addToServerList = true;
     /** Leer = auf allen Servern. Sonst nur, wenn die Serveradresse einen dieser Texte enthält (für Auto-Öffnen). */
     public List<String> onlyOnServers = new ArrayList<>();
     public List<Tab> tabs = new ArrayList<>();
@@ -36,6 +53,8 @@ public class MenuConfig {
     public static class Tab {
         public String name = "Tab";
         public String icon = "minecraft:paper";
+        /** info (Standard) oder players (Liste der Online-Spieler zum Auswählen). */
+        public String type = "info";
         public String title = "";
         /** Nur für Spieler mit OP-Level 2+ sichtbar. */
         public boolean adminOnly = false;
@@ -46,11 +65,19 @@ public class MenuConfig {
     public static class Btn {
         public String label = "Button";
         public String tooltip = "";
+        /** Optionales Item-Icon, z.B. "minecraft:compass". */
+        public String icon = "";
+        /** Vor dem Ausführen nachfragen. */
+        public boolean confirm = false;
         /** command | chat | url | tab | advancements | close */
         public String type = "command";
         public String value = "";
         /** Menü nach dem Klick schließen (nur bei type=command). */
         public boolean close = true;
+        /** Nur bei type=group: Unterknöpfe, die sich wie ein Ordner öffnen. */
+        public List<Btn> buttons = new ArrayList<>();
+        /** Nur bei type=group: Erklärtext über den Unterknöpfen. */
+        public List<String> text = new ArrayList<>();
     }
 
     public boolean serverMatches(String serverKey) {
@@ -66,37 +93,50 @@ public class MenuConfig {
         return false;
     }
 
+    public int accent() {
+        try {
+            String hex = accentColor.trim().replace("#", "");
+            return Integer.parseInt(hex, 16) & 0xFFFFFF;
+        } catch (Exception e) {
+            return 0xE8A33D;
+        }
+    }
+
     public static Path path() {
-        return FMLPaths.CONFIGDIR.get().resolve(FILE_NAME);
+        return FMLPaths.CONFIGDIR.get().resolve(fileName());
     }
 
     public static MenuConfig load() {
         Path file = path();
+        MenuConfig bundled = loadDefault();
         try {
-            if (!Files.exists(file)) {
-                try (InputStream in = MenuConfig.class.getResourceAsStream(DEFAULT_RESOURCE)) {
-                    if (in != null) {
-                        Files.createDirectories(file.getParent());
-                        Files.copy(in, file);
-                    }
-                }
-            }
             if (Files.exists(file)) {
+                MenuConfig cfg;
                 try (Reader reader = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
-                    MenuConfig cfg = GSON.fromJson(reader, MenuConfig.class);
-                    if (cfg != null) {
-                        return cfg.sanitize();
-                    }
+                    cfg = GSON.fromJson(reader, MenuConfig.class);
+                }
+                if (cfg != null && cfg.configVersion >= bundled.configVersion) {
+                    return cfg.sanitize();
+                }
+                // Veraltete Datei: sichern und durch die neue Standard-Datei ersetzen
+                int old = cfg == null ? 0 : cfg.configVersion;
+                Files.copy(file, file.resolveSibling(fileName() + ".bak-v" + old), StandardCopyOption.REPLACE_EXISTING);
+                CityBuildMenu.LOGGER.info("{} war Version {}, aktualisiert auf {}", fileName(), old, bundled.configVersion);
+            }
+            try (InputStream in = MenuConfig.class.getResourceAsStream(defaultResource())) {
+                if (in != null) {
+                    Files.createDirectories(file.getParent());
+                    Files.copy(in, file, StandardCopyOption.REPLACE_EXISTING);
                 }
             }
         } catch (Exception e) {
             CityBuildMenu.LOGGER.error("Fehler in {} – nutze Standard-Menü. Bitte JSON prüfen!", file, e);
         }
-        return loadDefault();
+        return bundled;
     }
 
     private static MenuConfig loadDefault() {
-        try (InputStream in = MenuConfig.class.getResourceAsStream(DEFAULT_RESOURCE)) {
+        try (InputStream in = MenuConfig.class.getResourceAsStream(defaultResource())) {
             if (in != null) {
                 MenuConfig cfg = GSON.fromJson(new InputStreamReader(in, StandardCharsets.UTF_8), MenuConfig.class);
                 if (cfg != null) {
@@ -114,6 +154,7 @@ public class MenuConfig {
         if (title == null) title = "CityBuild";
         if (subtitle == null) subtitle = "";
         if (footer == null) footer = "";
+        if (accentColor == null) accentColor = "#E8A33D";
         if (firstJoinTab == null) firstJoinTab = "";
         if (onlyOnServers == null) onlyOnServers = new ArrayList<>();
         if (tabs == null) tabs = new ArrayList<>();
@@ -121,6 +162,7 @@ public class MenuConfig {
         for (Tab t : tabs) {
             if (t.name == null) t.name = "Tab";
             if (t.icon == null) t.icon = "minecraft:paper";
+            if (t.type == null) t.type = "info";
             if (t.title == null || t.title.isBlank()) t.title = t.name;
             if (t.text == null) t.text = new ArrayList<>();
             if (t.buttons == null) t.buttons = new ArrayList<>();
@@ -130,12 +172,13 @@ public class MenuConfig {
                 if (b.tooltip == null) b.tooltip = "";
                 if (b.type == null) b.type = "command";
                 if (b.value == null) b.value = "";
+                if (b.icon == null) b.icon = "";
             }
         }
         if (tabs.isEmpty()) {
             Tab t = new Tab();
             t.name = "Info";
-            t.text.add("Keine Tabs in config/" + FILE_NAME + " gefunden.");
+            t.text.add(Lang.tr("citybuildmenu.notabs.file", fileName()));
             tabs.add(t);
         }
         return this;
