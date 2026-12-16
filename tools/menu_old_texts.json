@@ -1,0 +1,509 @@
+{
+ "&eStart": {
+  "de": [
+   "Schön, dass du da bist! Die wichtigsten Schritte:",
+   "",
+   "&e1. &fSuch dir in der &aStadtwelt &fein Stück Land &7(Freies Land finden).",
+   "&e2. &fÖffne mit &eM &fdie Karte und claime es – das kostet einmalig etwas Geld.",
+   "&e3. &fWähle einen &aJob &f– dann verdienst du bei jeder Arbeit Geld.",
+   "&e4. &fRohstoffe holst du dir in der &aFarmwelt&f.",
+   "&e5. &fErledige &eTagesaufgaben &ffür Geld und Kalender-Belohnungen.",
+   "",
+   "&7Ausführlich erklärt: Tab &eStarthilfe&7. Alle Befehle: Tab &eInfo&7.",
+   "&7Dieses Menü öffnest du mit der Taste &e%key% &7oder dem Knopf im Inventar."
+  ],
+  "en": [
+   "Great to have you here! The most important steps:",
+   "",
+   "&e1. &fFind a piece of land in the &aCity World &7(Find free land).",
+   "&e2. &fOpen the map with &eM &fand claim it – this costs a one-time fee.",
+   "&e3. &fChoose a &ajob &f– you earn money with every bit of work.",
+   "&e4. &fGather resources in the &aFarm World&f.",
+   "&e5. &fComplete &edaily tasks &ffor money and calendar rewards.",
+   "",
+   "&7Explained in detail: tab &eGetting Started&7. All commands: tab &eInfo&7.",
+   "&7Open this menu with the &e%key% &7key or the button in your inventory.",
+   "&7Commands on this server are in German – the menu buttons run them for you."
+  ],
+  "en_name": "&eStart",
+  "title_de": "Willkommen auf Steamland!",
+  "title_en": "Welcome to Steamland!"
+ },
+ "&aStarthilfe": {
+  "de": [
+   "&6&l1. Die Welten",
+   "&fDu startest am &eSpawn&f – dort bist du sicher (keine Monster, kein Schaden, kein Item-Verlust).",
+   "&fGebaut wird in der &aStadtwelt&f. Rohstoffe gibt es in der &aFarmwelt &fund im &cFarm-Nether&f – die werden regelmäßig erneuert, also dort nichts Dauerhaftes bauen!",
+   "&fIn der &bShopwelt &fstehen fertige &bLadenlokale &ffür deinen Laden. In der &4Arena &fkämpft ihr gemeinsam gegen Monsterwellen.",
+   "",
+   "&6&l2. Dein Grundstück",
+   "&fIn der Stadtwelt kannst du ohne Claim nur Bäume fällen und Setzlinge pflanzen. Zum Bauen brauchst du ein &eGrundstück&f:",
+   "&f• Drücke &eM&f, wähle Chunks per Linksklick (16×16 Blöcke).",
+   "&f• Jeder Chunk kostet &eeinmalig &feinen Preis – je weiter vom Stadtzentrum, desto teurer. Der Preis steht oben im Bildschirm, wenn du Wildnis betrittst.",
+   "&f• Danach zahlst du eine &etägliche Grundgebühr &ffür dein gesamtes Land (nicht pro Chunk) – automatisch vom Bankkonto.",
+   "&f• Kannst du nicht zahlen, entstehen Schulden. Nach &e7 Tagen &fohne Zahlung geht das Land an die Stadt. Du hast dann &e7 Tage&f, es mit &e/gs zurueckkaufen &fzurückzuholen. Danach wird es zurückgesetzt – Kisteninhalte landen in deinem &eAbholfach&f.",
+   "&f• &e/kosten &fzeigt alle deine laufenden Kosten auf einen Blick.",
+   "&f• &e/gs &fbringt dich immer zu deinem Grundstück, &e/gs setzen &flegt den Ankunftspunkt fest.",
+   "",
+   "&6&l3. Geld verdienen",
+   "&fGeld sind &6Zahnräder &f(Numismatics): Spur = 1, &6Cog = 64&f, Crown = 512, Sun = 4096. Am besten liegt es auf dem &eBankkonto &f(&e/bank&f, &e/einzahlen&f).",
+   "&f• &aJob&f: Lohn für Abbauen, Ernten, Fischen, Herstellen … kommt automatisch aufs Konto, mit Level mehr.",
+   "&f• &eTagesaufgaben &f(3 pro Tag) und &eWochenaufgaben &fgeben Geld und Kalender-Punkte.",
+   "&f• &6Admin-Shop &fkauft viele Waren an, &bAuktionshaus &fund eigene Läden verkaufen an Spieler.",
+   "&f• &dAufträge &fund &dVerträge&f: Arbeit für andere Spieler gegen Bezahlung.",
+   "&f• &7Restposten&f: Krimskrams, den sonst keiner will, für ein paar Spurs loswerden.",
+   "&f• Wer aktiv spielt (nicht AFK), bekommt regelmäßig einen kleinen Bonus aufs Konto.",
+   "",
+   "&6&l4. Sterben",
+   "&fIn der &aStadtwelt &fund den &aFarmwelten &fverlierst du beim Tod deine Items (sie fallen auf den Boden). Am Spawn, in der Shopwelt und in der Arena behältst du alles.",
+   "",
+   "&6&l5. Mit Freunden spielen",
+   "&fGründe ein &eTeam &f– dann teilt ihr alle Grundstücke und Rechte. Größere Projekte laufen als &6Firma &fmit gemeinsamer Kasse.",
+   "",
+   "&6&l6. Create",
+   "&fMaschinen sind erwünscht – aber nur im eigenen Claim. Damit Deployer & Co. arbeiten dürfen, in der Karte (M) unter Team-Einstellungen &eFake-Spieler &ferlauben. Chunks mit Shift+Klick dauerhaft laden (Limit je Rang). Keine Lag-Maschinen!",
+   "",
+   "&6&l7. Aufsteigen",
+   "&fMit Spielzeit steigst du auf: Bürger → Händler → Unternehmer → Magnat → Stadtlegende. Jede Stufe bringt mehr Claims, Angebote und Lohn. Der &dMonatskalender &fbelohnt dich jeden Monat neu.",
+   "",
+   "&7Fragen? Schreib das Team an oder schau in den Tab &eInfo&7."
+  ],
+  "en": [
+   "&6&l1. The worlds",
+   "&fYou start at &eSpawn&f – you are safe there (no monsters, no damage, no item loss).",
+   "&fYou build in the &aCity World&f. Resources are in the &aFarm World &fand the &cFarm Nether&f – both are reset regularly, so don't build anything permanent there!",
+   "&fThe &bShop World &fhas ready-made &bstorefronts &ffor your shop. In the &4Arena &fyou fight waves of monsters together.",
+   "",
+   "&6&l2. Your plot",
+   "&fWithout a claim you can only cut trees and plant saplings in the City World. To build you need a &eplot&f:",
+   "&f• Press &eM&f and select chunks with left-click (16×16 blocks).",
+   "&f• Each chunk costs a &eone-time &fprice – the further from the city centre, the more expensive. The price is shown at the top of your screen when you enter the wilderness.",
+   "&f• After that you pay a &edaily land fee &ffor all your land (not per chunk) – automatically from your bank account.",
+   "&f• If you can't pay, you go into debt. After &e7 days &fwithout payment the land goes to the city. You then have &e7 days &fto buy it back with &e/gs zurueckkaufen&f. After that it is reset – chest contents go to your &epickup box&f.",
+   "&f• &e/kosten &fshows all your running costs at a glance.",
+   "&f• &e/gs &falways takes you to your plot, &e/gs setzen &fsets the arrival point.",
+   "",
+   "&6&l3. Earning money",
+   "&fMoney is &6gears &f(Numismatics): spur = 1, &6cog = 64&f, crown = 512, sun = 4096. Keep it in your &ebank account &f(&e/bank&f, &e/einzahlen&f).",
+   "&f• &aJob&f: wages for mining, harvesting, fishing, crafting … paid to your account automatically, more with higher levels.",
+   "&f• &eDaily tasks &f(3 per day) and &eweekly tasks &fgive money and calendar points.",
+   "&f• The &6admin shop &fbuys many goods, the &bauction house &fand player shops sell to players.",
+   "&f• &dOrders &fand &dcontracts&f: work for other players for payment.",
+   "&f• &7Leftovers&f: get rid of junk nobody else wants for a few spurs.",
+   "&f• Active players (not AFK) regularly get a small bonus to their account.",
+   "",
+   "&6&l4. Dying",
+   "&fIn the &aCity World &fand the &aFarm Worlds &fyou lose your items when you die (they drop on the ground). At Spawn, in the Shop World and in the Arena you keep everything.",
+   "",
+   "&6&l5. Playing with friends",
+   "&fCreate a &eteam &f– you share all plots and permissions. Bigger projects run as a &6company &fwith a shared treasury.",
+   "",
+   "&6&l6. Create",
+   "&fMachines are welcome – but only inside your own claim. To let deployers & co. work, allow &efake players &fin the map (M) under team settings. Shift+click chunks to keep them loaded (limit depends on rank). No lag machines!",
+   "",
+   "&6&l7. Ranking up",
+   "&fYou rank up with playtime: Citizen → Trader → Entrepreneur → Magnate → City Legend. Each rank gives more claims, listings and wages. The &dMonthly Calendar &frewards you anew every month.",
+   "",
+   "&7Questions? Contact the team or check the &eInfo &7tab."
+  ],
+  "en_name": "&aGetting Started",
+  "title_de": "Starthilfe – Schritt für Schritt",
+  "title_en": "Getting Started – step by step"
+ },
+ "Welten": {
+  "de": [
+   "&eSpawn: &fsichere Flachwelt – Treffpunkt, Infos, kein Schaden, kein Item-Verlust.",
+   "&aStadtwelt: &fnatürliche Landschaft zum Bauen. Ohne Claim nur Bäume fällen & Setzlinge pflanzen. &7Begrenzt durch eine Weltgrenze.",
+   "&aFarmwelt: &fRohstoffe abbauen. &cWird regelmäßig erneuert!",
+   "&cFarm-Nether: &fQuarz, Gold, antiker Schutt.",
+   "&bShopwelt: &fLadenlokale für Läden, kein Item-Verlust.",
+   "&4Arena: &fWellenkampf, kein Item-Verlust, Beute nur bei Sieg.",
+   "&7Jede Welt hat ihre eigene Weltgrenze."
+  ],
+  "en": [
+   "&eSpawn: &fsafe flat world – meeting point, info, no damage, no item loss.",
+   "&aCity World: &fnatural landscape for building. Without a claim only cutting trees & planting saplings. &7Limited by a world border.",
+   "&aFarm World: &fmine resources. &cIs reset regularly!",
+   "&cFarm Nether: &fquartz, gold, ancient debris.",
+   "&bShop World: &fstorefronts for shops, no item loss.",
+   "&4Arena: &fwave combat, no item loss, loot only on victory.",
+   "&7Every world has its own world border."
+  ],
+  "en_name": "Worlds",
+  "title_de": "Welten & Teleport",
+  "title_en": "Worlds & Teleport"
+ },
+ "Grundstück": {
+  "de": [
+   "&fClaimen: &eM &fdrücken, Chunks mit Linksklick wählen, Rechtsklick gibt frei.",
+   "&eKaufpreis: &fjeder Chunk kostet einmalig – je weiter vom Zentrum, desto teurer. Beim Freigeben gibt es einen Teil zurück.",
+   "&eGrundgebühr: &ftäglich für dein gesamtes Land, automatisch vom Konto.",
+   "&eSchulden: &fnach 7 Tagen ohne Zahlung geht das Land an die Stadt. 7 Tage Rückkauf mit &e/gs zurueckkaufen&f, danach wird es zurückgesetzt (Kisteninhalte → Abholfach).",
+   "&eShift + Klick &fauf der Karte lädt einen Chunk dauerhaft (Create-Anlagen).",
+   "&eMit Freunden: &fTeam gründen und einladen – ihr teilt alle Claims.",
+   "&7Bitte mindestens 2 Chunks Abstand zu fremden Grundstücken halten."
+  ],
+  "en": [
+   "&fClaiming: press &eM&f, select chunks with left-click, right-click releases them.",
+   "&ePurchase price: &feach chunk costs once – the further from the centre, the more expensive. You get part of it back when releasing.",
+   "&eLand fee: &fdaily for all of your land, automatically from your account.",
+   "&eDebts: &fafter 7 days without payment the land goes to the city. 7 days to buy it back with &e/gs zurueckkaufen&f, then it is reset (chest contents → pickup box).",
+   "&eShift + click &fon the map keeps a chunk loaded (Create machines).",
+   "&eWith friends: &fcreate a team and invite them – you share all claims.",
+   "&7Please keep at least 2 chunks distance to other people's plots."
+  ],
+  "en_name": "Plot",
+  "title_de": "Grundstück & Claims",
+  "title_en": "Plot & Claims"
+ },
+ "Wirtschaft": {
+  "de": [
+   "&fGeld sind &6Zahnräder&f: &7Spur = 1 | Bevel = 8 | Sprocket = 16 | &6Cog = 64 &7| Crown = 512 | Sun = 4096",
+   "&eBank: &f/einzahlen legt alle Münzen aufs Konto, /abheben <Spurs> gibt sie zurück.",
+   "&aJobs: &f16 Berufe – Lohn kommt automatisch aufs Konto, mit Level mehr. Jeden Tag gibt es &e3 Job-Aufträge &ffür deinen Beruf (Geld + XP, Bonus für alle 3).",
+   "&6Saison: &fJede Jahreszeit hat ein Fest mit Lohn-Bonus für passende Berufe und eigenen Shop-Preisen (&e/saison&f).",
+   "&6Admin-Shop: &fkauft & verkauft zu Tagespreisen (Preise reagieren auf Angebot).",
+   "&7Restposten: &fWas der Shop nicht nimmt, gibt es hier für sehr wenig Geld weg (Tageslimit)."
+  ],
+  "en": [
+   "&fMoney is &6cogs&f: &7Spur = 1 | Bevel = 8 | Sprocket = 16 | &6Cog = 64 &7| Crown = 512 | Sun = 4096",
+   "&eBank: &f/einzahlen puts all coins into your account, /abheben <spurs> gives them back.",
+   "&aJobs: &f16 jobs – wages go straight to your account, more with level. Every day there are &e3 job orders &ffor your job (money + XP, bonus for all 3).",
+   "&6Season: &fevery season has a festival with a wage bonus for matching jobs and its own shop prices (&e/saison&f).",
+   "&6Admin shop: &fbuys & sells at daily prices (prices react to supply).",
+   "&7Leftovers: &fwhat the shop won't take can be sold here for very little money (daily limit)."
+  ],
+  "en_name": "Economy",
+  "title_de": "Geld, Bank & Jobs",
+  "title_en": "Money, Bank & Jobs"
+ },
+ "Handel": {
+  "de": [
+   "&bAuktionshaus: &fItem in die Hand, &e/ah verkaufen <Preis>&f (Gebühr geht an die Stadtkasse).",
+   "&bLäden & Ladenlokale: &fSpielerläden im Verzeichnis, fertige Ladenlokale in der Shopwelt.",
+   "&dVerträge: &fGeld wird sicher hinterlegt. Vorher legt ihr eine &cVertragsstrafe &ffest: Wer die Frist verpasst oder aufgibt, zahlt sie. Bei Streit entscheidet das Team.",
+   "&6Schwarzes Brett: &fGesuche, Angebote und Aufträge aushängen – mit Kontakt- und Vertrags-Knopf.",
+   "&aUntervermietung: &fTeil deines Grundstücks an andere vermieten – automatische Miete, danach gehört es wieder dir."
+  ],
+  "en": [
+   "&bAuction house: &fitem in hand, &e/ah verkaufen <price>&f (the fee goes to the city treasury).",
+   "&bShops & storefronts: &fplayer shops in the directory, ready-made storefronts in the shop world.",
+   "&dContracts: &fthe money is held safely in escrow. Beforehand you agree on a &ccontract penalty&f: whoever misses the deadline or gives up pays it. In case of a dispute the team decides.",
+   "&6Notice board: &fpost requests, offers and jobs – with contact and contract buttons.",
+   "&aSubletting: &frent out part of your plot to others – automatic rent, afterwards it's yours again."
+  ],
+  "en_name": "Trade",
+  "title_de": "Handel, Läden & Verträge",
+  "title_en": "Trade, Shops & Contracts"
+ },
+ "Stadtleben": {
+  "de": [
+   "&eTagesaufgaben: &f3 neue jeden Tag, passend zu deinem Fortschritt. Alle 3 = Bonus und Serie.",
+   "&eWochenaufgaben: &fgrößere Ziele für die ganze Woche.",
+   "&dMonatskalender: &fjeden Monat neue Stufen mit Geld und seltenen Items.",
+   "&6Ranglisten: &fdie Reichsten, Fleißigsten, besten Kopfgeldjäger und größten Firmen.",
+   "&eTitel: &fwerden hinter deinem Namen angezeigt. &eBürgermeister: &fwird gewählt."
+  ],
+  "en": [
+   "&eDaily tasks: &f3 new ones every day, matching your progress. All 3 = bonus and streak.",
+   "&eWeekly tasks: &fbigger goals for the whole week.",
+   "&dMonthly calendar: &fnew tiers every month with money and rare items.",
+   "&6Leaderboards: &fthe richest, most hard-working, best bounty hunters and biggest companies.",
+   "&eTitles: &fare shown behind your name. &eMayor: &fis elected."
+  ],
+  "en_name": "City Life",
+  "title_de": "Aufgaben, Kalender & Titel",
+  "title_en": "Tasks, Calendar & Titles"
+ },
+ "&4Arena": {
+  "de": [
+   "&fGemeinsam gegen Monsterwellen, Mini-Bosse und einen Endboss.",
+   "&e• &fDie Schwierigkeit passt sich an eure &eRüstung &fund die &eSpielerzahl &fan.",
+   "&e• &fWährend einer Welle kannst du die Arena &cnicht verlassen &f– in der Pause schon (dann ist deine Beute weg).",
+   "&e• &fTod in der Arena: &akein Item-Verlust&f, du schaust von der Tribüne zu – aber deine Beute dieses Laufs ist weg.",
+   "&e• &fBeute gibt es &enur&f, wenn alle Wellen geschafft sind: Übersicht im Fenster und im Chat.",
+   "&e• &fNach jedem Lauf wird die Arena wieder aufgebaut."
+  ],
+  "en": [
+   "&fTogether against monster waves, mini bosses and a final boss.",
+   "&e• &fThe difficulty adapts to your &earmor &fand the &enumber of players&f.",
+   "&e• &fDuring a wave you &ccannot leave &fthe arena – during the break you can (then your loot is gone).",
+   "&e• &fDeath in the arena: &ano item loss&f, you watch from the stands – but your loot from this run is gone.",
+   "&e• &fLoot is &eonly &fgiven once all waves are cleared: overview in the window and in chat.",
+   "&e• &fAfter every run the arena is rebuilt."
+  ],
+  "en_name": "&4Arena",
+  "title_de": "Arena – Wellenkampf",
+  "title_en": "Arena – wave combat"
+ },
+ "&9Polizei": {
+  "de": [
+   "&fWer Regeln bricht, bekommt &cVerwarnungen &f– vom Team oder automatisch (Beleidigungen im Chat, Spieler ohne Grund töten). Ungerecht? &e/einspruch&f.",
+   "&e• &fAb &c3 Verwarnungen &fwirst du &c&lgesucht&f: Kopfgeldjäger dürfen dich jagen, Teleportieren ist gesperrt. &e/stellen &fbeendet die Jagd.",
+   "&e• &fIm &4Gefängnis &fbekommst du ein eigenes Inventar mit Essen, die Strafe läuft in Echtzeit &e(auch offline)&f. Dein Inventar kommt bei der Entlassung zurück. Früher raus: &e/kaution&f.",
+   "",
+   "&6&lBeruf Kopfgeldjäger &7(/job)&f: Aufträge vom Polizeibrett.",
+   "&e• &fNPC-Verbrecher in der &2Farmwelt &faufspüren, &ctöten &foder mit &6Handschellen &ffesseln und abgeben (mehr Geld). Nah dran leuchten sie.",
+   "&e• &4Banden: &fAnführer + 3–5 Mitglieder in einem Versteck – alle erledigen, Anführer am besten lebend.",
+   "&e• &4Bandenkrieg: &fab und zu überfällt eine große Bande die Farmwelt – alle Kopfgeldjäger kassieren pro Gegner.",
+   "&e• &fGesuchte Spieler &ctöten &f(Kopfgeld) oder unter 35 % Leben &6fesseln &fund mit &e/kopfgeld abgeben <Name> &fins Gefängnis bringen (×1,5)."
+  ],
+  "en": [
+   "&fBreaking rules earns you &cwarnings &f– from staff or automatically (insults in chat, killing players without reason). Unfair? &e/einspruch&f.",
+   "&e• &fFrom &c3 warnings &fyou are &c&lwanted&f: bounty hunters may hunt you and teleporting is blocked. &e/stellen &fends the hunt.",
+   "&e• &fIn &4jail &fyou get your own inventory with food, the sentence runs in real time &e(also offline)&f. Your inventory is returned on release. Get out early: &e/kaution&f.",
+   "",
+   "&6&lBounty Hunter job &7(/job)&f: contracts from the police board.",
+   "&e• &fTrack NPC criminals in the &2Farm World&f, &ckill &fthem or cuff them with &6handcuffs &fand hand them over (more money). Up close they glow.",
+   "&e• &4Gangs: &fa leader + 3–5 members in a hideout – take them all down, the leader preferably alive.",
+   "&e• &4Gang war: &fnow and then a big gang raids the farm world – all bounty hunters get paid per enemy.",
+   "&e• &fWanted players: &ckill &fthem (bounty) or &6cuff &fthem below 35 % health and bring them to jail with &e/kopfgeld abgeben <name> &f(×1.5)."
+  ],
+  "en_name": "&9Police",
+  "title_de": "Polizei, Kopfgeld & Gefängnis",
+  "title_en": "Police, Bounties & Jail"
+ },
+ "Zuhause & TP": {
+  "de": [
+   "&fMit &eHome setzen &fspeicherst du deinen Ort, mehrere Homes mit Namen: &e/sethome farm&f.",
+   "&eTPA: &fTeleport-Anfrage an einen Spieler. &eZurück: &fOrt vor dem letzten Teleport oder Tod."
+  ],
+  "en": [
+   "&fWith &eSet home &fyou save your location, several homes with names: &e/sethome farm&f.",
+   "&eTPA: &fteleport request to a player. &eBack: &flocation before your last teleport or death."
+  ],
+  "en_name": "Home & TP",
+  "title_de": "Zuhause & Teleport",
+  "title_en": "Home & Teleport"
+ },
+ "Spieler": {
+  "de": [
+   "&7Klicke einen Spieler an und wähle dann eine Aktion."
+  ],
+  "en": [
+   "&7Click a player, then choose an action."
+  ],
+  "en_name": "Players",
+  "title_de": "Spieler online",
+  "title_en": "Players online"
+ },
+ "&bInfo": {
+  "de": [
+   "&6&lAlle Funktionen & Befehle",
+   "&7<...> = Pflichtangabe, [...] = optional. Geldbeträge immer in Spurs (64 = 1 Cog).",
+   "",
+   "&e&lWelten",
+   "&e/spawn &f– zum Spawn  &e/stadt &f– Stadtwelt  &e/farmwelt &f– Farmwelt  &e/farmnether &f– Farm-Nether",
+   "&e/rtp &f– zufälliger Ort  &e/warps &f– Warp-Menü  &e/arena &f– Arena-Menü",
+   "",
+   "&e&lGrundstück",
+   "&e/gs &f– zu deinem Grundstück  &e/gs setzen &f– Ankunftspunkt  &e/gs liste &f– alle Flächen",
+   "&e/gs bezahlen &f– Schulden der Grundgebühr bezahlen",
+   "&e/gs zurueckkaufen &f– verlorenes Land innerhalb von 7 Tagen zurückholen",
+   "&e/kosten &f– Übersicht: Grundgebühr, Ladenlokale, Schulden, Rückkauf",
+   "&eTaste M &f– Claim-Karte (Linksklick claimen, Rechtsklick freigeben, Shift = Chunk laden)",
+   "",
+   "&e&lGeld",
+   "&e/bank &f– Konto  &e/einzahlen &f– alle Münzen aufs Konto  &e/abheben <Spurs>",
+   "&e/pay <Spieler> <Spurs> &f– Geld senden  &e/baltop &f– Reichste",
+   "&e/stadtkasse &f– Stadtkasse  &e/stadtkasse spenden <Spurs>",
+   "",
+   "&e&lJobs",
+   "&e/job &f– Beruf wählen, Level & Vorteile  &e/job verlassen &f– Beruf aufgeben",
+   "",
+   "&e&lHandel",
+   "&e/shop &f– Admin-Shop  &e/wochenware &f– doppelter Ankauf diese Woche",
+   "&e/restposten &f– Krimskrams gegen wenig Geld abgeben (Tageslimit)",
+   "&e/ah &f– Auktionshaus  &e/ah verkaufen <Preis> &f– Item in der Hand anbieten  &e/ah abholen &f– Abholfach",
+   "&e/laeden &f– Spielerläden  &e/laden setzen <Name> <Beschreibung> &f– eigenen Laden eintragen",
+   "&e/ladenlokal &f– Ladenlokale ansehen  &e/haus kaufen | home | info | verkaufen",
+   "&e/auftrag &f– Auftragsbrett  &e/auftrag erstellen <Menge> <Belohnung> [Stunden]",
+   "&e/vertraege &f– deine Verträge",
+   "&e/vertrag anbieten <Spieler> <Betrag> <Stunden> <Strafe> <Aufgabe> &f– 0 Stunden = ohne Frist, Strafe = Vertragsstrafe bei Bruch (0 = keine). Der Auftragnehmer hinterlegt sie beim Annehmen und bekommt sie bei Erfüllung zurück.",
+   "&e/vertrag annehmen | ablehnen | erfuellt | abbrechen | streit &f– jeweils mit Vertragsnummer",
+   "&e/firma &f– Firma  &e/firma gruenden <Name> <Kürzel>  &e/handel <Text> &f– Handelschat",
+   "",
+   "&e&lStadtleben",
+   "&e/aufgaben &f– Tages- & Wochenaufgaben  &e/kalender &f– Monatskalender",
+   "&e/titel &f– Titel wählen  &e/aufstieg &f– Stufe & Vorteile  &e/spielzeit",
+   "&e/wahl &f– Bürgermeisterwahl  &e/wettbewerb &f– Bauwettbewerb",
+   "",
+   "&e&lZuhause & Teleport",
+   "&e/home [Name]  /sethome [Name]  /listhomes  /back  /tpa <Spieler>  /tpahere <Spieler>",
+   "&e/besuchen <Spieler> &f– Grundstück besuchen  &e/adressbuch &f– alle Adressen  &e/besucher &f– Besuch an/aus",
+   "",
+   "&e&lGemeinschaft & Events",
+   "&e/profil [Spieler]  /freunde  /freund <Spieler>  /kanal &f(global, lokal, handel, firma)  &e/l /g /fc <Text>",
+   "&e/serie &f– Anmelde-Serie  &e/projekt &f– Gemeinschaftsprojekt  &e/schatzkarte &f– Schatzkarte (Schatzsucher)",
+   "&e/woher &f– wo bekomme ich das Item in der Hand?  &e/gs grenzen  /gs rechte",
+   "&e/support <Text> &f– Ticket ans Team  &e/tipps &f– Tipps an/aus  &e/geworben <Spieler> &f– Werbe-Bonus",
+   "",
+   "&e&lSonstiges",
+   "&e/sidebar &f– Seitenleiste an/aus  &e/hilfe &f– alle Befehle anklickbar im Chat",
+   "&eTaste %key% &f– dieses Menü (änderbar unter Optionen → Steuerung → Steamland)",
+   "",
+   "&e&lWichtige Regeln im Spiel",
+   "&f• Item-Verlust beim Tod nur in &aStadtwelt &fund &aFarmwelten&f.",
+   "&f• Farmwelten werden regelmäßig erneuert – dort nichts Dauerhaftes bauen.",
+   "&f• Kisten in Bauwerken der Wildnis haben begrenzte Beute (kein Endgame-Loot) und füllen sich für jeden Spieler einzeln."
+  ],
+  "en": [
+   "&6&lAll features & commands",
+   "&7<...> = required, [...] = optional. Money amounts are always in spurs (64 = 1 cog).",
+   "&7Commands are German; most have an English alias in brackets.",
+   "",
+   "&e&lWorlds",
+   "&e/spawn &f– to spawn  &e/stadt &7(/city) &f– City World  &e/farmwelt &7(/farmworld) &f– Farm World  &e/farmnether",
+   "&e/rtp &f– random spot  &e/warps &f– warp menu  &e/arena &f– arena menu",
+   "",
+   "&e&lPlot",
+   "&e/gs &7(/plot) &f– to your plot  &e/gs setzen &f– arrival point  &e/gs liste &f– all areas",
+   "&e/gs bezahlen &f– pay land fee debts",
+   "&e/gs zurueckkaufen &f– buy back lost land within 7 days",
+   "&e/kosten &7(/costs) &f– overview: land fee, storefronts, debts, buy-back",
+   "&eKey M &f– claim map (left-click claim, right-click release, shift = keep chunk loaded)",
+   "",
+   "&e&lMoney",
+   "&e/bank &f– account  &e/einzahlen &7(/deposit) &f– all coins to the account  &e/abheben &7(/withdraw) &e<spurs>",
+   "&e/pay <player> <spurs> &f– send money  &e/baltop &f– richest players",
+   "&e/stadtkasse &7(/treasury) &f– city treasury  &e/stadtkasse spenden <spurs> &f– donate",
+   "",
+   "&e&lJobs",
+   "&e/job &f– choose a profession, level & perks  &e/job verlassen &f– give up your job",
+   "",
+   "&e&lTrade",
+   "&e/shop &f– admin shop  &e/wochenware &7(/weekly) &f– double buy price this week",
+   "&e/restposten &7(/leftovers) &f– hand in junk for a little money (daily limit)",
+   "&e/ah &f– auction house  &e/ah verkaufen <price> &f– sell item in hand  &e/ah abholen &f– pickup box",
+   "&e/laeden &7(/shops) &f– player shops  &e/laden setzen <name> <description> &f– list your shop",
+   "&e/ladenlokal &7(/storefront) &f– storefronts  &e/haus kaufen | home | info | verkaufen",
+   "&e/auftrag &7(/orders) &f– order board  &e/auftrag erstellen <amount> <reward> [hours]",
+   "&e/vertraege &7(/contracts) &f– your contracts",
+   "&e/vertrag anbieten <player> <amount> <hours> <penalty> <task> &f– 0 hours = no deadline, penalty = contract penalty on breach (0 = none). The contractor deposits it on acceptance and gets it back on fulfillment.",
+   "&e/vertrag annehmen | ablehnen | erfuellt | abbrechen | streit &f– accept | decline | fulfilled | cancel | dispute (with contract number)",
+   "&e/firma &7(/company) &f– company  &e/firma gruenden <name> <tag>  &e/handel &7(/trade) &e<text> &f– trade chat",
+   "",
+   "&e&lCity life",
+   "&e/aufgaben &7(/tasks) &f– daily & weekly tasks  &e/kalender &7(/calendar) &f– Monthly Calendar",
+   "&e/titel &7(/titles) &f– choose a title  &e/aufstieg &7(/rankup) &f– rank & perks  &e/spielzeit &7(/playtime)",
+   "&e/wahl &7(/election) &f– mayor election  &e/wettbewerb &7(/contest) &f– build contest",
+   "",
+   "&e&lHome & teleport",
+   "&e/home [name]  /sethome [name]  /listhomes  /back  /tpa <player>  /tpahere <player>",
+   "&e/besuchen &7(/visit) <player> &f– visit a plot  &e/adressbuch &7(/addressbook)  &e/besucher &7(/visitors) &f– visits on/off",
+   "",
+   "&e&lCommunity & events",
+   "&e/profil &7(/profile)  &e/freunde &7(/friends)  &e/freund &7(/friend) <player>  &e/kanal &7(/channel)  &e/l /g /fc <text>",
+   "&e/serie &7(/streak)  &e/projekt &7(/project)  &e/schatzkarte &7(/treasuremap) &f– treasure hunters",
+   "&e/woher &7(/whereto) &f– where do I get the held item?  &e/gs grenzen  /gs rechte",
+   "&e/support <text> &f– ticket to the team  &e/tipps &7(/tips)  &e/geworben &7(/referral) <player>",
+   "",
+   "&e&lOther",
+   "&e/sidebar &f– sidebar on/off  &e/hilfe &f– all commands clickable in chat",
+   "&eKey %key% &f– this menu (change it under Options → Controls → Steamland)",
+   "",
+   "&e&lImportant rules in game",
+   "&f• Item loss on death only in the &aCity World &fand the &aFarm Worlds&f.",
+   "&f• Farm worlds are reset regularly – don't build anything permanent there.",
+   "&f• Chests in structures in the wild have limited loot (no endgame loot) and refill for each player separately."
+  ],
+  "en_name": "&bInfo",
+  "title_de": "Info – alles erklärt",
+  "title_en": "Info – everything explained"
+ },
+ "Regeln": {
+  "de": [
+   "&e1. &fRespektvoller Umgang, kein Spam, keine Beleidigungen.",
+   "&e2. &fKein Griefing, Stehlen oder Betrug beim Handel.",
+   "&e3. &fKeine Hacks, X-Ray, Dupes oder Bug-Ausnutzung. Bugs bitte melden!",
+   "&e4. &fIn Farmwelt und Farm-Nether nichts Dauerhaftes bauen.",
+   "&e5. &fKeine Lag-Maschinen, Chunkloading nur im eigenen Claim.",
+   "&e6. &fMindestens 2 Chunks Abstand zu fremden Grundstücken.",
+   "&e7. &fAnweisungen des Teams &4[I] &c[A] &5[M] &fsind zu befolgen.",
+   "",
+   "&7Ränge: &4[I] Inhaber &c[A] Admin &5[M] Mod &9[U] Unterstützer &d[O] Ordensschwester &b[D] Discord &e[S] Spieler"
+  ],
+  "en": [
+   "&e1. &fBe respectful, no spam, no insults.",
+   "&e2. &fNo griefing, stealing or scamming in trades.",
+   "&e3. &fNo hacks, X-ray, dupes or bug abuse. Please report bugs!",
+   "&e4. &fDon't build anything permanent in the Farm World and Farm Nether.",
+   "&e5. &fNo lag machines, chunk loading only inside your own claim.",
+   "&e6. &fKeep at least 2 chunks distance to other people's plots.",
+   "&e7. &fFollow the instructions of the team &4[I] &c[A] &5[M]&f.",
+   "",
+   "&7Ranks: &4[I] Owner &c[A] Admin &5[M] Mod &9[U] Supporter &d[O] Ordensschwester &b[D] Discord &e[S] Player"
+  ],
+  "en_name": "Rules",
+  "title_de": "Regeln – Steamland",
+  "title_en": "Rules – Steamland"
+ },
+ "&dDesign": {
+  "de": [
+   "&fWähle, wie dieses Menü aussehen soll. Die Einstellung gilt nur für dich und bleibt bei Updates erhalten.",
+   "",
+   "&eDunkel &f– Standard, ruhig und kontrastreich.",
+   "&eHell &f– heller Hintergrund, Texte werden automatisch dunkler.",
+   "&eKupfer &f– warmes Steampunk-Braun passend zu Steamland.",
+   "",
+   "&fDie &eAkzentfarbe &fbestimmt Linien, Markierungen und Hover-Effekte.",
+   "&7Menütaste ändern: Optionen → Steuerung → Tastenbelegung → &fSteamland – Community Edition&7. Scoreboard und Hinweise zeigen dann automatisch die neue Taste."
+  ],
+  "en": [
+   "&fChoose how this menu should look. The setting only applies to you and is kept across updates.",
+   "",
+   "&eDark &f– default, calm and high-contrast.",
+   "&eLight &f– bright background, text gets darker automatically.",
+   "&eCopper &f– warm steampunk brown that fits Steamland.",
+   "",
+   "&fThe &eaccent colour &fcontrols lines, highlights and hover effects.",
+   "&7Change the menu key: Options → Controls → Key Binds → &fSteamland – Community Edition&7. The sidebar and hints will show the new key automatically."
+  ],
+  "en_name": "&dTheme",
+  "title_de": "Design des Menüs",
+  "title_en": "Menu theme"
+ },
+ "&cAdmin: Spieler": {
+  "de": [
+   "&7Sichtbar für OPs und die Ränge &4Inhaber &7und &cAdmin&7. Jeder Knopf öffnet einen Bereich.",
+   "&fRänge: &4inhaber &cadmin &5mod &9unterstuetzer &dordensschwester &bdiscord &8– Beispiel: &e/ftbranks add Name mod"
+  ],
+  "en": [
+   "&7Visible to OPs and the ranks &4Owner &7and &cAdmin&7. Every button opens a section.",
+   "&fRanks: &4inhaber &cadmin &5mod &9unterstuetzer &dordensschwester &bdiscord &8– example: &e/ftbranks add Name mod"
+  ],
+  "en_name": "&cAdmin: Players",
+  "title_de": "Admin – Spieler & Ränge",
+  "title_en": "Admin – Players & Ranks"
+ },
+ "&cAdmin: Stadt": {
+  "de": [
+   "&eSpawn schützen: &fam Spawn stehen, &e/steamland stadt claim 4 &f(Radius in Chunks).",
+   "&eLadenlokal anlegen: &fim Gebäude stehen, &e/haus admin erstellen <Name> <Preis>&f, weitere Chunks mit &e/haus admin erweitern <Name>&f.",
+   "&eRanglisten-Tafel: &fdort hinstellen, wo sie schweben soll (z. B. am Spawn) – sie zeigt abwechselnd alle Ranglisten."
+  ],
+  "en": [
+   "&eProtect spawn: &fstand at spawn, &e/steamland stadt claim 4 &f(radius in chunks).",
+   "&eCreate storefront: &fstand in the building, &e/haus admin erstellen <name> <price>&f, more chunks with &e/haus admin erweitern <name>&f.",
+   "&eLeaderboard board: &fstand where it should float (e.g. at spawn) – it cycles through all leaderboards."
+  ],
+  "en_name": "&cAdmin: City",
+  "title_de": "Admin – Stadt & Ladenlokale",
+  "title_en": "Admin – City & Storefronts"
+ },
+ "&cAdmin: Server": {
+  "de": [
+   "&6&lEinstellungen: &falles aus der Steamland-Config direkt im Spiel ändern – Preise, Gebühren, Jobs, Polizei, Banden, Saison, Miete … Änderungen gelten sofort.",
+   "&cWartung: &fNur Team und OPs kommen rein, die Serverliste zeigt Wartungsarbeiten und 0 Plätze.",
+   "&dWorldEdit: &fnur für OPs. Auswahl mit der Holzaxt (&e//wand&f), dann füllen, ersetzen, kopieren …"
+  ],
+  "en": [
+   "&6&lSettings: &fchange everything in the Steamland config right in the game – prices, fees, jobs, police, gangs, seasons, rent … changes apply immediately.",
+   "&cMaintenance: &fonly staff and OPs can join, the server list shows maintenance and 0 slots.",
+   "&dWorldEdit: &fOPs only. Select with the wooden axe (&e//wand&f), then fill, replace, copy …"
+  ],
+  "en_name": "&cAdmin: Server",
+  "title_de": "Admin – Server & Einstellungen",
+  "title_en": "Admin – Server & Settings"
+ }
+}
