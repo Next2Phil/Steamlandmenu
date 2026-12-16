@@ -122,6 +122,16 @@ public class CityBuildMenu {
                 mc.setScreen(new ConfigScreen(payload.data()));
             }
         }));
+        event.registrar("1").optional().playToServer(WinClickPayload.TYPE, WinClickPayload.CODEC, (payload, ctx) -> {
+        });
+        event.registrar("1").optional().playToClient(WinPayload.TYPE, WinPayload.CODEC, (payload, ctx) -> ctx.enqueueWork(() -> {
+            net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+            if (mc.screen instanceof WinScreen ws) {
+                ws.update(payload);
+            } else {
+                mc.setScreen(new WinScreen(payload));
+            }
+        }));
         event.registrar("1").optional().playToClient(PerksPayload.TYPE, PerksPayload.CODEC,
                 (payload, ctx) -> ctx.enqueueWork(() -> Theme.setPerks(payload.data())));
         event.registrar("1").optional().playToClient(HudPayload.TYPE, HudPayload.CODEC,
