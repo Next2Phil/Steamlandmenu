@@ -24,5 +24,17 @@
   "citybuildmenu.selected": "§7Ausgewählt: §f%s",
   "citybuildmenu.back": "Zurück",
   "citybuildmenu.group": "%s Knöpfe – klicken zum Öffnen",
-  "citybuildmenu.theme.abend": "Abendrot"
+  "citybuildmenu.theme.abend": "Abendrot",
+  "citybuildmenu.price.sell": "Shop kauft: %s",
+  "citybuildmenu.price.buy": "Shop verkauft: %s",
+  "citybuildmenu.price.ah": "Auktionshaus ab %s/Stück",
+  "citybuildmenu.pricetip.on": "Preise im Tooltip: an",
+  "citybuildmenu.pricetip.off": "Preise im Tooltip: aus",
+  "key.citybuildmenu.quick.shop": "Schnellzugriff: Shop",
+  "key.citybuildmenu.quick.sellall": "Schnellzugriff: Alles verkaufen",
+  "key.citybuildmenu.quick.auction": "Schnellzugriff: Auktionshaus",
+  "key.citybuildmenu.quick.job": "Schnellzugriff: Beruf",
+  "key.citybuildmenu.quick.plot": "Schnellzugriff: Grundstück",
+  "key.citybuildmenu.quick.mail": "Schnellzugriff: Briefkasten",
+  "key.citybuildmenu.quick.notes": "Schnellzugriff: Benachrichtigungen"
 }

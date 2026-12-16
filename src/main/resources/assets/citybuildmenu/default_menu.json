@@ -1,5 +1,5 @@
 {
-  "configVersion": 16,
+  "configVersion": 18,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -214,6 +214,13 @@
           "tooltip": ""
         },
         {
+          "label": "&eZurück zum Todesort",
+          "type": "command",
+          "value": "zurueck",
+          "icon": "minecraft:recovery_compass",
+          "tooltip": "Nach dem Tod in Farmwelt/Nether/End – kostet etwas"
+        },
+        {
           "label": "&bShopwelt",
           "type": "command",
           "value": "trigger cb_shop",
@@ -328,6 +335,48 @@
           "value": "ftbteams info",
           "icon": "minecraft:shield",
           "tooltip": ""
+        },
+        {
+          "label": "&eGrenzen, Rechte & Besuch",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:lantern",
+          "tooltip": "Grenzen anzeigen, wer was darf, Besucher",
+          "buttons": [
+            {
+              "label": "&aGrenzen anzeigen",
+              "type": "command",
+              "value": "gs grenzen",
+              "icon": "minecraft:lantern",
+              "tooltip": "Partikel zeigen dein Land (grün), fremdes (rot) und freie Chunks"
+            },
+            {
+              "label": "&eRechte auf meinem Land",
+              "type": "command",
+              "value": "gs rechte",
+              "icon": "minecraft:tripwire_hook",
+              "tooltip": "Bauen, Benutzen, Tiere, Karte – nur Team, Verbündete oder alle"
+            },
+            {
+              "label": "Besucher erlauben/sperren",
+              "type": "command",
+              "value": "besucher",
+              "icon": "minecraft:oak_fence_gate",
+              "tooltip": "Ob andere per /besuchen zu dir kommen"
+            },
+            {
+              "label": "Meine Adresse",
+              "type": "command",
+              "value": "adresse",
+              "icon": "minecraft:oak_hanging_sign",
+              "tooltip": ""
+            }
+          ],
+          "text": [
+            "&eGrenzen: &fgrün = dein Land, rot = fremd, gelb = freier Chunk unter dir (mit Preis).",
+            "&eRechte: &fklick wechselt zwischen nur Team → Verbündete → alle.",
+            "&eAdresse: &fjedes Grundstück bekommt eine Adresse, z. B. Messinggasse 12 – im Adressbuch für alle sichtbar."
+          ]
         }
       ]
     },
@@ -434,6 +483,13 @@
               "tooltip": ""
             },
             {
+              "label": "&a&lAlles verkaufen",
+              "type": "command",
+              "value": "verkaufen",
+              "icon": "minecraft:emerald",
+              "tooltip": "Alles Verkaufbare mit Vorschau – Werkzeuge & Rüstung bleiben"
+            },
+            {
               "label": "&7Restposten",
               "type": "command",
               "value": "restposten",
@@ -523,6 +579,58 @@
               "value": "ah abholen",
               "icon": "minecraft:hopper_minecart",
               "tooltip": "Abgelaufene Angebote & Rückgaben"
+            },
+            {
+              "label": "&eMerkliste",
+              "type": "command",
+              "value": "merkliste",
+              "icon": "minecraft:spyglass",
+              "tooltip": "Bescheid bekommen, wenn etwas günstig angeboten wird"
+            },
+            {
+              "label": "&bWo bekomme ich das?",
+              "type": "command",
+              "value": "woher",
+              "icon": "minecraft:compass",
+              "tooltip": "Item in die Hand: Shop, Auktionshaus, Berufe"
+            },
+            {
+              "label": "Item merken...",
+              "type": "chat",
+              "value": "/merkliste ",
+              "icon": "minecraft:name_tag",
+              "tooltip": "Item in die Hand, Höchstpreis pro Stück"
+            }
+          ],
+          "text": []
+        },
+        {
+          "label": "&ePost & Nachrichten",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:chest",
+          "tooltip": "Briefkasten, Pakete verschicken, verpasste Nachrichten",
+          "buttons": [
+            {
+              "label": "&eBriefkasten",
+              "type": "command",
+              "value": "post",
+              "icon": "minecraft:chest",
+              "tooltip": "Pakete abholen"
+            },
+            {
+              "label": "Paket senden...",
+              "type": "chat",
+              "value": "/post senden ",
+              "icon": "minecraft:writable_book",
+              "tooltip": "Spieler [Betrag] [Nachricht] – danach Items hineinlegen"
+            },
+            {
+              "label": "&bBenachrichtigungen",
+              "type": "command",
+              "value": "nachrichten",
+              "icon": "minecraft:bell",
+              "tooltip": "Alles, was du verpasst hast"
             }
           ],
           "text": []
@@ -815,6 +923,107 @@
           "tooltip": ""
         },
         {
+          "label": "&bGemeinschaft",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:player_head",
+          "tooltip": "Profil, Freunde, Chat-Kanäle, Werben",
+          "buttons": [
+            {
+              "label": "&bMein Profil",
+              "type": "command",
+              "value": "profil",
+              "icon": "minecraft:player_head",
+              "tooltip": ""
+            },
+            {
+              "label": "&aFreunde",
+              "type": "command",
+              "value": "freunde",
+              "icon": "minecraft:poppy",
+              "tooltip": "Du bekommst Bescheid, wenn Freunde online kommen"
+            },
+            {
+              "label": "Freund hinzufügen...",
+              "type": "chat",
+              "value": "/freund ",
+              "icon": "minecraft:name_tag",
+              "tooltip": "Spielername + Enter"
+            },
+            {
+              "label": "Chat-Kanal wählen",
+              "type": "command",
+              "value": "kanal",
+              "icon": "minecraft:oak_sign",
+              "tooltip": "Global, Umgebung, Handel, Firma"
+            },
+            {
+              "label": "&6Adressbuch",
+              "type": "command",
+              "value": "adressbuch",
+              "icon": "minecraft:book",
+              "tooltip": "Alle Grundstücke – klicken zum Besuchen"
+            },
+            {
+              "label": "Wer hat mich geworben?...",
+              "type": "chat",
+              "value": "/geworben ",
+              "icon": "minecraft:cake",
+              "tooltip": "Name des Spielers – ihr bekommt beide einen Bonus"
+            }
+          ],
+          "text": [
+            "&eKanäle: &f/g global, /l Umgebung, /handel Handel, /fc Firma.",
+            "&eWerben: &fNeue Spieler geben in der ersten Zeit &e/geworben <Name> &fein – nach ein paar Stunden Spielzeit gibt es für beide einen Bonus."
+          ]
+        },
+        {
+          "label": "&6Events",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:firework_rocket",
+          "tooltip": "Anmelde-Serie, Gemeinschaftsprojekt, Schatzkarten",
+          "buttons": [
+            {
+              "label": "&6Anmelde-Serie",
+              "type": "command",
+              "value": "serie",
+              "icon": "minecraft:blaze_powder",
+              "tooltip": "Jeden Tag einloggen = mehr Belohnung"
+            },
+            {
+              "label": "&eGemeinschaftsprojekt",
+              "type": "command",
+              "value": "projekt",
+              "icon": "minecraft:bell",
+              "tooltip": "Gemeinsam Items spenden – Lohn-Bonus für alle"
+            },
+            {
+              "label": "Schatzkarte kaufen",
+              "type": "command",
+              "value": "schatzkarte",
+              "icon": "minecraft:filled_map",
+              "tooltip": "Nur Schatzsucher – Schatz in der Farmwelt",
+              "confirm": true
+            },
+            {
+              "label": "Tipps an/aus",
+              "type": "command",
+              "value": "tipps",
+              "icon": "minecraft:lantern",
+              "tooltip": ""
+            }
+          ],
+          "text": []
+        },
+        {
+          "label": "&dSupport-Ticket...",
+          "type": "chat",
+          "value": "/support ",
+          "icon": "minecraft:writable_book",
+          "tooltip": "Problem beschreiben – das Team sieht deinen Standort"
+        },
+        {
           "label": "Erfolge",
           "type": "advancements",
           "value": "",
@@ -1065,6 +1274,20 @@
           "value": "/tpahere ",
           "icon": "minecraft:lead",
           "tooltip": "Spieler zu dir holen"
+        },
+        {
+          "label": "&6Grundstück besuchen...",
+          "type": "chat",
+          "value": "/besuchen ",
+          "icon": "minecraft:oak_door",
+          "tooltip": "Spielername + Enter"
+        },
+        {
+          "label": "&6Adressbuch",
+          "type": "command",
+          "value": "adressbuch",
+          "icon": "minecraft:book",
+          "tooltip": ""
         }
       ]
     },
@@ -1168,6 +1391,13 @@
         "",
         "&e&lZuhause & Teleport",
         "&e/home [Name]  /sethome [Name]  /listhomes  /back  /tpa <Spieler>  /tpahere <Spieler>",
+        "&e/besuchen <Spieler> &f– Grundstück besuchen  &e/adressbuch &f– alle Adressen  &e/besucher &f– Besuch an/aus",
+        "",
+        "&e&lGemeinschaft & Events",
+        "&e/profil [Spieler]  /freunde  /freund <Spieler>  /kanal &f(global, lokal, handel, firma)  &e/l /g /fc <Text>",
+        "&e/serie &f– Anmelde-Serie  &e/projekt &f– Gemeinschaftsprojekt  &e/schatzkarte &f– Schatzkarte (Schatzsucher)",
+        "&e/woher &f– wo bekomme ich das Item in der Hand?  &e/gs grenzen  /gs rechte",
+        "&e/support <Text> &f– Ticket ans Team  &e/tipps &f– Tipps an/aus  &e/geworben <Spieler> &f– Werbe-Bonus",
         "",
         "&e&lSonstiges",
         "&e/sidebar &f– Seitenleiste an/aus  &e/hilfe &f– alle Befehle anklickbar im Chat",
@@ -1220,6 +1450,13 @@
       ],
       "buttons": [
         {
+          "label": "&eRegeln ansehen",
+          "type": "command",
+          "value": "regeln",
+          "icon": "minecraft:book",
+          "tooltip": "Die Regeln im Fenster"
+        },
+        {
           "label": "&9Discord beitreten",
           "type": "url",
           "value": "https://discord.gg/DEIN-LINK",
@@ -1250,6 +1487,13 @@
           "value": "abend",
           "icon": "minecraft:purple_concrete",
           "tooltip": ""
+        },
+        {
+          "label": "&ePreise im Tooltip an/aus",
+          "type": "theme",
+          "value": "pricetip",
+          "icon": "minecraft:gold_nugget",
+          "tooltip": "Shop- & Auktionspreise beim Drüberfahren"
         },
         {
           "label": "&8■ &fDunkel",
@@ -1411,6 +1655,87 @@
             }
           ],
           "text": []
+        },
+        {
+          "label": "&dSupport & Notizen",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:writable_book",
+          "tooltip": "Tickets der Spieler, interne Notizen",
+          "buttons": [
+            {
+              "label": "&dSupport-Tickets",
+              "type": "command",
+              "value": "tickets",
+              "icon": "minecraft:writable_book",
+              "tooltip": "Linksklick: hin, Rechtsklick: übernehmen, Shift: erledigt"
+            },
+            {
+              "label": "Notiz schreiben...",
+              "type": "chat",
+              "value": "/notiz ",
+              "icon": "minecraft:feather",
+              "tooltip": "Spieler Text – nur das Team sieht sie"
+            },
+            {
+              "label": "Notizen ansehen...",
+              "type": "chat",
+              "value": "/notizen ",
+              "icon": "minecraft:paper",
+              "tooltip": "Spielername"
+            }
+          ],
+          "text": [
+            "&dTickets: &fSpieler schreiben &e/support <Text>&f, das Team bekommt Bescheid. Standort ist gespeichert.",
+            "&eNotizen: &finterne Vermerke zu Spielern (z. B. Absprachen) – nur für das Team."
+          ]
+        },
+        {
+          "label": "&7Block-Historie",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:spyglass",
+          "tooltip": "CoreProtect: wer hat was gemacht?",
+          "buttons": [
+            {
+              "label": "&eInspektor an/aus",
+              "type": "command",
+              "value": "co inspect",
+              "icon": "minecraft:spyglass",
+              "tooltip": "Dann Block anklicken: wer hat ihn gesetzt/abgebaut/geöffnet"
+            },
+            {
+              "label": "Änderungen hier (5 Blöcke, 1 Tag)",
+              "type": "command",
+              "value": "co lookup r:5 t:1d",
+              "icon": "minecraft:compass",
+              "tooltip": ""
+            },
+            {
+              "label": "Änderungen suchen...",
+              "type": "chat",
+              "value": "/co lookup ",
+              "icon": "minecraft:book",
+              "tooltip": "z. B. u:Name t:2d r:20 a:block"
+            },
+            {
+              "label": "&cZurücksetzen (Rollback)...",
+              "type": "chat",
+              "value": "/co rollback ",
+              "icon": "minecraft:clock",
+              "tooltip": "z. B. u:Name t:1d r:30 – vorher mit lookup prüfen!"
+            },
+            {
+              "label": "Wiederherstellen (Restore)...",
+              "type": "chat",
+              "value": "/co restore ",
+              "icon": "minecraft:recovery_compass",
+              "tooltip": "Rollback rückgängig machen"
+            }
+          ],
+          "text": [
+            "&7Braucht die Mod &fCoreProtect &7auf dem Server."
+          ]
         },
         {
           "label": "&4Gefängnis",
@@ -1623,6 +1948,56 @@
             }
           ],
           "text": []
+        },
+        {
+          "label": "&eGemeinschaftsprojekt",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:bell",
+          "tooltip": "Team startet ein Projekt: Ziel-Items, Dauer, Lohn-Bonus",
+          "buttons": [
+            {
+              "label": "1. Projekt anlegen...",
+              "type": "chat",
+              "value": "/projekt neu ",
+              "icon": "minecraft:writable_book",
+              "tooltip": "Stunden Bonus% Bonus-Stunden Name – z. B. 48 25 24 Neuer Bahnhof"
+            },
+            {
+              "label": "2. Ziel hinzufügen...",
+              "type": "chat",
+              "value": "/projekt ziel ",
+              "icon": "minecraft:chest",
+              "tooltip": "Item in die Hand, dann Menge – bis zu 7 Ziele"
+            },
+            {
+              "label": "3. &aProjekt starten",
+              "type": "command",
+              "value": "projekt start",
+              "icon": "minecraft:lime_dye",
+              "tooltip": "Wird allen angekündigt",
+              "confirm": true
+            },
+            {
+              "label": "Projekt ansehen",
+              "type": "command",
+              "value": "projekt",
+              "icon": "minecraft:bell",
+              "tooltip": ""
+            },
+            {
+              "label": "&cProjekt abbrechen",
+              "type": "command",
+              "value": "projekt abbrechen",
+              "icon": "minecraft:barrier",
+              "tooltip": "",
+              "confirm": true
+            }
+          ],
+          "text": [
+            "&eAblauf: &f1. anlegen (Dauer, Lohn-Bonus in %, wie lange der Bonus gilt, Name) – 2. Ziel-Items mit Menge – 3. starten.",
+            "&fAlle Spieler spenden über &e/projekt&f. Fortschritt oben am Bildschirm. Geschafft = Lohn-Bonus für alle + Geld für die Spender (Einstellungen: Events & Team)."
+          ]
         }
       ],
       "adminOnly": true

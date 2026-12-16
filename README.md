@@ -11,6 +11,9 @@ Players press **B** and get a clean, tabbed menu for everything the server offer
 - Admin tabs (player management, jail, warnings & appeals, events, maintenance, in-game config editor) – only visible to the server team
 - Four designs: Sunset (default), Dark, Light, Copper – plus accent colours
 - German and English, following the game language
+- Prices in item tooltips (shop buy/sell price and cheapest auction offer) – sent by the Steamland server, can be turned off in the menu
+- Quick keys for shop, sell all, auction house, jobs, plot, mail and notifications (unbound by default, see Controls → Steamland)
+- Buttons for mail, watchlist, friends, chat channels, address book, login streak, community projects, treasure maps and support tickets
 - "Join Steamland" button on the title screen, styled for the Steamland FancyMenu layout
 - Client-side only – the server does not need this mod
 

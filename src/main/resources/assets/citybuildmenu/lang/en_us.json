@@ -24,5 +24,17 @@
   "citybuildmenu.selected": "§7Selected: §f%s",
   "citybuildmenu.back": "Back",
   "citybuildmenu.group": "%s buttons – click to open",
-  "citybuildmenu.theme.abend": "Sunset"
+  "citybuildmenu.theme.abend": "Sunset",
+  "citybuildmenu.price.sell": "Shop buys: %s",
+  "citybuildmenu.price.buy": "Shop sells: %s",
+  "citybuildmenu.price.ah": "Auction house from %s/each",
+  "citybuildmenu.pricetip.on": "Prices in tooltip: on",
+  "citybuildmenu.pricetip.off": "Prices in tooltip: off",
+  "key.citybuildmenu.quick.shop": "Quick access: Shop",
+  "key.citybuildmenu.quick.sellall": "Quick access: Sell all",
+  "key.citybuildmenu.quick.auction": "Quick access: Auction house",
+  "key.citybuildmenu.quick.job": "Quick access: Job",
+  "key.citybuildmenu.quick.plot": "Quick access: Plot",
+  "key.citybuildmenu.quick.mail": "Quick access: Mailbox",
+  "key.citybuildmenu.quick.notes": "Quick access: Notifications"
 }
