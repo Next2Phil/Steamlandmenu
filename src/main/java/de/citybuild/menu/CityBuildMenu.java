@@ -112,6 +112,16 @@ public class CityBuildMenu {
         });
         event.registrar("1").optional().playToClient(PricesPayload.TYPE, PricesPayload.CODEC,
                 (payload, ctx) -> ctx.enqueueWork(() -> PriceTooltip.receive(payload.data())));
+        event.registrar("1").optional().playToServer(CfgSetPayload.TYPE, CfgSetPayload.CODEC, (payload, ctx) -> {
+        });
+        event.registrar("1").optional().playToClient(CfgPayload.TYPE, CfgPayload.CODEC, (payload, ctx) -> ctx.enqueueWork(() -> {
+            net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+            if (mc.screen instanceof ConfigScreen cs) {
+                cs.update(payload.data());
+            } else {
+                mc.setScreen(new ConfigScreen(payload.data()));
+            }
+        }));
         event.registrar("1").optional().playToClient(PerksPayload.TYPE, PerksPayload.CODEC,
                 (payload, ctx) -> ctx.enqueueWork(() -> Theme.setPerks(payload.data())));
         event.registrar("1").optional().playToClient(HudPayload.TYPE, HudPayload.CODEC,

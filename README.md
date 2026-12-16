@@ -14,6 +14,7 @@ Players press **B** and get a clean, tabbed menu for everything the server offer
 - German and English, following the game language
 - Steamland HUD instead of the vanilla sidebar: brass panel with item icons, progress bars and animations (slide-in, rotating gears, value flashes, floating +/− money)
 - HUD settings screen with live preview: side, height, size, opacity, animations, which sections to show
+- Server settings window for admins (sections, search, toggles, numbers, text, reset to default) – data comes from Steamland Core
 - Prices in item tooltips (shop buy/sell price and cheapest auction offer) – sent by the Steamland server, can be turned off in the menu
 - Quick keys for shop, sell all, auction house, jobs, plot, mail and notifications (unbound by default, see Controls → Steamland)
 - Buttons for mail, watchlist, friends, chat channels, address book, login streak, community projects, treasure maps and support tickets

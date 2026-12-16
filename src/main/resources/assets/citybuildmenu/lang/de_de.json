@@ -78,5 +78,16 @@
   "citybuildmenu.hudset.reset": "Zurücksetzen",
   "citybuildmenu.hudset.reset.tip": "Alle HUD-Einstellungen auf Standard",
   "citybuildmenu.hudset.done": "Fertig",
-  "citybuildmenu.hudset.nodata": "Das HUD erscheint, sobald du auf dem Steamland-Server bist."
+  "citybuildmenu.hudset.nodata": "Das HUD erscheint, sobald du auf dem Steamland-Server bist.",
+  "citybuildmenu.cfg.title": "Server-Einstellungen",
+  "citybuildmenu.cfg.search": "Suchen …",
+  "citybuildmenu.cfg.open": "Öffnen",
+  "citybuildmenu.cfg.open.tip": "Liste/Tabelle – öffnet den ausführlichen Editor",
+  "citybuildmenu.cfg.reset": "Auf Standard zurücksetzen (%s)",
+  "citybuildmenu.cfg.gamerules": "Spielregeln",
+  "citybuildmenu.cfg.reload": "Aus Datei laden",
+  "citybuildmenu.cfg.ranks": "Ränge laden",
+  "citybuildmenu.cfg.none": "Nichts gefunden.",
+  "citybuildmenu.cfg.default": "Standard: %s",
+  "citybuildmenu.cfg.restart": "Wirkt erst nach einem Neustart."
 }
