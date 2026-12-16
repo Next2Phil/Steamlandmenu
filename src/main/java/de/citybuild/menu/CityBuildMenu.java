@@ -60,12 +60,18 @@ public class CityBuildMenu {
     public CityBuildMenu(IEventBus modBus, ModContainer container) {
         modBus.addListener(this::onRegisterKeys);
         modBus.addListener(this::onRegisterPayloads);
+        modBus.addListener((net.neoforged.neoforge.client.event.RegisterGuiLayersEvent e) -> e.registerAbove(
+                net.neoforged.neoforge.client.gui.VanillaGuiLayers.SCOREBOARD_SIDEBAR,
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(MODID, "hud"), HudOverlay::render));
         NeoForge.EVENT_BUS.addListener(this::onClientTick);
         NeoForge.EVENT_BUS.addListener(this::onScreenInit);
         NeoForge.EVENT_BUS.addListener(CityBuildMenu::onScreenPre);
         NeoForge.EVENT_BUS.addListener(this::onLogin);
         NeoForge.EVENT_BUS.addListener(PriceTooltip::onTooltip);
-        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut e) -> PriceTooltip.clear());
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut e) -> {
+            PriceTooltip.clear();
+            HudOverlay.clear();
+        });
     }
 
     private static String configLang = "";
@@ -106,6 +112,10 @@ public class CityBuildMenu {
         });
         event.registrar("1").optional().playToClient(PricesPayload.TYPE, PricesPayload.CODEC,
                 (payload, ctx) -> ctx.enqueueWork(() -> PriceTooltip.receive(payload.data())));
+        event.registrar("1").optional().playToClient(PerksPayload.TYPE, PerksPayload.CODEC,
+                (payload, ctx) -> ctx.enqueueWork(() -> Theme.setPerks(payload.data())));
+        event.registrar("1").optional().playToClient(HudPayload.TYPE, HudPayload.CODEC,
+                (payload, ctx) -> ctx.enqueueWork(() -> HudOverlay.receive(payload.data())));
     }
 
     /** Name der aktuell eingestellten Menütaste, z. B. "B" oder "M". */

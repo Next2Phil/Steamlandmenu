@@ -170,6 +170,9 @@ public class MenuScreen extends Screen {
                 continue;
             }
             String problem = problemWith(btn, commands);
+            if (problem == null && "theme".equalsIgnoreCase(btn.type) && Theme.isTheme(btn.value) && !Theme.unlocked(btn.value)) {
+                problem = Lang.tr("team".equals(Theme.tierOf(btn.value)) ? "citybuildmenu.locked.team" : "citybuildmenu.locked.supporter");
+            }
             if (problem != null) {
                 fb.active = false;
                 fb.setTooltip(Tooltip.create(Component.literal(problem)));
@@ -372,7 +375,25 @@ public class MenuScreen extends Screen {
             case "tab" -> selectTab(indexOf(value));
             case "advancements" -> mc.setScreen(new AdvancementsScreen(mc.player.connection.getAdvancements()));
             case "close" -> onClose();
+            case "hudsettings" -> mc.setScreen(new HudSettingsScreen(this));
             case "theme" -> {
+                if (value.equalsIgnoreCase("hud") || value.equalsIgnoreCase("hudside") || value.equalsIgnoreCase("hudsize")) {
+                    Theme.Settings st = Theme.settings();
+                    String msg;
+                    if (value.equalsIgnoreCase("hud")) {
+                        st.hud = !st.hud;
+                        msg = Lang.tr(st.hud ? "citybuildmenu.hud.on" : "citybuildmenu.hud.off");
+                    } else if (value.equalsIgnoreCase("hudside")) {
+                        st.hudLeft = !st.hudLeft;
+                        msg = Lang.tr(st.hudLeft ? "citybuildmenu.hud.left" : "citybuildmenu.hud.right");
+                    } else {
+                        st.hudScale = st.hudScale > 0.95f ? 0.85f : st.hudScale > 0.8f ? 0.7f : 1.0f;
+                        msg = Lang.tr("citybuildmenu.hud.size", Math.round(st.hudScale * 100));
+                    }
+                    Theme.save();
+                    mc.player.displayClientMessage(Component.literal(msg), true);
+                    return;
+                }
                 if (value.equalsIgnoreCase("pricetip")) {
                     Theme.settings().priceTooltip = !Theme.settings().priceTooltip;
                     Theme.save();
@@ -426,6 +447,7 @@ public class MenuScreen extends Screen {
         g.fill(left, top, right, top + HEADER_H, t.header);
         g.fillGradient(left, top + HEADER_H - 2, right, top + HEADER_H, 0xFF000000 | accent, 0x00000000 | accent);
         g.fill(left, top + HEADER_H, left + SIDEBAR_W, bottom, t.sidebar);
+        ThemeFx.render(g, left, top, panelW, panelH, t, System.currentTimeMillis());
         g.renderOutline(left, top, panelW, panelH, t.border);
     }
 
