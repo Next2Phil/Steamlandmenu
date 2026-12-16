@@ -39,6 +39,19 @@ public class CityBuildMenu {
     public static final KeyMapping OPEN_KEY = new KeyMapping(
             "key.citybuildmenu.open", InputConstants.Type.KEYSYM, InputConstants.KEY_B, "key.categories.citybuildmenu");
 
+    /** Schnelltasten (standardmäßig nicht belegt – unter Steuerung einstellbar). */
+    private static final String[][] QUICK = {
+            {"shop", "shop"}, {"sellall", "verkaufen"}, {"auction", "ah"}, {"job", "job"},
+            {"plot", "gs"}, {"mail", "post"}, {"notes", "nachrichten"}};
+    private static final KeyMapping[] QUICK_KEYS = new KeyMapping[QUICK.length];
+
+    static {
+        for (int i = 0; i < QUICK.length; i++) {
+            QUICK_KEYS[i] = new KeyMapping("key.citybuildmenu.quick." + QUICK[i][0], InputConstants.Type.KEYSYM,
+                    InputConstants.UNKNOWN.getValue(), "key.categories.citybuildmenu");
+        }
+    }
+
     private static MenuConfig config;
     /** Ticks bis das Menü nach dem ersten Join automatisch aufgeht (-1 = aus). */
     private static int autoOpenDelay = -1;
@@ -51,6 +64,8 @@ public class CityBuildMenu {
         NeoForge.EVENT_BUS.addListener(this::onScreenInit);
         NeoForge.EVENT_BUS.addListener(CityBuildMenu::onScreenPre);
         NeoForge.EVENT_BUS.addListener(this::onLogin);
+        NeoForge.EVENT_BUS.addListener(PriceTooltip::onTooltip);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut e) -> PriceTooltip.clear());
     }
 
     private static String configLang = "";
@@ -80,12 +95,17 @@ public class CityBuildMenu {
 
     private void onRegisterKeys(RegisterKeyMappingsEvent event) {
         event.register(OPEN_KEY);
+        for (KeyMapping k : QUICK_KEYS) {
+            event.register(k);
+        }
     }
 
     private void onRegisterPayloads(RegisterPayloadHandlersEvent event) {
         // optional: Server ohne Steamland Core stört das nicht
         event.registrar("1").optional().playToServer(MenuKeyPayload.TYPE, MenuKeyPayload.CODEC, (payload, ctx) -> {
         });
+        event.registrar("1").optional().playToClient(PricesPayload.TYPE, PricesPayload.CODEC,
+                (payload, ctx) -> ctx.enqueueWork(() -> PriceTooltip.receive(payload.data())));
     }
 
     /** Name der aktuell eingestellten Menütaste, z. B. "B" oder "M". */
@@ -126,6 +146,13 @@ public class CityBuildMenu {
         while (OPEN_KEY.consumeClick()) {
             if (mc.screen == null) {
                 openMenu(null);
+            }
+        }
+        for (int i = 0; i < QUICK_KEYS.length; i++) {
+            while (QUICK_KEYS[i].consumeClick()) {
+                if (mc.screen == null && mc.getConnection() != null) {
+                    mc.player.connection.sendCommand(QUICK[i][1]);
+                }
             }
         }
         if (autoOpenDelay > 0) {

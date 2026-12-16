@@ -34,6 +34,8 @@ public final class Theme {
         public String joinAddress = "";
         /** Zuletzt in die Serverliste eingetragene Adresse (intern). */
         public String serverListAddress = "";
+        /** Shop-/Auktionspreise im Item-Tooltip anzeigen. */
+        public boolean priceTooltip = true;
     }
 
     private static Settings settings;

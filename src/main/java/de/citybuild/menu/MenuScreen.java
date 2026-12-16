@@ -373,6 +373,13 @@ public class MenuScreen extends Screen {
             case "advancements" -> mc.setScreen(new AdvancementsScreen(mc.player.connection.getAdvancements()));
             case "close" -> onClose();
             case "theme" -> {
+                if (value.equalsIgnoreCase("pricetip")) {
+                    Theme.settings().priceTooltip = !Theme.settings().priceTooltip;
+                    Theme.save();
+                    mc.player.displayClientMessage(Component.literal(Lang.tr(Theme.settings().priceTooltip
+                            ? "citybuildmenu.pricetip.on" : "citybuildmenu.pricetip.off")), true);
+                    return;
+                }
                 if (value.startsWith("#") || value.equalsIgnoreCase("reset")) {
                     Theme.setAccent(value);
                 } else {
