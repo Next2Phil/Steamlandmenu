@@ -532,7 +532,9 @@ def build():
                    "&7Animated menu themes, particle trail, parrot companion, horse in the city, carry friends – "
                    "and every donation starts a wage boost for EVERYONE."], [
         B("&6💛 Spenden", "&6💛 Donate", "spenden", "minecraft:golden_apple", "Link zur Spendenseite", "Link to the donation page"),
-        B("&d✦ Kosmetik", "&d✦ Cosmetics", "kosmetik", "minecraft:amethyst_shard", "Partikel, Begleiter, Pferd", "Particles, companion, horse"),
+        B("&d✦ Hüte, Umhänge & Begleiter", "&d✦ Hats, capes & pets", "cosmetics", "minecraft:leather_helmet", "Kosmetik-Menü für Unterstützer", "Cosmetics menu for supporters"),
+        B("&d✦ Partikel, Papagei & Pferd", "&d✦ Particles, parrot & horse", "kosmetik", "minecraft:amethyst_shard", "Teile davon auch beim Event gewinnbar",
+          "Some of it can also be won at events"),
         B("&6Pferd rufen", "&6Call horse", "reittier", "minecraft:saddle", "Stadt, Spawn, Shopwelt", "City, spawn, shop world"),
         C("Jemanden tragen...", "Carry someone...", "tragen", "minecraft:lead", "Der andere muss zustimmen", "They have to agree"),
         B("Absetzen", "Put down", "absetzen", "minecraft:feather"),
@@ -889,7 +891,7 @@ if __name__ == '__main__':
         LANG = lang
         src = json.load(open(OUT_SRC[lang], encoding='utf-8'))
         cfg = {k: v for k, v in src.items() if k != 'tabs'}
-        cfg['configVersion'] = 25
+        cfg['configVersion'] = 26
         cfg['firstJoinTab'] = L('&eStart', '&eStart')
         cfg['tabs'] = build()
         results[lang] = cfg
