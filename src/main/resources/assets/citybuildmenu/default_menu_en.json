@@ -1,5 +1,5 @@
 {
-  "configVersion": 23,
+  "configVersion": 25,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -61,26 +61,12 @@
           "tooltip": ""
         },
         {
-          "label": "&6Login streak",
-          "type": "command",
-          "value": "serie",
-          "icon": "minecraft:blaze_powder",
-          "tooltip": ""
-        },
-        {
           "label": "&6Getting started",
           "type": "group",
           "value": "",
           "icon": "minecraft:writable_book",
           "tooltip": "Explained step by step",
           "buttons": [
-            {
-              "label": "&aFind free land",
-              "type": "command",
-              "value": "trigger cb_land",
-              "icon": "minecraft:filled_map",
-              "tooltip": ""
-            },
             {
               "label": "&eMy costs",
               "type": "command",
@@ -89,24 +75,10 @@
               "tooltip": ""
             },
             {
-              "label": "&aChoose a job",
-              "type": "command",
-              "value": "job",
-              "icon": "minecraft:iron_pickaxe",
-              "tooltip": ""
-            },
-            {
               "label": "&6Bank",
               "type": "command",
               "value": "bank",
               "icon": "numismatics:cog",
-              "tooltip": ""
-            },
-            {
-              "label": "&eDaily tasks",
-              "type": "command",
-              "value": "aufgaben",
-              "icon": "minecraft:writable_book",
               "tooltip": ""
             }
           ],
@@ -149,29 +121,6 @@
             "&7Questions? Contact the team or check the &eInfo &7tab.",
             "",
             "&7Questions? &e/faq &7or &e/support <text>&7."
-          ]
-        },
-        {
-          "label": "&bFAQ",
-          "type": "command",
-          "value": "faq",
-          "icon": "minecraft:book",
-          "tooltip": ""
-        },
-        {
-          "label": "&dSupport ticket…",
-          "type": "form",
-          "value": "support {text}",
-          "icon": "minecraft:name_tag",
-          "tooltip": "Describe the problem – the team sees your location",
-          "fields": [
-            {
-              "k": "text",
-              "l": "What is it about?",
-              "t": "text",
-              "d": "",
-              "h": "Your location is sent along"
-            }
           ]
         },
         {
@@ -257,13 +206,6 @@
               "tooltip": ""
             },
             {
-              "label": "&4Arena",
-              "type": "command",
-              "value": "arena",
-              "icon": "minecraft:iron_sword",
-              "tooltip": ""
-            },
-            {
               "label": "Random TP",
               "type": "command",
               "value": "rtp",
@@ -280,13 +222,6 @@
           "icon": "minecraft:red_bed",
           "tooltip": "Set and use homes",
           "buttons": [
-            {
-              "label": "Go home",
-              "type": "command",
-              "value": "home",
-              "icon": "minecraft:red_bed",
-              "tooltip": ""
-            },
             {
               "label": "Set home",
               "type": "command",
@@ -677,13 +612,6 @@
           "tooltip": "Deposit, withdraw, send",
           "buttons": [
             {
-              "label": "&6Bank",
-              "type": "command",
-              "value": "bank",
-              "icon": "numismatics:cog",
-              "tooltip": ""
-            },
-            {
               "label": "&aDeposit all coins",
               "type": "command",
               "value": "einzahlen",
@@ -730,13 +658,6 @@
               ]
             },
             {
-              "label": "&eMy costs",
-              "type": "command",
-              "value": "kosten",
-              "icon": "minecraft:paper",
-              "tooltip": ""
-            },
-            {
               "label": "Richest players",
               "type": "command",
               "value": "baltop",
@@ -753,20 +674,6 @@
           "icon": "minecraft:iron_pickaxe",
           "tooltip": "Job, quests, treasure map",
           "buttons": [
-            {
-              "label": "&aJobs",
-              "type": "command",
-              "value": "job",
-              "icon": "minecraft:iron_pickaxe",
-              "tooltip": ""
-            },
-            {
-              "label": "&eJob quests",
-              "type": "command",
-              "value": "job auftraege",
-              "icon": "minecraft:writable_book",
-              "tooltip": ""
-            },
             {
               "label": "Buy treasure map",
               "type": "command",
@@ -794,20 +701,6 @@
           "tooltip": "Shop, junk, weekly goods, season",
           "buttons": [
             {
-              "label": "&6Admin shop",
-              "type": "command",
-              "value": "shop",
-              "icon": "minecraft:emerald",
-              "tooltip": ""
-            },
-            {
-              "label": "&a&lSell all",
-              "type": "command",
-              "value": "verkaufen",
-              "icon": "minecraft:hopper",
-              "tooltip": ""
-            },
-            {
               "label": "&7Junk sale",
               "type": "command",
               "value": "restposten",
@@ -819,13 +712,6 @@
               "type": "command",
               "value": "wochenware",
               "icon": "minecraft:clock",
-              "tooltip": ""
-            },
-            {
-              "label": "&6Season & festivals",
-              "type": "command",
-              "value": "saison",
-              "icon": "minecraft:sunflower",
               "tooltip": ""
             },
             {
@@ -930,13 +816,6 @@
           "tooltip": "Sell, pickup, watchlist",
           "buttons": [
             {
-              "label": "&bAuction house",
-              "type": "command",
-              "value": "ah",
-              "icon": "minecraft:bell",
-              "tooltip": ""
-            },
-            {
               "label": "Sell item…",
               "type": "form",
               "value": "ah verkaufen {preis}",
@@ -981,13 +860,6 @@
                   "h": "Item in your hand is watched"
                 }
               ]
-            },
-            {
-              "label": "&bWhere do I get this?",
-              "type": "command",
-              "value": "woher",
-              "icon": "minecraft:compass",
-              "tooltip": ""
             }
           ],
           "text": []
@@ -999,13 +871,6 @@
           "icon": "minecraft:chest",
           "tooltip": "Parcels, missed messages",
           "buttons": [
-            {
-              "label": "&eMailbox",
-              "type": "command",
-              "value": "post",
-              "icon": "minecraft:chest",
-              "tooltip": ""
-            },
             {
               "label": "Send parcel…",
               "type": "form",
@@ -1458,6 +1323,13 @@
           "tooltip": "Crates, lottery, voting, achievements, parkour",
           "buttons": [
             {
+              "label": "&a🎉 Server event",
+              "type": "command",
+              "value": "event",
+              "icon": "minecraft:firework_rocket",
+              "tooltip": "Every 2 weeks: complete the task, win a cosmetic"
+            },
+            {
               "label": "&6🗝 Reward crate",
               "type": "command",
               "value": "kisten",
@@ -1576,36 +1448,6 @@
           "tooltip": ""
         },
         {
-          "label": "Add friend…",
-          "type": "form",
-          "value": "freund {spieler}",
-          "icon": "minecraft:name_tag",
-          "tooltip": "They have to accept",
-          "fields": [
-            {
-              "k": "spieler",
-              "l": "Player",
-              "t": "player",
-              "d": "",
-              "h": "Name (▼ = online players)"
-            }
-          ]
-        },
-        {
-          "label": "&bFriend requests",
-          "type": "command",
-          "value": "freunde anfragen",
-          "icon": "minecraft:bell",
-          "tooltip": ""
-        },
-        {
-          "label": "Ignore list",
-          "type": "command",
-          "value": "ignorieren",
-          "icon": "minecraft:barrier",
-          "tooltip": "No messages, requests, teleports"
-        },
-        {
           "label": "&9Link Discord",
           "type": "command",
           "value": "discord verknuepfen",
@@ -1618,13 +1460,6 @@
           "value": "kanal",
           "icon": "minecraft:oak_sign",
           "tooltip": "Global, local, trade, company"
-        },
-        {
-          "label": "&6Address book",
-          "type": "command",
-          "value": "adressbuch",
-          "icon": "minecraft:book",
-          "tooltip": "All plots – click to visit"
         },
         {
           "label": "Who referred me?…",
@@ -1655,29 +1490,6 @@
               "t": "text",
               "d": "",
               "h": ""
-            }
-          ]
-        },
-        {
-          "label": "&bFAQ",
-          "type": "command",
-          "value": "faq",
-          "icon": "minecraft:book",
-          "tooltip": ""
-        },
-        {
-          "label": "&dSupport ticket…",
-          "type": "form",
-          "value": "support {text}",
-          "icon": "minecraft:name_tag",
-          "tooltip": "",
-          "fields": [
-            {
-              "k": "text",
-              "l": "What is it about?",
-              "t": "text",
-              "d": "",
-              "h": "Your location is sent along"
             }
           ]
         }
@@ -1745,6 +1557,13 @@
               "tooltip": ""
             },
             {
+              "label": "&c⚔ Free combat zone",
+              "type": "command",
+              "value": "pvp frei",
+              "icon": "minecraft:netherite_axe",
+              "tooltip": "Always PvP – whoever dies loses their items!"
+            },
+            {
               "label": "&bSpectate",
               "type": "command",
               "value": "pvp zuschauen",
@@ -1760,7 +1579,7 @@
             }
           ],
           "text": [
-            "&6PvP: &fno kits – you fight with your own gear but lose nothing. Whoever falls ends up in the stands. Spectators can bet, every month there is a new season with rewards."
+            "&6PvP: &fno kits – you fight with your own gear. &cWhoever falls drops their items&f – the winners may collect them. Spectators can bet, every month there is a new season. &cFree combat zone: &falways PvP, everyone against everyone."
           ]
         },
         {
@@ -1811,22 +1630,6 @@
               "value": "kopfgeld abgeben",
               "icon": "minecraft:chain",
               "tooltip": ""
-            },
-            {
-              "label": "Hand over player…",
-              "type": "form",
-              "value": "kopfgeld abgeben {spieler}",
-              "icon": "minecraft:chain",
-              "tooltip": "",
-              "fields": [
-                {
-                  "k": "spieler",
-                  "l": "Player",
-                  "t": "player",
-                  "d": "",
-                  "h": "Name (▼ = online players)"
-                }
-              ]
             },
             {
               "label": "Buy handcuffs",
@@ -2118,34 +1921,11 @@
           "tooltip": "Particles, companion, horse"
         },
         {
-          "label": "&6Call horse",
+          "label": "&b👒 Wardrobe",
           "type": "command",
-          "value": "reittier",
-          "icon": "minecraft:saddle",
-          "tooltip": "City, spawn, shop world"
-        },
-        {
-          "label": "Carry someone…",
-          "type": "form",
-          "value": "tragen {spieler}",
-          "icon": "minecraft:lead",
-          "tooltip": "They have to agree",
-          "fields": [
-            {
-              "k": "spieler",
-              "l": "Player",
-              "t": "player",
-              "d": "",
-              "h": "Name (▼ = online players)"
-            }
-          ]
-        },
-        {
-          "label": "Put down",
-          "type": "command",
-          "value": "absetzen",
-          "icon": "minecraft:feather",
-          "tooltip": ""
+          "value": "garderobe",
+          "icon": "minecraft:leather_helmet",
+          "tooltip": "Hats & outfits you own"
         },
         {
           "label": "&e💛 Donor wall",
@@ -3976,6 +3756,14 @@
               "confirm": true
             },
             {
+              "label": "(Re)build combat zone",
+              "type": "command",
+              "value": "pvp zone_aufbauen",
+              "icon": "minecraft:mossy_stone_bricks",
+              "tooltip": "",
+              "confirm": true
+            },
+            {
               "label": "Parkour point here",
               "type": "command",
               "value": "parkour punkt",
@@ -4005,6 +3793,30 @@
                   "h": "Name (▼ = online players)"
                 }
               ]
+            },
+            {
+              "label": "&aStart server event now",
+              "type": "command",
+              "value": "event start",
+              "icon": "minecraft:firework_rocket",
+              "tooltip": "",
+              "confirm": true
+            },
+            {
+              "label": "Draw server event",
+              "type": "command",
+              "value": "event ziehen",
+              "icon": "minecraft:clock",
+              "tooltip": "",
+              "confirm": true
+            },
+            {
+              "label": "&cCancel server event",
+              "type": "command",
+              "value": "event abbrechen",
+              "icon": "minecraft:barrier",
+              "tooltip": "",
+              "confirm": true
             }
           ],
           "text": []

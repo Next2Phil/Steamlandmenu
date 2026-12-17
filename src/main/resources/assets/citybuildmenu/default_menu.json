@@ -1,5 +1,5 @@
 {
-  "configVersion": 23,
+  "configVersion": 25,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -60,26 +60,12 @@
           "tooltip": ""
         },
         {
-          "label": "&6Anmelde-Serie",
-          "type": "command",
-          "value": "serie",
-          "icon": "minecraft:blaze_powder",
-          "tooltip": ""
-        },
-        {
           "label": "&6Starthilfe",
           "type": "group",
           "value": "",
           "icon": "minecraft:writable_book",
           "tooltip": "Schritt für Schritt erklärt",
           "buttons": [
-            {
-              "label": "&aFreies Land finden",
-              "type": "command",
-              "value": "trigger cb_land",
-              "icon": "minecraft:filled_map",
-              "tooltip": ""
-            },
             {
               "label": "&eMeine Kosten",
               "type": "command",
@@ -88,24 +74,10 @@
               "tooltip": ""
             },
             {
-              "label": "&aJob wählen",
-              "type": "command",
-              "value": "job",
-              "icon": "minecraft:iron_pickaxe",
-              "tooltip": ""
-            },
-            {
               "label": "&6Bank",
               "type": "command",
               "value": "bank",
               "icon": "numismatics:cog",
-              "tooltip": ""
-            },
-            {
-              "label": "&eTagesaufgaben",
-              "type": "command",
-              "value": "aufgaben",
-              "icon": "minecraft:writable_book",
               "tooltip": ""
             }
           ],
@@ -148,29 +120,6 @@
             "&7Fragen? Schreib das Team an oder schau in den Tab &eInfo&7.",
             "",
             "&7Fragen? &e/faq &7oder &e/support <Text>&7."
-          ]
-        },
-        {
-          "label": "&bHäufige Fragen",
-          "type": "command",
-          "value": "faq",
-          "icon": "minecraft:book",
-          "tooltip": ""
-        },
-        {
-          "label": "&dSupport-Ticket…",
-          "type": "form",
-          "value": "support {text}",
-          "icon": "minecraft:name_tag",
-          "tooltip": "Problem beschreiben – das Team sieht deinen Standort",
-          "fields": [
-            {
-              "k": "text",
-              "l": "Worum geht es?",
-              "t": "text",
-              "d": "",
-              "h": "Dein Standort wird mitgeschickt"
-            }
           ]
         },
         {
@@ -256,13 +205,6 @@
               "tooltip": ""
             },
             {
-              "label": "&4Arena",
-              "type": "command",
-              "value": "arena",
-              "icon": "minecraft:iron_sword",
-              "tooltip": ""
-            },
-            {
               "label": "Zufalls-TP",
               "type": "command",
               "value": "rtp",
@@ -279,13 +221,6 @@
           "icon": "minecraft:red_bed",
           "tooltip": "Homes setzen und nutzen",
           "buttons": [
-            {
-              "label": "Nach Hause",
-              "type": "command",
-              "value": "home",
-              "icon": "minecraft:red_bed",
-              "tooltip": ""
-            },
             {
               "label": "Home setzen",
               "type": "command",
@@ -676,13 +611,6 @@
           "tooltip": "Einzahlen, abheben, senden",
           "buttons": [
             {
-              "label": "&6Bank",
-              "type": "command",
-              "value": "bank",
-              "icon": "numismatics:cog",
-              "tooltip": ""
-            },
-            {
               "label": "&aAlle Münzen einzahlen",
               "type": "command",
               "value": "einzahlen",
@@ -729,13 +657,6 @@
               ]
             },
             {
-              "label": "&eMeine Kosten",
-              "type": "command",
-              "value": "kosten",
-              "icon": "minecraft:paper",
-              "tooltip": ""
-            },
-            {
               "label": "Reichste Spieler",
               "type": "command",
               "value": "baltop",
@@ -752,20 +673,6 @@
           "icon": "minecraft:iron_pickaxe",
           "tooltip": "Beruf, Aufträge, Schatzkarte",
           "buttons": [
-            {
-              "label": "&aJobs",
-              "type": "command",
-              "value": "job",
-              "icon": "minecraft:iron_pickaxe",
-              "tooltip": ""
-            },
-            {
-              "label": "&eJob-Aufträge",
-              "type": "command",
-              "value": "job auftraege",
-              "icon": "minecraft:writable_book",
-              "tooltip": ""
-            },
             {
               "label": "Schatzkarte kaufen",
               "type": "command",
@@ -793,20 +700,6 @@
           "tooltip": "Shop, Restposten, Wochenware, Saison",
           "buttons": [
             {
-              "label": "&6Admin-Shop",
-              "type": "command",
-              "value": "shop",
-              "icon": "minecraft:emerald",
-              "tooltip": ""
-            },
-            {
-              "label": "&a&lAlles verkaufen",
-              "type": "command",
-              "value": "verkaufen",
-              "icon": "minecraft:hopper",
-              "tooltip": ""
-            },
-            {
               "label": "&7Restposten",
               "type": "command",
               "value": "restposten",
@@ -818,13 +711,6 @@
               "type": "command",
               "value": "wochenware",
               "icon": "minecraft:clock",
-              "tooltip": ""
-            },
-            {
-              "label": "&6Saison & Feste",
-              "type": "command",
-              "value": "saison",
-              "icon": "minecraft:sunflower",
               "tooltip": ""
             },
             {
@@ -929,13 +815,6 @@
           "tooltip": "Verkaufen, Abholfach, Merkliste",
           "buttons": [
             {
-              "label": "&bAuktionshaus",
-              "type": "command",
-              "value": "ah",
-              "icon": "minecraft:bell",
-              "tooltip": ""
-            },
-            {
               "label": "Item verkaufen…",
               "type": "form",
               "value": "ah verkaufen {preis}",
@@ -980,13 +859,6 @@
                   "h": "Item in der Hand wird beobachtet"
                 }
               ]
-            },
-            {
-              "label": "&bWo bekomme ich das?",
-              "type": "command",
-              "value": "woher",
-              "icon": "minecraft:compass",
-              "tooltip": ""
             }
           ],
           "text": []
@@ -998,13 +870,6 @@
           "icon": "minecraft:chest",
           "tooltip": "Pakete, verpasste Nachrichten",
           "buttons": [
-            {
-              "label": "&eBriefkasten",
-              "type": "command",
-              "value": "post",
-              "icon": "minecraft:chest",
-              "tooltip": ""
-            },
             {
               "label": "Paket senden…",
               "type": "form",
@@ -1457,6 +1322,13 @@
           "tooltip": "Kisten, Lotto, Voten, Erfolge, Parkour",
           "buttons": [
             {
+              "label": "&a🎉 Server-Event",
+              "type": "command",
+              "value": "event",
+              "icon": "minecraft:firework_rocket",
+              "tooltip": "Alle 2 Wochen: Aufgabe erledigen, Kosmetik gewinnen"
+            },
+            {
               "label": "&6🗝 Belohnungskiste",
               "type": "command",
               "value": "kisten",
@@ -1575,36 +1447,6 @@
           "tooltip": ""
         },
         {
-          "label": "Freund hinzufügen…",
-          "type": "form",
-          "value": "freund {spieler}",
-          "icon": "minecraft:name_tag",
-          "tooltip": "Der andere muss annehmen",
-          "fields": [
-            {
-              "k": "spieler",
-              "l": "Spieler",
-              "t": "player",
-              "d": "",
-              "h": "Name (▼ = Spieler online)"
-            }
-          ]
-        },
-        {
-          "label": "&bFreundschaftsanfragen",
-          "type": "command",
-          "value": "freunde anfragen",
-          "icon": "minecraft:bell",
-          "tooltip": ""
-        },
-        {
-          "label": "Ignorieren",
-          "type": "command",
-          "value": "ignorieren",
-          "icon": "minecraft:barrier",
-          "tooltip": "Keine Nachrichten, Anfragen, Teleports"
-        },
-        {
           "label": "&9Discord verknüpfen",
           "type": "command",
           "value": "discord verknuepfen",
@@ -1617,13 +1459,6 @@
           "value": "kanal",
           "icon": "minecraft:oak_sign",
           "tooltip": "Global, Umgebung, Handel, Firma"
-        },
-        {
-          "label": "&6Adressbuch",
-          "type": "command",
-          "value": "adressbuch",
-          "icon": "minecraft:book",
-          "tooltip": "Alle Grundstücke – klicken zum Besuchen"
         },
         {
           "label": "Wer hat mich geworben?…",
@@ -1654,29 +1489,6 @@
               "t": "text",
               "d": "",
               "h": ""
-            }
-          ]
-        },
-        {
-          "label": "&bHäufige Fragen",
-          "type": "command",
-          "value": "faq",
-          "icon": "minecraft:book",
-          "tooltip": ""
-        },
-        {
-          "label": "&dSupport-Ticket…",
-          "type": "form",
-          "value": "support {text}",
-          "icon": "minecraft:name_tag",
-          "tooltip": "",
-          "fields": [
-            {
-              "k": "text",
-              "l": "Worum geht es?",
-              "t": "text",
-              "d": "",
-              "h": "Dein Standort wird mitgeschickt"
             }
           ]
         }
@@ -1744,6 +1556,13 @@
               "tooltip": ""
             },
             {
+              "label": "&c⚔ Freie Kampfzone",
+              "type": "command",
+              "value": "pvp frei",
+              "icon": "minecraft:netherite_axe",
+              "tooltip": "Immer PvP – wer stirbt, verliert seine Items!"
+            },
+            {
               "label": "&bZuschauen",
               "type": "command",
               "value": "pvp zuschauen",
@@ -1759,7 +1578,7 @@
             }
           ],
           "text": [
-            "&6PvP: &fKeine Kits – du kämpfst mit deiner Ausrüstung, verlierst aber nichts. Wer fällt, landet auf der Tribüne. Zuschauer können wetten, jeden Monat gibt es eine neue Saison mit Belohnungen."
+            "&6PvP: &fKeine Kits – du kämpfst mit deiner Ausrüstung. &cWer fällt, lässt seine Items fallen&f – die Sieger dürfen sie einsammeln. Zuschauer können wetten, jeden Monat gibt es eine neue Saison. &cFreie Kampfzone: &fimmer PvP, jeder gegen jeden."
           ]
         },
         {
@@ -1810,22 +1629,6 @@
               "value": "kopfgeld abgeben",
               "icon": "minecraft:chain",
               "tooltip": ""
-            },
-            {
-              "label": "Spieler abgeben…",
-              "type": "form",
-              "value": "kopfgeld abgeben {spieler}",
-              "icon": "minecraft:chain",
-              "tooltip": "",
-              "fields": [
-                {
-                  "k": "spieler",
-                  "l": "Spieler",
-                  "t": "player",
-                  "d": "",
-                  "h": "Name (▼ = Spieler online)"
-                }
-              ]
             },
             {
               "label": "Handschellen kaufen",
@@ -2117,34 +1920,11 @@
           "tooltip": "Partikel, Begleiter, Pferd"
         },
         {
-          "label": "&6Pferd rufen",
+          "label": "&b👒 Garderobe",
           "type": "command",
-          "value": "reittier",
-          "icon": "minecraft:saddle",
-          "tooltip": "Stadt, Spawn, Shopwelt"
-        },
-        {
-          "label": "Jemanden tragen…",
-          "type": "form",
-          "value": "tragen {spieler}",
-          "icon": "minecraft:lead",
-          "tooltip": "Der andere muss zustimmen",
-          "fields": [
-            {
-              "k": "spieler",
-              "l": "Spieler",
-              "t": "player",
-              "d": "",
-              "h": "Name (▼ = Spieler online)"
-            }
-          ]
-        },
-        {
-          "label": "Absetzen",
-          "type": "command",
-          "value": "absetzen",
-          "icon": "minecraft:feather",
-          "tooltip": ""
+          "value": "garderobe",
+          "icon": "minecraft:leather_helmet",
+          "tooltip": "Hüte & Outfits, die du besitzt"
         },
         {
           "label": "&e💛 Spender-Wand",
@@ -3974,6 +3754,14 @@
               "confirm": true
             },
             {
+              "label": "Kampfzone (neu) bauen",
+              "type": "command",
+              "value": "pvp zone_aufbauen",
+              "icon": "minecraft:mossy_stone_bricks",
+              "tooltip": "",
+              "confirm": true
+            },
+            {
               "label": "Parkour-Punkt hier",
               "type": "command",
               "value": "parkour punkt",
@@ -4003,6 +3791,30 @@
                   "h": "Name (▼ = Spieler online)"
                 }
               ]
+            },
+            {
+              "label": "&aServer-Event jetzt starten",
+              "type": "command",
+              "value": "event start",
+              "icon": "minecraft:firework_rocket",
+              "tooltip": "",
+              "confirm": true
+            },
+            {
+              "label": "Server-Event auslosen",
+              "type": "command",
+              "value": "event ziehen",
+              "icon": "minecraft:clock",
+              "tooltip": "",
+              "confirm": true
+            },
+            {
+              "label": "&cServer-Event abbrechen",
+              "type": "command",
+              "value": "event abbrechen",
+              "icon": "minecraft:barrier",
+              "tooltip": "",
+              "confirm": true
             }
           ],
           "text": []
