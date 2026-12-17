@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Steamland-Menü v2: erzeugt default_menu.json (DE) und default_menu_en.json (EN) aus EINER Quelle.
 Aufruf: python3 gen_menu2.py <ausgabe_de.json> <ausgabe_en.json>
-Neu geordnet: 11 Spieler-Tabs statt 14, klare Gruppen, Einstellungen mit HUD-Fenster und Designs."""
+Spieler-, Team- und Admin-Tabs; Eingaben laufen über Formular-Knöpfe statt über den Chat."""
 import json
 import sys
 
@@ -133,6 +133,10 @@ def forms():
         "tafel": ("rangliste tafel setzen {kategorie}", [f("kategorie", "Liste", "List", "choice", o=["auto", "reich", "spielzeit", "beruf", "auftraege", "firma", "verdient", "arena"])]),
         "mietvertrag beenden": ("mietvertrag admin beenden {id}", [NUM("id", "Vertrags-Nr.", "Contract no.")]),
         "projekt neu": ("projekt neu {stunden} {bonus} {bonusstunden} {name}", [TXT("name", "Name des Projekts", "Project name"), NUM("stunden", "Laufzeit (Stunden)", "Duration (hours)", d="168"), NUM("bonus", "Lohn-Bonus danach (%)", "Wage bonus after (%)", d="10"), NUM("bonusstunden", "Bonus-Dauer (Stunden)", "Bonus duration (hours)", d="48")]),
+        "tragen": ("tragen {spieler}", [SP()]),
+        "ignorieren": ("ignorieren {spieler}", [SP()]),
+        "spender danke": ("spender danke {name}", [SP("name")]),
+        "vote test": ("vote test {name}", [SP("name")]),
         "projekt ziel": ("projekt ziel {menge}", [NUM("menge", "Menge", "Amount", h_de="Item in der Hand = benötigte Ware", h_en="Item in your hand = required goods")]),
     }
 
@@ -405,10 +409,20 @@ def build():
             B("Teilnehmen (hier)", "Enter (here)", "wettbewerb teilnehmen", "minecraft:scaffolding", "Am eigenen Bauwerk stehen",
               "Stand at your build", confirm=True),
         ]),
-        G("Mehr", "More", "minecraft:chest", "Saison, Spielzeit, Erfolge, Tipps", "Season, playtime, achievements, tips", [
+        G("&dGlück & Belohnungen", "&dLuck & rewards", "minecraft:chest", "Kisten, Lotto, Voten, Erfolge, Parkour", "Crates, lottery, voting, achievements, parkour", [
+            B("&6🗝 Belohnungskiste", "&6🗝 Reward crate", "kisten", "minecraft:chest", "Schlüssel gibt es fürs Voten, Spielzeit, Erfolge und Parkour",
+              "Keys come from voting, playtime, achievements and parkour"),
+            B("&e🎰 Wochen-Lotto", "&e🎰 Weekly lottery", "lotto", "minecraft:gold_block", "Sonntags wird gezogen", "Drawn on Sundays"),
+            B("&b🗳 Voten", "&b🗳 Vote", "vote", "minecraft:paper", "Für den Server voten – Geld und Schlüssel", "Vote for the server – money and keys"),
+            B("&d🏅 Erfolge", "&d🏅 Achievements", "erfolge", "minecraft:nether_star"),
+            B("&a🏁 Spawn-Parkour", "&a🏁 Spawn parkour", "parkour", "minecraft:rabbit_foot", "Bestzeiten und tägliche Belohnung", "Best times and daily reward"),
+            B("Kopf-Shop", "Head shop", "koepfe", "minecraft:player_head"),
+            B("Hinsetzen", "Sit down", "sit", "minecraft:oak_stairs", "Auf Treppen, Stufen oder dem Boden", "On stairs, slabs or the ground"),
+        ]),
+        G("Mehr", "More", "minecraft:chest", "Saison, Spielzeit, Fortschritte, Tipps", "Season, playtime, advancements, tips", [
             B("&eSaison & Feste", "&eSeason & festivals", "saison", "minecraft:sunflower"),
             B("Spielzeit", "Playtime", "spielzeit", "minecraft:clock"),
-            B("Erfolge", "Achievements", "", "minecraft:knowledge_book", type="advancements"),
+            B("Fortschritte (Minecraft)", "Advancements (Minecraft)", "", "minecraft:knowledge_book", type="advancements"),
             B("Tipps an/aus", "Tips on/off", "tipps", "minecraft:lantern"),
         ]),
     ]))
@@ -427,7 +441,10 @@ def build():
     ], [
         B("&bMein Profil", "&bMy profile", "profil", "minecraft:player_head"),
         B("&aFreunde", "&aFriends", "freunde", "minecraft:poppy"),
-        C("Freund hinzufügen...", "Add friend...", "/freund ", "minecraft:name_tag", "Spielername + Enter", "Player name + Enter"),
+        C("Freund hinzufügen...", "Add friend...", "/freund ", "minecraft:name_tag", "Der andere muss annehmen", "They have to accept"),
+        B("&bFreundschaftsanfragen", "&bFriend requests", "freunde anfragen", "minecraft:bell"),
+        B("Ignorieren", "Ignore list", "ignorieren", "minecraft:barrier", "Keine Nachrichten, Anfragen, Teleports", "No messages, requests, teleports"),
+        B("&9Discord verknüpfen", "&9Link Discord", "discord verknuepfen", "minecraft:ender_eye", "Einmalige Belohnung", "One-time reward"),
         B("Chat-Kanal wählen", "Choose chat channel", "kanal", "minecraft:oak_sign", "Global, Umgebung, Handel, Firma", "Global, local, trade, company"),
         B("&6Adressbuch", "&6Address book", "adressbuch", "minecraft:book", "Alle Grundstücke – klicken zum Besuchen", "All plots – click to visit"),
         C("Wer hat mich geworben?...", "Who referred me?...", "/geworben ", "minecraft:cake", "Name – ihr bekommt beide einen Bonus",
@@ -442,7 +459,18 @@ def build():
     pol_txt = old('&9Polizei')
     tabs.append(T("&cArena & Polizei", "&cArena & Police", "minecraft:iron_sword", "Arena, Kopfgeld & Gefängnis", "Arena, bounties & jail",
                   ["&4&lArena"] + arena_txt + ["", "&9&lPolizei"] + pol_txt, ["&4&lArena"] + arena_txt + ["", "&9&lPolice"] + pol_txt, [
-        B("&4Arena-Menü", "&4Arena menu", "arena", "minecraft:iron_sword"),
+        G("&6⚔ PvP-Arena", "&6⚔ PvP arena", "minecraft:diamond_sword", "1v1, 2v2, 3v3 – Wetten, Saisons, Rangliste", "1v1, 2v2, 3v3 – bets, seasons, ranking", [
+            B("&6PvP-Menü", "&6PvP menu", "pvp", "minecraft:diamond_sword", "Anstellen, wetten, Rangliste", "Queue, bet, ranking"),
+            B("&a1 gegen 1", "&a1 vs 1", "pvp anstellen 1v1", "minecraft:iron_sword"),
+            B("&a2 gegen 2", "&a2 vs 2", "pvp anstellen 2v2", "minecraft:diamond_sword"),
+            B("&a3 gegen 3", "&a3 vs 3", "pvp anstellen 3v3", "minecraft:netherite_sword"),
+            B("&bZuschauen", "&bSpectate", "pvp zuschauen", "minecraft:spyglass"),
+            B("&cVerlassen", "&cLeave", "pvp verlassen", "minecraft:oak_door"),
+        ], [L("&6PvP: &fKeine Kits – du kämpfst mit deiner Ausrüstung, verlierst aber nichts. Wer fällt, landet auf der Tribüne. "
+              "Zuschauer können wetten, jeden Monat gibt es eine neue Saison mit Belohnungen.", "")],
+          ["&6PvP: &fno kits – you fight with your own gear but lose nothing. Whoever falls ends up in the stands. "
+           "Spectators can bet, every month there is a new season with rewards."]),
+        B("&4Wellen-Arena", "&4Wave arena", "arena", "minecraft:iron_sword"),
         B("&aArena beitreten", "&aJoin arena", "arena beitreten", "minecraft:lime_dye"),
         B("&cArena verlassen", "&cLeave arena", "arena verlassen", "minecraft:red_dye"),
         G("&6Kopfgeldjäger", "&6Bounty hunter", "minecraft:crossbow", "Polizeibrett, Aufträge, Handschellen", "Police board, contracts, handcuffs", [
@@ -479,6 +507,8 @@ def build():
         C("Paket schicken", "Send parcel", "/post senden %player% ", "minecraft:chest"),
         C("Vertrag anbieten", "Offer contract", "/vertrag anbieten %player% ", "minecraft:feather",
           "Betrag Stunden Vertragsstrafe Aufgabe", "amount hours penalty task"),
+        B("&dTragen anfragen", "&dOffer a piggyback", "tragen %player%", "minecraft:lead", "Nur für Unterstützer", "Supporters only"),
+        B("Ignorieren an/aus", "Toggle ignore", "ignorieren %player%", "minecraft:barrier"),
         B("Ins Team einladen", "Invite to team", "ftbteams party invite %player%", "minecraft:name_tag"),
     ], type="players"))
 
@@ -487,6 +517,23 @@ def build():
     extra_de = ["", "&e&lHilfe", "&e/faq &f– häufige Fragen  &e/support <Text> &f– Ticket ans Team  &e/hilfe &f– alle Befehle im Chat"]
     extra_en = ["", "&e&lHelp", "&e/faq &f– frequent questions  &e/support <text> &f– ticket to the team  &e/hilfe &f– all commands in chat"]
     rules = old('Regeln')
+    tabs.append(T("&6Unterstützen", "&6Support us", "minecraft:golden_apple", "Steamland unterstützen", "Support Steamland",
+                  [L("&6Spenden halten den Server am Laufen. &fAls Dank gibt es den Rang &9Unterstützer &fmit rein optischen Extras – "
+                     "kein Vorteil im Spiel (so wollen es auch die Regeln von Mojang).", ""),
+                   L("&7Animierte Menü-Designs, Partikel-Spur, Papagei-Begleiter, Pferd in der Stadt, Freunde tragen – "
+                     "und jede Spende startet einen Lohn-Boost für ALLE.", "")],
+                  ["&6Donations keep the server running. &fAs a thank-you you get the &9Supporter &frank with purely cosmetic extras – "
+                   "no gameplay advantage (as Mojang's rules require).",
+                   "&7Animated menu themes, particle trail, parrot companion, horse in the city, carry friends – "
+                   "and every donation starts a wage boost for EVERYONE."], [
+        B("&6💛 Spenden", "&6💛 Donate", "spenden", "minecraft:golden_apple", "Link zur Spendenseite", "Link to the donation page"),
+        B("&d✦ Kosmetik", "&d✦ Cosmetics", "kosmetik", "minecraft:amethyst_shard", "Partikel, Begleiter, Pferd", "Particles, companion, horse"),
+        B("&6Pferd rufen", "&6Call horse", "reittier", "minecraft:saddle", "Stadt, Spawn, Shopwelt", "City, spawn, shop world"),
+        C("Jemanden tragen...", "Carry someone...", "tragen", "minecraft:lead", "Der andere muss zustimmen", "They have to agree"),
+        B("Absetzen", "Put down", "absetzen", "minecraft:feather"),
+        B("&e💛 Spender-Wand", "&e💛 Donor wall", "spender", "minecraft:player_head"),
+    ]))
+
     tabs.append(T("&bHilfe", "&bHelp", "minecraft:book", "Hilfe, Befehle & Regeln", "Help, commands & rules",
                   ["&6&lRegeln"] + rules + [""] + info + extra_de, ["&6&lRules"] + OLD['Regeln']['en'] + [""] + OLD['&bInfo']['en'] + extra_en, [
         B("&bHäufige Fragen", "&bFAQ", "faq", "minecraft:book"),
@@ -724,6 +771,16 @@ def team_tabs():
             B("Config neu laden", "Reload config", "steamland reload", "minecraft:redstone"),
             B("Rezeptkonflikte prüfen", "Check recipe conflicts", "steamland rezepte", "minecraft:crafting_table"),
         ]),
+        G("&bErweiterungen", "&bExtras", "minecraft:nether_star", "Mod-Updates, Spender, PvP, Parkour, Voten", "Mod updates, donors, PvP, parkour, votes", [
+            B("&b⬆ Mod-Updates", "&b⬆ Mod updates", "modupdates", "minecraft:compass", "Welche Mods haben Updates?", "Which mods have updates?"),
+            FORM("&6💛 Spender danken…", "&6💛 Thank donor…", "spender danke", "minecraft:golden_apple", "Startet den Lohn-Boost für alle", "Starts the wage boost for everyone"),
+            B("PvP-Arena (neu) bauen", "(Re)build PvP arena", "pvp aufbauen", "minecraft:bricks", confirm=True),
+            B("PvP-Kampf abbrechen", "Stop PvP fight", "pvp stopp", "minecraft:barrier", confirm=True),
+            B("Parkour-Punkt hier", "Parkour point here", "parkour punkt", "minecraft:light_weighted_pressure_plate",
+              "1. Punkt = Start, letzter = Ziel", "1st point = start, last = finish"),
+            B("&cParkour löschen", "&cDelete parkour", "parkour loeschen", "minecraft:barrier", confirm=True),
+            FORM("Test-Vote…", "Test vote…", "vote test", "minecraft:paper"),
+        ]),
         G("&dKreativ-Schutz", "&dCreative guard", "minecraft:structure_void", "", "", [
             B("&eKreativ-Schutz umgehen", "&eBypass creative guard", "kreativschutz umgehen", "minecraft:structure_void"),
             B("Kreativ-Schutz Status", "Creative guard status", "kreativschutz", "minecraft:paper"),
@@ -778,7 +835,7 @@ if __name__ == '__main__':
         LANG = lang
         src = json.load(open(OUT_SRC[lang], encoding='utf-8'))
         cfg = {k: v for k, v in src.items() if k != 'tabs'}
-        cfg['configVersion'] = 22
+        cfg['configVersion'] = 23
         cfg['firstJoinTab'] = L('&eStart', '&eStart')
         cfg['tabs'] = build()
         results[lang] = cfg

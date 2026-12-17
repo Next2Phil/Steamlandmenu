@@ -1,6 +1,5 @@
 package de.citybuild.menu;
 
-import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -62,8 +61,7 @@ public final class HudOverlay {
     private static final int MIN_W = 112;
     private static final int MAX_W = 176;
 
-    // ------------------------------------------------------------ Daten
-
+    // Daten
     public static void receive(String json) {
         try {
             JsonObject o = JsonParser.parseString(json).getAsJsonObject();
@@ -238,8 +236,7 @@ public final class HudOverlay {
         return cur + (target - cur) * (1 - Math.exp(-dt * speed));
     }
 
-    // ------------------------------------------------------------ Zeichnen
-
+    // Zeichnen
     public static void render(GuiGraphics g, DeltaTracker delta) {
         Minecraft mc = Minecraft.getInstance();
         long now = System.currentTimeMillis();

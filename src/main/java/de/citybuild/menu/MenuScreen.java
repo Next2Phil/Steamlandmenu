@@ -86,8 +86,7 @@ public class MenuScreen extends Screen {
         this.currentTab = wanted >= 0 ? wanted : Math.min(lastTab, tabs.size() - 1);
     }
 
-    // =================================================================== Aufbau
-
+    // Aufbau
     @Override
     protected void init() {
         panelW = Math.min(480, this.width - 20);
@@ -286,8 +285,7 @@ public class MenuScreen extends Screen {
         return -1;
     }
 
-    // =================================================================== Befehle prüfen
-
+    // Befehle prüfen
     /** Admin = OP-Level 2 ODER Zugriff auf /ftbranks (FTB-Rang Admin/Inhaber mit command: true). */
     /** Team = vom Steamland Core gemeldet (Mod, Architekt, Admin). */
     static boolean isTeam() {
@@ -335,8 +333,7 @@ public class MenuScreen extends Screen {
         return null;
     }
 
-    // =================================================================== Aktionen
-
+    // Aktionen
     private void runAction(MenuConfig.Btn btn) {
         if ("group".equalsIgnoreCase(btn.type)) {
             openGroup = btn;
@@ -440,8 +437,7 @@ public class MenuScreen extends Screen {
         return s.startsWith("/") ? s.substring(1) : s;
     }
 
-    // =================================================================== Zeichnen
-
+    // Zeichnen
     @Override
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         super.renderBackground(g, mouseX, mouseY, partialTick);
@@ -526,8 +522,7 @@ public class MenuScreen extends Screen {
         }
     }
 
-    // =================================================================== Eingaben
-
+    // Eingaben
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
         boolean inContent = mouseX >= contentX && mouseX <= contentX + contentW;
@@ -580,8 +575,7 @@ public class MenuScreen extends Screen {
         scroll = Math.max(0, Math.min(scroll, Math.max(0, lines.size() - visible)));
     }
 
-    // =================================================================== Hilfen
-
+    // Hilfen
     /** Erlaubt &-Farbcodes in der Config (&6 = gold, &l = fett, ...). */
     static String color(String s) {
         return Theme.adapt(colorRaw(s));
