@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Steamland-Menü v2: erzeugt default_menu.json (DE) und default_menu_en.json (EN) aus EINER Quelle.
 Aufruf: python3 gen_menu2.py <ausgabe_de.json> <ausgabe_en.json>
-Spieler-, Team- und Admin-Tabs; Eingaben laufen über Formular-Knöpfe statt über den Chat."""
+Neu geordnet: 11 Spieler-Tabs statt 14, klare Gruppen, Einstellungen mit HUD-Fenster und Designs."""
 import json
 import sys
 
@@ -410,6 +410,9 @@ def build():
               "Stand at your build", confirm=True),
         ]),
         G("&dGlück & Belohnungen", "&dLuck & rewards", "minecraft:chest", "Kisten, Lotto, Voten, Erfolge, Parkour", "Crates, lottery, voting, achievements, parkour", [
+            B("&a🎉 Server-Event", "&a🎉 Server event", "event", "minecraft:firework_rocket", "Alle 2 Wochen: Aufgabe erledigen, Kosmetik gewinnen",
+              "Every 2 weeks: complete the task, win a cosmetic"),
+            B("&b👒 Garderobe", "&b👒 Wardrobe", "garderobe", "minecraft:leather_helmet"),
             B("&6🗝 Belohnungskiste", "&6🗝 Reward crate", "kisten", "minecraft:chest", "Schlüssel gibt es fürs Voten, Spielzeit, Erfolge und Parkour",
               "Keys come from voting, playtime, achievements and parkour"),
             B("&e🎰 Wochen-Lotto", "&e🎰 Weekly lottery", "lotto", "minecraft:gold_block", "Sonntags wird gezogen", "Drawn on Sundays"),
@@ -464,12 +467,14 @@ def build():
             B("&a1 gegen 1", "&a1 vs 1", "pvp anstellen 1v1", "minecraft:iron_sword"),
             B("&a2 gegen 2", "&a2 vs 2", "pvp anstellen 2v2", "minecraft:diamond_sword"),
             B("&a3 gegen 3", "&a3 vs 3", "pvp anstellen 3v3", "minecraft:netherite_sword"),
+            B("&c⚔ Freie Kampfzone", "&c⚔ Free combat zone", "pvp frei", "minecraft:netherite_axe",
+              "Immer PvP – wer stirbt, verliert seine Items!", "Always PvP – whoever dies loses their items!"),
             B("&bZuschauen", "&bSpectate", "pvp zuschauen", "minecraft:spyglass"),
             B("&cVerlassen", "&cLeave", "pvp verlassen", "minecraft:oak_door"),
-        ], [L("&6PvP: &fKeine Kits – du kämpfst mit deiner Ausrüstung, verlierst aber nichts. Wer fällt, landet auf der Tribüne. "
-              "Zuschauer können wetten, jeden Monat gibt es eine neue Saison mit Belohnungen.", "")],
-          ["&6PvP: &fno kits – you fight with your own gear but lose nothing. Whoever falls ends up in the stands. "
-           "Spectators can bet, every month there is a new season with rewards."]),
+        ], [L("&6PvP: &fKeine Kits – du kämpfst mit deiner Ausrüstung. &cWer fällt, lässt seine Items fallen&f – die Sieger dürfen sie einsammeln. "
+              "Zuschauer können wetten, jeden Monat gibt es eine neue Saison. &cFreie Kampfzone: &fimmer PvP, jeder gegen jeden.", "")],
+          ["&6PvP: &fno kits – you fight with your own gear. &cWhoever falls drops their items&f – the winners may collect them. "
+           "Spectators can bet, every month there is a new season. &cFree combat zone: &falways PvP, everyone against everyone."]),
         B("&4Wellen-Arena", "&4Wave arena", "arena", "minecraft:iron_sword"),
         B("&aArena beitreten", "&aJoin arena", "arena beitreten", "minecraft:lime_dye"),
         B("&cArena verlassen", "&cLeave arena", "arena verlassen", "minecraft:red_dye"),
@@ -531,6 +536,7 @@ def build():
         B("&6Pferd rufen", "&6Call horse", "reittier", "minecraft:saddle", "Stadt, Spawn, Shopwelt", "City, spawn, shop world"),
         C("Jemanden tragen...", "Carry someone...", "tragen", "minecraft:lead", "Der andere muss zustimmen", "They have to agree"),
         B("Absetzen", "Put down", "absetzen", "minecraft:feather"),
+        B("&b👒 Garderobe", "&b👒 Wardrobe", "garderobe", "minecraft:leather_helmet", "Hüte & Outfits, die du besitzt", "Hats & outfits you own"),
         B("&e💛 Spender-Wand", "&e💛 Donor wall", "spender", "minecraft:player_head"),
     ]))
 
@@ -603,8 +609,52 @@ def build():
     ]))
 
     # ------------------------------------------------------------------ Admin: Spieler (aus alter Version, ergänzt)
+    dedupe(tabs)
     tabs.extend(team_tabs())
     return tabs
+
+
+# Knöpfe, die woanders schon besser aufgehoben sind (Tab-Name ohne Farbcode, Befehl)
+DROP = {
+    ("Start", "serie"), ("Start", "faq"), ("Start", "support {text}"),
+    ("Reisen", "arena"),
+    ("Geld & Jobs", "kosten"), ("Geld & Jobs", "saison"),
+    ("Handel", "woher"),
+    ("Gemeinschaft", "freund {spieler}"), ("Gemeinschaft", "freunde anfragen"), ("Gemeinschaft", "ignorieren"),
+    ("Gemeinschaft", "adressbuch"), ("Gemeinschaft", "faq"), ("Gemeinschaft", "support {text}"),
+    ("Arena & Polizei", "kopfgeld abgeben {spieler}"),
+    ("Unterstützen", "reittier"), ("Unterstützen", "tragen {spieler}"), ("Unterstützen", "absetzen"),
+    ("Stadtleben", "garderobe"),
+}
+# gleiche Regeln für die englische Fassung
+for _de, _en in (("Start", "Start"), ("Reisen", "Travel"), ("Geld & Jobs", "Money & Jobs"), ("Handel", "Trade"), ("Stadtleben", "City Life"),
+                 ("Gemeinschaft", "Community"), ("Arena & Polizei", "Arena & Police"), ("Unterstützen", "Support us")):
+    DROP |= {(_en, v) for (t, v) in list(DROP) if t == _de}
+
+
+def dedupe(tabs):
+    """Jeder Knopf nur einmal: in einer Gruppe fliegt raus, was im selben Tab schon oben steht; dazu die DROP-Liste."""
+    import re as _re
+    for t in tabs:
+        name = _re.sub(r"&[0-9a-fk-or]", "", t["name"]).strip()
+        top = {(b["type"], b.get("value", "")) for b in t["buttons"] if b["type"] != "group"}
+
+        def keep(b, nested):
+            key = (b["type"], b.get("value", ""))
+            if (name, b.get("value", "")) in DROP:
+                return False
+            return not (nested and key in top)
+
+        new = []
+        for b in t["buttons"]:
+            if not keep(b, False):
+                continue
+            if b["type"] == "group":
+                b["buttons"] = [x for x in b["buttons"] if keep(x, True)]
+                if not b["buttons"]:
+                    continue
+            new.append(b)
+        t["buttons"] = new
 
 
 def team_tabs():
@@ -776,10 +826,14 @@ def team_tabs():
             FORM("&6💛 Spender danken…", "&6💛 Thank donor…", "spender danke", "minecraft:golden_apple", "Startet den Lohn-Boost für alle", "Starts the wage boost for everyone"),
             B("PvP-Arena (neu) bauen", "(Re)build PvP arena", "pvp aufbauen", "minecraft:bricks", confirm=True),
             B("PvP-Kampf abbrechen", "Stop PvP fight", "pvp stopp", "minecraft:barrier", confirm=True),
+            B("Kampfzone (neu) bauen", "(Re)build combat zone", "pvp zone_aufbauen", "minecraft:mossy_stone_bricks", confirm=True),
             B("Parkour-Punkt hier", "Parkour point here", "parkour punkt", "minecraft:light_weighted_pressure_plate",
               "1. Punkt = Start, letzter = Ziel", "1st point = start, last = finish"),
             B("&cParkour löschen", "&cDelete parkour", "parkour loeschen", "minecraft:barrier", confirm=True),
             FORM("Test-Vote…", "Test vote…", "vote test", "minecraft:paper"),
+            B("&aServer-Event jetzt starten", "&aStart server event now", "event start", "minecraft:firework_rocket", confirm=True),
+            B("Server-Event auslosen", "Draw server event", "event ziehen", "minecraft:clock", confirm=True),
+            B("&cServer-Event abbrechen", "&cCancel server event", "event abbrechen", "minecraft:barrier", confirm=True),
         ]),
         G("&dKreativ-Schutz", "&dCreative guard", "minecraft:structure_void", "", "", [
             B("&eKreativ-Schutz umgehen", "&eBypass creative guard", "kreativschutz umgehen", "minecraft:structure_void"),
@@ -835,7 +889,7 @@ if __name__ == '__main__':
         LANG = lang
         src = json.load(open(OUT_SRC[lang], encoding='utf-8'))
         cfg = {k: v for k, v in src.items() if k != 'tabs'}
-        cfg['configVersion'] = 23
+        cfg['configVersion'] = 25
         cfg['firstJoinTab'] = L('&eStart', '&eStart')
         cfg['tabs'] = build()
         results[lang] = cfg
