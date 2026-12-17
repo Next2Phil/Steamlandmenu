@@ -1,5 +1,5 @@
 {
-  "configVersion": 22,
+  "configVersion": 23,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -1450,11 +1450,70 @@
           "text": []
         },
         {
+          "label": "&dGlück & Belohnungen",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:chest",
+          "tooltip": "Kisten, Lotto, Voten, Erfolge, Parkour",
+          "buttons": [
+            {
+              "label": "&6🗝 Belohnungskiste",
+              "type": "command",
+              "value": "kisten",
+              "icon": "minecraft:chest",
+              "tooltip": "Schlüssel gibt es fürs Voten, Spielzeit, Erfolge und Parkour"
+            },
+            {
+              "label": "&e🎰 Wochen-Lotto",
+              "type": "command",
+              "value": "lotto",
+              "icon": "minecraft:gold_block",
+              "tooltip": "Sonntags wird gezogen"
+            },
+            {
+              "label": "&b🗳 Voten",
+              "type": "command",
+              "value": "vote",
+              "icon": "minecraft:paper",
+              "tooltip": "Für den Server voten – Geld und Schlüssel"
+            },
+            {
+              "label": "&d🏅 Erfolge",
+              "type": "command",
+              "value": "erfolge",
+              "icon": "minecraft:nether_star",
+              "tooltip": ""
+            },
+            {
+              "label": "&a🏁 Spawn-Parkour",
+              "type": "command",
+              "value": "parkour",
+              "icon": "minecraft:rabbit_foot",
+              "tooltip": "Bestzeiten und tägliche Belohnung"
+            },
+            {
+              "label": "Kopf-Shop",
+              "type": "command",
+              "value": "koepfe",
+              "icon": "minecraft:player_head",
+              "tooltip": ""
+            },
+            {
+              "label": "Hinsetzen",
+              "type": "command",
+              "value": "sit",
+              "icon": "minecraft:oak_stairs",
+              "tooltip": "Auf Treppen, Stufen oder dem Boden"
+            }
+          ],
+          "text": []
+        },
+        {
           "label": "Mehr",
           "type": "group",
           "value": "",
           "icon": "minecraft:chest",
-          "tooltip": "Saison, Spielzeit, Erfolge, Tipps",
+          "tooltip": "Saison, Spielzeit, Fortschritte, Tipps",
           "buttons": [
             {
               "label": "&eSaison & Feste",
@@ -1471,7 +1530,7 @@
               "tooltip": ""
             },
             {
-              "label": "Erfolge",
+              "label": "Fortschritte (Minecraft)",
               "type": "advancements",
               "value": "",
               "icon": "minecraft:knowledge_book",
@@ -1520,7 +1579,7 @@
           "type": "form",
           "value": "freund {spieler}",
           "icon": "minecraft:name_tag",
-          "tooltip": "Spielername + Enter",
+          "tooltip": "Der andere muss annehmen",
           "fields": [
             {
               "k": "spieler",
@@ -1530,6 +1589,27 @@
               "h": "Name (▼ = Spieler online)"
             }
           ]
+        },
+        {
+          "label": "&bFreundschaftsanfragen",
+          "type": "command",
+          "value": "freunde anfragen",
+          "icon": "minecraft:bell",
+          "tooltip": ""
+        },
+        {
+          "label": "Ignorieren",
+          "type": "command",
+          "value": "ignorieren",
+          "icon": "minecraft:barrier",
+          "tooltip": "Keine Nachrichten, Anfragen, Teleports"
+        },
+        {
+          "label": "&9Discord verknüpfen",
+          "type": "command",
+          "value": "discord verknuepfen",
+          "icon": "minecraft:ender_eye",
+          "tooltip": "Einmalige Belohnung"
         },
         {
           "label": "Chat-Kanal wählen",
@@ -1629,7 +1709,61 @@
       ],
       "buttons": [
         {
-          "label": "&4Arena-Menü",
+          "label": "&6⚔ PvP-Arena",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:diamond_sword",
+          "tooltip": "1v1, 2v2, 3v3 – Wetten, Saisons, Rangliste",
+          "buttons": [
+            {
+              "label": "&6PvP-Menü",
+              "type": "command",
+              "value": "pvp",
+              "icon": "minecraft:diamond_sword",
+              "tooltip": "Anstellen, wetten, Rangliste"
+            },
+            {
+              "label": "&a1 gegen 1",
+              "type": "command",
+              "value": "pvp anstellen 1v1",
+              "icon": "minecraft:iron_sword",
+              "tooltip": ""
+            },
+            {
+              "label": "&a2 gegen 2",
+              "type": "command",
+              "value": "pvp anstellen 2v2",
+              "icon": "minecraft:diamond_sword",
+              "tooltip": ""
+            },
+            {
+              "label": "&a3 gegen 3",
+              "type": "command",
+              "value": "pvp anstellen 3v3",
+              "icon": "minecraft:netherite_sword",
+              "tooltip": ""
+            },
+            {
+              "label": "&bZuschauen",
+              "type": "command",
+              "value": "pvp zuschauen",
+              "icon": "minecraft:spyglass",
+              "tooltip": ""
+            },
+            {
+              "label": "&cVerlassen",
+              "type": "command",
+              "value": "pvp verlassen",
+              "icon": "minecraft:oak_door",
+              "tooltip": ""
+            }
+          ],
+          "text": [
+            "&6PvP: &fKeine Kits – du kämpfst mit deiner Ausrüstung, verlierst aber nichts. Wer fällt, landet auf der Tribüne. Zuschauer können wetten, jeden Monat gibt es eine neue Saison mit Belohnungen."
+          ]
+        },
+        {
+          "label": "&4Wellen-Arena",
           "type": "command",
           "value": "arena",
           "icon": "minecraft:iron_sword",
@@ -1936,10 +2070,87 @@
           ]
         },
         {
+          "label": "&dTragen anfragen",
+          "type": "command",
+          "value": "tragen %player%",
+          "icon": "minecraft:lead",
+          "tooltip": "Nur für Unterstützer"
+        },
+        {
+          "label": "Ignorieren an/aus",
+          "type": "command",
+          "value": "ignorieren %player%",
+          "icon": "minecraft:barrier",
+          "tooltip": ""
+        },
+        {
           "label": "Ins Team einladen",
           "type": "command",
           "value": "ftbteams party invite %player%",
           "icon": "minecraft:name_tag",
+          "tooltip": ""
+        }
+      ]
+    },
+    {
+      "name": "&6Unterstützen",
+      "icon": "minecraft:golden_apple",
+      "type": "info",
+      "title": "Steamland unterstützen",
+      "text": [
+        "&6Spenden halten den Server am Laufen. &fAls Dank gibt es den Rang &9Unterstützer &fmit rein optischen Extras – kein Vorteil im Spiel (so wollen es auch die Regeln von Mojang).",
+        "&7Animierte Menü-Designs, Partikel-Spur, Papagei-Begleiter, Pferd in der Stadt, Freunde tragen – und jede Spende startet einen Lohn-Boost für ALLE."
+      ],
+      "buttons": [
+        {
+          "label": "&6💛 Spenden",
+          "type": "command",
+          "value": "spenden",
+          "icon": "minecraft:golden_apple",
+          "tooltip": "Link zur Spendenseite"
+        },
+        {
+          "label": "&d✦ Kosmetik",
+          "type": "command",
+          "value": "kosmetik",
+          "icon": "minecraft:amethyst_shard",
+          "tooltip": "Partikel, Begleiter, Pferd"
+        },
+        {
+          "label": "&6Pferd rufen",
+          "type": "command",
+          "value": "reittier",
+          "icon": "minecraft:saddle",
+          "tooltip": "Stadt, Spawn, Shopwelt"
+        },
+        {
+          "label": "Jemanden tragen…",
+          "type": "form",
+          "value": "tragen {spieler}",
+          "icon": "minecraft:lead",
+          "tooltip": "Der andere muss zustimmen",
+          "fields": [
+            {
+              "k": "spieler",
+              "l": "Spieler",
+              "t": "player",
+              "d": "",
+              "h": "Name (▼ = Spieler online)"
+            }
+          ]
+        },
+        {
+          "label": "Absetzen",
+          "type": "command",
+          "value": "absetzen",
+          "icon": "minecraft:feather",
+          "tooltip": ""
+        },
+        {
+          "label": "&e💛 Spender-Wand",
+          "type": "command",
+          "value": "spender",
+          "icon": "minecraft:player_head",
           "tooltip": ""
         }
       ]
@@ -3712,6 +3923,86 @@
               "value": "steamland rezepte",
               "icon": "minecraft:crafting_table",
               "tooltip": ""
+            }
+          ],
+          "text": []
+        },
+        {
+          "label": "&bErweiterungen",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:nether_star",
+          "tooltip": "Mod-Updates, Spender, PvP, Parkour, Voten",
+          "buttons": [
+            {
+              "label": "&b⬆ Mod-Updates",
+              "type": "command",
+              "value": "modupdates",
+              "icon": "minecraft:compass",
+              "tooltip": "Welche Mods haben Updates?"
+            },
+            {
+              "label": "&6💛 Spender danken…",
+              "type": "form",
+              "value": "spender danke {name}",
+              "icon": "minecraft:golden_apple",
+              "tooltip": "Startet den Lohn-Boost für alle",
+              "fields": [
+                {
+                  "k": "name",
+                  "l": "Spieler",
+                  "t": "player",
+                  "d": "",
+                  "h": "Name (▼ = Spieler online)"
+                }
+              ]
+            },
+            {
+              "label": "PvP-Arena (neu) bauen",
+              "type": "command",
+              "value": "pvp aufbauen",
+              "icon": "minecraft:bricks",
+              "tooltip": "",
+              "confirm": true
+            },
+            {
+              "label": "PvP-Kampf abbrechen",
+              "type": "command",
+              "value": "pvp stopp",
+              "icon": "minecraft:barrier",
+              "tooltip": "",
+              "confirm": true
+            },
+            {
+              "label": "Parkour-Punkt hier",
+              "type": "command",
+              "value": "parkour punkt",
+              "icon": "minecraft:light_weighted_pressure_plate",
+              "tooltip": "1. Punkt = Start, letzter = Ziel"
+            },
+            {
+              "label": "&cParkour löschen",
+              "type": "command",
+              "value": "parkour loeschen",
+              "icon": "minecraft:barrier",
+              "tooltip": "",
+              "confirm": true
+            },
+            {
+              "label": "Test-Vote…",
+              "type": "form",
+              "value": "vote test {name}",
+              "icon": "minecraft:paper",
+              "tooltip": "",
+              "fields": [
+                {
+                  "k": "name",
+                  "l": "Spieler",
+                  "t": "player",
+                  "d": "",
+                  "h": "Name (▼ = Spieler online)"
+                }
+              ]
             }
           ],
           "text": []
