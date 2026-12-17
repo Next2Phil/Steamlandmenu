@@ -21,7 +21,127 @@ def B(de, en, value, icon="", tip_de="", tip_en="", type="command", confirm=Fals
 
 
 def C(de, en, value, icon="", tip_de="", tip_en=""):
+    """Früher: Text im Chat vorschreiben. Jetzt: Eingabe-Fenster, sofern bekannt."""
+    if value in forms():
+        tpl, fields = forms()[value]
+        b = B(de.rstrip('.').rstrip('…').rstrip(), en.rstrip('.').rstrip('…').rstrip(), tpl, icon, tip_de, tip_en, type="form")
+        b["label"] = b["label"] + "…"
+        b["fields"] = fields
+        return b
     return B(de, en, value, icon, tip_de, tip_en, type="chat")
+
+
+# ---------------------------------------------------------------- Eingabe-Fenster statt Chat
+def f(k, de, en, t="text", opt=False, d="", h_de="", h_en="", o=None, q=False):
+    x = {"k": k, "l": L(de, en), "t": t, "d": d, "h": L(h_de, h_en)}
+    if opt:
+        x["opt"] = True
+    if q:
+        x["q"] = True
+    if o:
+        x["o"] = o
+    return x
+
+
+def SP(k="spieler"):
+    return f(k, "Spieler", "Player", "player", h_de="Name (▼ = Spieler online)", h_en="Name (▼ = online players)")
+
+
+def NUM(k, de, en, d="", opt=False, h_de="", h_en=""):
+    return f(k, de, en, "number", opt=opt, d=d, h_de=h_de, h_en=h_en)
+
+
+def TXT(k, de, en, opt=False, h_de="", h_en=""):
+    return f(k, de, en, "text", opt=opt, h_de=h_de, h_en=h_en)
+
+
+RANKS = ["mod", "architekt", "unterstuetzer", "ordensschwester", "discord", "admin", "inhaber"]
+
+
+def forms():
+    """Befehl (mit {feld}) und Felder für jeden früheren Chat-Knopf."""
+    co = lambda: [f("u", "Spieler", "Player", "player", opt=True, h_de="leer = alle", h_en="empty = everyone"),
+                  f("t", "Zeitraum", "Time", "word", d="1d", h_de="z. B. 30m, 6h, 2d", h_en="e.g. 30m, 6h, 2d"),
+                  NUM("r", "Radius (Blöcke)", "Radius (blocks)", d="10")]
+    return {
+        "/support ": ("support {text}", [TXT("text", "Worum geht es?", "What is it about?", h_de="Dein Standort wird mitgeschickt", h_en="Your location is sent along")]),
+        "/sethome ": ("sethome {name}", [f("name", "Name des Zuhauses", "Home name", "word")]),
+        "/home ": ("home {name}", [f("name", "Name des Zuhauses", "Home name", "word")]),
+        "/tpa ": ("tpa {spieler}", [SP()]),
+        "/tpahere ": ("tpahere {spieler}", [SP()]),
+        "/besuchen ": ("besuchen {spieler}", [SP()]),
+        "/ftbteams party create ": ("ftbteams party create {name}", [f("name", "Team-Name", "Team name", "word")]),
+        "/ftbteams party invite ": ("ftbteams party invite {spieler}", [SP()]),
+        "/vermieten ": ("vermieten {spieler} {miete} {tage}", [SP(), NUM("miete", "Miete pro Tag (Spurs)", "Rent per day (spurs)"), NUM("tage", "Tage", "Days", d="7")]),
+        "/abheben ": ("abheben {betrag}", [NUM("betrag", "Betrag (Spurs)", "Amount (spurs)")]),
+        "/pay ": ("pay {spieler} {betrag}", [SP(), NUM("betrag", "Betrag (Spurs)", "Amount (spurs)")]),
+        "/pay %player% ": ("pay %player% {betrag}", [NUM("betrag", "Betrag (Spurs)", "Amount (spurs)")]),
+        "/stadtkasse spenden ": ("stadtkasse spenden {betrag}", [NUM("betrag", "Betrag (Spurs)", "Amount (spurs)")]),
+        "/handel ": ("handel {text}", [TXT("text", "Nachricht im Handelschat", "Message in the trade chat", h_de="z. B. Verkaufe 64 Eisen für 300", h_en="e.g. Selling 64 iron for 300")]),
+        "/ah verkaufen ": ("ah verkaufen {preis}", [NUM("preis", "Preis (Spurs)", "Price (spurs)", h_de="Das Item in deiner Hand wird angeboten", h_en="The item in your hand is listed")]),
+        "/merkliste ": ("merkliste {preis}", [NUM("preis", "Höchstpreis (Spurs)", "Max price (spurs)", h_de="Item in der Hand wird beobachtet", h_en="Item in your hand is watched")]),
+        "/post senden ": ("post senden {spieler} {betrag} {nachricht}", [SP(), NUM("betrag", "Geld dazu (Spurs)", "Money (spurs)", d="0"), TXT("nachricht", "Nachricht", "Message", opt=True)]),
+        "/post senden %player% ": ("post senden %player% {betrag} {nachricht}", [NUM("betrag", "Geld dazu (Spurs)", "Money (spurs)", d="0"), TXT("nachricht", "Nachricht", "Message", opt=True)]),
+        "/laden setzen ": ("laden setzen {name} {beschreibung}", [f("name", "Name des Ladens", "Shop name", q=True), TXT("beschreibung", "Was gibt es dort?", "What do you sell?")]),
+        "/auftrag erstellen ": ("auftrag erstellen {menge} {belohnung} {stunden}", [NUM("menge", "Menge", "Amount", h_de="Item in der Hand = gesuchte Ware", h_en="Item in your hand = wanted goods"), NUM("belohnung", "Belohnung (Spurs)", "Reward (spurs)"), NUM("stunden", "Laufzeit (Stunden)", "Duration (hours)", opt=True)]),
+        "/vertrag anbieten ": ("vertrag anbieten {spieler} {betrag} {stunden} {strafe} {aufgabe}", [SP(), NUM("betrag", "Lohn (Spurs)", "Pay (spurs)"), NUM("stunden", "Frist (Stunden)", "Deadline (hours)", d="24"), NUM("strafe", "Vertragsstrafe (0 = keine)", "Penalty (0 = none)", d="0"), TXT("aufgabe", "Aufgabe", "Task")]),
+        "/vertrag anbieten %player% ": ("vertrag anbieten %player% {betrag} {stunden} {strafe} {aufgabe}", [NUM("betrag", "Lohn (Spurs)", "Pay (spurs)"), NUM("stunden", "Frist (Stunden)", "Deadline (hours)", d="24"), NUM("strafe", "Vertragsstrafe (0 = keine)", "Penalty (0 = none)", d="0"), TXT("aufgabe", "Aufgabe", "Task")]),
+        "/brett biete ": ("brett biete {preis} {text}", [NUM("preis", "Preis (Spurs)", "Price (spurs)", h_de="0 = Verhandlungssache", h_en="0 = negotiable"), TXT("text", "Was bietest du?", "What do you offer?")]),
+        "/brett suche ": ("brett suche {preis} {text}", [NUM("preis", "Preis (Spurs)", "Price (spurs)", h_de="0 = Verhandlungssache", h_en="0 = negotiable"), TXT("text", "Was suchst du?", "What are you looking for?")]),
+        "/brett auftrag ": ("brett auftrag {preis} {text}", [NUM("preis", "Lohn (Spurs)", "Pay (spurs)"), TXT("text", "Was soll gemacht werden?", "What needs doing?")]),
+        "/firma gruenden ": ("firma gruenden {name} {kuerzel}", [f("name", "Firmenname", "Company name", q=True), f("kuerzel", "Kürzel (2–4 Zeichen)", "Tag (2–4 chars)", "word")]),
+        "/wahl kandidieren ": ("wahl kandidieren {slogan}", [TXT("slogan", "Dein Wahlspruch", "Your slogan")]),
+        "/freund ": ("freund {spieler}", [SP()]),
+        "/geworben ": ("geworben {spieler}", [SP()]),
+        "/l ": ("l {text}", [TXT("text", "Nachricht (nur in der Nähe)", "Message (nearby only)")]),
+        "/kopfgeld abgeben ": ("kopfgeld abgeben {spieler}", [SP()]),
+        "/kopfgeld erhoehen ": ("kopfgeld erhoehen {spieler} {spurs}", [SP(), NUM("spurs", "Um wie viel (Spurs)", "By how much (spurs)")]),
+        "/msg %player% ": ("msg %player% {text}", [TXT("text", "Nachricht", "Message")]),
+        # Team & Admin
+        "verwarnen": ("verwarnen {spieler} {grund}", [SP(), TXT("grund", "Grund", "Reason")]),
+        "verwarnen%": ("verwarnen %player% {grund}", [TXT("grund", "Grund", "Reason")]),
+        "notiz%": ("notiz %player% {text}", [TXT("text", "Notiz (nur fürs Team)", "Note (team only)")]),
+        "gefaengnis%": ("gefaengnis %player% {minuten} {grund}", [NUM("minuten", "Minuten", "Minutes", d="30"), TXT("grund", "Grund", "Reason", opt=True)]),
+        "fahndung%": ("fahndung ausschreiben %player% {kopfgeld} {grund}", [NUM("kopfgeld", "Kopfgeld (Spurs)", "Bounty (spurs)", d="0"), TXT("grund", "Grund", "Reason", opt=True)]),
+        "fahndung aufheben": ("fahndung aufheben {spieler}", [SP()]),
+        "kick%": ("kick %player% {grund}", [TXT("grund", "Grund", "Reason", opt=True)]),
+        "ban%": ("ban %player% {grund}", [TXT("grund", "Grund", "Reason")]),
+        "coplayer%": ("co lookup u:%player% t:{t}", [f("t", "Zeitraum", "Time", "word", d="1d", h_de="z. B. 30m, 6h, 2d", h_en="e.g. 30m, 6h, 2d")]),
+        "co lookup": ("co lookup u:{u} t:{t} r:{r}", co()),
+        "co rollback": ("co rollback u:{u} t:{t} r:{r}", co()),
+        "co restore": ("co restore u:{u} t:{t} r:{r}", co()),
+        "//set": ("//set {block}", [f("block", "Block", "Block", "word", h_de="z. B. stone oder create:brass_block", h_en="e.g. stone or create:brass_block")]),
+        "//replace": ("//replace {von} {zu}", [f("von", "Ersetzen", "Replace", "word"), f("zu", "durch", "with", "word")]),
+        "//schem load": ("//schem load {name}", [f("name", "Schematic-Name", "Schematic name", "word")]),
+        "geld geben": ("geld geben {spieler} {betrag}", [SP(), NUM("betrag", "Betrag (Spurs)", "Amount (spurs)")]),
+        "titel geben": ("titel geben {spieler} {titel}", [SP(), TXT("titel", "Titel", "Title")]),
+        "rang geben": ("ftbranks add {spieler} {rang}", [SP(), f("rang", "Rang", "Rank", "choice", o=RANKS)]),
+        "rang nehmen": ("ftbranks remove {spieler} {rang}", [SP(), f("rang", "Rang", "Rank", "choice", o=RANKS)]),
+        "akte": ("steamland spieler {name}", [SP("name")]),
+        "neustart": ("neustart {minuten}", [NUM("minuten", "In wie vielen Minuten?", "In how many minutes?", d="10")]),
+        "wartung": ("wartung an {sekunden} {grund}", [NUM("sekunden", "Vorwarnung (Sekunden)", "Warning (seconds)", d="60"), TXT("grund", "Grund", "Reason", opt=True)]),
+        "wartung ausnahme": ("wartung ausnahme {name}", [SP("name")]),
+        "warp setzen": ("warps setzen {name} {kategorie}", [f("name", "Warp-Name", "Warp name", q=True), TXT("kategorie", "Kategorie", "Category", h_de="z. B. Läden, Farmen, Sehenswert", h_en="e.g. Shops, Farms, Sights")]),
+        "warp loeschen": ("warps loeschen {name}", [TXT("name", "Warp-Name", "Warp name")]),
+        "stadt claim": ("steamland stadt claim {radius}", [NUM("radius", "Radius (Chunks)", "Radius (chunks)", d="3")]),
+        "haus erstellen": ("haus admin erstellen {name} {preis}", [f("name", "Name (ohne Leerzeichen)", "Name (no spaces)", "word"), NUM("preis", "Preis (Spurs)", "Price (spurs)")]),
+        "haus erweitern": ("haus admin erweitern {name}", [f("name", "Name", "Name", "word")]),
+        "haus zuruecknehmen": ("haus admin zuruecknehmen {name}", [f("name", "Name", "Name", "word")]),
+        "stadtauftrag": ("auftrag stadt {menge} {belohnung}", [NUM("menge", "Menge", "Amount", h_de="Item in der Hand = gesuchte Ware", h_en="Item in your hand = wanted goods"), NUM("belohnung", "Belohnung (Spurs)", "Reward (spurs)")]),
+        "stadtkasse auszahlen": ("stadtkasse auszahlen {spieler} {betrag}", [SP(), NUM("betrag", "Betrag (Spurs)", "Amount (spurs)")]),
+        "wettbewerb": ("wettbewerb start {thema}", [TXT("thema", "Thema", "Theme")]),
+        "tafel": ("rangliste tafel setzen {kategorie}", [f("kategorie", "Liste", "List", "choice", o=["auto", "reich", "spielzeit", "beruf", "auftraege", "firma", "verdient", "arena"])]),
+        "mietvertrag beenden": ("mietvertrag admin beenden {id}", [NUM("id", "Vertrags-Nr.", "Contract no.")]),
+        "projekt neu": ("projekt neu {stunden} {bonus} {bonusstunden} {name}", [TXT("name", "Name des Projekts", "Project name"), NUM("stunden", "Laufzeit (Stunden)", "Duration (hours)", d="168"), NUM("bonus", "Lohn-Bonus danach (%)", "Wage bonus after (%)", d="10"), NUM("bonusstunden", "Bonus-Dauer (Stunden)", "Bonus duration (hours)", d="48")]),
+        "projekt ziel": ("projekt ziel {menge}", [NUM("menge", "Menge", "Amount", h_de="Item in der Hand = benötigte Ware", h_en="Item in your hand = required goods")]),
+    }
+
+
+def FORM(de, en, key, icon="", tip_de="", tip_en="", confirm=False):
+    tpl, fields = forms()[key]
+    b = B(de, en, tpl, icon, tip_de, tip_en, type="form", confirm=confirm)
+    b["fields"] = fields
+    return b
 
 
 def G(de, en, icon, tip_de, tip_en, buttons, text_de=None, text_en=None):
@@ -436,10 +556,181 @@ def build():
     ]))
 
     # ------------------------------------------------------------------ Admin: Spieler (aus alter Version, ergänzt)
-    tabs.append(ADMIN[0])
-    tabs.append(ADMIN[1])
-    tabs.append(ADMIN[2])
+    tabs.extend(team_tabs())
     return tabs
+
+
+def team_tabs():
+    """Team- und Admin-Tabs, neu sortiert: erst Spieler auswählen, dann handeln. Nichts doppelt."""
+    P = "%player%"
+    spieler = T("&9Team: Spieler", "&9Team: Players", "minecraft:spyglass", "Spieler auswählen, dann handeln", "Pick a player, then act",
+                [L("&7Links einen Spieler anklicken – die Knöpfe gelten dann für ihn.", "&7Click a player on the left – the buttons then apply to them.")],
+                [L("&7Links einen Spieler anklicken – die Knöpfe gelten dann für ihn.", "&7Click a player on the left – the buttons then apply to them.")], [
+        G("&bAnsehen", "&bLook up", "minecraft:spyglass", "Profil, Inventar, Akte, Historie", "Profile, inventory, file, history", [
+            B("&bProfil", "&bProfile", "profil " + P, "minecraft:player_head"),
+            B("&eInventar ansehen", "&eView inventory", "invsee " + P, "minecraft:chest"),
+            B("&6Spieler-Akte", "&6Player file", "steamland spieler " + P, "minecraft:writable_book", "Nur Admins", "Admins only"),
+            B("Verwarnungen", "Warnings", "verwarnungen " + P, "minecraft:paper"),
+            B("Team-Notizen", "Team notes", "notizen " + P, "minecraft:book"),
+            FORM("&7Block-Historie…", "&7Block history…", "coplayer%", "minecraft:clock", "Was hat der Spieler gebaut/abgebaut?", "What did the player build/break?"),
+        ]),
+        G("&dBewegen & Helfen", "&dMove & help", "minecraft:ender_pearl", "Hinreisen, herholen, heilen", "Go to, bring, heal", [
+            B("&dZum Spieler", "&dGo to player", "tp " + P, "minecraft:ender_pearl"),
+            B("Zu mir holen", "Bring to me", "tp " + P + " @s", "minecraft:lead"),
+            B("&aHeilen & sättigen", "&aHeal & feed", "heal " + P, "minecraft:golden_apple"),
+            B("Flugmodus an/aus", "Toggle flight", "fly " + P, "minecraft:feather"),
+            FORM("&eNotiz schreiben…", "&eWrite note…", "notiz%", "minecraft:writable_book"),
+        ]),
+        G("&cStrafen", "&cPunish", "minecraft:iron_bars", "Verwarnen, stummschalten, einsperren, kicken, bannen", "Warn, mute, jail, kick, ban", [
+            FORM("&9Verwarnen…", "&9Warn…", "verwarnen%", "minecraft:paper"),
+            B("&7Stummschalten", "&7Mute", "mute " + P, "minecraft:cobweb"),
+            B("Stummschaltung aufheben", "Unmute", "unmute " + P, "minecraft:string"),
+            FORM("&4Einsperren…", "&4Jail…", "gefaengnis%", "minecraft:iron_bars"),
+            B("&aFreilassen", "&aRelease", "gefaengnis frei " + P, "minecraft:iron_door"),
+            FORM("&cZur Fahndung…", "&cMark as wanted…", "fahndung%", "minecraft:target"),
+            FORM("&cKicken…", "&cKick…", "kick%", "minecraft:leather_boots"),
+            FORM("&4Bannen…", "&4Ban…", "ban%", "minecraft:barrier", confirm=True),
+        ]),
+    ], type="players")
+    spieler["teamOnly"] = True
+
+    werkzeuge = T("&9Team: Werkzeuge", "&9Team: Tools", "minecraft:iron_pickaxe", "Für das ganze Team", "For the whole team",
+                  [L("&7Mod, Architekt und Admin sehen diesen Tab. Knöpfe ohne Recht sind ausgegraut.", "&7Mods, architects and admins see this tab. Buttons you lack rights for are greyed out.")],
+                  [L("&7Mod, Architekt und Admin sehen diesen Tab. Knöpfe ohne Recht sind ausgegraut.", "&7Mods, architects and admins see this tab. Buttons you lack rights for are greyed out.")], [
+        B("&dSupport-Tickets", "&dSupport tickets", "tickets", "minecraft:name_tag"),
+        B("&eOffene Einsprüche", "&eOpen appeals", "einspruch liste", "minecraft:writable_book"),
+        B("&6⚒ Baumodus an/aus", "&6⚒ Build mode on/off", "baumodus", "minecraft:golden_pickaxe",
+          "In gesperrten Bereichen bauen (Architekt & Admin)", "Build in protected areas (architect & admin)"),
+        B("Mein Flugmodus", "My flight", "fly", "minecraft:feather"),
+        G("&4Gefängnis & Fahndung", "&4Jail & wanted", "minecraft:iron_bars", "Übersichten", "Overviews", [
+            B("Wer sitzt gerade?", "Who is in jail?", "gefaengnis liste", "minecraft:iron_bars"),
+            B("Gefängnis besuchen", "Visit the jail", "gefaengnis besuchen", "minecraft:iron_door"),
+            B("&cFahndungsliste", "&cWanted list", "fahndung", "minecraft:target"),
+            FORM("Fahndung aufheben…", "Remove wanted mark…", "fahndung aufheben", "minecraft:milk_bucket"),
+        ]),
+        G("&7Block-Historie", "&7Block history", "minecraft:clock", "CoreProtect", "CoreProtect", [
+            B("&eInspektor an/aus", "&eInspector on/off", "co inspect", "minecraft:spyglass"),
+            B("Änderungen hier (5 Blöcke, 1 Tag)", "Changes here (5 blocks, 1 day)", "co lookup r:5 t:1d", "minecraft:compass"),
+            FORM("Änderungen suchen…", "Search changes…", "co lookup", "minecraft:book"),
+            FORM("&cZurücksetzen…", "&cRoll back…", "co rollback", "minecraft:tnt", confirm=True),
+            FORM("Wiederherstellen…", "Restore…", "co restore", "minecraft:totem_of_undying"),
+        ]),
+        G("&dWorldEdit", "&dWorldEdit", "minecraft:wooden_axe", "Für Architekten & Admins", "For architects & admins", [
+            B("&dAuswahl-Werkzeug", "&dSelection wand", "//wand", "minecraft:wooden_axe"),
+            FORM("Auswahl füllen…", "Fill selection…", "//set", "minecraft:stone"),
+            FORM("Ersetzen…", "Replace…", "//replace", "minecraft:brush"),
+            B("Rückgängig", "Undo", "//undo", "minecraft:arrow"),
+            B("Wiederholen", "Redo", "//redo", "minecraft:spectral_arrow"),
+            B("Kopieren", "Copy", "//copy", "minecraft:paper"),
+            B("Einfügen", "Paste", "//paste", "minecraft:map"),
+            FORM("Schematic laden…", "Load schematic…", "//schem load", "minecraft:structure_block"),
+            B("Schematics anzeigen", "List schematics", "//schem list", "minecraft:bookshelf"),
+            B("Auswahl aufheben", "Clear selection", "//sel", "minecraft:barrier"),
+        ]),
+    ])
+    werkzeuge["teamOnly"] = True
+
+    stadt = T("&cAdmin: Stadt", "&cAdmin: City", "minecraft:bell", "Stadt, Events & Wettbewerbe", "City, events & contests",
+              [L("&7Alles rund um Spawn, Ladenlokale, Stadtkasse und Events.", "&7Spawn, shop lots, city treasury and events.")],
+              [L("&7Alles rund um Spawn, Ladenlokale, Stadtkasse und Events.", "&7Spawn, shop lots, city treasury and events.")], [
+        G("&eSpawn & Warps", "&eSpawn & warps", "minecraft:lodestone", "", "", [
+            B("Spawn hier setzen", "Set spawn here", "function citybuild:admin/set_spawn", "minecraft:lodestone", confirm=True),
+            B("Stadt-Ankunft hier", "City arrival here", "setworldspawn", "minecraft:compass", confirm=True),
+            FORM("Spawn schützen…", "Protect spawn…", "stadt claim", "minecraft:shield"),
+            FORM("Warp setzen…", "Set warp…", "warp setzen", "minecraft:ender_eye"),
+            FORM("Warp löschen…", "Delete warp…", "warp loeschen", "minecraft:barrier"),
+        ]),
+        G("&bLadenlokale", "&bShop lots", "minecraft:oak_door", "", "", [
+            FORM("Ladenlokal erstellen…", "Create shop lot…", "haus erstellen", "minecraft:oak_door"),
+            FORM("Ladenlokal erweitern…", "Extend shop lot…", "haus erweitern", "minecraft:scaffolding"),
+            B("Ladenlokal-Liste", "Shop lot list", "haus admin liste", "minecraft:book"),
+            FORM("Ladenlokal zurücknehmen…", "Take back shop lot…", "haus zuruecknehmen", "minecraft:barrier", confirm=True),
+        ]),
+        G("&6Stadtkasse & Aufträge", "&6Treasury & orders", "minecraft:gold_block", "", "", [
+            FORM("Stadtauftrag…", "City order…", "stadtauftrag", "minecraft:writable_book"),
+            FORM("Stadtkasse auszahlen…", "Pay out treasury…", "stadtkasse auszahlen", "minecraft:gold_ingot", confirm=True),
+            B("Gemeinschaftsziel auf 0", "Reset community goal", "function citybuild:community/reset", "minecraft:barrier", confirm=True),
+            B("&eVertrags-Streitfälle", "&eContract disputes", "vertrag admin liste", "minecraft:anvil"),
+            B("Alle Mietverträge", "All leases", "mietvertrag liste", "minecraft:book"),
+            FORM("Mietvertrag beenden…", "End lease…", "mietvertrag beenden", "minecraft:barrier", confirm=True),
+        ]),
+        G("&dEvents & Wahlen", "&dEvents & elections", "minecraft:firework_rocket", "", "", [
+            B("&d2x-Event AN", "&d2x event ON", "function citybuild:admin/double_on", "minecraft:experience_bottle"),
+            B("&52x-Event AUS", "&52x event OFF", "function citybuild:admin/double_off", "minecraft:glass_bottle"),
+            B("Tagesbonus jetzt", "Daily bonus now", "function citybuild:daily/new_day", "minecraft:sunflower"),
+            B("Wahl starten", "Start election", "wahl start", "minecraft:bell"),
+            B("Wahl beenden", "End election", "wahl ende", "minecraft:barrier"),
+            B("&4Bandenkrieg starten", "&4Start gang war", "bandenkrieg start", "minecraft:iron_sword", confirm=True),
+            B("Bandenkrieg beenden", "End gang war", "bandenkrieg stopp", "minecraft:shield"),
+            FORM("&bBauwettbewerb starten…", "&bStart build contest…", "wettbewerb", "minecraft:bricks"),
+            B("Bauwettbewerb beenden", "End build contest", "wettbewerb ende", "minecraft:barrier"),
+        ]),
+        G("&eGemeinschaftsprojekt", "&eCommunity project", "minecraft:beacon", "", "", [
+            B("&aAus Vorlage starten", "&aStart from template", "projekt vorlage", "minecraft:book"),
+            FORM("1. Projekt anlegen…", "1. Create project…", "projekt neu", "minecraft:writable_book"),
+            FORM("2. Ziel hinzufügen…", "2. Add goal…", "projekt ziel", "minecraft:chest"),
+            B("3. &aProjekt starten", "3. &aStart project", "projekt start", "minecraft:lime_dye"),
+            B("Projekt ansehen", "View project", "projekt", "minecraft:beacon"),
+            B("&cProjekt abbrechen", "&cCancel project", "projekt abbrechen", "minecraft:barrier", confirm=True),
+        ]),
+        G("&6Ranglisten-Tafeln", "&6Leaderboard signs", "minecraft:oak_sign", "", "", [
+            B("&aTafel hier (wechselnd)", "&aBoard here (rotating)", "rangliste tafel setzen", "minecraft:oak_sign"),
+            FORM("Tafel mit fester Liste…", "Board with fixed list…", "tafel", "minecraft:spruce_sign"),
+            B("&cNächste Tafel entfernen", "&cRemove nearest board", "rangliste tafel entfernen", "minecraft:barrier"),
+            B("Alle Tafeln neu aufstellen", "Respawn all boards", "rangliste tafel neu", "minecraft:redstone"),
+        ]),
+    ], admin=True)
+
+    server = T("&cAdmin: Server", "&cAdmin: Server", "minecraft:command_block", "Server & Spieler-Rechte", "Server & player rights",
+               [L("&7Neustarts, Wartung, Welten und Ränge. &8Datapacks neu laden (/reload) gibt es bewusst nicht – lieber neu starten.",
+                  "&7Restarts, maintenance, worlds and ranks. &8There is deliberately no /reload – restart instead.")],
+               [L("&7Neustarts, Wartung, Welten und Ränge. &8Datapacks neu laden (/reload) gibt es bewusst nicht – lieber neu starten.",
+                  "&7Restarts, maintenance, worlds and ranks. &8There is deliberately no /reload – restart instead.")], [
+        B("&6⚙ Einstellungen", "&6⚙ Settings", "einstellungen", "minecraft:comparator"),
+        G("&eRänge & Geld", "&eRanks & money", "minecraft:golden_helmet", "Spieler-Rechte verwalten", "Manage player rights", [
+            FORM("&aRang geben…", "&aGive rank…", "rang geben", "minecraft:golden_helmet"),
+            FORM("&cRang nehmen…", "&cRemove rank…", "rang nehmen", "minecraft:leather_helmet"),
+            B("Ränge neu laden", "Reload ranks", "ftbranks reload", "minecraft:redstone"),
+            FORM("Spieler-Akte…", "Player file…", "akte", "minecraft:writable_book"),
+            FORM("Geld aufs Konto…", "Add money…", "geld geben", "minecraft:gold_ingot", confirm=True),
+            FORM("Titel vergeben…", "Give title…", "titel geben", "minecraft:name_tag"),
+        ]),
+        G("&aNeustart & Wartung", "&aRestart & maintenance", "minecraft:redstone_torch", "Neustarts, Lag-Bericht, Wartung", "Restarts, lag report, maintenance", [
+            B("Nächster Neustart", "Next restart", "neustart status", "minecraft:clock"),
+            B("&eNeustart in 5 Minuten", "&eRestart in 5 minutes", "neustart 5", "minecraft:redstone", confirm=True),
+            FORM("Neustart in … Minuten", "Restart in … minutes", "neustart", "minecraft:repeater"),
+            B("&cNeustart abbrechen", "&cCancel restart", "neustart abbrechen", "minecraft:barrier"),
+            B("&bLag-Bericht", "&bLag report", "lag", "minecraft:observer"),
+            FORM("&cWartung an…", "&cMaintenance on…", "wartung", "minecraft:anvil", confirm=True),
+            B("&aWartung AUS", "&aMaintenance OFF", "wartung aus", "minecraft:lime_dye"),
+            B("Wartung Status", "Maintenance status", "wartung status", "minecraft:paper"),
+            FORM("Ausnahme hinzufügen…", "Add exception…", "wartung ausnahme", "minecraft:name_tag"),
+        ], [L("&cWichtig: &fIn AMP 'Bei Absturz/Beenden automatisch neu starten' aktivieren, sonst bleibt der Server nach dem Neustart aus.",
+              "&cImportant: &fenable 'restart automatically on crash/exit' in AMP, otherwise the server stays off after a restart.")],
+          ["&cImportant: &fenable 'restart automatically on crash/exit' in AMP, otherwise the server stays off after a restart."]),
+        G("&2Welten & Arena", "&2Worlds & arena", "minecraft:grass_block", "", "", [
+            B("&cFarmwelt-Reset", "&cReset farm world", "steamland farm reset", "minecraft:tnt", confirm=True),
+            B("Farmwelt-Status", "Farm world status", "steamland farm status", "minecraft:compass"),
+            B("Reset abbrechen", "Cancel reset", "steamland farm abbrechen", "minecraft:barrier"),
+            B("Arena aufbauen", "Build arena", "arena aufbauen", "minecraft:bricks", confirm=True),
+            B("Arena zurücksetzen", "Reset arena", "steamland arena_reset", "minecraft:tnt", confirm=True),
+            B("Arena stoppen", "Stop arena", "arena stopp", "minecraft:barrier"),
+        ]),
+        G("&6Shop & Prüfen", "&6Shop & checks", "minecraft:emerald", "", "", [
+            B("Neue Wochenware", "New weekly goods", "steamland wochenware_neu", "minecraft:emerald"),
+            B("Shop-Preise zurücksetzen", "Reset shop prices", "steamland markt_reset", "minecraft:barrier", confirm=True),
+            B("Wirtschaft", "Economy", "wirtschaft", "minecraft:gold_ingot"),
+            B("Server-Info", "Server info", "steamland info", "minecraft:paper"),
+            B("Config neu laden", "Reload config", "steamland reload", "minecraft:redstone"),
+            B("Rezeptkonflikte prüfen", "Check recipe conflicts", "steamland rezepte", "minecraft:crafting_table"),
+        ]),
+        G("&dKreativ-Schutz", "&dCreative guard", "minecraft:structure_void", "", "", [
+            B("&eKreativ-Schutz umgehen", "&eBypass creative guard", "kreativschutz umgehen", "minecraft:structure_void"),
+            B("Kreativ-Schutz Status", "Creative guard status", "kreativschutz", "minecraft:paper"),
+        ]),
+    ], admin=True)
+    return [spieler, werkzeuge, stadt, server]
+
 
 
 def admin_tabs():
@@ -485,10 +776,9 @@ if __name__ == '__main__':
     results = {}
     for lang in ('de', 'en'):
         LANG = lang
-        ADMIN = admin_tabs()
         src = json.load(open(OUT_SRC[lang], encoding='utf-8'))
         cfg = {k: v for k, v in src.items() if k != 'tabs'}
-        cfg['configVersion'] = 21
+        cfg['configVersion'] = 22
         cfg['firstJoinTab'] = L('&eStart', '&eStart')
         cfg['tabs'] = build()
         results[lang] = cfg

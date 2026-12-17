@@ -89,5 +89,12 @@
   "citybuildmenu.cfg.ranks": "Reload ranks",
   "citybuildmenu.cfg.none": "Nothing found.",
   "citybuildmenu.cfg.default": "Default: %s",
-  "citybuildmenu.cfg.restart": "Takes effect after a restart."
+  "citybuildmenu.cfg.restart": "Takes effect after a restart.",
+  "citybuildmenu.form.send": "Send",
+  "citybuildmenu.form.cancel": "Cancel",
+  "citybuildmenu.form.optional": "optional",
+  "citybuildmenu.form.missing": "Please fill in \"%s\".",
+  "citybuildmenu.form.number": "Please enter a number for \"%s\".",
+  "citybuildmenu.restart.title": "Restart",
+  "citybuildmenu.restart.text": "The server restarts in a moment – back in about a minute."
 }
