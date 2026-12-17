@@ -58,8 +58,24 @@ public class MenuConfig {
         public String title = "";
         /** Nur für Spieler mit OP-Level 2+ sichtbar. */
         public boolean adminOnly = false;
+        /** Nur für das Team (Mod, Architekt, Admin) sichtbar. */
+        public boolean teamOnly = false;
         public List<String> text = new ArrayList<>();
         public List<Btn> buttons = new ArrayList<>();
+    }
+
+    /** Eingabefeld eines Formular-Knopfs (type=form). */
+    public static class Field {
+        public String k = "";
+        public String l = "";
+        /** text | word | number | player | choice */
+        public String t = "text";
+        public String d = "";
+        public String h = "";
+        public boolean opt = false;
+        /** In Anführungszeichen einsetzen (Namen mit Leerzeichen). */
+        public boolean q = false;
+        public List<String> o = new ArrayList<>();
     }
 
     public static class Btn {
@@ -78,6 +94,8 @@ public class MenuConfig {
         public List<Btn> buttons = new ArrayList<>();
         /** Nur bei type=group: Erklärtext über den Unterknöpfen. */
         public List<String> text = new ArrayList<>();
+        /** Nur bei type=form: Eingabefelder, eingesetzt in value als {schlüssel}. */
+        public List<Field> fields = new ArrayList<>();
     }
 
     public boolean serverMatches(String serverKey) {

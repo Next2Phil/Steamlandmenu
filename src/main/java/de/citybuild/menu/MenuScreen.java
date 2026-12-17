@@ -67,8 +67,9 @@ public class MenuScreen extends Screen {
         this.accent = Theme.accent(config.accent());
         Minecraft mc = Minecraft.getInstance();
         boolean admin = isAdmin();
+        boolean team = admin || isTeam();
         for (MenuConfig.Tab tab : config.tabs) {
-            if (!tab.adminOnly || admin) {
+            if ((!tab.adminOnly || admin) && (!tab.teamOnly || team)) {
                 tabs.add(tab);
                 tabIcons.add(itemOf(tab.icon));
             }
@@ -288,6 +289,12 @@ public class MenuScreen extends Screen {
     // =================================================================== Befehle prüfen
 
     /** Admin = OP-Level 2 ODER Zugriff auf /ftbranks (FTB-Rang Admin/Inhaber mit command: true). */
+    /** Team = vom Steamland Core gemeldet (Mod, Architekt, Admin). */
+    static boolean isTeam() {
+        String p = Theme.settings().perks == null ? "" : Theme.settings().perks;
+        return ("," + p + ",").contains(",team,");
+    }
+
     static boolean isAdmin() {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) {
@@ -306,7 +313,7 @@ public class MenuScreen extends Screen {
     }
 
     private static boolean isCommand(MenuConfig.Btn btn) {
-        return "command".equalsIgnoreCase(btn.type) || "chat".equalsIgnoreCase(btn.type);
+        return "command".equalsIgnoreCase(btn.type) || "chat".equalsIgnoreCase(btn.type) || "form".equalsIgnoreCase(btn.type);
     }
 
     /** Liefert einen Hinweistext, warum der Button nicht geht – oder null, wenn alles passt. */
@@ -367,6 +374,7 @@ public class MenuScreen extends Screen {
         String value = fill(btn.value);
         switch (btn.type.toLowerCase(Locale.ROOT)) {
             case "chat" -> mc.setScreen(new ChatScreen(value));
+            case "form" -> mc.setScreen(FormScreen.forCommand(this, colorRaw(btn.label), value, btn.fields));
             case "url" -> {
                 if (!value.isBlank()) {
                     Util.getPlatform().openUri(value);

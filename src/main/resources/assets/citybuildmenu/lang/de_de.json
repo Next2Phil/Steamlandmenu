@@ -89,5 +89,12 @@
   "citybuildmenu.cfg.ranks": "Ränge laden",
   "citybuildmenu.cfg.none": "Nichts gefunden.",
   "citybuildmenu.cfg.default": "Standard: %s",
-  "citybuildmenu.cfg.restart": "Wirkt erst nach einem Neustart."
+  "citybuildmenu.cfg.restart": "Wirkt erst nach einem Neustart.",
+  "citybuildmenu.form.send": "Abschicken",
+  "citybuildmenu.form.cancel": "Abbrechen",
+  "citybuildmenu.form.optional": "freiwillig",
+  "citybuildmenu.form.missing": "Bitte \"%s\" ausfüllen.",
+  "citybuildmenu.form.number": "Bei \"%s\" bitte eine Zahl eingeben.",
+  "citybuildmenu.restart.title": "Neustart",
+  "citybuildmenu.restart.text": "Der Server startet gleich neu – in etwa einer Minute ist alles wieder da."
 }

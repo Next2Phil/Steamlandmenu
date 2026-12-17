@@ -1,5 +1,5 @@
 {
-  "configVersion": 21,
+  "configVersion": 22,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -159,11 +159,20 @@
           "tooltip": ""
         },
         {
-          "label": "&dSupport ticket...",
-          "type": "chat",
-          "value": "/support ",
+          "label": "&dSupport ticket…",
+          "type": "form",
+          "value": "support {text}",
           "icon": "minecraft:name_tag",
-          "tooltip": "Describe the problem – the team sees your location"
+          "tooltip": "Describe the problem – the team sees your location",
+          "fields": [
+            {
+              "k": "text",
+              "l": "What is it about?",
+              "t": "text",
+              "d": "",
+              "h": "Your location is sent along"
+            }
+          ]
         },
         {
           "label": "To spawn",
@@ -293,18 +302,36 @@
               "tooltip": ""
             },
             {
-              "label": "Named home...",
-              "type": "chat",
-              "value": "/sethome ",
+              "label": "Named home…",
+              "type": "form",
+              "value": "sethome {name}",
               "icon": "minecraft:white_bed",
-              "tooltip": "Type a name + Enter"
+              "tooltip": "Type a name + Enter",
+              "fields": [
+                {
+                  "k": "name",
+                  "l": "Home name",
+                  "t": "word",
+                  "d": "",
+                  "h": ""
+                }
+              ]
             },
             {
-              "label": "To home...",
-              "type": "chat",
-              "value": "/home ",
+              "label": "To home…",
+              "type": "form",
+              "value": "home {name}",
               "icon": "minecraft:red_bed",
-              "tooltip": "Type a name + Enter"
+              "tooltip": "Type a name + Enter",
+              "fields": [
+                {
+                  "k": "name",
+                  "l": "Home name",
+                  "t": "word",
+                  "d": "",
+                  "h": ""
+                }
+              ]
             }
           ],
           "text": []
@@ -317,18 +344,36 @@
           "tooltip": "TPA, back, death point, visit plots",
           "buttons": [
             {
-              "label": "&dSend TPA...",
-              "type": "chat",
-              "value": "/tpa ",
+              "label": "&dSend TPA…",
+              "type": "form",
+              "value": "tpa {spieler}",
               "icon": "minecraft:ender_eye",
-              "tooltip": "Type a player name + Enter"
+              "tooltip": "Type a player name + Enter",
+              "fields": [
+                {
+                  "k": "spieler",
+                  "l": "Player",
+                  "t": "player",
+                  "d": "",
+                  "h": "Name (▼ = online players)"
+                }
+              ]
             },
             {
-              "label": "TPA here...",
-              "type": "chat",
-              "value": "/tpahere ",
+              "label": "TPA here…",
+              "type": "form",
+              "value": "tpahere {spieler}",
               "icon": "minecraft:lead",
-              "tooltip": "Bring a player to you"
+              "tooltip": "Bring a player to you",
+              "fields": [
+                {
+                  "k": "spieler",
+                  "l": "Player",
+                  "t": "player",
+                  "d": "",
+                  "h": "Name (▼ = online players)"
+                }
+              ]
             },
             {
               "label": "Back",
@@ -345,11 +390,20 @@
               "tooltip": "After dying in Farm World/Nether/End – costs a little"
             },
             {
-              "label": "&6Visit a plot...",
-              "type": "chat",
-              "value": "/besuchen ",
+              "label": "&6Visit a plot…",
+              "type": "form",
+              "value": "besuchen {spieler}",
               "icon": "minecraft:oak_door",
-              "tooltip": "Player name + Enter"
+              "tooltip": "Player name + Enter",
+              "fields": [
+                {
+                  "k": "spieler",
+                  "l": "Player",
+                  "t": "player",
+                  "d": "",
+                  "h": "Name (▼ = online players)"
+                }
+              ]
             },
             {
               "label": "&6Address book",
@@ -474,18 +528,36 @@
           "tooltip": "Share all plots with friends",
           "buttons": [
             {
-              "label": "Create team...",
-              "type": "chat",
-              "value": "/ftbteams party create ",
+              "label": "Create team…",
+              "type": "form",
+              "value": "ftbteams party create {name}",
               "icon": "minecraft:white_banner",
-              "tooltip": "Type a name + Enter"
+              "tooltip": "Type a name + Enter",
+              "fields": [
+                {
+                  "k": "name",
+                  "l": "Team name",
+                  "t": "word",
+                  "d": "",
+                  "h": ""
+                }
+              ]
             },
             {
-              "label": "Invite player...",
-              "type": "chat",
-              "value": "/ftbteams party invite ",
+              "label": "Invite player…",
+              "type": "form",
+              "value": "ftbteams party invite {spieler}",
               "icon": "minecraft:name_tag",
-              "tooltip": "Player name + Enter"
+              "tooltip": "Player name + Enter",
+              "fields": [
+                {
+                  "k": "spieler",
+                  "l": "Player",
+                  "t": "player",
+                  "d": "",
+                  "h": "Name (▼ = online players)"
+                }
+              ]
             },
             {
               "label": "My team",
@@ -512,11 +584,34 @@
               "tooltip": ""
             },
             {
-              "label": "Rent out plot...",
-              "type": "chat",
-              "value": "/vermieten ",
+              "label": "Rent out plot…",
+              "type": "form",
+              "value": "vermieten {spieler} {miete} {tage}",
               "icon": "minecraft:writable_book",
-              "tooltip": "player rent days"
+              "tooltip": "player rent days",
+              "fields": [
+                {
+                  "k": "spieler",
+                  "l": "Player",
+                  "t": "player",
+                  "d": "",
+                  "h": "Name (▼ = online players)"
+                },
+                {
+                  "k": "miete",
+                  "l": "Rent per day (spurs)",
+                  "t": "number",
+                  "d": "",
+                  "h": ""
+                },
+                {
+                  "k": "tage",
+                  "l": "Days",
+                  "t": "number",
+                  "d": "7",
+                  "h": ""
+                }
+              ]
             }
           ],
           "text": [
@@ -596,18 +691,43 @@
               "tooltip": ""
             },
             {
-              "label": "Withdraw...",
-              "type": "chat",
-              "value": "/abheben ",
+              "label": "Withdraw…",
+              "type": "form",
+              "value": "abheben {betrag}",
               "icon": "minecraft:gold_nugget",
-              "tooltip": "Amount in spurs"
+              "tooltip": "Amount in spurs",
+              "fields": [
+                {
+                  "k": "betrag",
+                  "l": "Amount (spurs)",
+                  "t": "number",
+                  "d": "",
+                  "h": ""
+                }
+              ]
             },
             {
-              "label": "Send money...",
-              "type": "chat",
-              "value": "/pay ",
+              "label": "Send money…",
+              "type": "form",
+              "value": "pay {spieler} {betrag}",
               "icon": "minecraft:gold_ingot",
-              "tooltip": "player amount"
+              "tooltip": "player amount",
+              "fields": [
+                {
+                  "k": "spieler",
+                  "l": "Player",
+                  "t": "player",
+                  "d": "",
+                  "h": "Name (▼ = online players)"
+                },
+                {
+                  "k": "betrag",
+                  "l": "Amount (spurs)",
+                  "t": "number",
+                  "d": "",
+                  "h": ""
+                }
+              ]
             },
             {
               "label": "&eMy costs",
@@ -733,11 +853,20 @@
               "tooltip": ""
             },
             {
-              "label": "Donate...",
-              "type": "chat",
-              "value": "/stadtkasse spenden ",
+              "label": "Donate…",
+              "type": "form",
+              "value": "stadtkasse spenden {betrag}",
               "icon": "minecraft:gold_nugget",
-              "tooltip": "Amount in spurs"
+              "tooltip": "Amount in spurs",
+              "fields": [
+                {
+                  "k": "betrag",
+                  "l": "Amount (spurs)",
+                  "t": "number",
+                  "d": "",
+                  "h": ""
+                }
+              ]
             }
           ],
           "text": []
@@ -778,11 +907,20 @@
           "tooltip": ""
         },
         {
-          "label": "Trade chat...",
-          "type": "chat",
-          "value": "/handel ",
+          "label": "Trade chat…",
+          "type": "form",
+          "value": "handel {text}",
           "icon": "minecraft:paper",
-          "tooltip": "Buying/selling – for everyone"
+          "tooltip": "Buying/selling – for everyone",
+          "fields": [
+            {
+              "k": "text",
+              "l": "Message in the trade chat",
+              "t": "text",
+              "d": "",
+              "h": "e.g. Selling 64 iron for 300"
+            }
+          ]
         },
         {
           "label": "&bAuction house",
@@ -799,11 +937,20 @@
               "tooltip": ""
             },
             {
-              "label": "Sell item...",
-              "type": "chat",
-              "value": "/ah verkaufen ",
+              "label": "Sell item…",
+              "type": "form",
+              "value": "ah verkaufen {preis}",
               "icon": "minecraft:gold_ingot",
-              "tooltip": "Hold the item, type a price"
+              "tooltip": "Hold the item, type a price",
+              "fields": [
+                {
+                  "k": "preis",
+                  "l": "Price (spurs)",
+                  "t": "number",
+                  "d": "",
+                  "h": "The item in your hand is listed"
+                }
+              ]
             },
             {
               "label": "Pickup box",
@@ -820,11 +967,20 @@
               "tooltip": ""
             },
             {
-              "label": "Watch item...",
-              "type": "chat",
-              "value": "/merkliste ",
+              "label": "Watch item…",
+              "type": "form",
+              "value": "merkliste {preis}",
               "icon": "minecraft:spyglass",
-              "tooltip": "Hold the item, max price"
+              "tooltip": "Hold the item, max price",
+              "fields": [
+                {
+                  "k": "preis",
+                  "l": "Max price (spurs)",
+                  "t": "number",
+                  "d": "",
+                  "h": "Item in your hand is watched"
+                }
+              ]
             },
             {
               "label": "&bWhere do I get this?",
@@ -851,11 +1007,35 @@
               "tooltip": ""
             },
             {
-              "label": "Send parcel...",
-              "type": "chat",
-              "value": "/post senden ",
+              "label": "Send parcel…",
+              "type": "form",
+              "value": "post senden {spieler} {betrag} {nachricht}",
               "icon": "minecraft:chest_minecart",
-              "tooltip": "player [amount] [message]"
+              "tooltip": "player [amount] [message]",
+              "fields": [
+                {
+                  "k": "spieler",
+                  "l": "Player",
+                  "t": "player",
+                  "d": "",
+                  "h": "Name (▼ = online players)"
+                },
+                {
+                  "k": "betrag",
+                  "l": "Money (spurs)",
+                  "t": "number",
+                  "d": "0",
+                  "h": ""
+                },
+                {
+                  "k": "nachricht",
+                  "l": "Message",
+                  "t": "text",
+                  "d": "",
+                  "h": "",
+                  "opt": true
+                }
+              ]
             },
             {
               "label": "&bNotifications",
@@ -882,11 +1062,28 @@
               "tooltip": ""
             },
             {
-              "label": "List your shop...",
-              "type": "chat",
-              "value": "/laden setzen ",
+              "label": "List your shop…",
+              "type": "form",
+              "value": "laden setzen {name} {beschreibung}",
               "icon": "minecraft:oak_sign",
-              "tooltip": "name description"
+              "tooltip": "name description",
+              "fields": [
+                {
+                  "k": "name",
+                  "l": "Shop name",
+                  "t": "text",
+                  "d": "",
+                  "h": "",
+                  "q": true
+                },
+                {
+                  "k": "beschreibung",
+                  "l": "What do you sell?",
+                  "t": "text",
+                  "d": "",
+                  "h": ""
+                }
+              ]
             },
             {
               "label": "&bStorefronts",
@@ -936,11 +1133,35 @@
               "tooltip": ""
             },
             {
-              "label": "Create job...",
-              "type": "chat",
-              "value": "/auftrag erstellen ",
+              "label": "Create job…",
+              "type": "form",
+              "value": "auftrag erstellen {menge} {belohnung} {stunden}",
               "icon": "minecraft:feather",
-              "tooltip": "amount reward [hours]"
+              "tooltip": "amount reward [hours]",
+              "fields": [
+                {
+                  "k": "menge",
+                  "l": "Amount",
+                  "t": "number",
+                  "d": "",
+                  "h": "Item in your hand = wanted goods"
+                },
+                {
+                  "k": "belohnung",
+                  "l": "Reward (spurs)",
+                  "t": "number",
+                  "d": "",
+                  "h": ""
+                },
+                {
+                  "k": "stunden",
+                  "l": "Duration (hours)",
+                  "t": "number",
+                  "d": "",
+                  "h": "",
+                  "opt": true
+                }
+              ]
             },
             {
               "label": "&dMy contracts",
@@ -950,11 +1171,48 @@
               "tooltip": ""
             },
             {
-              "label": "Offer contract...",
-              "type": "chat",
-              "value": "/vertrag anbieten ",
+              "label": "Offer contract…",
+              "type": "form",
+              "value": "vertrag anbieten {spieler} {betrag} {stunden} {strafe} {aufgabe}",
               "icon": "minecraft:feather",
-              "tooltip": "player amount hours penalty task"
+              "tooltip": "player amount hours penalty task",
+              "fields": [
+                {
+                  "k": "spieler",
+                  "l": "Player",
+                  "t": "player",
+                  "d": "",
+                  "h": "Name (▼ = online players)"
+                },
+                {
+                  "k": "betrag",
+                  "l": "Pay (spurs)",
+                  "t": "number",
+                  "d": "",
+                  "h": ""
+                },
+                {
+                  "k": "stunden",
+                  "l": "Deadline (hours)",
+                  "t": "number",
+                  "d": "24",
+                  "h": ""
+                },
+                {
+                  "k": "strafe",
+                  "l": "Penalty (0 = none)",
+                  "t": "number",
+                  "d": "0",
+                  "h": ""
+                },
+                {
+                  "k": "aufgabe",
+                  "l": "Task",
+                  "t": "text",
+                  "d": "",
+                  "h": ""
+                }
+              ]
             }
           ],
           "text": []
@@ -967,25 +1225,73 @@
           "tooltip": "Offers, requests, jobs",
           "buttons": [
             {
-              "label": "I offer...",
-              "type": "chat",
-              "value": "/brett biete ",
+              "label": "I offer…",
+              "type": "form",
+              "value": "brett biete {preis} {text}",
               "icon": "minecraft:emerald",
-              "tooltip": ""
+              "tooltip": "",
+              "fields": [
+                {
+                  "k": "preis",
+                  "l": "Price (spurs)",
+                  "t": "number",
+                  "d": "",
+                  "h": "0 = negotiable"
+                },
+                {
+                  "k": "text",
+                  "l": "What do you offer?",
+                  "t": "text",
+                  "d": "",
+                  "h": ""
+                }
+              ]
             },
             {
-              "label": "I'm looking for...",
-              "type": "chat",
-              "value": "/brett suche ",
+              "label": "I'm looking for…",
+              "type": "form",
+              "value": "brett suche {preis} {text}",
               "icon": "minecraft:spyglass",
-              "tooltip": ""
+              "tooltip": "",
+              "fields": [
+                {
+                  "k": "preis",
+                  "l": "Price (spurs)",
+                  "t": "number",
+                  "d": "",
+                  "h": "0 = negotiable"
+                },
+                {
+                  "k": "text",
+                  "l": "What are you looking for?",
+                  "t": "text",
+                  "d": "",
+                  "h": ""
+                }
+              ]
             },
             {
-              "label": "Give a job...",
-              "type": "chat",
-              "value": "/brett auftrag ",
+              "label": "Give a job…",
+              "type": "form",
+              "value": "brett auftrag {preis} {text}",
               "icon": "minecraft:feather",
-              "tooltip": ""
+              "tooltip": "",
+              "fields": [
+                {
+                  "k": "preis",
+                  "l": "Pay (spurs)",
+                  "t": "number",
+                  "d": "",
+                  "h": ""
+                },
+                {
+                  "k": "text",
+                  "l": "What needs doing?",
+                  "t": "text",
+                  "d": "",
+                  "h": ""
+                }
+              ]
             }
           ],
           "text": []
@@ -1005,11 +1311,28 @@
               "tooltip": ""
             },
             {
-              "label": "Found company...",
-              "type": "chat",
-              "value": "/firma gruenden ",
+              "label": "Found company…",
+              "type": "form",
+              "value": "firma gruenden {name} {kuerzel}",
               "icon": "minecraft:white_banner",
-              "tooltip": "name tag"
+              "tooltip": "name tag",
+              "fields": [
+                {
+                  "k": "name",
+                  "l": "Company name",
+                  "t": "text",
+                  "d": "",
+                  "h": "",
+                  "q": true
+                },
+                {
+                  "k": "kuerzel",
+                  "l": "Tag (2–4 chars)",
+                  "t": "word",
+                  "d": "",
+                  "h": ""
+                }
+              ]
             }
           ],
           "text": []
@@ -1094,11 +1417,20 @@
               "tooltip": ""
             },
             {
-              "label": "Run for mayor...",
-              "type": "chat",
-              "value": "/wahl kandidieren ",
+              "label": "Run for mayor…",
+              "type": "form",
+              "value": "wahl kandidieren {slogan}",
               "icon": "minecraft:oak_sign",
-              "tooltip": "Your slogan"
+              "tooltip": "Your slogan",
+              "fields": [
+                {
+                  "k": "slogan",
+                  "l": "Your slogan",
+                  "t": "text",
+                  "d": "",
+                  "h": ""
+                }
+              ]
             },
             {
               "label": "&bBuild contest",
@@ -1185,11 +1517,20 @@
           "tooltip": ""
         },
         {
-          "label": "Add friend...",
-          "type": "chat",
-          "value": "/freund ",
+          "label": "Add friend…",
+          "type": "form",
+          "value": "freund {spieler}",
           "icon": "minecraft:name_tag",
-          "tooltip": "Player name + Enter"
+          "tooltip": "Player name + Enter",
+          "fields": [
+            {
+              "k": "spieler",
+              "l": "Player",
+              "t": "player",
+              "d": "",
+              "h": "Name (▼ = online players)"
+            }
+          ]
         },
         {
           "label": "Choose chat channel",
@@ -1206,18 +1547,36 @@
           "tooltip": "All plots – click to visit"
         },
         {
-          "label": "Who referred me?...",
-          "type": "chat",
-          "value": "/geworben ",
+          "label": "Who referred me?…",
+          "type": "form",
+          "value": "geworben {spieler}",
           "icon": "minecraft:cake",
-          "tooltip": "Name – you both get a bonus"
+          "tooltip": "Name – you both get a bonus",
+          "fields": [
+            {
+              "k": "spieler",
+              "l": "Player",
+              "t": "player",
+              "d": "",
+              "h": "Name (▼ = online players)"
+            }
+          ]
         },
         {
-          "label": "Talk nearby...",
-          "type": "chat",
-          "value": "/l ",
+          "label": "Talk nearby…",
+          "type": "form",
+          "value": "l {text}",
           "icon": "minecraft:bell",
-          "tooltip": ""
+          "tooltip": "",
+          "fields": [
+            {
+              "k": "text",
+              "l": "Message (nearby only)",
+              "t": "text",
+              "d": "",
+              "h": ""
+            }
+          ]
         },
         {
           "label": "&bFAQ",
@@ -1227,11 +1586,20 @@
           "tooltip": ""
         },
         {
-          "label": "&dSupport ticket...",
-          "type": "chat",
-          "value": "/support ",
+          "label": "&dSupport ticket…",
+          "type": "form",
+          "value": "support {text}",
           "icon": "minecraft:name_tag",
-          "tooltip": ""
+          "tooltip": "",
+          "fields": [
+            {
+              "k": "text",
+              "l": "What is it about?",
+              "t": "text",
+              "d": "",
+              "h": "Your location is sent along"
+            }
+          ]
         }
       ]
     },
@@ -1311,11 +1679,20 @@
               "tooltip": ""
             },
             {
-              "label": "Hand over player...",
-              "type": "chat",
-              "value": "/kopfgeld abgeben ",
+              "label": "Hand over player…",
+              "type": "form",
+              "value": "kopfgeld abgeben {spieler}",
               "icon": "minecraft:chain",
-              "tooltip": ""
+              "tooltip": "",
+              "fields": [
+                {
+                  "k": "spieler",
+                  "l": "Player",
+                  "t": "player",
+                  "d": "",
+                  "h": "Name (▼ = online players)"
+                }
+              ]
             },
             {
               "label": "Buy handcuffs",
@@ -1326,11 +1703,27 @@
               "confirm": true
             },
             {
-              "label": "Raise bounty...",
-              "type": "chat",
-              "value": "/kopfgeld erhoehen ",
+              "label": "Raise bounty…",
+              "type": "form",
+              "value": "kopfgeld erhoehen {spieler} {spurs}",
               "icon": "minecraft:gold_ingot",
-              "tooltip": ""
+              "tooltip": "",
+              "fields": [
+                {
+                  "k": "spieler",
+                  "l": "Player",
+                  "t": "player",
+                  "d": "",
+                  "h": "Name (▼ = online players)"
+                },
+                {
+                  "k": "spurs",
+                  "l": "By how much (spurs)",
+                  "t": "number",
+                  "d": "",
+                  "h": ""
+                }
+              ]
             },
             {
               "label": "&cGive up contract",
@@ -1437,18 +1830,36 @@
           "tooltip": ""
         },
         {
-          "label": "Message",
-          "type": "chat",
-          "value": "/msg %player% ",
+          "label": "Message…",
+          "type": "form",
+          "value": "msg %player% {text}",
           "icon": "minecraft:paper",
-          "tooltip": ""
+          "tooltip": "",
+          "fields": [
+            {
+              "k": "text",
+              "l": "Message",
+              "t": "text",
+              "d": "",
+              "h": ""
+            }
+          ]
         },
         {
-          "label": "Send money",
-          "type": "chat",
-          "value": "/pay %player% ",
+          "label": "Send money…",
+          "type": "form",
+          "value": "pay %player% {betrag}",
           "icon": "numismatics:cog",
-          "tooltip": "Amount in spurs"
+          "tooltip": "Amount in spurs",
+          "fields": [
+            {
+              "k": "betrag",
+              "l": "Amount (spurs)",
+              "t": "number",
+              "d": "",
+              "h": ""
+            }
+          ]
         },
         {
           "label": "&aAdd friend",
@@ -1465,18 +1876,65 @@
           "tooltip": ""
         },
         {
-          "label": "Send parcel",
-          "type": "chat",
-          "value": "/post senden %player% ",
+          "label": "Send parcel…",
+          "type": "form",
+          "value": "post senden %player% {betrag} {nachricht}",
           "icon": "minecraft:chest",
-          "tooltip": ""
+          "tooltip": "",
+          "fields": [
+            {
+              "k": "betrag",
+              "l": "Money (spurs)",
+              "t": "number",
+              "d": "0",
+              "h": ""
+            },
+            {
+              "k": "nachricht",
+              "l": "Message",
+              "t": "text",
+              "d": "",
+              "h": "",
+              "opt": true
+            }
+          ]
         },
         {
-          "label": "Offer contract",
-          "type": "chat",
-          "value": "/vertrag anbieten %player% ",
+          "label": "Offer contract…",
+          "type": "form",
+          "value": "vertrag anbieten %player% {betrag} {stunden} {strafe} {aufgabe}",
           "icon": "minecraft:feather",
-          "tooltip": "amount hours penalty task"
+          "tooltip": "amount hours penalty task",
+          "fields": [
+            {
+              "k": "betrag",
+              "l": "Pay (spurs)",
+              "t": "number",
+              "d": "",
+              "h": ""
+            },
+            {
+              "k": "stunden",
+              "l": "Deadline (hours)",
+              "t": "number",
+              "d": "24",
+              "h": ""
+            },
+            {
+              "k": "strafe",
+              "l": "Penalty (0 = none)",
+              "t": "number",
+              "d": "0",
+              "h": ""
+            },
+            {
+              "k": "aufgabe",
+              "l": "Task",
+              "t": "text",
+              "d": "",
+              "h": ""
+            }
+          ]
         },
         {
           "label": "Invite to team",
@@ -1589,11 +2047,20 @@
           "tooltip": ""
         },
         {
-          "label": "&dSupport ticket...",
-          "type": "chat",
-          "value": "/support ",
+          "label": "&dSupport ticket…",
+          "type": "form",
+          "value": "support {text}",
           "icon": "minecraft:name_tag",
-          "tooltip": ""
+          "tooltip": "",
+          "fields": [
+            {
+              "k": "text",
+              "l": "What is it about?",
+              "t": "text",
+              "d": "",
+              "h": "Your location is sent along"
+            }
+          ]
         },
         {
           "label": "&9Join Discord",
@@ -1802,148 +2269,358 @@
       ]
     },
     {
-      "name": "&cAdmin: Players",
-      "icon": "minecraft:netherite_sword",
-      "type": "info",
-      "title": "Admin – Players & Ranks",
+      "name": "&9Team: Players",
+      "icon": "minecraft:spyglass",
+      "type": "players",
+      "title": "Pick a player, then act",
       "text": [
-        "&7Visible to OPs and the ranks &4Owner &7and &cAdmin&7. Every button opens a section.",
-        "&fRanks: &4inhaber &cadmin &5mod &9unterstuetzer &dordensschwester &bdiscord &8– example: &e/ftbranks add Name mod"
+        "&7Click a player on the left – the buttons then apply to them."
       ],
       "buttons": [
         {
-          "label": "&eManage players",
+          "label": "&bLook up",
           "type": "group",
           "value": "",
-          "icon": "minecraft:player_head",
-          "tooltip": "Record, reset, money, titles, ranks",
+          "icon": "minecraft:spyglass",
+          "tooltip": "Profile, inventory, file, history",
           "buttons": [
             {
-              "label": "&eOpen player record...",
-              "type": "chat",
-              "value": "/steamland spieler ",
+              "label": "&bProfile",
+              "type": "command",
+              "value": "profil %player%",
               "icon": "minecraft:player_head",
-              "tooltip": "Name: reset a player completely or by category"
-            },
-            {
-              "label": "Add money...",
-              "type": "chat",
-              "value": "/geld geben ",
-              "icon": "numismatics:cog",
-              "tooltip": "Player amount in spurs"
-            },
-            {
-              "label": "Grant title...",
-              "type": "chat",
-              "value": "/titel geben ",
-              "icon": "minecraft:name_tag",
-              "tooltip": "Player title"
-            },
-            {
-              "label": "Give rank...",
-              "type": "chat",
-              "value": "/ftbranks add ",
-              "icon": "minecraft:golden_helmet",
-              "tooltip": "Player name + rank"
-            },
-            {
-              "label": "Remove rank...",
-              "type": "chat",
-              "value": "/ftbranks remove ",
-              "icon": "minecraft:leather_helmet",
-              "tooltip": "Player name + rank"
-            },
-            {
-              "label": "Reload ranks",
-              "type": "command",
-              "value": "ftbranks reload",
-              "icon": "minecraft:golden_helmet",
               "tooltip": ""
-            }
-          ],
-          "text": [
-            "Manage individual players here.",
-            "&ePlayer record: &fmoney, job, plots, storefronts, trade, company, tasks, titles, rank-up, arena, quests, police, inventory – reset individually or everything (shift-click twice)."
-          ]
-        },
-        {
-          "label": "&9Warnings & Appeals",
-          "type": "group",
-          "value": "",
-          "icon": "minecraft:paper",
-          "tooltip": "Warn, view, decide appeals",
-          "buttons": [
-            {
-              "label": "&9Warn...",
-              "type": "chat",
-              "value": "/verwarnen ",
-              "icon": "minecraft:paper",
-              "tooltip": "Name + reason (3 warnings: wanted)"
             },
             {
-              "label": "View warnings...",
-              "type": "chat",
-              "value": "/verwarnungen ",
-              "icon": "minecraft:book",
-              "tooltip": "Name (then optionally: loeschen)"
-            },
-            {
-              "label": "&eOpen appeals",
+              "label": "&eView inventory",
               "type": "command",
-              "value": "einspruch liste",
+              "value": "invsee %player%",
+              "icon": "minecraft:chest",
+              "tooltip": ""
+            },
+            {
+              "label": "&6Player file",
+              "type": "command",
+              "value": "steamland spieler %player%",
               "icon": "minecraft:writable_book",
-              "tooltip": "With buttons: grant or reject"
+              "tooltip": "Admins only"
+            },
+            {
+              "label": "Warnings",
+              "type": "command",
+              "value": "verwarnungen %player%",
+              "icon": "minecraft:paper",
+              "tooltip": ""
+            },
+            {
+              "label": "Team notes",
+              "type": "command",
+              "value": "notizen %player%",
+              "icon": "minecraft:book",
+              "tooltip": ""
+            },
+            {
+              "label": "&7Block history…",
+              "type": "form",
+              "value": "co lookup u:%player% t:{t}",
+              "icon": "minecraft:clock",
+              "tooltip": "What did the player build/break?",
+              "fields": [
+                {
+                  "k": "t",
+                  "l": "Time",
+                  "t": "word",
+                  "d": "1d",
+                  "h": "e.g. 30m, 6h, 2d"
+                }
+              ]
             }
           ],
           "text": []
         },
         {
-          "label": "&dSupport & Notes",
+          "label": "&dMove & help",
           "type": "group",
           "value": "",
-          "icon": "minecraft:writable_book",
-          "tooltip": "Player tickets, internal notes",
+          "icon": "minecraft:ender_pearl",
+          "tooltip": "Go to, bring, heal",
           "buttons": [
             {
-              "label": "&dSupport tickets",
+              "label": "&dGo to player",
               "type": "command",
-              "value": "tickets",
-              "icon": "minecraft:writable_book",
-              "tooltip": "Left-click: go there, right-click: take over, shift: done"
+              "value": "tp %player%",
+              "icon": "minecraft:ender_pearl",
+              "tooltip": ""
             },
             {
-              "label": "Write note...",
-              "type": "chat",
-              "value": "/notiz ",
+              "label": "Bring to me",
+              "type": "command",
+              "value": "tp %player% @s",
+              "icon": "minecraft:lead",
+              "tooltip": ""
+            },
+            {
+              "label": "&aHeal & feed",
+              "type": "command",
+              "value": "heal %player%",
+              "icon": "minecraft:golden_apple",
+              "tooltip": ""
+            },
+            {
+              "label": "Toggle flight",
+              "type": "command",
+              "value": "fly %player%",
               "icon": "minecraft:feather",
-              "tooltip": "Player text – only the team sees it"
+              "tooltip": ""
             },
             {
-              "label": "View notes...",
-              "type": "chat",
-              "value": "/notizen ",
-              "icon": "minecraft:paper",
-              "tooltip": "Player name"
+              "label": "&eWrite note…",
+              "type": "form",
+              "value": "notiz %player% {text}",
+              "icon": "minecraft:writable_book",
+              "tooltip": "",
+              "fields": [
+                {
+                  "k": "text",
+                  "l": "Note (team only)",
+                  "t": "text",
+                  "d": "",
+                  "h": ""
+                }
+              ]
             }
           ],
-          "text": [
-            "&dTickets: &fplayers write &e/support <text>&f, the team gets notified. The location is saved.",
-            "&eNotes: &finternal remarks on players (e.g. agreements) – team only."
-          ]
+          "text": []
+        },
+        {
+          "label": "&cPunish",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:iron_bars",
+          "tooltip": "Warn, mute, jail, kick, ban",
+          "buttons": [
+            {
+              "label": "&9Warn…",
+              "type": "form",
+              "value": "verwarnen %player% {grund}",
+              "icon": "minecraft:paper",
+              "tooltip": "",
+              "fields": [
+                {
+                  "k": "grund",
+                  "l": "Reason",
+                  "t": "text",
+                  "d": "",
+                  "h": ""
+                }
+              ]
+            },
+            {
+              "label": "&7Mute",
+              "type": "command",
+              "value": "mute %player%",
+              "icon": "minecraft:cobweb",
+              "tooltip": ""
+            },
+            {
+              "label": "Unmute",
+              "type": "command",
+              "value": "unmute %player%",
+              "icon": "minecraft:string",
+              "tooltip": ""
+            },
+            {
+              "label": "&4Jail…",
+              "type": "form",
+              "value": "gefaengnis %player% {minuten} {grund}",
+              "icon": "minecraft:iron_bars",
+              "tooltip": "",
+              "fields": [
+                {
+                  "k": "minuten",
+                  "l": "Minutes",
+                  "t": "number",
+                  "d": "30",
+                  "h": ""
+                },
+                {
+                  "k": "grund",
+                  "l": "Reason",
+                  "t": "text",
+                  "d": "",
+                  "h": "",
+                  "opt": true
+                }
+              ]
+            },
+            {
+              "label": "&aRelease",
+              "type": "command",
+              "value": "gefaengnis frei %player%",
+              "icon": "minecraft:iron_door",
+              "tooltip": ""
+            },
+            {
+              "label": "&cMark as wanted…",
+              "type": "form",
+              "value": "fahndung ausschreiben %player% {kopfgeld} {grund}",
+              "icon": "minecraft:target",
+              "tooltip": "",
+              "fields": [
+                {
+                  "k": "kopfgeld",
+                  "l": "Bounty (spurs)",
+                  "t": "number",
+                  "d": "0",
+                  "h": ""
+                },
+                {
+                  "k": "grund",
+                  "l": "Reason",
+                  "t": "text",
+                  "d": "",
+                  "h": "",
+                  "opt": true
+                }
+              ]
+            },
+            {
+              "label": "&cKick…",
+              "type": "form",
+              "value": "kick %player% {grund}",
+              "icon": "minecraft:leather_boots",
+              "tooltip": "",
+              "fields": [
+                {
+                  "k": "grund",
+                  "l": "Reason",
+                  "t": "text",
+                  "d": "",
+                  "h": "",
+                  "opt": true
+                }
+              ]
+            },
+            {
+              "label": "&4Ban…",
+              "type": "form",
+              "value": "ban %player% {grund}",
+              "icon": "minecraft:barrier",
+              "tooltip": "",
+              "confirm": true,
+              "fields": [
+                {
+                  "k": "grund",
+                  "l": "Reason",
+                  "t": "text",
+                  "d": "",
+                  "h": ""
+                }
+              ]
+            }
+          ],
+          "text": []
+        }
+      ],
+      "teamOnly": true
+    },
+    {
+      "name": "&9Team: Tools",
+      "icon": "minecraft:iron_pickaxe",
+      "type": "info",
+      "title": "For the whole team",
+      "text": [
+        "&7Mods, architects and admins see this tab. Buttons you lack rights for are greyed out."
+      ],
+      "buttons": [
+        {
+          "label": "&dSupport tickets",
+          "type": "command",
+          "value": "tickets",
+          "icon": "minecraft:name_tag",
+          "tooltip": ""
+        },
+        {
+          "label": "&eOpen appeals",
+          "type": "command",
+          "value": "einspruch liste",
+          "icon": "minecraft:writable_book",
+          "tooltip": ""
+        },
+        {
+          "label": "&6⚒ Build mode on/off",
+          "type": "command",
+          "value": "baumodus",
+          "icon": "minecraft:golden_pickaxe",
+          "tooltip": "Build in protected areas (architect & admin)"
+        },
+        {
+          "label": "My flight",
+          "type": "command",
+          "value": "fly",
+          "icon": "minecraft:feather",
+          "tooltip": ""
+        },
+        {
+          "label": "&4Jail & wanted",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:iron_bars",
+          "tooltip": "Overviews",
+          "buttons": [
+            {
+              "label": "Who is in jail?",
+              "type": "command",
+              "value": "gefaengnis liste",
+              "icon": "minecraft:iron_bars",
+              "tooltip": ""
+            },
+            {
+              "label": "Visit the jail",
+              "type": "command",
+              "value": "gefaengnis besuchen",
+              "icon": "minecraft:iron_door",
+              "tooltip": ""
+            },
+            {
+              "label": "&cWanted list",
+              "type": "command",
+              "value": "fahndung",
+              "icon": "minecraft:target",
+              "tooltip": ""
+            },
+            {
+              "label": "Remove wanted mark…",
+              "type": "form",
+              "value": "fahndung aufheben {spieler}",
+              "icon": "minecraft:milk_bucket",
+              "tooltip": "",
+              "fields": [
+                {
+                  "k": "spieler",
+                  "l": "Player",
+                  "t": "player",
+                  "d": "",
+                  "h": "Name (▼ = online players)"
+                }
+              ]
+            }
+          ],
+          "text": []
         },
         {
           "label": "&7Block history",
           "type": "group",
           "value": "",
-          "icon": "minecraft:spyglass",
-          "tooltip": "CoreProtect: who did what?",
+          "icon": "minecraft:clock",
+          "tooltip": "CoreProtect",
           "buttons": [
             {
               "label": "&eInspector on/off",
               "type": "command",
               "value": "co inspect",
               "icon": "minecraft:spyglass",
-              "tooltip": "Then click a block: who placed/broke/opened it"
+              "tooltip": ""
             },
             {
               "label": "Changes here (5 blocks, 1 day)",
@@ -1953,739 +2630,98 @@
               "tooltip": ""
             },
             {
-              "label": "Search changes...",
-              "type": "chat",
-              "value": "/co lookup ",
+              "label": "Search changes…",
+              "type": "form",
+              "value": "co lookup u:{u} t:{t} r:{r}",
               "icon": "minecraft:book",
-              "tooltip": "e.g. u:name t:2d r:20 a:block"
+              "tooltip": "",
+              "fields": [
+                {
+                  "k": "u",
+                  "l": "Player",
+                  "t": "player",
+                  "d": "",
+                  "h": "empty = everyone",
+                  "opt": true
+                },
+                {
+                  "k": "t",
+                  "l": "Time",
+                  "t": "word",
+                  "d": "1d",
+                  "h": "e.g. 30m, 6h, 2d"
+                },
+                {
+                  "k": "r",
+                  "l": "Radius (blocks)",
+                  "t": "number",
+                  "d": "10",
+                  "h": ""
+                }
+              ]
             },
             {
-              "label": "&cRoll back...",
-              "type": "chat",
-              "value": "/co rollback ",
-              "icon": "minecraft:clock",
-              "tooltip": "e.g. u:name t:1d r:30 – check with lookup first!"
-            },
-            {
-              "label": "Restore...",
-              "type": "chat",
-              "value": "/co restore ",
-              "icon": "minecraft:recovery_compass",
-              "tooltip": "Undo a rollback"
-            }
-          ],
-          "text": [
-            "&7Requires the &fCoreProtect &7mod on the server."
-          ]
-        },
-        {
-          "label": "&4Jail",
-          "type": "group",
-          "value": "",
-          "icon": "minecraft:iron_bars",
-          "tooltip": "Jail, release, overview",
-          "buttons": [
-            {
-              "label": "&4Send player to jail...",
-              "type": "chat",
-              "value": "/gefaengnis ",
-              "icon": "minecraft:iron_bars",
-              "tooltip": "Name minutes [reason]"
-            },
-            {
-              "label": "&aRelease player...",
-              "type": "chat",
-              "value": "/gefaengnis frei ",
-              "icon": "minecraft:iron_door",
-              "tooltip": "Name"
-            },
-            {
-              "label": "Who is in jail?",
-              "type": "command",
-              "value": "gefaengnis liste",
-              "icon": "minecraft:chain",
-              "tooltip": ""
-            },
-            {
-              "label": "Visit jail",
-              "type": "command",
-              "value": "gefaengnis besuchen",
-              "icon": "minecraft:ender_pearl",
-              "tooltip": ""
-            },
-            {
-              "label": "Rebuild jail",
-              "type": "command",
-              "value": "gefaengnis neubauen",
-              "icon": "minecraft:stone_bricks",
-              "tooltip": "Regenerate the cells",
-              "confirm": true
-            }
-          ],
-          "text": []
-        },
-        {
-          "label": "&cWanted & Gangs",
-          "type": "group",
-          "value": "",
-          "icon": "minecraft:skeleton_skull",
-          "tooltip": "Wanted notices, gang war",
-          "buttons": [
-            {
-              "label": "&cPost wanted notice...",
-              "type": "chat",
-              "value": "/fahndung ausschreiben ",
-              "icon": "minecraft:skeleton_skull",
-              "tooltip": "Name bounty [reason]"
-            },
-            {
-              "label": "Lift wanted notice...",
-              "type": "chat",
-              "value": "/fahndung aufheben ",
-              "icon": "minecraft:lime_dye",
-              "tooltip": "Name"
-            },
-            {
-              "label": "Wanted list",
-              "type": "command",
-              "value": "fahndung",
-              "icon": "minecraft:paper",
-              "tooltip": ""
-            },
-            {
-              "label": "&4Start gang war",
-              "type": "command",
-              "value": "bandenkrieg start",
+              "label": "&cRoll back…",
+              "type": "form",
+              "value": "co rollback u:{u} t:{t} r:{r}",
               "icon": "minecraft:tnt",
-              "tooltip": "Big gang in the farm world",
-              "confirm": true
-            },
-            {
-              "label": "End gang war",
-              "type": "command",
-              "value": "bandenkrieg stopp",
-              "icon": "minecraft:water_bucket",
               "tooltip": "",
-              "confirm": true
+              "confirm": true,
+              "fields": [
+                {
+                  "k": "u",
+                  "l": "Player",
+                  "t": "player",
+                  "d": "",
+                  "h": "empty = everyone",
+                  "opt": true
+                },
+                {
+                  "k": "t",
+                  "l": "Time",
+                  "t": "word",
+                  "d": "1d",
+                  "h": "e.g. 30m, 6h, 2d"
+                },
+                {
+                  "k": "r",
+                  "l": "Radius (blocks)",
+                  "t": "number",
+                  "d": "10",
+                  "h": ""
+                }
+              ]
             },
             {
-              "label": "Gang war status",
-              "type": "command",
-              "value": "bandenkrieg",
-              "icon": "minecraft:clock",
-              "tooltip": ""
-            }
-          ],
-          "text": []
-        },
-        {
-          "label": "&eDisputes & Rentals",
-          "type": "group",
-          "value": "",
-          "icon": "minecraft:writable_book",
-          "tooltip": "Contract disputes and rental contracts",
-          "buttons": [
-            {
-              "label": "&eContract disputes",
-              "type": "command",
-              "value": "vertrag admin liste",
-              "icon": "minecraft:writable_book",
-              "tooltip": "Open disputes with decision buttons (incl. contract penalty)"
-            },
-            {
-              "label": "All rental contracts",
-              "type": "command",
-              "value": "mietvertrag liste",
-              "icon": "minecraft:oak_door",
-              "tooltip": ""
-            },
-            {
-              "label": "End rental contract...",
-              "type": "chat",
-              "value": "/mietvertrag admin beenden ",
-              "icon": "minecraft:barrier",
-              "tooltip": "Contract number"
-            }
-          ],
-          "text": []
-        },
-        {
-          "label": "&dCreative & Protection",
-          "type": "group",
-          "value": "",
-          "icon": "minecraft:command_block",
-          "tooltip": "Bypass protection (logged)",
-          "buttons": [
-            {
-              "label": "&eBypass creative guard",
-              "type": "command",
-              "value": "kreativschutz umgehen",
-              "icon": "minecraft:command_block",
-              "tooltip": "On/off, logged"
-            },
-            {
-              "label": "Creative guard status",
-              "type": "command",
-              "value": "kreativschutz",
-              "icon": "minecraft:observer",
-              "tooltip": ""
-            },
-            {
-              "label": "Bypass claim protection",
-              "type": "chat",
-              "value": "/ftbchunks admin bypass_protection",
-              "icon": "minecraft:structure_void",
-              "tooltip": "Build in other claims (on/off)"
-            }
-          ],
-          "text": []
-        },
-        {
-          "label": "&6Events & Elections",
-          "type": "group",
-          "value": "",
-          "icon": "minecraft:nether_star",
-          "tooltip": "2x event, daily bonus, mayor election",
-          "buttons": [
-            {
-              "label": "&d2x event ON",
-              "type": "command",
-              "value": "function citybuild:admin/double_on",
-              "icon": "minecraft:experience_bottle",
-              "tooltip": "Double activity rewards",
-              "confirm": true
-            },
-            {
-              "label": "&52x event OFF",
-              "type": "command",
-              "value": "function citybuild:admin/double_off",
-              "icon": "minecraft:glass_bottle",
+              "label": "Restore…",
+              "type": "form",
+              "value": "co restore u:{u} t:{t} r:{r}",
+              "icon": "minecraft:totem_of_undying",
               "tooltip": "",
-              "confirm": true
-            },
-            {
-              "label": "Daily bonus now",
-              "type": "command",
-              "value": "function citybuild:daily/new_day",
-              "icon": "minecraft:sunflower",
-              "tooltip": "",
-              "confirm": true
-            },
-            {
-              "label": "Start election",
-              "type": "command",
-              "value": "wahl start",
-              "icon": "minecraft:golden_helmet",
-              "tooltip": "",
-              "confirm": true
-            },
-            {
-              "label": "End election",
-              "type": "command",
-              "value": "wahl ende",
-              "icon": "minecraft:iron_helmet",
-              "tooltip": "",
-              "confirm": true
-            }
-          ],
-          "text": []
-        },
-        {
-          "label": "&eCommunity project",
-          "type": "group",
-          "value": "",
-          "icon": "minecraft:bell",
-          "tooltip": "The team starts a project: goal items, duration, pay bonus",
-          "buttons": [
-            {
-              "label": "&aStart from template",
-              "type": "command",
-              "value": "projekt vorlage",
-              "icon": "minecraft:book",
-              "tooltip": "List of templates – then /projekt vorlage <no>"
-            },
-            {
-              "label": "1. Create project...",
-              "type": "chat",
-              "value": "/projekt neu ",
-              "icon": "minecraft:writable_book",
-              "tooltip": "hours bonus% bonus-hours name – e.g. 48 25 24 New station"
-            },
-            {
-              "label": "2. Add goal...",
-              "type": "chat",
-              "value": "/projekt ziel ",
-              "icon": "minecraft:chest",
-              "tooltip": "Hold the item, then amount – up to 7 goals"
-            },
-            {
-              "label": "3. &aStart project",
-              "type": "command",
-              "value": "projekt start",
-              "icon": "minecraft:lime_dye",
-              "tooltip": "Announced to everyone",
-              "confirm": true
-            },
-            {
-              "label": "View project",
-              "type": "command",
-              "value": "projekt",
-              "icon": "minecraft:bell",
-              "tooltip": ""
-            },
-            {
-              "label": "&cCancel project",
-              "type": "command",
-              "value": "projekt abbrechen",
-              "icon": "minecraft:barrier",
-              "tooltip": "",
-              "confirm": true
-            }
-          ],
-          "text": [
-            "&eSteps: &f1. create (duration, pay bonus in %, how long the bonus lasts, name) – 2. goal items with amount – 3. start.",
-            "&fAll players donate via &e/project&f. Progress at the top of the screen. Done = pay bonus for everyone + money for donors (settings: Events & team)."
-          ]
-        }
-      ],
-      "adminOnly": true
-    },
-    {
-      "name": "&cAdmin: City",
-      "icon": "minecraft:beacon",
-      "type": "info",
-      "title": "Admin – City & Storefronts",
-      "text": [
-        "&eProtect spawn: &fstand at spawn, &e/steamland stadt claim 4 &f(radius in chunks).",
-        "&eCreate storefront: &fstand in the building, &e/haus admin erstellen <name> <price>&f, more chunks with &e/haus admin erweitern <name>&f.",
-        "&eLeaderboard board: &fstand where it should float (e.g. at spawn) – it cycles through all leaderboards."
-      ],
-      "buttons": [
-        {
-          "label": "&eSpawn & Warps",
-          "type": "group",
-          "value": "",
-          "icon": "minecraft:beacon",
-          "tooltip": "Set and protect spawn, warps",
-          "buttons": [
-            {
-              "label": "Set spawn here",
-              "type": "command",
-              "value": "function citybuild:admin/set_spawn",
-              "icon": "minecraft:beacon",
-              "tooltip": "Spawn point (/spawn) at your position"
-            },
-            {
-              "label": "City arrival here",
-              "type": "command",
-              "value": "setworldspawn",
-              "icon": "minecraft:grass_block",
-              "tooltip": "Arrival point for /stadt",
-              "confirm": true
-            },
-            {
-              "label": "Protect spawn...",
-              "type": "chat",
-              "value": "/steamland stadt claim ",
-              "icon": "minecraft:shield",
-              "tooltip": "Radius in chunks"
-            },
-            {
-              "label": "Set warp...",
-              "type": "chat",
-              "value": "/warps setzen ",
-              "icon": "minecraft:lodestone",
-              "tooltip": "Name category"
-            },
-            {
-              "label": "Delete warp...",
-              "type": "chat",
-              "value": "/warps loeschen ",
-              "icon": "minecraft:barrier",
-              "tooltip": ""
-            }
-          ],
-          "text": []
-        },
-        {
-          "label": "&bStorefronts",
-          "type": "group",
-          "value": "",
-          "icon": "minecraft:oak_door",
-          "tooltip": "Create and manage storefronts",
-          "buttons": [
-            {
-              "label": "Create storefront...",
-              "type": "chat",
-              "value": "/haus admin erstellen ",
-              "icon": "minecraft:oak_door",
-              "tooltip": "Name + price in spurs"
-            },
-            {
-              "label": "Extend storefront...",
-              "type": "chat",
-              "value": "/haus admin erweitern ",
-              "icon": "minecraft:oak_planks",
-              "tooltip": ""
-            },
-            {
-              "label": "Storefront list",
-              "type": "command",
-              "value": "haus admin liste",
-              "icon": "minecraft:book",
-              "tooltip": ""
-            },
-            {
-              "label": "Repossess storefront...",
-              "type": "chat",
-              "value": "/haus admin zuruecknehmen ",
-              "icon": "minecraft:barrier",
-              "tooltip": ""
-            }
-          ],
-          "text": []
-        },
-        {
-          "label": "&6Treasury & Orders",
-          "type": "group",
-          "value": "",
-          "icon": "minecraft:gold_block",
-          "tooltip": "City orders, payouts, community goal",
-          "buttons": [
-            {
-              "label": "City order...",
-              "type": "chat",
-              "value": "/auftrag stadt ",
-              "icon": "minecraft:writable_book",
-              "tooltip": "Amount reward (from the city treasury)"
-            },
-            {
-              "label": "Pay out treasury...",
-              "type": "chat",
-              "value": "/stadtkasse auszahlen ",
-              "icon": "minecraft:gold_block",
-              "tooltip": "Player + amount"
-            },
-            {
-              "label": "Community goal 0",
-              "type": "command",
-              "value": "function citybuild:community/reset",
-              "icon": "minecraft:raw_iron",
-              "tooltip": "",
-              "confirm": true
-            }
-          ],
-          "text": []
-        },
-        {
-          "label": "&bBuilding contest",
-          "type": "group",
-          "value": "",
-          "icon": "minecraft:bricks",
-          "tooltip": "Start and end the contest",
-          "buttons": [
-            {
-              "label": "Start contest...",
-              "type": "chat",
-              "value": "/wettbewerb start ",
-              "icon": "minecraft:bricks",
-              "tooltip": "Theme"
-            },
-            {
-              "label": "End contest",
-              "type": "command",
-              "value": "wettbewerb ende",
-              "icon": "minecraft:brick",
-              "tooltip": "",
-              "confirm": true
-            }
-          ],
-          "text": []
-        },
-        {
-          "label": "&6Leaderboard boards",
-          "type": "group",
-          "value": "",
-          "icon": "minecraft:oak_sign",
-          "tooltip": "Place floating leaderboard displays",
-          "buttons": [
-            {
-              "label": "&aBoard here (cycling)",
-              "type": "command",
-              "value": "rangliste tafel setzen",
-              "icon": "minecraft:oak_sign",
-              "tooltip": "Shows all leaderboards in turn"
-            },
-            {
-              "label": "Board with fixed list...",
-              "type": "chat",
-              "value": "/rangliste tafel setzen ",
-              "icon": "minecraft:spruce_sign",
-              "tooltip": "reich, spielzeit, beruf, auftraege, kopfgeld, firma, verdient, arena"
-            },
-            {
-              "label": "&cRemove nearest board",
-              "type": "command",
-              "value": "rangliste tafel entfernen",
-              "icon": "minecraft:barrier",
-              "tooltip": "",
-              "confirm": true
-            },
-            {
-              "label": "Re-place all boards",
-              "type": "command",
-              "value": "rangliste tafel neu",
-              "icon": "minecraft:repeater",
-              "tooltip": ""
-            }
-          ],
-          "text": []
-        }
-      ],
-      "adminOnly": true
-    },
-    {
-      "name": "&cAdmin: Server",
-      "icon": "minecraft:comparator",
-      "type": "info",
-      "title": "Admin – Server & Settings",
-      "text": [
-        "&6&lSettings: &fchange everything in the Steamland config right in the game – prices, fees, jobs, police, gangs, seasons, rent … changes apply immediately.",
-        "&cMaintenance: &fonly staff and OPs can join, the server list shows maintenance and 0 slots.",
-        "&dWorldEdit: &fOPs only. Select with the wooden axe (&e//wand&f), then fill, replace, copy …",
-        "&7There is no /reload button anymore: with this many mods it takes too long and crashes the server. Restart instead."
-      ],
-      "buttons": [
-        {
-          "label": "&6⚙ Settings",
-          "type": "command",
-          "value": "einstellungen",
-          "icon": "minecraft:comparator",
-          "tooltip": "All server settings in-game"
-        },
-        {
-          "label": "&aSelf-maintenance",
-          "type": "group",
-          "value": "",
-          "icon": "minecraft:redstone_torch",
-          "tooltip": "Restarts, lag report",
-          "buttons": [
-            {
-              "label": "Next restart",
-              "type": "command",
-              "value": "neustart status",
-              "icon": "minecraft:clock",
-              "tooltip": ""
-            },
-            {
-              "label": "&eRestart in 5 minutes",
-              "type": "command",
-              "value": "neustart 5",
-              "icon": "minecraft:redstone",
-              "tooltip": "",
-              "confirm": true
-            },
-            {
-              "label": "Restart in ... minutes",
-              "type": "chat",
-              "value": "/neustart ",
-              "icon": "minecraft:repeater",
-              "tooltip": ""
-            },
-            {
-              "label": "&cCancel restart",
-              "type": "command",
-              "value": "neustart abbrechen",
-              "icon": "minecraft:barrier",
-              "tooltip": ""
-            },
-            {
-              "label": "&bLag report",
-              "type": "command",
-              "value": "lag",
-              "icon": "minecraft:observer",
-              "tooltip": "TPS, ground items, crowded chunks"
-            }
-          ],
-          "text": [
-            "&aSelf-maintenance: &fdaily restart with announcements, crash notice, lag watchdog (clears items, reports crowded chunks), old logs & untouched city areas are deleted. Settings under &e⚙ Settings → Selbsterhaltung&f.",
-            "&cImportant: &fenable 'restart automatically on crash/exit' in AMP, otherwise the server stays off after a restart."
-          ]
-        },
-        {
-          "label": "&cMaintenance",
-          "type": "group",
-          "value": "",
-          "icon": "minecraft:barrier",
-          "tooltip": "Maintenance mode on/off",
-          "buttons": [
-            {
-              "label": "&cMaintenance ON (60 s)",
-              "type": "command",
-              "value": "wartung an 60",
-              "icon": "minecraft:barrier",
-              "tooltip": "60 s countdown, then only staff on the server",
-              "confirm": true
-            },
-            {
-              "label": "&cMaintenance with reason...",
-              "type": "chat",
-              "value": "/wartung an 60 ",
-              "icon": "minecraft:writable_book",
-              "tooltip": "Enter a reason (shown to players)"
-            },
-            {
-              "label": "&aMaintenance OFF",
-              "type": "command",
-              "value": "wartung aus",
-              "icon": "minecraft:lime_dye",
-              "tooltip": "Open the server to everyone again",
-              "confirm": true
-            },
-            {
-              "label": "Maintenance status",
-              "type": "command",
-              "value": "wartung status",
-              "icon": "minecraft:clock",
-              "tooltip": ""
-            },
-            {
-              "label": "Add exception...",
-              "type": "chat",
-              "value": "/wartung ausnahme ",
-              "icon": "minecraft:player_head",
-              "tooltip": "Name may join despite maintenance"
-            }
-          ],
-          "text": []
-        },
-        {
-          "label": "&eReload & Check",
-          "type": "group",
-          "value": "",
-          "icon": "minecraft:repeater",
-          "tooltip": "Config, recipes, datapacks, info",
-          "buttons": [
-            {
-              "label": "Reload config",
-              "type": "command",
-              "value": "steamland reload",
-              "icon": "minecraft:repeater",
-              "tooltip": "After changing the file"
-            },
-            {
-              "label": "Check recipe conflicts",
-              "type": "command",
-              "value": "steamland rezepte",
-              "icon": "minecraft:crafting_table",
-              "tooltip": ""
-            },
-            {
-              "label": "Server info",
-              "type": "command",
-              "value": "steamland info",
-              "icon": "minecraft:spyglass",
-              "tooltip": ""
-            },
-            {
-              "label": "Economy",
-              "type": "command",
-              "value": "wirtschaft",
-              "icon": "minecraft:gold_ingot",
-              "tooltip": "Money flow & factor"
-            }
-          ],
-          "text": []
-        },
-        {
-          "label": "&2Farm world",
-          "type": "group",
-          "value": "",
-          "icon": "minecraft:grass_block",
-          "tooltip": "Reset the farm world",
-          "buttons": [
-            {
-              "label": "&cFarm world reset",
-              "type": "command",
-              "value": "steamland farm reset",
-              "icon": "minecraft:tnt",
-              "tooltip": "Countdown, then a fresh farm world",
-              "confirm": true
-            },
-            {
-              "label": "Farm world status",
-              "type": "command",
-              "value": "steamland farm status",
-              "icon": "minecraft:clock",
-              "tooltip": ""
-            },
-            {
-              "label": "Cancel reset",
-              "type": "command",
-              "value": "steamland farm abbrechen",
-              "icon": "minecraft:water_bucket",
-              "tooltip": "",
-              "confirm": true
-            }
-          ],
-          "text": []
-        },
-        {
-          "label": "&4Arena",
-          "type": "group",
-          "value": "",
-          "icon": "minecraft:iron_sword",
-          "tooltip": "Build, reset, stop the arena",
-          "buttons": [
-            {
-              "label": "Build arena",
-              "type": "command",
-              "value": "arena aufbauen",
-              "icon": "minecraft:stone_bricks",
-              "tooltip": "",
-              "confirm": true
-            },
-            {
-              "label": "Reset arena",
-              "type": "command",
-              "value": "steamland arena_reset",
-              "icon": "minecraft:mossy_stone_bricks",
-              "tooltip": "",
-              "confirm": true
-            },
-            {
-              "label": "Stop arena",
-              "type": "command",
-              "value": "arena stopp",
-              "icon": "minecraft:barrier",
-              "tooltip": "",
-              "confirm": true
-            }
-          ],
-          "text": []
-        },
-        {
-          "label": "&6Shop & Market",
-          "type": "group",
-          "value": "",
-          "icon": "minecraft:emerald",
-          "tooltip": "Weekly item, prices",
-          "buttons": [
-            {
-              "label": "New weekly item",
-              "type": "command",
-              "value": "steamland wochenware_neu",
-              "icon": "minecraft:amethyst_shard",
-              "tooltip": "",
-              "confirm": true
-            },
-            {
-              "label": "Reset shop prices",
-              "type": "command",
-              "value": "steamland markt_reset",
-              "icon": "minecraft:emerald",
-              "tooltip": "",
-              "confirm": true
+              "fields": [
+                {
+                  "k": "u",
+                  "l": "Player",
+                  "t": "player",
+                  "d": "",
+                  "h": "empty = everyone",
+                  "opt": true
+                },
+                {
+                  "k": "t",
+                  "l": "Time",
+                  "t": "word",
+                  "d": "1d",
+                  "h": "e.g. 30m, 6h, 2d"
+                },
+                {
+                  "k": "r",
+                  "l": "Radius (blocks)",
+                  "t": "number",
+                  "d": "10",
+                  "h": ""
+                }
+              ]
             }
           ],
           "text": []
@@ -2695,41 +2731,66 @@
           "type": "group",
           "value": "",
           "icon": "minecraft:wooden_axe",
-          "tooltip": "Large-scale building (OPs only)",
+          "tooltip": "For architects & admins",
           "buttons": [
             {
-              "label": "&dSelection tool",
+              "label": "&dSelection wand",
               "type": "command",
               "value": "//wand",
               "icon": "minecraft:wooden_axe",
-              "tooltip": "Wooden axe: left = point 1, right = point 2"
+              "tooltip": ""
             },
             {
-              "label": "Fill selection...",
-              "type": "chat",
-              "value": "//set ",
+              "label": "Fill selection…",
+              "type": "form",
+              "value": "//set {block}",
               "icon": "minecraft:stone",
-              "tooltip": "Block, e.g. stone_bricks"
+              "tooltip": "",
+              "fields": [
+                {
+                  "k": "block",
+                  "l": "Block",
+                  "t": "word",
+                  "d": "",
+                  "h": "e.g. stone or create:brass_block"
+                }
+              ]
             },
             {
-              "label": "Replace...",
-              "type": "chat",
-              "value": "//replace ",
-              "icon": "minecraft:cobblestone",
-              "tooltip": "old new – e.g. dirt grass_block"
+              "label": "Replace…",
+              "type": "form",
+              "value": "//replace {von} {zu}",
+              "icon": "minecraft:brush",
+              "tooltip": "",
+              "fields": [
+                {
+                  "k": "von",
+                  "l": "Replace",
+                  "t": "word",
+                  "d": "",
+                  "h": ""
+                },
+                {
+                  "k": "zu",
+                  "l": "with",
+                  "t": "word",
+                  "d": "",
+                  "h": ""
+                }
+              ]
             },
             {
               "label": "Undo",
               "type": "command",
               "value": "//undo",
-              "icon": "minecraft:clock",
+              "icon": "minecraft:arrow",
               "tooltip": ""
             },
             {
               "label": "Redo",
               "type": "command",
               "value": "//redo",
-              "icon": "minecraft:repeater",
+              "icon": "minecraft:spectral_arrow",
               "tooltip": ""
             },
             {
@@ -2747,11 +2808,20 @@
               "tooltip": ""
             },
             {
-              "label": "Load schematic...",
-              "type": "chat",
-              "value": "//schem load ",
-              "icon": "minecraft:book",
-              "tooltip": "Schematic name"
+              "label": "Load schematic…",
+              "type": "form",
+              "value": "//schem load {name}",
+              "icon": "minecraft:structure_block",
+              "tooltip": "",
+              "fields": [
+                {
+                  "k": "name",
+                  "l": "Schematic name",
+                  "t": "word",
+                  "d": "",
+                  "h": ""
+                }
+              ]
             },
             {
               "label": "List schematics",
@@ -2768,11 +2838,909 @@
               "tooltip": ""
             }
           ],
+          "text": []
+        }
+      ],
+      "teamOnly": true
+    },
+    {
+      "name": "&cAdmin: City",
+      "icon": "minecraft:bell",
+      "type": "info",
+      "title": "City, events & contests",
+      "text": [
+        "&7Spawn, shop lots, city treasury and events."
+      ],
+      "buttons": [
+        {
+          "label": "&eSpawn & warps",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:lodestone",
+          "tooltip": "",
+          "buttons": [
+            {
+              "label": "Set spawn here",
+              "type": "command",
+              "value": "function citybuild:admin/set_spawn",
+              "icon": "minecraft:lodestone",
+              "tooltip": "",
+              "confirm": true
+            },
+            {
+              "label": "City arrival here",
+              "type": "command",
+              "value": "setworldspawn",
+              "icon": "minecraft:compass",
+              "tooltip": "",
+              "confirm": true
+            },
+            {
+              "label": "Protect spawn…",
+              "type": "form",
+              "value": "steamland stadt claim {radius}",
+              "icon": "minecraft:shield",
+              "tooltip": "",
+              "fields": [
+                {
+                  "k": "radius",
+                  "l": "Radius (chunks)",
+                  "t": "number",
+                  "d": "3",
+                  "h": ""
+                }
+              ]
+            },
+            {
+              "label": "Set warp…",
+              "type": "form",
+              "value": "warps setzen {name} {kategorie}",
+              "icon": "minecraft:ender_eye",
+              "tooltip": "",
+              "fields": [
+                {
+                  "k": "name",
+                  "l": "Warp name",
+                  "t": "text",
+                  "d": "",
+                  "h": "",
+                  "q": true
+                },
+                {
+                  "k": "kategorie",
+                  "l": "Category",
+                  "t": "text",
+                  "d": "",
+                  "h": "e.g. Shops, Farms, Sights"
+                }
+              ]
+            },
+            {
+              "label": "Delete warp…",
+              "type": "form",
+              "value": "warps loeschen {name}",
+              "icon": "minecraft:barrier",
+              "tooltip": "",
+              "fields": [
+                {
+                  "k": "name",
+                  "l": "Warp name",
+                  "t": "text",
+                  "d": "",
+                  "h": ""
+                }
+              ]
+            }
+          ],
+          "text": []
+        },
+        {
+          "label": "&bShop lots",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:oak_door",
+          "tooltip": "",
+          "buttons": [
+            {
+              "label": "Create shop lot…",
+              "type": "form",
+              "value": "haus admin erstellen {name} {preis}",
+              "icon": "minecraft:oak_door",
+              "tooltip": "",
+              "fields": [
+                {
+                  "k": "name",
+                  "l": "Name (no spaces)",
+                  "t": "word",
+                  "d": "",
+                  "h": ""
+                },
+                {
+                  "k": "preis",
+                  "l": "Price (spurs)",
+                  "t": "number",
+                  "d": "",
+                  "h": ""
+                }
+              ]
+            },
+            {
+              "label": "Extend shop lot…",
+              "type": "form",
+              "value": "haus admin erweitern {name}",
+              "icon": "minecraft:scaffolding",
+              "tooltip": "",
+              "fields": [
+                {
+                  "k": "name",
+                  "l": "Name",
+                  "t": "word",
+                  "d": "",
+                  "h": ""
+                }
+              ]
+            },
+            {
+              "label": "Shop lot list",
+              "type": "command",
+              "value": "haus admin liste",
+              "icon": "minecraft:book",
+              "tooltip": ""
+            },
+            {
+              "label": "Take back shop lot…",
+              "type": "form",
+              "value": "haus admin zuruecknehmen {name}",
+              "icon": "minecraft:barrier",
+              "tooltip": "",
+              "confirm": true,
+              "fields": [
+                {
+                  "k": "name",
+                  "l": "Name",
+                  "t": "word",
+                  "d": "",
+                  "h": ""
+                }
+              ]
+            }
+          ],
+          "text": []
+        },
+        {
+          "label": "&6Treasury & orders",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:gold_block",
+          "tooltip": "",
+          "buttons": [
+            {
+              "label": "City order…",
+              "type": "form",
+              "value": "auftrag stadt {menge} {belohnung}",
+              "icon": "minecraft:writable_book",
+              "tooltip": "",
+              "fields": [
+                {
+                  "k": "menge",
+                  "l": "Amount",
+                  "t": "number",
+                  "d": "",
+                  "h": "Item in your hand = wanted goods"
+                },
+                {
+                  "k": "belohnung",
+                  "l": "Reward (spurs)",
+                  "t": "number",
+                  "d": "",
+                  "h": ""
+                }
+              ]
+            },
+            {
+              "label": "Pay out treasury…",
+              "type": "form",
+              "value": "stadtkasse auszahlen {spieler} {betrag}",
+              "icon": "minecraft:gold_ingot",
+              "tooltip": "",
+              "confirm": true,
+              "fields": [
+                {
+                  "k": "spieler",
+                  "l": "Player",
+                  "t": "player",
+                  "d": "",
+                  "h": "Name (▼ = online players)"
+                },
+                {
+                  "k": "betrag",
+                  "l": "Amount (spurs)",
+                  "t": "number",
+                  "d": "",
+                  "h": ""
+                }
+              ]
+            },
+            {
+              "label": "Reset community goal",
+              "type": "command",
+              "value": "function citybuild:community/reset",
+              "icon": "minecraft:barrier",
+              "tooltip": "",
+              "confirm": true
+            },
+            {
+              "label": "&eContract disputes",
+              "type": "command",
+              "value": "vertrag admin liste",
+              "icon": "minecraft:anvil",
+              "tooltip": ""
+            },
+            {
+              "label": "All leases",
+              "type": "command",
+              "value": "mietvertrag liste",
+              "icon": "minecraft:book",
+              "tooltip": ""
+            },
+            {
+              "label": "End lease…",
+              "type": "form",
+              "value": "mietvertrag admin beenden {id}",
+              "icon": "minecraft:barrier",
+              "tooltip": "",
+              "confirm": true,
+              "fields": [
+                {
+                  "k": "id",
+                  "l": "Contract no.",
+                  "t": "number",
+                  "d": "",
+                  "h": ""
+                }
+              ]
+            }
+          ],
+          "text": []
+        },
+        {
+          "label": "&dEvents & elections",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:firework_rocket",
+          "tooltip": "",
+          "buttons": [
+            {
+              "label": "&d2x event ON",
+              "type": "command",
+              "value": "function citybuild:admin/double_on",
+              "icon": "minecraft:experience_bottle",
+              "tooltip": ""
+            },
+            {
+              "label": "&52x event OFF",
+              "type": "command",
+              "value": "function citybuild:admin/double_off",
+              "icon": "minecraft:glass_bottle",
+              "tooltip": ""
+            },
+            {
+              "label": "Daily bonus now",
+              "type": "command",
+              "value": "function citybuild:daily/new_day",
+              "icon": "minecraft:sunflower",
+              "tooltip": ""
+            },
+            {
+              "label": "Start election",
+              "type": "command",
+              "value": "wahl start",
+              "icon": "minecraft:bell",
+              "tooltip": ""
+            },
+            {
+              "label": "End election",
+              "type": "command",
+              "value": "wahl ende",
+              "icon": "minecraft:barrier",
+              "tooltip": ""
+            },
+            {
+              "label": "&4Start gang war",
+              "type": "command",
+              "value": "bandenkrieg start",
+              "icon": "minecraft:iron_sword",
+              "tooltip": "",
+              "confirm": true
+            },
+            {
+              "label": "End gang war",
+              "type": "command",
+              "value": "bandenkrieg stopp",
+              "icon": "minecraft:shield",
+              "tooltip": ""
+            },
+            {
+              "label": "&bStart build contest…",
+              "type": "form",
+              "value": "wettbewerb start {thema}",
+              "icon": "minecraft:bricks",
+              "tooltip": "",
+              "fields": [
+                {
+                  "k": "thema",
+                  "l": "Theme",
+                  "t": "text",
+                  "d": "",
+                  "h": ""
+                }
+              ]
+            },
+            {
+              "label": "End build contest",
+              "type": "command",
+              "value": "wettbewerb ende",
+              "icon": "minecraft:barrier",
+              "tooltip": ""
+            }
+          ],
+          "text": []
+        },
+        {
+          "label": "&eCommunity project",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:beacon",
+          "tooltip": "",
+          "buttons": [
+            {
+              "label": "&aStart from template",
+              "type": "command",
+              "value": "projekt vorlage",
+              "icon": "minecraft:book",
+              "tooltip": ""
+            },
+            {
+              "label": "1. Create project…",
+              "type": "form",
+              "value": "projekt neu {stunden} {bonus} {bonusstunden} {name}",
+              "icon": "minecraft:writable_book",
+              "tooltip": "",
+              "fields": [
+                {
+                  "k": "name",
+                  "l": "Project name",
+                  "t": "text",
+                  "d": "",
+                  "h": ""
+                },
+                {
+                  "k": "stunden",
+                  "l": "Duration (hours)",
+                  "t": "number",
+                  "d": "168",
+                  "h": ""
+                },
+                {
+                  "k": "bonus",
+                  "l": "Wage bonus after (%)",
+                  "t": "number",
+                  "d": "10",
+                  "h": ""
+                },
+                {
+                  "k": "bonusstunden",
+                  "l": "Bonus duration (hours)",
+                  "t": "number",
+                  "d": "48",
+                  "h": ""
+                }
+              ]
+            },
+            {
+              "label": "2. Add goal…",
+              "type": "form",
+              "value": "projekt ziel {menge}",
+              "icon": "minecraft:chest",
+              "tooltip": "",
+              "fields": [
+                {
+                  "k": "menge",
+                  "l": "Amount",
+                  "t": "number",
+                  "d": "",
+                  "h": "Item in your hand = required goods"
+                }
+              ]
+            },
+            {
+              "label": "3. &aStart project",
+              "type": "command",
+              "value": "projekt start",
+              "icon": "minecraft:lime_dye",
+              "tooltip": ""
+            },
+            {
+              "label": "View project",
+              "type": "command",
+              "value": "projekt",
+              "icon": "minecraft:beacon",
+              "tooltip": ""
+            },
+            {
+              "label": "&cCancel project",
+              "type": "command",
+              "value": "projekt abbrechen",
+              "icon": "minecraft:barrier",
+              "tooltip": "",
+              "confirm": true
+            }
+          ],
+          "text": []
+        },
+        {
+          "label": "&6Leaderboard signs",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:oak_sign",
+          "tooltip": "",
+          "buttons": [
+            {
+              "label": "&aBoard here (rotating)",
+              "type": "command",
+              "value": "rangliste tafel setzen",
+              "icon": "minecraft:oak_sign",
+              "tooltip": ""
+            },
+            {
+              "label": "Board with fixed list…",
+              "type": "form",
+              "value": "rangliste tafel setzen {kategorie}",
+              "icon": "minecraft:spruce_sign",
+              "tooltip": "",
+              "fields": [
+                {
+                  "k": "kategorie",
+                  "l": "List",
+                  "t": "choice",
+                  "d": "",
+                  "h": "",
+                  "o": [
+                    "auto",
+                    "reich",
+                    "spielzeit",
+                    "beruf",
+                    "auftraege",
+                    "firma",
+                    "verdient",
+                    "arena"
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "&cRemove nearest board",
+              "type": "command",
+              "value": "rangliste tafel entfernen",
+              "icon": "minecraft:barrier",
+              "tooltip": ""
+            },
+            {
+              "label": "Respawn all boards",
+              "type": "command",
+              "value": "rangliste tafel neu",
+              "icon": "minecraft:redstone",
+              "tooltip": ""
+            }
+          ],
+          "text": []
+        }
+      ],
+      "adminOnly": true
+    },
+    {
+      "name": "&cAdmin: Server",
+      "icon": "minecraft:command_block",
+      "type": "info",
+      "title": "Server & player rights",
+      "text": [
+        "&7Restarts, maintenance, worlds and ranks. &8There is deliberately no /reload – restart instead."
+      ],
+      "buttons": [
+        {
+          "label": "&6⚙ Settings",
+          "type": "command",
+          "value": "einstellungen",
+          "icon": "minecraft:comparator",
+          "tooltip": ""
+        },
+        {
+          "label": "&eRanks & money",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:golden_helmet",
+          "tooltip": "Manage player rights",
+          "buttons": [
+            {
+              "label": "&aGive rank…",
+              "type": "form",
+              "value": "ftbranks add {spieler} {rang}",
+              "icon": "minecraft:golden_helmet",
+              "tooltip": "",
+              "fields": [
+                {
+                  "k": "spieler",
+                  "l": "Player",
+                  "t": "player",
+                  "d": "",
+                  "h": "Name (▼ = online players)"
+                },
+                {
+                  "k": "rang",
+                  "l": "Rank",
+                  "t": "choice",
+                  "d": "",
+                  "h": "",
+                  "o": [
+                    "mod",
+                    "architekt",
+                    "unterstuetzer",
+                    "ordensschwester",
+                    "discord",
+                    "admin",
+                    "inhaber"
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "&cRemove rank…",
+              "type": "form",
+              "value": "ftbranks remove {spieler} {rang}",
+              "icon": "minecraft:leather_helmet",
+              "tooltip": "",
+              "fields": [
+                {
+                  "k": "spieler",
+                  "l": "Player",
+                  "t": "player",
+                  "d": "",
+                  "h": "Name (▼ = online players)"
+                },
+                {
+                  "k": "rang",
+                  "l": "Rank",
+                  "t": "choice",
+                  "d": "",
+                  "h": "",
+                  "o": [
+                    "mod",
+                    "architekt",
+                    "unterstuetzer",
+                    "ordensschwester",
+                    "discord",
+                    "admin",
+                    "inhaber"
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Reload ranks",
+              "type": "command",
+              "value": "ftbranks reload",
+              "icon": "minecraft:redstone",
+              "tooltip": ""
+            },
+            {
+              "label": "Player file…",
+              "type": "form",
+              "value": "steamland spieler {name}",
+              "icon": "minecraft:writable_book",
+              "tooltip": "",
+              "fields": [
+                {
+                  "k": "name",
+                  "l": "Player",
+                  "t": "player",
+                  "d": "",
+                  "h": "Name (▼ = online players)"
+                }
+              ]
+            },
+            {
+              "label": "Add money…",
+              "type": "form",
+              "value": "geld geben {spieler} {betrag}",
+              "icon": "minecraft:gold_ingot",
+              "tooltip": "",
+              "confirm": true,
+              "fields": [
+                {
+                  "k": "spieler",
+                  "l": "Player",
+                  "t": "player",
+                  "d": "",
+                  "h": "Name (▼ = online players)"
+                },
+                {
+                  "k": "betrag",
+                  "l": "Amount (spurs)",
+                  "t": "number",
+                  "d": "",
+                  "h": ""
+                }
+              ]
+            },
+            {
+              "label": "Give title…",
+              "type": "form",
+              "value": "titel geben {spieler} {titel}",
+              "icon": "minecraft:name_tag",
+              "tooltip": "",
+              "fields": [
+                {
+                  "k": "spieler",
+                  "l": "Player",
+                  "t": "player",
+                  "d": "",
+                  "h": "Name (▼ = online players)"
+                },
+                {
+                  "k": "titel",
+                  "l": "Title",
+                  "t": "text",
+                  "d": "",
+                  "h": ""
+                }
+              ]
+            }
+          ],
+          "text": []
+        },
+        {
+          "label": "&aRestart & maintenance",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:redstone_torch",
+          "tooltip": "Restarts, lag report, maintenance",
+          "buttons": [
+            {
+              "label": "Next restart",
+              "type": "command",
+              "value": "neustart status",
+              "icon": "minecraft:clock",
+              "tooltip": ""
+            },
+            {
+              "label": "&eRestart in 5 minutes",
+              "type": "command",
+              "value": "neustart 5",
+              "icon": "minecraft:redstone",
+              "tooltip": "",
+              "confirm": true
+            },
+            {
+              "label": "Restart in … minutes",
+              "type": "form",
+              "value": "neustart {minuten}",
+              "icon": "minecraft:repeater",
+              "tooltip": "",
+              "fields": [
+                {
+                  "k": "minuten",
+                  "l": "In how many minutes?",
+                  "t": "number",
+                  "d": "10",
+                  "h": ""
+                }
+              ]
+            },
+            {
+              "label": "&cCancel restart",
+              "type": "command",
+              "value": "neustart abbrechen",
+              "icon": "minecraft:barrier",
+              "tooltip": ""
+            },
+            {
+              "label": "&bLag report",
+              "type": "command",
+              "value": "lag",
+              "icon": "minecraft:observer",
+              "tooltip": ""
+            },
+            {
+              "label": "&cMaintenance on…",
+              "type": "form",
+              "value": "wartung an {sekunden} {grund}",
+              "icon": "minecraft:anvil",
+              "tooltip": "",
+              "confirm": true,
+              "fields": [
+                {
+                  "k": "sekunden",
+                  "l": "Warning (seconds)",
+                  "t": "number",
+                  "d": "60",
+                  "h": ""
+                },
+                {
+                  "k": "grund",
+                  "l": "Reason",
+                  "t": "text",
+                  "d": "",
+                  "h": "",
+                  "opt": true
+                }
+              ]
+            },
+            {
+              "label": "&aMaintenance OFF",
+              "type": "command",
+              "value": "wartung aus",
+              "icon": "minecraft:lime_dye",
+              "tooltip": ""
+            },
+            {
+              "label": "Maintenance status",
+              "type": "command",
+              "value": "wartung status",
+              "icon": "minecraft:paper",
+              "tooltip": ""
+            },
+            {
+              "label": "Add exception…",
+              "type": "form",
+              "value": "wartung ausnahme {name}",
+              "icon": "minecraft:name_tag",
+              "tooltip": "",
+              "fields": [
+                {
+                  "k": "name",
+                  "l": "Player",
+                  "t": "player",
+                  "d": "",
+                  "h": "Name (▼ = online players)"
+                }
+              ]
+            }
+          ],
           "text": [
-            "&dWorldEdit &f– OPs only.",
-            "&e1. &fGet the selection tool, &e2. &fmark corners with left/right click, &e3. &ffill, replace or copy.",
-            "&7Mistake? &e//undo&7. Schematics live in config/worldedit/schematics."
+            "&cImportant: &fenable 'restart automatically on crash/exit' in AMP, otherwise the server stays off after a restart."
           ]
+        },
+        {
+          "label": "&2Worlds & arena",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:grass_block",
+          "tooltip": "",
+          "buttons": [
+            {
+              "label": "&cReset farm world",
+              "type": "command",
+              "value": "steamland farm reset",
+              "icon": "minecraft:tnt",
+              "tooltip": "",
+              "confirm": true
+            },
+            {
+              "label": "Farm world status",
+              "type": "command",
+              "value": "steamland farm status",
+              "icon": "minecraft:compass",
+              "tooltip": ""
+            },
+            {
+              "label": "Cancel reset",
+              "type": "command",
+              "value": "steamland farm abbrechen",
+              "icon": "minecraft:barrier",
+              "tooltip": ""
+            },
+            {
+              "label": "Build arena",
+              "type": "command",
+              "value": "arena aufbauen",
+              "icon": "minecraft:bricks",
+              "tooltip": "",
+              "confirm": true
+            },
+            {
+              "label": "Reset arena",
+              "type": "command",
+              "value": "steamland arena_reset",
+              "icon": "minecraft:tnt",
+              "tooltip": "",
+              "confirm": true
+            },
+            {
+              "label": "Stop arena",
+              "type": "command",
+              "value": "arena stopp",
+              "icon": "minecraft:barrier",
+              "tooltip": ""
+            }
+          ],
+          "text": []
+        },
+        {
+          "label": "&6Shop & checks",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:emerald",
+          "tooltip": "",
+          "buttons": [
+            {
+              "label": "New weekly goods",
+              "type": "command",
+              "value": "steamland wochenware_neu",
+              "icon": "minecraft:emerald",
+              "tooltip": ""
+            },
+            {
+              "label": "Reset shop prices",
+              "type": "command",
+              "value": "steamland markt_reset",
+              "icon": "minecraft:barrier",
+              "tooltip": "",
+              "confirm": true
+            },
+            {
+              "label": "Economy",
+              "type": "command",
+              "value": "wirtschaft",
+              "icon": "minecraft:gold_ingot",
+              "tooltip": ""
+            },
+            {
+              "label": "Server info",
+              "type": "command",
+              "value": "steamland info",
+              "icon": "minecraft:paper",
+              "tooltip": ""
+            },
+            {
+              "label": "Reload config",
+              "type": "command",
+              "value": "steamland reload",
+              "icon": "minecraft:redstone",
+              "tooltip": ""
+            },
+            {
+              "label": "Check recipe conflicts",
+              "type": "command",
+              "value": "steamland rezepte",
+              "icon": "minecraft:crafting_table",
+              "tooltip": ""
+            }
+          ],
+          "text": []
+        },
+        {
+          "label": "&dCreative guard",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:structure_void",
+          "tooltip": "",
+          "buttons": [
+            {
+              "label": "&eBypass creative guard",
+              "type": "command",
+              "value": "kreativschutz umgehen",
+              "icon": "minecraft:structure_void",
+              "tooltip": ""
+            },
+            {
+              "label": "Creative guard status",
+              "type": "command",
+              "value": "kreativschutz",
+              "icon": "minecraft:paper",
+              "tooltip": ""
+            }
+          ],
+          "text": []
         }
       ],
       "adminOnly": true
