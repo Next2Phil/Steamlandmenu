@@ -1,5 +1,5 @@
 {
-  "configVersion": 25,
+  "configVersion": 26,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -1914,11 +1914,18 @@
           "tooltip": "Link to the donation page"
         },
         {
-          "label": "&d✦ Cosmetics",
+          "label": "&d✦ Hats, capes & pets",
+          "type": "command",
+          "value": "cosmetics",
+          "icon": "minecraft:leather_helmet",
+          "tooltip": "Cosmetics menu for supporters"
+        },
+        {
+          "label": "&d✦ Particles, parrot & horse",
           "type": "command",
           "value": "kosmetik",
           "icon": "minecraft:amethyst_shard",
-          "tooltip": "Particles, companion, horse"
+          "tooltip": "Some of it can also be won at events"
         },
         {
           "label": "&b👒 Wardrobe",
