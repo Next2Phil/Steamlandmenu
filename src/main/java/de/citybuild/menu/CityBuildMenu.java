@@ -108,6 +108,8 @@ public class CityBuildMenu {
 
     private void onRegisterPayloads(RegisterPayloadHandlersEvent event) {
         // optional: Server ohne Steamland Core stört das nicht
+        event.registrar("1").optional().playToServer(HelloPayload.TYPE, HelloPayload.CODEC, (payload, ctx) -> {
+        });
         event.registrar("1").optional().playToServer(MenuKeyPayload.TYPE, MenuKeyPayload.CODEC, (payload, ctx) -> {
         });
         event.registrar("1").optional().playToClient(PricesPayload.TYPE, PricesPayload.CODEC,
@@ -126,11 +128,20 @@ public class CityBuildMenu {
         });
         event.registrar("1").optional().playToClient(WinPayload.TYPE, WinPayload.CODEC, (payload, ctx) -> ctx.enqueueWork(() -> {
             net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
-            if (mc.screen instanceof WinScreen ws) {
-                ws.update(payload);
-            } else {
-                mc.setScreen(new WinScreen(payload));
+            // Server-Fenster erscheinen immer im Steamland-Menü, nicht als eigenes Fenster
+            MenuScreen host = mc.screen instanceof MenuScreen m ? m
+                    : mc.screen instanceof FormScreen f && f.parent() instanceof MenuScreen m2 ? m2 : null;
+            if (host == null) {
+                config = MenuConfig.load();
+                host = new MenuScreen(config, MenuScreen.justClosed() ? MenuScreen.lastTab() : null);
+                if (MenuScreen.justClosed()) {
+                    host.instant();
+                }
             }
+            if (mc.screen != host) {
+                mc.setScreen(host);
+            }
+            host.showWin(payload);
         }));
         event.registrar("1").optional().playToServer(FormSendPayload.TYPE, FormSendPayload.CODEC, (payload, ctx) -> {
         });
@@ -167,6 +178,16 @@ public class CityBuildMenu {
         return OPEN_KEY.getTranslatedKeyMessage().getString();
     }
 
+    /** Eigene Mod-Version aus der mods.toml (über Reflection, die Versionsklasse liegt nicht im Compile-Pfad). */
+    static String version() {
+        try {
+            Object info = net.neoforged.fml.ModList.get().getModContainerById(MODID).orElseThrow().getModInfo();
+            return String.valueOf(net.neoforged.neoforgespi.language.IModInfo.class.getMethod("getVersion").invoke(info));
+        } catch (Exception e) {
+            return "?";
+        }
+    }
+
     private static String sentKey = null;
     private static int keyCheck = 0;
 
@@ -181,6 +202,10 @@ public class CityBuildMenu {
             return;
         }
         try {
+            if (sentKey == null && mc.getConnection().hasChannel(HelloPayload.TYPE)) {
+                // einmal pro Verbindung: eigene Version melden
+                PacketDistributor.sendToServer(new HelloPayload(version()));
+            }
             if (mc.getConnection().hasChannel(MenuKeyPayload.TYPE)) {
                 PacketDistributor.sendToServer(new MenuKeyPayload(key));
             }

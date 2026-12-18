@@ -50,6 +50,11 @@ public final class Theme {
         public int hudVertical = 1;
         /** HUD-Deckkraft in Prozent (20–100). */
         public int hudOpacity = 100;
+        /** Eigener Menü-Hintergrund (Datei in config/steamland/hintergruende) und wie stark er abgedunkelt wird (%). */
+        public String bgImage = "";
+        public int bgDim = 55;
+        /** Saison-Tipp schon gezeigt (z. B. "2026-12"). */
+        public String seasonHint = "";
         /** Menü-Animationen (Öffnen, Übergänge, Klick-Wellen, Design-Effekte). */
         public boolean uiAnim = true;
         /** HUD-Animationen (Glanz, Hereingleiten, schwebende Beträge). */
@@ -324,18 +329,21 @@ public final class Theme {
             case "winternacht" -> {
                 t.name = "winternacht";
                 t.fx = "snow";
+                t.tier = "supporter";
                 set(t, 0xEE101A2A, 0xFF17253B, 0xFF0C1422, 0x88BFE3FF, 0xFFEAF4FF, 0xFF9DB4CC, 0xFF1B2A42, 0xFF26395A, 0xFF7FB2E5,
                         0xFFF6FBFF, 0xFF141F31, 0xFF5D6E84, 0xFFB7CCE4, 0xFFFFFFFF, 0x33BFE3FF, 0x1EBFE3FF);
             }
             case "tiefsee" -> {
                 t.name = "tiefsee";
                 t.fx = "deep";
+                t.tier = "supporter";
                 set(t, 0xEE06202A, 0xFF0A2E3B, 0xFF041820, 0x8838D9C9, 0xFFDDF7F4, 0xFF84B9B4, 0xFF0D3542, 0xFF134A5A, 0xFF22A39A,
                         0xFFF0FFFD, 0xFF0A2832, 0xFF4E7A7A, 0xFF8FD6CF, 0xFF7CFFE9, 0x3338D9C9, 0x1E38D9C9);
             }
             case "glut" -> {
                 t.name = "glut";
                 t.fx = "embers";
+                t.tier = "supporter";
                 set(t, 0xEE1A0D08, 0xFF28130B, 0xFF140905, 0x88FF7A2E, 0xFFFFE9DA, 0xFFC99478, 0xFF2E160D, 0xFF452012, 0xFFD2541E,
                         0xFFFFF2E8, 0xFF22100A, 0xFF7A5446, 0xFFF0A27A, 0xFFFFB35A, 0x33FF7A2E, 0x1EFF7A2E);
             }

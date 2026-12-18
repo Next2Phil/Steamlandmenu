@@ -74,7 +74,9 @@ public class FormScreen extends Screen {
             list.add(f);
         }
         String submit = str(o, "submit");
-        return new FormScreen(null, str(o, "title"), null, o.get("id").getAsInt(), list,
+        net.minecraft.client.gui.screens.Screen cur = Minecraft.getInstance().screen;
+        Screen host = cur instanceof MenuScreen ? cur : cur instanceof FormScreen f && f.parent instanceof MenuScreen ? f.parent : null;
+        return new FormScreen(host, str(o, "title"), null, o.get("id").getAsInt(), list,
                 submit.isEmpty() ? Lang.tr("citybuildmenu.form.send") : submit, str(o, "error"));
     }
 
@@ -82,20 +84,70 @@ public class FormScreen extends Screen {
         return o.has(k) && !o.get(k).isJsonNull() ? o.get(k).getAsString() : "";
     }
 
+    /** Position jeder Beschriftung (für renderInner). */
+    private final List<int[]> labels = new ArrayList<>();
+    private static final int AREA_H = 54;
+
     @Override
     protected void init() {
         boxes.clear();
-        panelW = Math.min(380, this.width - 16);
+        labels.clear();
+        // viele Felder: zwei Spalten (Textfelder über die ganze Breite)
+        boolean two = fields.size() > 5 && this.width >= 560;
+        panelW = Math.min(two ? 560 : 380, this.width - 16);
         int errH = error == null || error.isEmpty() ? 0 : 14;
-        panelH = Math.min(this.height - 16, HEADER + 8 + errH + fields.size() * ROW + 30);
+        int colW = two ? (panelW - 30) / 2 : panelW - 20;
+        // Höhe vorab ausrechnen
+        int contentH = 0, col = 0;
+        for (MenuConfig.Field f : fields) {
+            if (f.t.equals("area")) {
+                if (col != 0) {
+                    contentH += ROW;
+                    col = 0;
+                }
+                contentH += ROW + AREA_H - 18;
+            } else if (two) {
+                if (col == 1) {
+                    contentH += ROW;
+                }
+                col = 1 - col;
+            } else {
+                contentH += ROW;
+            }
+        }
+        if (col == 1) {
+            contentH += ROW;
+        }
+        panelH = Math.min(this.height - 16, HEADER + 8 + errH + contentH + 30);
         left = (this.width - panelW) / 2;
         top = (this.height - panelH) / 2;
         int y = top + HEADER + 8 + errH;
-        int x = left + 10, w = panelW - 20;
+        int w0 = panelW - 20;
         boolean focused = false;
+        col = 0;
         for (MenuConfig.Field f : fields) {
+            boolean area = f.t.equals("area");
+            if (area && col != 0) {
+                y += ROW;
+                col = 0;
+            }
+            int x = left + 10 + (two && !area ? col * (colW + 10) : 0);
+            int w = area || !two ? w0 : colW;
+            labels.add(new int[]{x, y});
             int fy = y + 11;
             switch (f.t) {
+                case "area" -> {
+                    net.minecraft.client.gui.components.MultiLineEditBox m = new net.minecraft.client.gui.components.MultiLineEditBox(
+                            this.font, x, fy, w, AREA_H, Component.literal(f.h == null ? "" : "§8" + f.h), Component.literal(f.l));
+                    m.setCharacterLimit(1000);
+                    m.setValue(values.get(f.k));
+                    m.setValueListener(v -> values.put(f.k, v));
+                    addRenderableWidget(m);
+                    if (!focused) {
+                        setInitialFocus(m);
+                        focused = true;
+                    }
+                }
                 case "choice" -> {
                     if (values.get(f.k).isEmpty() && !f.o.isEmpty()) {
                         values.put(f.k, f.o.get(0));
@@ -124,8 +176,18 @@ public class FormScreen extends Screen {
                     }
                 }
             }
-            y += ROW;
+            if (area) {
+                y += ROW + AREA_H - 18;
+            } else if (two) {
+                if (col == 1) {
+                    y += ROW;
+                }
+                col = 1 - col;
+            } else {
+                y += ROW;
+            }
         }
+        int x = left + 10, w = w0;
         int by = top + panelH - 24, bw = (w - 6) / 2;
         addRenderableWidget(new FlatButton(x, by, bw, 18, Component.literal("§a" + submitLabel), new ItemStack(Items.LIME_DYE),
                 FlatButton.Style.ACTION, ACCENT, this::submit));
@@ -191,11 +253,11 @@ public class FormScreen extends Screen {
             out.add("values", vals);
             sent = true;
             PacketDistributor.sendToServer(new FormSendPayload(out.toString()));
-            mc.setScreen(null);
+            backToMenu(mc);
             return;
         }
         String cmd = build();
-        mc.setScreen(null);
+        backToMenu(mc);
         if (mc.player != null && !cmd.isBlank()) {
             mc.player.connection.sendCommand(cmd);
             mc.player.displayClientMessage(Component.literal("§7▶ §f/" + cmd), true);
@@ -240,11 +302,34 @@ public class FormScreen extends Screen {
 
     @Override
     public boolean keyPressed(int key, int scan, int mods) {
-        if (key == 257 || key == 335) {
+        // im mehrzeiligen Feld macht Enter eine neue Zeile
+        if ((key == 257 || key == 335) && !(getFocused() instanceof net.minecraft.client.gui.components.MultiLineEditBox)) {
             submit();
             return true;
         }
         return super.keyPressed(key, scan, mods);
+    }
+
+    public Screen parent() {
+        return parent;
+    }
+
+    /** Zurück ins Menü; kommt kein neues Server-Fenster, schließt es sich gleich danach. */
+    private void backToMenu(Minecraft mc) {
+        if (parent instanceof MenuScreen ms) {
+            mc.setScreen(ms);
+            ms.closeSoon();
+        } else {
+            mc.setScreen(null);
+        }
+    }
+
+    @Override
+    public void resize(Minecraft mc, int w, int h) {
+        if (parent != null) {
+            parent.resize(mc, w, h);
+        }
+        super.resize(mc, w, h);
     }
 
     @Override
@@ -265,11 +350,21 @@ public class FormScreen extends Screen {
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        super.renderBackground(g, mouseX, mouseY, partialTick);
+        if (parent instanceof MenuScreen) {
+            // Menü bleibt sichtbar dahinter – das Eingabefenster liegt darüber
+            parent.render(g, -1, -1, partialTick);
+            g.pose().pushPose();
+            g.pose().translate(0, 0, 300);
+            g.fill(0, 0, this.width, this.height, 0x88000000);
+        } else {
+            super.renderBackground(g, mouseX, mouseY, partialTick);
+            g.pose().pushPose();
+        }
         Ui.begin(g, openedAt, this.width / 2, this.height / 2);
         Ui.panel(g, left, top, panelW, panelH, HEADER, 0, Theme.c(), Theme.accent(ACCENT));
         renderInner(g, mouseX, mouseY, partialTick);
         Ui.end(g);
+        g.pose().popPose();
     }
 
     private void renderInner(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
@@ -281,11 +376,10 @@ public class FormScreen extends Screen {
             g.drawString(this.font, Theme.adapt(error.startsWith("§") ? error : "§c" + error), left + 10, top + HEADER + 6, 0xFFFF6B6B, false);
             errH = 14;
         }
-        int y = top + HEADER + 8 + errH;
-        for (MenuConfig.Field f : fields) {
+        for (int i = 0; i < fields.size() && i < labels.size(); i++) {
+            MenuConfig.Field f = fields.get(i);
             String l = f.l + (f.opt ? " §8(" + Lang.tr("citybuildmenu.form.optional") + ")" : "");
-            g.drawString(this.font, Theme.adapt("§7" + l), left + 10, y, t.text, false);
-            y += ROW;
+            g.drawString(this.font, Theme.adapt("§7" + l), labels.get(i)[0], labels.get(i)[1] + errH, t.text, false);
         }
     }
 

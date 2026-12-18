@@ -5,7 +5,7 @@ Neu geordnet: 11 Spieler-Tabs statt 14, klare Gruppen, Einstellungen mit HUD-Fen
 import json
 import sys
 
-OLD = json.load(open(__file__.replace('gen_menu.py', 'menu_old_texts.json'), encoding='utf-8'))
+OLD = json.load(open(__file__.replace('gen_menu.py','menu_old_texts.json'), encoding='utf-8'))
 LANG = 'de'
 
 
@@ -346,10 +346,10 @@ def build():
     ]))
 
     # ------------------------------------------------------------------ Handel
-    tabs.append(T("Handel", "Trade", "minecraft:emerald", "Handel, Läden, Post & Verträge", "Trade, shops, mail & contracts",
+    tabs.append(T("Handel & Läden", "Trade & Shops", "minecraft:emerald", "Auktionshaus, Läden, Verträge & Firma", "Auction house, shops, contracts & company",
                   old('Handel')[:3] + old('Handel')[4:] if len(old('Handel')) > 4 else old('Handel'), None, [
         B("&bAuktionshaus", "&bAuction house", "ah", "minecraft:bell"),
-        B("&eBriefkasten", "&eMailbox", "post", "minecraft:chest", "Pakete abholen", "Collect parcels"),
+        B("&bSpielerläden", "&bPlayer shops", "laeden", "minecraft:barrel", "Alle Läden & Ladenlokale – Suche, Likes", "All shops & storefronts – search, likes"),
         B("&6Schwarzes Brett", "&6Notice board", "brett", "minecraft:oak_sign"),
         C("Handelschat...", "Trade chat...", "/handel ", "minecraft:paper", "Kaufe/Verkaufe – für alle", "Buying/selling – for everyone"),
         G("&bAuktionshaus", "&bAuction house", "minecraft:bell", "Verkaufen, Abholfach, Merkliste", "Sell, pickup, watchlist", [
@@ -360,19 +360,13 @@ def build():
             C("Item merken...", "Watch item...", "/merkliste ", "minecraft:spyglass", "Item in die Hand, Höchstpreis", "Hold the item, max price"),
             B("&bWo bekomme ich das?", "&bWhere do I get this?", "woher", "minecraft:compass"),
         ]),
-        G("&ePost & Nachrichten", "&eMail & notifications", "minecraft:chest", "Pakete, verpasste Nachrichten", "Parcels, missed messages", [
-            B("&eBriefkasten", "&eMailbox", "post", "minecraft:chest"),
-            C("Paket senden...", "Send parcel...", "/post senden ", "minecraft:chest_minecart", "Spieler [Betrag] [Nachricht]", "player [amount] [message]"),
-            B("&bBenachrichtigungen", "&bNotifications", "nachrichten", "minecraft:bell"),
-        ]),
-        G("&bLäden & Ladenlokale", "&bShops & storefronts", "minecraft:oak_door", "Spielerläden und Ladenlokale", "Player shops and storefronts", [
-            B("&bSpielerläden", "&bPlayer shops", "laeden", "minecraft:barrel", "Kategorien, Suche, Likes", "Categories, search, likes"),
-            B("&6Meine Läden", "&6My shops", "laden meine", "minecraft:writable_book", "Eintragen, bearbeiten, öffnen/schließen", "List, edit, open/close"),
+        G("&bMein Laden & Ladenlokal", "&bMy shop & storefront", "minecraft:oak_door", "Laden eintragen, Ladenlokal kaufen, öffnen/schließen", "List a shop, buy a storefront, open/close", [
+            B("&6Meine Läden", "&6My shops", "laden meine", "minecraft:writable_book", "Auch dein Ladenlokal steht hier", "Your storefront is listed here too"),
             B("Laden eintragen…", "List your shop…", "laden neu", "minecraft:oak_sign", "Am Eingang stehen, Icon-Item in der Hand", "Stand at the entrance, icon item in hand"),
             B("&aLäden öffnen", "&aOpen my shops", "laden offen", "minecraft:lime_dye"),
             B("&cLäden schließen", "&cClose my shops", "laden zu", "minecraft:red_dye"),
             B("So funktionieren Läden", "How shops work", "laden hilfe", "minecraft:book"),
-            B("&bLadenlokale", "&bStorefronts", "ladenlokal", "minecraft:oak_door"),
+            B("&bFreie Ladenlokale", "&bFree storefronts", "ladenlokal", "minecraft:oak_door", "Fertige Läden in der Shopwelt – mit Laden-Eintrag", "Ready-made shops in the shop world – listed automatically"),
             B("Ladenlokal hier kaufen", "Buy storefront here", "haus kaufen", "minecraft:emerald", confirm=True),
             B("Zu meinem Ladenlokal", "To my storefront", "haus home", "minecraft:red_bed"),
             B("&cLadenlokal zurückgeben", "&cReturn storefront", "haus verkaufen", "minecraft:barrier", confirm=True),
@@ -393,22 +387,69 @@ def build():
             B("&6Firma", "&6Company", "firma", "minecraft:gold_block"),
             C("Firma gründen...", "Found company...", "/firma gruenden ", "minecraft:white_banner", "Name Kürzel", "name tag"),
         ]),
+        B("Kopf-Shop", "Head shop", "koepfe", "minecraft:player_head", "Deko-Köpfe kaufen", "Buy decorative heads"),
     ]))
     tabs[-1]["text"] = [l for l in old('Handel') if not l.startswith('&aUnter') and not l.startswith('&aSub')]
 
-    # ------------------------------------------------------------------ Stadtleben
-    tabs.append(T("Stadtleben", "City Life", "minecraft:nether_star", "Aufgaben, Events & Titel", "Tasks, events & titles", old('Stadtleben') + [
-        L("&6Events: &fAnmelde-Serie (täglich mehr Geld), Gemeinschaftsprojekte (gemeinsam spenden, Lohn-Bonus für alle), Feste je Jahreszeit.",
-          "&6Events: &flogin streak (more money every day), community projects (donate together, pay bonus for everyone), seasonal festivals.")],
-        old('Stadtleben') + ["&6Events: &flogin streak (more money every day), community projects (donate together, pay bonus for everyone), seasonal festivals."], [
+    # ------------------------------------------------------------------ Freunde & Post
+    tabs.append(T("Freunde & Post", "Friends & Mail", "minecraft:poppy", "Freunde, Post, Chat & Neuigkeiten", "Friends, mail, chat & news", [
+        "&aFreunde: &fdu bekommst Bescheid, wenn sie online kommen, und kannst sie direkt besuchen.",
+        "&ePost: &fPakete mit Items und Geld an andere schicken – auch wenn sie offline sind. Verpasste Nachrichten unter &bBenachrichtigungen&f.",
+        "&eChat-Kanäle: &f/g global, /l nur in der Nähe, /handel für Handel, /fc für deine Firma. Mit &e/kanal &fstellst du den Standard um.",
+        "&dWerben: &fNeue Spieler geben in der ersten Zeit &e/geworben <Name> &fein – nach ein paar Stunden Spielzeit bekommen beide einen Bonus.",
+    ], [
+        "&aFriends: &fyou're notified when they come online and can visit them directly.",
+        "&eMail: &fsend parcels with items and money – even when the other player is offline. Missed messages are under &bNotifications&f.",
+        "&eChat channels: &f/g global, /l nearby only, /handel for trading, /fc for your company. &e/channel &fsets your default.",
+        "&dReferrals: &fnew players enter &e/referral <name> &fearly on – after a few hours of playtime both get a bonus.",
+    ], [
+        B("&aFreunde", "&aFriends", "freunde", "minecraft:poppy"),
+        C("Freund hinzufügen...", "Add friend...", "/freund ", "minecraft:name_tag", "Der andere muss annehmen", "They have to accept"),
+        B("&bFreundschaftsanfragen", "&bFriend requests", "freunde anfragen", "minecraft:bell"),
+        B("&eBriefkasten", "&eMailbox", "post", "minecraft:chest", "Pakete abholen", "Collect parcels"),
+        C("Paket senden...", "Send parcel...", "/post senden ", "minecraft:chest_minecart", "Spieler [Betrag] [Nachricht]", "player [amount] [message]"),
+        B("&bBenachrichtigungen", "&bNotifications", "nachrichten", "minecraft:bell", "Verpasste Nachrichten", "Missed messages"),
+        B("&b✉ Neuigkeiten", "&b✉ News", "news", "minecraft:writable_book", "Serverupdates, Umfragen & Changelog", "Server updates, polls & changelog"),
+        B("&6Adressbuch", "&6Address book", "adressbuch", "minecraft:book", "Alle Grundstücke – klicken zum Besuchen", "All plots – click to visit"),
+        G("&eChat & Kontakte", "&eChat & contacts", "minecraft:oak_sign", "Kanal, Ignorieren, Discord, Werben", "Channel, ignore, Discord, referrals", [
+            B("Chat-Kanal wählen", "Choose chat channel", "kanal", "minecraft:oak_sign", "Global, Umgebung, Handel, Firma", "Global, local, trade, company"),
+            C("In der Nähe sprechen...", "Talk nearby...", "/l ", "minecraft:bell"),
+            B("Ignorieren", "Ignore list", "ignorieren", "minecraft:barrier", "Keine Nachrichten, Anfragen, Teleports", "No messages, requests, teleports"),
+            B("&9Discord verknüpfen", "&9Link Discord", "discord verknuepfen", "minecraft:ender_eye", "Einmalige Belohnung", "One-time reward"),
+            C("Wer hat mich geworben?...", "Who referred me?...", "/geworben ", "minecraft:cake", "Name – ihr bekommt beide einen Bonus",
+              "Name – you both get a bonus"),
+        ]),
+    ]))
+
+    # ------------------------------------------------------------------ Events & Belohnungen
+    tabs.append(T("Events & Gewinne", "Events & Rewards", "minecraft:firework_rocket", "Aufgaben, Events, Kisten & Lotto", "Tasks, events, crates & lottery", [
+        "&eTagesaufgaben: &f3 neue jeden Tag, passend zu deinem Fortschritt. Alle 3 = Bonus und Serie.",
+        "&dMonatskalender: &fjeden Monat neue Stufen mit Geld und seltenen Items.",
+        "&aServer-Event: &falle 2 Wochen eine Aufgabe für alle – die Besten gewinnen Kosmetik.",
+        "&6Gemeinschaftsprojekt: &fgemeinsam Items spenden – danach gibt es einen Lohn-Bonus für alle.",
+        "&6Wahl: &fdie Stadt wählt einen Bürgermeister. &bBauwettbewerb: &fbaue zum Thema, die Spieler stimmen ab.",
+    ], [
+        "&eDaily tasks: &f3 new ones every day, matched to your progress. All 3 = bonus and streak.",
+        "&dMonthly calendar: &fnew tiers with money and rare items every month.",
+        "&aServer event: &fevery 2 weeks a task for everyone – the best win cosmetics.",
+        "&6Community project: &fdonate items together – afterwards everyone gets a wage bonus.",
+        "&6Election: &fthe city elects a mayor. &bBuild contest: &fbuild to the theme, players vote.",
+    ], [
         B("&aTagesaufgaben", "&aDaily tasks", "aufgaben", "minecraft:writable_book"),
         B("&dMonatskalender", "&dMonthly calendar", "kalender", "minecraft:clock"),
         B("&6Anmelde-Serie", "&6Login streak", "serie", "minecraft:blaze_powder"),
+        B("&a🎉 Server-Event", "&a🎉 Server event", "event", "minecraft:firework_rocket", "Alle 2 Wochen: Aufgabe erledigen, Kosmetik gewinnen",
+          "Every 2 weeks: complete the task, win a cosmetic"),
         B("&eGemeinschaftsprojekt", "&eCommunity project", "projekt", "minecraft:bell", "Gemeinsam Items spenden – Lohn-Bonus für alle",
           "Donate items together – pay bonus for everyone"),
-        B("&6Ranglisten", "&6Leaderboards", "rangliste", "minecraft:gold_block"),
-        B("&6Titel wählen", "&6Choose title", "titel", "minecraft:name_tag"),
-        B("Aufstieg", "Rank up", "aufstieg", "minecraft:experience_bottle"),
+        B("&eSaison & Feste", "&eSeason & festivals", "saison", "minecraft:sunflower"),
+        G("&dGlück & Belohnungen", "&dLuck & rewards", "minecraft:chest", "Kisten, Lotto, Voten, Parkour", "Crates, lottery, voting, parkour", [
+            B("&6🗝 Belohnungskiste", "&6🗝 Reward crate", "kisten", "minecraft:chest", "Schlüssel gibt es fürs Voten, Spielzeit, Erfolge und Parkour",
+              "Keys come from voting, playtime, achievements and parkour"),
+            B("&e🎰 Wochen-Lotto", "&e🎰 Weekly lottery", "lotto", "minecraft:gold_block", "Sonntags wird gezogen", "Drawn on Sundays"),
+            B("&b🗳 Voten", "&b🗳 Vote", "vote", "minecraft:paper", "Für den Server voten – Geld und Schlüssel", "Vote for the server – money and keys"),
+            B("&a🏁 Spawn-Parkour", "&a🏁 Spawn parkour", "parkour", "minecraft:rabbit_foot", "Bestzeiten und tägliche Belohnung", "Best times and daily reward"),
+        ]),
         G("&6Wahl & Wettbewerb", "&6Election & contest", "minecraft:golden_helmet", "Bürgermeisterwahl und Bauwettbewerb", "Mayor election and build contest", [
             B("&6Bürgermeisterwahl", "&6Mayor election", "wahl", "minecraft:golden_helmet"),
             C("Kandidieren...", "Run for mayor...", "/wahl kandidieren ", "minecraft:oak_sign", "Dein Wahl-Slogan", "Your slogan"),
@@ -416,59 +457,37 @@ def build():
             B("Teilnehmen (hier)", "Enter (here)", "wettbewerb teilnehmen", "minecraft:scaffolding", "Am eigenen Bauwerk stehen",
               "Stand at your build", confirm=True),
         ]),
-        G("&dGlück & Belohnungen", "&dLuck & rewards", "minecraft:chest", "Kisten, Lotto, Voten, Erfolge, Parkour", "Crates, lottery, voting, achievements, parkour", [
-            B("&a🎉 Server-Event", "&a🎉 Server event", "event", "minecraft:firework_rocket", "Alle 2 Wochen: Aufgabe erledigen, Kosmetik gewinnen",
-              "Every 2 weeks: complete the task, win a cosmetic"),
-            B("&b👒 Garderobe", "&b👒 Wardrobe", "garderobe", "minecraft:leather_helmet"),
-            B("&6🗝 Belohnungskiste", "&6🗝 Reward crate", "kisten", "minecraft:chest", "Schlüssel gibt es fürs Voten, Spielzeit, Erfolge und Parkour",
-              "Keys come from voting, playtime, achievements and parkour"),
-            B("&e🎰 Wochen-Lotto", "&e🎰 Weekly lottery", "lotto", "minecraft:gold_block", "Sonntags wird gezogen", "Drawn on Sundays"),
-            B("&b🗳 Voten", "&b🗳 Vote", "vote", "minecraft:paper", "Für den Server voten – Geld und Schlüssel", "Vote for the server – money and keys"),
-            B("&d🏅 Erfolge", "&d🏅 Achievements", "erfolge", "minecraft:nether_star"),
-            B("&a🏁 Spawn-Parkour", "&a🏁 Spawn parkour", "parkour", "minecraft:rabbit_foot", "Bestzeiten und tägliche Belohnung", "Best times and daily reward"),
-            B("Kopf-Shop", "Head shop", "koepfe", "minecraft:player_head"),
-            B("Hinsetzen", "Sit down", "sit", "minecraft:oak_stairs", "Auf Treppen, Stufen oder dem Boden", "On stairs, slabs or the ground"),
-        ]),
-        G("Mehr", "More", "minecraft:chest", "Saison, Spielzeit, Fortschritte, Tipps", "Season, playtime, advancements, tips", [
-            B("&eSaison & Feste", "&eSeason & festivals", "saison", "minecraft:sunflower"),
-            B("Spielzeit", "Playtime", "spielzeit", "minecraft:clock"),
-            B("Fortschritte (Minecraft)", "Advancements (Minecraft)", "", "minecraft:knowledge_book", type="advancements"),
-            B("Tipps an/aus", "Tips on/off", "tipps", "minecraft:lantern"),
-        ]),
     ]))
 
-    # ------------------------------------------------------------------ Gemeinschaft
-    tabs.append(T("Gemeinschaft", "Community", "minecraft:player_head", "Freunde, Chat & Profil", "Friends, chat & profile", [
-        "&bProfil: &fdein Steckbrief – Beruf, Adresse, Firma, Erfolge. Andere ansehen: &e/profil <Name>&f.",
-        "&aFreunde: &fdu bekommst Bescheid, wenn sie online kommen, und kannst sie direkt besuchen.",
-        "&eChat-Kanäle: &f/g global, /l nur in der Nähe, /handel für Handel, /fc für deine Firma. Mit &e/kanal &fstellst du den Standard um.",
-        "&dWerben: &fNeue Spieler geben in der ersten Zeit &e/geworben <Name> &fein – nach ein paar Stunden Spielzeit bekommen beide einen Bonus.",
+    # ------------------------------------------------------------------ Ich & Fortschritt
+    tabs.append(T("Ich & Fortschritt", "Me & Progress", "minecraft:experience_bottle", "Profil, Erfolge, Titel & Ranglisten", "Profile, achievements, titles & leaderboards", [
+        "&bProfil: &fdein Steckbrief – Rang, Beruf, Firma, Läden, Erfolge, PvP. Andere ansehen: &e/profil <Name>&f.",
+        "&eTitel: &fwerden hinter deinem Namen angezeigt – freigeschaltet durch Erfolge und Events.",
+        "&aAufstieg: &fmit Spielzeit und Geld steigst du im Rang auf.",
+        "&6Ranglisten: &fdie Reichsten, Fleißigsten, besten Kopfgeldjäger und größten Firmen.",
     ], [
-        "&bProfile: &fyour profile – job, address, company, achievements. View others: &e/profile <name>&f.",
-        "&aFriends: &fyou're notified when they come online and can visit them directly.",
-        "&eChat channels: &f/g global, /l nearby only, /handel for trading, /fc for your company. &e/channel &fsets your default.",
-        "&dReferrals: &fnew players enter &e/referral <name> &fearly on – after a few hours of playtime both get a bonus.",
+        "&bProfile: &fyour profile – rank, job, company, shops, achievements, PvP. View others: &e/profile <name>&f.",
+        "&eTitles: &fshown after your name – unlocked through achievements and events.",
+        "&aRank up: &fplaytime and money let you climb the ranks.",
+        "&6Leaderboards: &fthe richest, most hard-working, best bounty hunters and biggest companies.",
     ], [
-        B("&bMein Profil", "&bMy profile", "profil", "minecraft:player_head"),
-        B("&aFreunde", "&aFriends", "freunde", "minecraft:poppy"),
-        C("Freund hinzufügen...", "Add friend...", "/freund ", "minecraft:name_tag", "Der andere muss annehmen", "They have to accept"),
-        B("&bFreundschaftsanfragen", "&bFriend requests", "freunde anfragen", "minecraft:bell"),
-        B("Ignorieren", "Ignore list", "ignorieren", "minecraft:barrier", "Keine Nachrichten, Anfragen, Teleports", "No messages, requests, teleports"),
-        B("&9Discord verknüpfen", "&9Link Discord", "discord verknuepfen", "minecraft:ender_eye", "Einmalige Belohnung", "One-time reward"),
-        B("Chat-Kanal wählen", "Choose chat channel", "kanal", "minecraft:oak_sign", "Global, Umgebung, Handel, Firma", "Global, local, trade, company"),
-        B("&6Adressbuch", "&6Address book", "adressbuch", "minecraft:book", "Alle Grundstücke – klicken zum Besuchen", "All plots – click to visit"),
-        C("Wer hat mich geworben?...", "Who referred me?...", "/geworben ", "minecraft:cake", "Name – ihr bekommt beide einen Bonus",
-          "Name – you both get a bonus"),
-        C("In der Nähe sprechen...", "Talk nearby...", "/l ", "minecraft:bell"),
-        B("&bHäufige Fragen", "&bFAQ", "faq", "minecraft:book"),
-        C("&dSupport-Ticket...", "&dSupport ticket...", "/support ", "minecraft:name_tag"),
+        B("&bMein Profil", "&bMy profile", "profil", "minecraft:player_head", "Alles über dich auf einen Blick", "Everything about you at a glance"),
+        B("&d🏅 Erfolge", "&d🏅 Achievements", "erfolge", "minecraft:nether_star"),
+        B("&6Titel wählen", "&6Choose title", "titel", "minecraft:name_tag"),
+        B("&aAufstieg", "&aRank up", "aufstieg", "minecraft:experience_bottle"),
+        B("&6Ranglisten", "&6Leaderboards", "rangliste", "minecraft:gold_block"),
+        B("Spielzeit", "Playtime", "spielzeit", "minecraft:clock"),
+        B("Fortschritte (Minecraft)", "Advancements (Minecraft)", "", "minecraft:knowledge_book", type="advancements"),
+        B("&dQuestbuch", "&dQuest book", "quests", "minecraft:enchanted_book", "Kapitel zu Create, Bahn, Handel …", "Chapters on Create, trains, trading …"),
+        B("Hinsetzen", "Sit down", "sit", "minecraft:oak_stairs", "Auf Treppen, Stufen oder dem Boden", "On stairs, slabs or the ground"),
+        B("Tipps an/aus", "Tips on/off", "tipps", "minecraft:lantern"),
     ]))
 
     # ------------------------------------------------------------------ Arena & Polizei
     arena_txt = old('&4Arena')
     pol_txt = old('&9Polizei')
-    tabs.append(T("&cArena & Polizei", "&cArena & Police", "minecraft:iron_sword", "Arena, Kopfgeld & Gefängnis", "Arena, bounties & jail",
-                  ["&4&lArena"] + arena_txt + ["", "&9&lPolizei"] + pol_txt, ["&4&lArena"] + arena_txt + ["", "&9&lPolice"] + pol_txt, [
+    tabs.append(T("&cArena", "&cArena", "minecraft:iron_sword", "PvP & Wellen-Arena", "PvP & wave arena",
+                  ["&4&lWellen-Arena"] + arena_txt, ["&4&lWave arena"] + OLD['&4Arena']['en'], [
         G("&6⚔ PvP-Arena", "&6⚔ PvP arena", "minecraft:diamond_sword", "1v1, 2v2, 3v3 – Wetten, Saisons, Rangliste", "1v1, 2v2, 3v3 – bets, seasons, ranking", [
             B("&6PvP-Menü", "&6PvP menu", "pvp", "minecraft:diamond_sword", "Anstellen, wetten, Rangliste", "Queue, bet, ranking"),
             B("&a1 gegen 1", "&a1 vs 1", "pvp anstellen 1v1", "minecraft:iron_sword"),
@@ -485,6 +504,15 @@ def build():
         B("&4Wellen-Arena", "&4Wave arena", "arena", "minecraft:iron_sword"),
         B("&aArena beitreten", "&aJoin arena", "arena beitreten", "minecraft:lime_dye"),
         B("&cArena verlassen", "&cLeave arena", "arena verlassen", "minecraft:red_dye"),
+        B("&4Bandenkrieg", "&4Gang war", "bandenkrieg", "minecraft:tnt", "Große Bande in der Farmwelt – alle helfen mit", "Big gang in the farm world – everyone joins in"),
+    ]))
+
+    # ------------------------------------------------------------------ Polizei & Recht
+    tabs.append(T("&9Polizei & Recht", "&9Police & Law", "minecraft:iron_bars", "Kopfgeld, Verwarnungen & Gefängnis", "Bounties, warnings & jail",
+                  pol_txt, OLD['&9Polizei']['en'], [
+        B("&9Polizeibrett", "&9Police board", "kopfgeld", "minecraft:iron_bars", "Aufträge für Kopfgeldjäger", "Contracts for bounty hunters"),
+        B("&cFahndungsliste", "&cWanted list", "fahndung", "minecraft:skeleton_skull"),
+        B("Meine Verwarnungen", "My warnings", "verwarnungen", "minecraft:paper"),
         G("&6Kopfgeldjäger", "&6Bounty hunter", "minecraft:crossbow", "Polizeibrett, Aufträge, Handschellen", "Police board, contracts, handcuffs", [
             B("&9Polizeibrett", "&9Police board", "kopfgeld", "minecraft:iron_bars"),
             B("Mein Auftrag", "My contract", "kopfgeld info", "minecraft:paper"),
@@ -494,8 +522,6 @@ def build():
             C("Kopfgeld erhöhen...", "Raise bounty...", "/kopfgeld erhoehen ", "minecraft:gold_ingot"),
             B("&cAuftrag aufgeben", "&cGive up contract", "kopfgeld aufgeben", "minecraft:barrier", confirm=True),
         ]),
-        B("&4Bandenkrieg", "&4Gang war", "bandenkrieg", "minecraft:tnt"),
-        B("&cFahndungsliste", "&cWanted list", "fahndung", "minecraft:skeleton_skull"),
         G("&9Verwarnungen & Gefängnis", "&9Warnings & jail", "minecraft:iron_bars", "Verwarnungen, Einspruch, stellen, Kaution",
           "Warnings, appeal, surrender, bail", [
             B("Meine Verwarnungen", "My warnings", "verwarnungen", "minecraft:paper"),
@@ -532,14 +558,15 @@ def build():
     tabs.append(T("&6Unterstützen", "&6Support us", "minecraft:golden_apple", "Steamland unterstützen", "Support Steamland",
                   [L("&6Spenden halten den Server am Laufen. &fAls Dank gibt es den Rang &9Unterstützer &fmit rein optischen Extras – "
                      "kein Vorteil im Spiel (so wollen es auch die Regeln von Mojang).", ""),
-                   L("&7Animierte Menü-Designs, Hüte, Umhänge & Begleiter (CosmeticsLite), Pferd in der Stadt, Freunde tragen – "
+                   L("&7Animierte Menü-Designs, eigener Menü-Hintergrund, Hüte, Umhänge & Begleiter (CosmeticsLite), Pferd in der Stadt, Freunde tragen – "
                      "und jede Spende startet einen Lohn-Boost für ALLE.", "")],
                   ["&6Donations keep the server running. &fAs a thank-you you get the &9Supporter &frank with purely cosmetic extras – "
                    "no gameplay advantage (as Mojang's rules require).",
-                   "&7Animated menu themes, hats, capes & pets (CosmeticsLite), horse in the city, carry friends – "
+                   "&7Animated menu themes, custom menu background, hats, capes & pets (CosmeticsLite), horse in the city, carry friends – "
                    "and every donation starts a wage boost for EVERYONE."], [
         B("&6💛 Spenden", "&6💛 Donate", "spenden", "minecraft:golden_apple", "Link zur Spendenseite", "Link to the donation page"),
         B("&d✦ Hüte, Umhänge & Begleiter", "&d✦ Hats, capes & pets", "cosmetics", "minecraft:leather_helmet", "Kosmetik-Menü für Unterstützer", "Cosmetics menu for supporters"),
+        B("&d✦ Sonderangebote", "&d✦ Special offers", "sonderangebote", "minecraft:nether_star", "Kosmetik zu besonderen Anlässen – für alle", "Cosmetics on special occasions – for everyone"),
         B("&d✦ Unterstützer-Extras", "&d✦ Supporter extras", "kosmetik", "minecraft:amethyst_shard", "Pferd, Tragen, Kosmetik an einem Ort",
           "Horse, carrying, cosmetics in one place"),
         B("&6Pferd rufen", "&6Call horse", "reittier", "minecraft:saddle", "Stadt, Spawn, Shopwelt", "City, spawn, shop world"),
@@ -604,27 +631,30 @@ def build():
         "&fAlles hier gilt nur für dich und bleibt bei Updates erhalten.",
         "",
         "&6HUD: &fdie Info-Anzeige rechts am Bildschirm – Seite, Höhe, Größe, Deckkraft, Animationen und welche Bereiche du sehen willst.",
-        "&dDesigns: &f8 Farbwelten und 3 animierte Designs für dieses Menü und das HUD.",
-        "&6✦ Premium-Designs: &fanimiert – für &9Unterstützer&f, &dOrdensschwestern &fund das Team. Rein optisch, kein Vorteil im Spiel.",
+        "&dDesigns: &f8 Farbwelten für dieses Menü und das HUD – für alle.",
+        "&6✦ Animierte Designs & eigener Hintergrund: &fab dem Rang &dOrdensschwester &f(auch &9Unterstützer &fund Team). Rein optisch.",
+        "&7Eigene Bilder legst du in den Ordner &fconfig/steamland/hintergruende &7(PNG oder JPG).",
         "&7Menütaste ändern: Optionen → Steuerung → Tastenbelegung → &fSteamland&7.",
     ], [
         "&fEverything here only applies to you and is kept across updates.",
         "",
         "&6HUD: &fthe info display on the right – side, height, size, opacity, animations and which sections you see.",
-        "&dThemes: &f8 colour schemes and 3 animated themes for this menu and the HUD.",
-        "&6✦ Premium themes: &fanimated – for &9supporters&f, &dOrdensschwestern &fand the team. Purely cosmetic, no gameplay advantage.",
+        "&dThemes: &f8 colour schemes for this menu and the HUD – for everyone.",
+        "&6✦ Animated themes & custom background: &ffrom the &dOrdensschwester &frank up (also &9supporters &fand team). Purely cosmetic.",
+        "&7Put your own images into the folder &fconfig/steamland/hintergruende &7(PNG or JPG).",
         "&7Change the menu key: Options → Controls → Key Binds → &fSteamland&7.",
     ], [
         B("&6⚙ HUD-Einstellungen", "&6⚙ HUD settings", "hudsettings", "minecraft:spyglass", "Alles rund um die Info-Anzeige", "Everything about the info display",
           type="hudsettings"),
         G("&dDesigns", "&dThemes", "minecraft:painting", "8 Farbwelten", "8 colour schemes", designs),
-        G("&b❄ Animierte Designs", "&b❄ Animated themes", "minecraft:snow_block", "Winternacht, Tiefsee, Glut – für alle", "Winter Night, Deep Sea, Embers – for everyone", animated),
-        G("&6✦ Premium-Designs", "&6✦ Premium themes", "minecraft:nether_star", "Animiert – für Unterstützer, Ordensschwestern & Team",
-          "Animated – for supporters, Ordensschwestern & team", premium,
-          ["&6&lPremium-Designs", "&fAnimierte Designs als Dankeschön für &9Unterstützer&f, &dOrdensschwestern &fund das Team.",
-           "&7Rein optisch – kein Vorteil im Spiel."],
-          ["&6&lPremium themes", "&fAnimated themes as a thank-you for &9supporters&f, &dOrdensschwestern &fand the team.",
-           "&7Purely cosmetic – no gameplay advantage."]),
+        G("&6✦ Animierte Designs &7(ab Ordensschwester)", "&6✦ Animated themes &7(Ordensschwester+)", "minecraft:nether_star",
+          "10 animierte Designs – für Ordensschwestern, Unterstützer & Team", "10 animated themes – for Ordensschwestern, supporters & team", animated + premium,
+          ["&6&lAnimierte Designs", "&fAls Dankeschön ab dem Rang &dOrdensschwester &f(und für &9Unterstützer &fund das Team).",
+           "&7Rein optisch – kein Vorteil im Spiel. Gesperrte Designs zeigen ein Schloss."],
+          ["&6&lAnimated themes", "&fA thank-you from the &dOrdensschwester &frank up (and for &9supporters &fand the team).",
+           "&7Purely cosmetic – no gameplay advantage. Locked themes show a lock."]),
+        B("&d✎ Eigener Hintergrund…", "&d✎ Custom background…", "bgpick", "minecraft:painting",
+          "Eigenes Bild (PNG/JPG) als Menü-Hintergrund – ab Ordensschwester", "Your own image (PNG/JPG) as menu background – Ordensschwester+", type="theme"),
         G("&eAkzentfarbe", "&eAccent colour", "minecraft:orange_dye", "Linien, Markierungen, Hover", "Lines, highlights, hover", accents),
         B("&ePreise im Tooltip an/aus", "&ePrices in tooltip on/off", "pricetip", "minecraft:gold_nugget",
           "Shop- & Auktionspreise beim Drüberfahren", "Shop & auction prices on hover", type="theme"),
@@ -646,16 +676,13 @@ DROP = {
     ("Start", "serie"), ("Start", "faq"), ("Start", "support {text}"),
     ("Reisen", "arena"),
     ("Geld & Jobs", "kosten"), ("Geld & Jobs", "saison"),
-    ("Handel", "woher"),
-    ("Gemeinschaft", "freund {spieler}"), ("Gemeinschaft", "freunde anfragen"), ("Gemeinschaft", "ignorieren"),
-    ("Gemeinschaft", "adressbuch"), ("Gemeinschaft", "faq"), ("Gemeinschaft", "support {text}"),
-    ("Arena & Polizei", "kopfgeld abgeben {spieler}"),
+    ("Handel & Läden", "woher"),
+    ("Polizei & Recht", "kopfgeld abgeben {spieler}"),
     ("Unterstützen", "reittier"), ("Unterstützen", "tragen {spieler}"), ("Unterstützen", "absetzen"),
-    ("Stadtleben", "garderobe"),
 }
 # gleiche Regeln für die englische Fassung
-for _de, _en in (("Start", "Start"), ("Reisen", "Travel"), ("Geld & Jobs", "Money & Jobs"), ("Handel", "Trade"), ("Stadtleben", "City Life"),
-                 ("Gemeinschaft", "Community"), ("Arena & Polizei", "Arena & Police"), ("Unterstützen", "Support us")):
+for _de, _en in (("Start", "Start"), ("Reisen", "Travel"), ("Geld & Jobs", "Money & Jobs"), ("Handel & Läden", "Trade & Shops"),
+                 ("Polizei & Recht", "Police & Law"), ("Unterstützen", "Support us")):
     DROP |= {(_en, v) for (t, v) in list(DROP) if t == _de}
 
 
@@ -722,8 +749,8 @@ def team_tabs():
                   [L("&7Mod, Architekt und Admin sehen diesen Tab. Knöpfe ohne Recht sind ausgegraut.", "&7Mods, architects and admins see this tab. Buttons you lack rights for are greyed out.")],
                   [L("&7Mod, Architekt und Admin sehen diesen Tab. Knöpfe ohne Recht sind ausgegraut.", "&7Mods, architects and admins see this tab. Buttons you lack rights for are greyed out.")], [
         B("&dSupport-Tickets", "&dSupport tickets", "tickets", "minecraft:name_tag"),
-        B("&b✉ Neuigkeit schreiben", "&b✉ Write news", "news schreiben", "minecraft:writable_book",
-          "Erscheint beim Joinen bei allen Spielern", "Shown to all players when they join"),
+        B("&b✉ Neuigkeiten verwalten", "&b✉ Manage news", "news verwalten", "minecraft:writable_book",
+          "Schreiben, planen, Umfragen, Bilder – erscheint beim Joinen", "Write, schedule, polls, images – shown on join"),
         B("&eOffene Einsprüche", "&eOpen appeals", "einspruch liste", "minecraft:writable_book"),
         B("&6⚒ Baumodus an/aus", "&6⚒ Build mode on/off", "baumodus", "minecraft:golden_pickaxe",
           "In gesperrten Bereichen bauen (Architekt & Admin)", "Build in protected areas (architect & admin)"),
@@ -759,6 +786,10 @@ def team_tabs():
     stadt = T("&cAdmin: Stadt", "&cAdmin: City", "minecraft:bell", "Stadt, Events & Wettbewerbe", "City, events & contests",
               [L("&7Alles rund um Spawn, Ladenlokale, Stadtkasse und Events.", "&7Spawn, shop lots, city treasury and events.")],
               [L("&7Alles rund um Spawn, Ladenlokale, Stadtkasse und Events.", "&7Spawn, shop lots, city treasury and events.")], [
+        B("&d✦ Sonderangebote verwalten", "&d✦ Manage special offers", "sonderangebote verwalten", "minecraft:nether_star",
+          "Kosmetik auf Zeit im Admin-Shop verkaufen", "Sell time-limited cosmetics in the admin shop"),
+        B("&b⌂ Spieler-Claims außerhalb der Stadt", "&b⌂ Player claims outside the city", "steamland claims_aufraeumen", "minecraft:map",
+          "Zeigt sie an – Freigeben mit „bestätigen“", "Lists them – release with “bestaetigen”"),
         G("&eSpawn & Warps", "&eSpawn & warps", "minecraft:lodestone", "", "", [
             B("Spawn hier setzen", "Set spawn here", "function citybuild:admin/set_spawn", "minecraft:lodestone", confirm=True),
             B("Stadt-Ankunft hier", "City arrival here", "setworldspawn", "minecraft:compass", confirm=True),
@@ -925,7 +956,7 @@ if __name__ == '__main__':
         LANG = lang
         src = json.load(open(OUT_SRC[lang], encoding='utf-8'))
         cfg = {k: v for k, v in src.items() if k != 'tabs'}
-        cfg['configVersion'] = 28
+        cfg['configVersion'] = 29
         cfg['serverAddress'] = 'city.steamland-n2p.de'
         cfg['firstJoinTab'] = L('&eStart', '&eStart')
         cfg['tabs'] = build()
