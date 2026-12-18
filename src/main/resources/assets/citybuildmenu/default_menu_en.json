@@ -1,5 +1,5 @@
 {
-  "configVersion": 29,
+  "configVersion": 30,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -68,10 +68,10 @@
           "tooltip": "Explained step by step",
           "buttons": [
             {
-              "label": "&eMy costs",
+              "label": "&6⌂ Finances",
               "type": "command",
-              "value": "kosten",
-              "icon": "minecraft:paper",
+              "value": "finanzen",
+              "icon": "minecraft:gold_block",
               "tooltip": ""
             },
             {
@@ -379,12 +379,13 @@
       "type": "info",
       "title": "Plot & Claims",
       "text": [
-        "&fClaiming: press &eM&f, select chunks with left-click, right-click releases them.",
-        "&ePurchase price: &feach chunk costs once – the further from the centre, the more expensive. You get part of it back when releasing.",
-        "&eLand fee: &fdaily for all of your land, automatically from your account.",
-        "&eDebts: &fafter 7 days without payment the land goes to the city. 7 days to buy it back with &e/gs zurueckkaufen&f, then it is reset (chest contents → pickup box).",
+        "&fClaiming: press &eM&f, select chunks with left-click, right-click releases them – only in the &aCity World&f.",
+        "&ePurchase price: &feach chunk costs once – the further from the centre, the more expensive. Releasing gives part back (first towards open fees).",
+        "&eLand fee: &fdaily – a base amount plus a little per chunk. Together with storefront tax and rent in &6⌂ Finances&f.",
+        "&6Plot fund: &fprepay, the whole team can pay in. &eAuto-pay &fon/off per area, &bvacation mode &fwhen you're away.",
+        "&cDebts: &fnotice → reminder (+fee) → final warning (+warning) → seizure after 7 days. Meanwhile: no new claims, no auction house sales. 7 days to buy back with &e/gs zurueckkaufen&f.",
         "&eShift + click &fon the map keeps a chunk loaded (Create machines).",
-        "&eWith friends: &fcreate a team and invite them – you share all claims.",
+        "&eWith friends: &fcreate a team and invite them – you share all claims and the fund.",
         "&7Please keep at least 2 chunks distance to other people's plots."
       ],
       "buttons": [
@@ -403,16 +404,16 @@
           "tooltip": ""
         },
         {
-          "label": "&eMy costs",
+          "label": "&6⌂ Finances",
           "type": "command",
-          "value": "kosten",
-          "icon": "minecraft:paper",
-          "tooltip": "Overview of all land costs"
+          "value": "finanzen",
+          "icon": "minecraft:gold_block",
+          "tooltip": "Fund, fees, bills, auto-pay, vacation, statement"
         },
         {
-          "label": "&aPay debts",
+          "label": "&aPay everything open",
           "type": "command",
-          "value": "gs bezahlen",
+          "value": "finanzen bezahlen",
           "icon": "minecraft:gold_ingot",
           "tooltip": ""
         },
@@ -472,9 +473,97 @@
               "value": "adresse",
               "icon": "minecraft:oak_hanging_sign",
               "tooltip": ""
+            },
+            {
+              "label": "&eAll prices & fees",
+              "type": "command",
+              "value": "kosten",
+              "icon": "minecraft:paper",
+              "tooltip": ""
             }
           ],
           "text": []
+        },
+        {
+          "label": "&6Fund & vacation",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:gold_block",
+          "tooltip": "Prepay, standing order, auto-pay, vacation mode",
+          "buttons": [
+            {
+              "label": "Pay into the fund…",
+              "type": "form",
+              "value": "finanzen einzahlen {betrag}",
+              "icon": "minecraft:gold_nugget",
+              "tooltip": "Anyone in the team can pay in – fees come from the fund first",
+              "fields": [
+                {
+                  "k": "betrag",
+                  "l": "Amount (spurs)",
+                  "t": "number",
+                  "d": "",
+                  "h": "goes into the plot fund"
+                }
+              ]
+            },
+            {
+              "label": "&bStart vacation…",
+              "type": "form",
+              "value": "finanzen urlaub {tage}",
+              "icon": "minecraft:light_blue_bed",
+              "tooltip": "Reduced fee, no seizure during that time",
+              "fields": [
+                {
+                  "k": "tage",
+                  "l": "How many days?",
+                  "t": "number",
+                  "d": "7",
+                  "h": ""
+                }
+              ]
+            },
+            {
+              "label": "End vacation",
+              "type": "command",
+              "value": "finanzen urlaub ende",
+              "icon": "minecraft:white_bed",
+              "tooltip": ""
+            },
+            {
+              "label": "Standing order…",
+              "type": "form",
+              "value": "finanzen dauerauftrag {tage}",
+              "icon": "minecraft:repeater",
+              "tooltip": "Top up the fund automatically (days ahead)",
+              "fields": [
+                {
+                  "k": "tage",
+                  "l": "Fund lasts … days (0 = off)",
+                  "t": "number",
+                  "d": "3",
+                  "h": ""
+                }
+              ]
+            },
+            {
+              "label": "Auto-pay: all on",
+              "type": "command",
+              "value": "finanzen auto alle an",
+              "icon": "minecraft:lime_dye",
+              "tooltip": ""
+            },
+            {
+              "label": "Auto-pay: all off",
+              "type": "command",
+              "value": "finanzen auto alle aus",
+              "icon": "minecraft:gray_dye",
+              "tooltip": "Then you get bills with a payment deadline"
+            }
+          ],
+          "text": [
+            "&6Plot fund: &fprepaid money for your plot. Fees (land fee, storefront tax, rent) come from the fund first, then from the account. &eAuto-pay off &f= you get bills and pay yourself. &bVacation: &freduced fee, no seizure."
+          ]
         },
         {
           "label": "&bTeam",
@@ -2697,6 +2786,29 @@
           "tooltip": ""
         },
         {
+          "label": "&6⌂ Debtor list",
+          "type": "command",
+          "value": "finanzen schuldner",
+          "icon": "minecraft:paper",
+          "tooltip": "Open fees: view, extend deadline, forgive"
+        },
+        {
+          "label": "&d✦ Redeem voucher… &7(test)",
+          "type": "form",
+          "value": "gutschein {code}",
+          "icon": "minecraft:name_tag",
+          "tooltip": "Alpha – team only",
+          "fields": [
+            {
+              "k": "code",
+              "l": "Code",
+              "t": "word",
+              "d": "",
+              "h": "e.g. STL-ABCD-1234"
+            }
+          ]
+        },
+        {
           "label": "&b✉ Manage news",
           "type": "command",
           "value": "news verwalten",
@@ -3015,6 +3127,13 @@
         "&7Spawn, shop lots, city treasury and events."
       ],
       "buttons": [
+        {
+          "label": "&d✦ Vouchers &c(alpha)",
+          "type": "command",
+          "value": "gutschein verwalten",
+          "icon": "minecraft:name_tag",
+          "tooltip": "Codes for money, keys, permissions or titles – toggle in settings"
+        },
         {
           "label": "&d✦ Manage special offers",
           "type": "command",

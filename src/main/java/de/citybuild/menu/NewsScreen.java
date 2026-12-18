@@ -233,6 +233,11 @@ public class NewsScreen extends Screen {
                     command(onJoin ? "news an" : "news aus");
                     rebuildWidgets();
                 }));
+        if (team && Minecraft.getInstance().getConnection() != null && Minecraft.getInstance().getConnection().hasChannel(ImgUpPayload.TYPE)) {
+            addRenderableWidget(new FlatButton(left + panelW - 46, top + 5, 18, 16, Component.literal("⇪"), ItemStack.EMPTY,
+                    FlatButton.Style.ICON, acc, () -> Minecraft.getInstance().setScreen(new UploadScreen(this)))
+                    .tip(Lang.tr("citybuildmenu.upload.button")));
+        }
         if (team) {
             addRenderableWidget(new FlatButton(left + PAD + bw + 4, by, bw, 18, Component.literal(Lang.tr("citybuildmenu.news.write")),
                     new ItemStack(Items.WRITABLE_BOOK), FlatButton.Style.ACTION, acc, () -> command("news schreiben")));

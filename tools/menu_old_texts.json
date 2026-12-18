@@ -135,21 +135,23 @@
  },
  "Grundstück": {
   "de": [
-   "&fClaimen: &eM &fdrücken, Chunks mit Linksklick wählen, Rechtsklick gibt frei.",
-   "&eKaufpreis: &fjeder Chunk kostet einmalig – je weiter vom Zentrum, desto teurer. Beim Freigeben gibt es einen Teil zurück.",
-   "&eGrundgebühr: &ftäglich für dein gesamtes Land, automatisch vom Konto.",
-   "&eSchulden: &fnach 7 Tagen ohne Zahlung geht das Land an die Stadt. 7 Tage Rückkauf mit &e/gs zurueckkaufen&f, danach wird es zurückgesetzt (Kisteninhalte → Abholfach).",
+   "&fClaimen: &eM &fdrücken, Chunks mit Linksklick wählen, Rechtsklick gibt frei – nur in der &aStadtwelt&f.",
+   "&eKaufpreis: &fjeder Chunk kostet einmalig – je weiter vom Zentrum, desto teurer. Beim Freigeben gibt es einen Teil zurück (zuerst auf offene Gebühren).",
+   "&eGrundgebühr: &ftäglich – Grundbetrag plus ein kleiner Betrag je Chunk. Zusammen mit der Ladenlokal-Steuer und Miete in &6⌂ Finanzen&f.",
+   "&6Grundstückskasse: &fvorauszahlen, das ganze Team kann einzahlen. &eAuto-Zahlung &fan/aus je Bereich, &bUrlaubsmodus &fwenn du weg bist.",
+   "&cSchulden: &fHinweis → Mahnung (+Gebühr) → letzte Warnung (+Verwarnung) → nach 7 Tagen Einzug. Solange: keine neuen Claims, kein Auktionshaus-Verkauf. 7 Tage Rückkauf mit &e/gs zurueckkaufen&f.",
    "&eShift + Klick &fauf der Karte lädt einen Chunk dauerhaft (Create-Anlagen).",
-   "&eMit Freunden: &fTeam gründen und einladen – ihr teilt alle Claims.",
+   "&eMit Freunden: &fTeam gründen und einladen – ihr teilt alle Claims und die Kasse.",
    "&7Bitte mindestens 2 Chunks Abstand zu fremden Grundstücken halten."
   ],
   "en": [
-   "&fClaiming: press &eM&f, select chunks with left-click, right-click releases them.",
-   "&ePurchase price: &feach chunk costs once – the further from the centre, the more expensive. You get part of it back when releasing.",
-   "&eLand fee: &fdaily for all of your land, automatically from your account.",
-   "&eDebts: &fafter 7 days without payment the land goes to the city. 7 days to buy it back with &e/gs zurueckkaufen&f, then it is reset (chest contents → pickup box).",
+   "&fClaiming: press &eM&f, select chunks with left-click, right-click releases them – only in the &aCity World&f.",
+   "&ePurchase price: &feach chunk costs once – the further from the centre, the more expensive. Releasing gives part back (first towards open fees).",
+   "&eLand fee: &fdaily – a base amount plus a little per chunk. Together with storefront tax and rent in &6⌂ Finances&f.",
+   "&6Plot fund: &fprepay, the whole team can pay in. &eAuto-pay &fon/off per area, &bvacation mode &fwhen you're away.",
+   "&cDebts: &fnotice → reminder (+fee) → final warning (+warning) → seizure after 7 days. Meanwhile: no new claims, no auction house sales. 7 days to buy back with &e/gs zurueckkaufen&f.",
    "&eShift + click &fon the map keeps a chunk loaded (Create machines).",
-   "&eWith friends: &fcreate a team and invite them – you share all claims.",
+   "&eWith friends: &fcreate a team and invite them – you share all claims and the fund.",
    "&7Please keep at least 2 chunks distance to other people's plots."
   ],
   "en_name": "Plot",

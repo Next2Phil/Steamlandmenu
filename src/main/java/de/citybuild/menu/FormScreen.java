@@ -259,7 +259,11 @@ public class FormScreen extends Screen {
         String cmd = build();
         backToMenu(mc);
         if (mc.player != null && !cmd.isBlank()) {
-            mc.player.connection.sendCommand(cmd);
+            if (parent instanceof MenuScreen ms) {
+                ms.sendCaptured(cmd); // Antwort erscheint im Menü
+            } else {
+                mc.player.connection.sendCommand(cmd);
+            }
             mc.player.displayClientMessage(Component.literal("§7▶ §f/" + cmd), true);
         }
     }

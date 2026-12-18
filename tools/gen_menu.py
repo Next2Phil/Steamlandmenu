@@ -119,6 +119,10 @@ def forms():
         "rang nehmen": ("ftbranks remove {spieler} {rang}", [SP(), f("rang", "Rang", "Rank", "choice", o=RANKS)]),
         "akte": ("steamland spieler {name}", [SP("name")]),
         "neustart": ("neustart {minuten}", [NUM("minuten", "In wie vielen Minuten?", "In how many minutes?", d="10")]),
+        "finanzen einzahlen": ("finanzen einzahlen {betrag}", [NUM("betrag", "Betrag (Spurs)", "Amount (spurs)", h_de="kommt in die Grundstückskasse", h_en="goes into the plot fund")]),
+        "finanzen urlaub": ("finanzen urlaub {tage}", [NUM("tage", "Wie viele Tage?", "How many days?", d="7")]),
+        "finanzen dauerauftrag": ("finanzen dauerauftrag {tage}", [NUM("tage", "Kasse reicht für … Tage (0 = aus)", "Fund lasts … days (0 = off)", d="3")]),
+        "gutschein": ("gutschein {code}", [f("code", "Code", "Code", "word", h_de="z. B. STL-ABCD-1234", h_en="e.g. STL-ABCD-1234")]),
         "wartung": ("wartung an {sekunden} {grund}", [NUM("sekunden", "Vorwarnung (Sekunden)", "Warning (seconds)", d="60"), TXT("grund", "Grund", "Reason", opt=True)]),
         "wartung ausnahme": ("wartung ausnahme {name}", [SP("name")]),
         "warp setzen": ("warps setzen {name} {kategorie}", [f("name", "Warp-Name", "Warp name", q=True), TXT("kategorie", "Kategorie", "Category", h_de="z. B. Läden, Farmen, Sehenswert", h_en="e.g. Shops, Farms, Sights")]),
@@ -224,7 +228,7 @@ def build():
         B("&6Anmelde-Serie", "&6Login streak", "serie", "minecraft:blaze_powder"),
         G("&6Starthilfe", "&6Getting started", "minecraft:writable_book", "Schritt für Schritt erklärt", "Explained step by step", [
             B("&aFreies Land finden", "&aFind free land", "trigger cb_land", "minecraft:filled_map"),
-            B("&eMeine Kosten", "&eMy costs", "kosten", "minecraft:paper"),
+            B("&6⌂ Finanzen", "&6⌂ Finances", "finanzen", "minecraft:gold_block"),
             B("&aJob wählen", "&aChoose a job", "job", "minecraft:iron_pickaxe"),
             B("&6Bank", "&6Bank", "bank", "numismatics:cog"),
             B("&eTagesaufgaben", "&eDaily tasks", "aufgaben", "minecraft:writable_book"),
@@ -281,8 +285,9 @@ def build():
     tabs.append(T("Grundstück", "Plot", "minecraft:golden_shovel", "Grundstück & Claims", "Plot & Claims", old('Grundstück'), old('Grundstück'), [
         B("&aZu meinem Grundstück", "&aTo my plot", "gs", "minecraft:grass_block"),
         B("&aFreies Land finden", "&aFind free land", "trigger cb_land", "minecraft:filled_map"),
-        B("&eMeine Kosten", "&eMy costs", "kosten", "minecraft:paper", "Übersicht aller Grundkosten", "Overview of all land costs"),
-        B("&aSchulden bezahlen", "&aPay debts", "gs bezahlen", "minecraft:gold_ingot"),
+        B("&6⌂ Finanzen", "&6⌂ Finances", "finanzen", "minecraft:gold_block", "Kasse, Gebühren, Rechnungen, Auto-Zahlung, Urlaub, Kontoauszug",
+          "Fund, fees, bills, auto-pay, vacation, statement"),
+        B("&aAlles Offene bezahlen", "&aPay everything open", "finanzen bezahlen", "minecraft:gold_ingot"),
         B("&aGrenzen anzeigen", "&aShow borders", "gs grenzen", "minecraft:lantern",
           "Partikel zeigen dein Land (grün), fremdes (rot) und freie Chunks", "Particles show your land (green), others' (red) and free chunks"),
         B("&eRechte", "&ePermissions", "gs rechte", "minecraft:tripwire_hook",
@@ -295,7 +300,24 @@ def build():
               "Innerhalb von 7 Tagen nach Verlust", "Within 7 days after losing it", confirm=True),
             B("Besucher erlauben/sperren", "Allow/block visitors", "besucher", "minecraft:oak_fence_gate"),
             B("Meine Adresse", "My address", "adresse", "minecraft:oak_hanging_sign"),
+            B("&eAlle Preise & Gebühren", "&eAll prices & fees", "kosten", "minecraft:paper"),
         ]),
+        G("&6Kasse & Urlaub", "&6Fund & vacation", "minecraft:gold_block", "Vorauszahlen, Dauerauftrag, Auto-Zahlung, Urlaubsmodus",
+          "Prepay, standing order, auto-pay, vacation mode", [
+            FORM("In die Kasse einzahlen…", "Pay into the fund…", "finanzen einzahlen", "minecraft:gold_nugget",
+                 "Jeder im Team kann einzahlen – Gebühren kommen zuerst aus der Kasse", "Anyone in the team can pay in – fees come from the fund first"),
+            FORM("&bUrlaub eintragen…", "&bStart vacation…", "finanzen urlaub", "minecraft:light_blue_bed",
+                 "Gebühr reduziert, kein Einzug in der Zeit", "Reduced fee, no seizure during that time"),
+            B("Urlaub beenden", "End vacation", "finanzen urlaub ende", "minecraft:white_bed"),
+            FORM("Dauerauftrag…", "Standing order…", "finanzen dauerauftrag", "minecraft:repeater",
+                 "Kasse automatisch auffüllen (Tage im Voraus)", "Top up the fund automatically (days ahead)"),
+            B("Auto-Zahlung: alles an", "Auto-pay: all on", "finanzen auto alle an", "minecraft:lime_dye"),
+            B("Auto-Zahlung: alles aus", "Auto-pay: all off", "finanzen auto alle aus", "minecraft:gray_dye",
+              "Dann kommen Rechnungen mit Zahlungsfrist", "Then you get bills with a payment deadline"),
+        ], [L("&6Grundstückskasse: &fGuthaben fürs Grundstück. Gebühren (Grundgebühr, Ladenlokal-Steuer, Miete) kommen zuerst aus der Kasse, dann vom Konto. "
+              "&eAuto-Zahlung aus &f= du bekommst Rechnungen und bezahlst selbst. &bUrlaub: &fGebühr reduziert, kein Einzug.", "")],
+           ["&6Plot fund: &fprepaid money for your plot. Fees (land fee, storefront tax, rent) come from the fund first, then from the account. "
+            "&eAuto-pay off &f= you get bills and pay yourself. &bVacation: &freduced fee, no seizure."]),
         G("&bTeam", "&bTeam", "minecraft:white_banner", "Mit Freunden alle Grundstücke teilen", "Share all plots with friends", [
             C("Team gründen...", "Create team...", "/ftbteams party create ", "minecraft:white_banner", "Name eingeben + Enter", "Type a name + Enter"),
             C("Spieler einladen...", "Invite player...", "/ftbteams party invite ", "minecraft:name_tag", "Spielername + Enter", "Player name + Enter"),
@@ -749,6 +771,10 @@ def team_tabs():
                   [L("&7Mod, Architekt und Admin sehen diesen Tab. Knöpfe ohne Recht sind ausgegraut.", "&7Mods, architects and admins see this tab. Buttons you lack rights for are greyed out.")],
                   [L("&7Mod, Architekt und Admin sehen diesen Tab. Knöpfe ohne Recht sind ausgegraut.", "&7Mods, architects and admins see this tab. Buttons you lack rights for are greyed out.")], [
         B("&dSupport-Tickets", "&dSupport tickets", "tickets", "minecraft:name_tag"),
+        B("&6⌂ Schuldnerliste", "&6⌂ Debtor list", "finanzen schuldner", "minecraft:paper",
+          "Offene Gebühren: ansehen, Frist verlängern, erlassen", "Open fees: view, extend deadline, forgive"),
+        FORM("&d✦ Gutschein einlösen… &7(Test)", "&d✦ Redeem voucher… &7(test)", "gutschein", "minecraft:name_tag",
+             "Alpha – nur fürs Team", "Alpha – team only"),
         B("&b✉ Neuigkeiten verwalten", "&b✉ Manage news", "news verwalten", "minecraft:writable_book",
           "Schreiben, planen, Umfragen, Bilder – erscheint beim Joinen", "Write, schedule, polls, images – shown on join"),
         B("&eOffene Einsprüche", "&eOpen appeals", "einspruch liste", "minecraft:writable_book"),
@@ -786,6 +812,8 @@ def team_tabs():
     stadt = T("&cAdmin: Stadt", "&cAdmin: City", "minecraft:bell", "Stadt, Events & Wettbewerbe", "City, events & contests",
               [L("&7Alles rund um Spawn, Ladenlokale, Stadtkasse und Events.", "&7Spawn, shop lots, city treasury and events.")],
               [L("&7Alles rund um Spawn, Ladenlokale, Stadtkasse und Events.", "&7Spawn, shop lots, city treasury and events.")], [
+        B("&d✦ Gutscheine &c(Alpha)", "&d✦ Vouchers &c(alpha)", "gutschein verwalten", "minecraft:name_tag",
+          "Codes für Geld, Schlüssel, Rechte oder Titel – an/aus in den Einstellungen", "Codes for money, keys, permissions or titles – toggle in settings"),
         B("&d✦ Sonderangebote verwalten", "&d✦ Manage special offers", "sonderangebote verwalten", "minecraft:nether_star",
           "Kosmetik auf Zeit im Admin-Shop verkaufen", "Sell time-limited cosmetics in the admin shop"),
         B("&b⌂ Spieler-Claims außerhalb der Stadt", "&b⌂ Player claims outside the city", "steamland claims_aufraeumen", "minecraft:map",
@@ -956,7 +984,7 @@ if __name__ == '__main__':
         LANG = lang
         src = json.load(open(OUT_SRC[lang], encoding='utf-8'))
         cfg = {k: v for k, v in src.items() if k != 'tabs'}
-        cfg['configVersion'] = 29
+        cfg['configVersion'] = 30
         cfg['serverAddress'] = 'city.steamland-n2p.de'
         cfg['firstJoinTab'] = L('&eStart', '&eStart')
         cfg['tabs'] = build()
