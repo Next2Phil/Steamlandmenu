@@ -1,5 +1,5 @@
 {
-  "configVersion": 30,
+  "configVersion": 31,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -415,6 +415,40 @@
           "value": "finanzen bezahlen",
           "icon": "minecraft:gold_ingot",
           "tooltip": ""
+        },
+        {
+          "label": "&a⌂ Grundstücksmarkt",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:grass_block",
+          "tooltip": "Grundstücke von Spielern kaufen und verkaufen",
+          "buttons": [
+            {
+              "label": "&aGrundstücksmarkt",
+              "type": "command",
+              "value": "gsmarkt",
+              "icon": "minecraft:grass_block",
+              "tooltip": "Angebote ansehen, besichtigen, kaufen"
+            },
+            {
+              "label": "&eMein Grundstück verkaufen…",
+              "type": "command",
+              "value": "gs verkaufen",
+              "icon": "minecraft:oak_sign",
+              "tooltip": "Auf dem Grundstück stehen – die ganze Fläche kommt ins Angebot"
+            },
+            {
+              "label": "&cMeine Angebote zurückziehen",
+              "type": "command",
+              "value": "gsverkaufen abbrechen",
+              "icon": "minecraft:barrier",
+              "tooltip": "",
+              "confirm": true
+            }
+          ],
+          "text": [
+            "&a⌂ Grundstücksmarkt: &fverkaufe dein Grundstück mit allem, was darauf steht, an andere Spieler – auf Wunsch nur an einen bestimmten. Die Stadt bekommt eine kleine Gebühr. Käufer zahlen danach die Grundgebühr."
+          ]
         },
         {
           "label": "&aGrenzen anzeigen",
