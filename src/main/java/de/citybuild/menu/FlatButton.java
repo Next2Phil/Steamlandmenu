@@ -54,6 +54,18 @@ public class FlatButton extends AbstractButton {
         return this;
     }
 
+    private String tipText;
+
+    /** Tooltip-Text (wird vom Menü im eigenen Design gezeichnet). */
+    public FlatButton tip(String text) {
+        this.tipText = text;
+        return this;
+    }
+
+    public String tipText() {
+        return tipText;
+    }
+
     public FlatButton externalBar() {
         this.externalBar = true;
         return this;

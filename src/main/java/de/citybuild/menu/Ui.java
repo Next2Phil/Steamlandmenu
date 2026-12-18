@@ -1,6 +1,12 @@
 package de.citybuild.menu;
 
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.FormattedCharSequence;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Gemeinsame Zeichen- und Animationshilfen für alle Steamland-Fenster:
@@ -135,6 +141,7 @@ public final class Ui {
         long now = System.currentTimeMillis();
         shadow(g, x, y, w, h, 1f);
         round(g, x, y, w, h, 3, t.panel);
+        BgImage.drawPanelBg(g, x, y, w, h, t);
         if (headerH > 0) {
             int top = t.header, bottom = mix(t.header, t.panel, 0.55f);
             round(g, x, y, w, Math.min(h, 4), 3, top);
@@ -216,5 +223,44 @@ public final class Ui {
     /** Pille (z. B. Online-Anzeige, Status-Schild). */
     public static void pill(GuiGraphics g, int x, int y, int w, int h, int color) {
         round(g, x, y, w, h, Math.min(3, h / 2), color);
+    }
+
+    /** Tooltip im Menü-Design: abgerundet, Akzentlinie links, erste Zeile hervorgehoben, nie außerhalb des Bildschirms. */
+    public static void tooltip(GuiGraphics g, Font font, List<Component> lines, int mx, int my, int accent) {
+        if (lines == null || lines.isEmpty()) {
+            return;
+        }
+        List<FormattedCharSequence> rows = new ArrayList<>();
+        for (Component c : lines) {
+            if (c.getString().isEmpty()) {
+                rows.add(FormattedCharSequence.EMPTY);
+            } else {
+                rows.addAll(font.split(c, 220));
+            }
+        }
+        int w = 0;
+        for (FormattedCharSequence r : rows) {
+            w = Math.max(w, font.width(r));
+        }
+        int h = rows.size() * 10 + (rows.size() > 1 ? 2 : 0);
+        int sw = g.guiWidth(), sh = g.guiHeight();
+        int x = mx + 12, y = my - 12;
+        if (x + w + 14 > sw) {
+            x = Math.max(4, mx - w - 18);
+        }
+        y = Math.max(4, Math.min(y, sh - h - 10));
+        Theme t = Theme.c();
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 400);
+        shadow(g, x - 6, y - 5, w + 14, h + 10, 0.7f);
+        round(g, x - 6, y - 5, w + 14, h + 10, 3, mix(t.panel, 0xFF000000, 0.15f) | 0xF0000000);
+        outline(g, x - 6, y - 5, w + 14, h + 10, 3, t.border);
+        round(g, x - 6, y - 3, 2, h + 6, 1, 0xFF000000 | accent);
+        int yy = y;
+        for (int i = 0; i < rows.size(); i++) {
+            g.drawString(font, rows.get(i), x + 1, yy, i == 0 ? t.btnText : t.text, false);
+            yy += i == 0 && rows.size() > 1 ? 12 : 10;
+        }
+        g.pose().popPose();
     }
 }
