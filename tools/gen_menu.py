@@ -229,7 +229,8 @@ def build():
             B("&6Bank", "&6Bank", "bank", "numismatics:cog"),
             B("&eTagesaufgaben", "&eDaily tasks", "aufgaben", "minecraft:writable_book"),
         ], OLD['&aStarthilfe']['de'] if False else None, None),
-        B("&6📖 Leitfaden", "&6📖 Guide", "leitfaden", "minecraft:compass", "Erste Schritte mit Belohnung", "First steps with rewards"),
+        B("&6✎ Leitfaden", "&6✎ Guide", "leitfaden", "minecraft:compass", "Erste Schritte mit Belohnung", "First steps with rewards"),
+        B("&b✉ Neuigkeiten", "&b✉ News", "news", "minecraft:bell", "Serverupdates & Changelog", "Server updates & changelog"),
         B("&dQuestbuch", "&dQuest book", "quests", "minecraft:enchanted_book", "Kapitel zu Create, Bahn, Handel …", "Chapters on Create, trains, trading …"),
         B("&bHäufige Fragen", "&bFAQ", "faq", "minecraft:book"),
         C("&dSupport-Ticket...", "&dSupport ticket...", "/support ", "minecraft:name_tag",
@@ -531,20 +532,19 @@ def build():
     tabs.append(T("&6Unterstützen", "&6Support us", "minecraft:golden_apple", "Steamland unterstützen", "Support Steamland",
                   [L("&6Spenden halten den Server am Laufen. &fAls Dank gibt es den Rang &9Unterstützer &fmit rein optischen Extras – "
                      "kein Vorteil im Spiel (so wollen es auch die Regeln von Mojang).", ""),
-                   L("&7Animierte Menü-Designs, Partikel-Spur, Papagei-Begleiter, Pferd in der Stadt, Freunde tragen – "
+                   L("&7Animierte Menü-Designs, Hüte, Umhänge & Begleiter (CosmeticsLite), Pferd in der Stadt, Freunde tragen – "
                      "und jede Spende startet einen Lohn-Boost für ALLE.", "")],
                   ["&6Donations keep the server running. &fAs a thank-you you get the &9Supporter &frank with purely cosmetic extras – "
                    "no gameplay advantage (as Mojang's rules require).",
-                   "&7Animated menu themes, particle trail, parrot companion, horse in the city, carry friends – "
+                   "&7Animated menu themes, hats, capes & pets (CosmeticsLite), horse in the city, carry friends – "
                    "and every donation starts a wage boost for EVERYONE."], [
         B("&6💛 Spenden", "&6💛 Donate", "spenden", "minecraft:golden_apple", "Link zur Spendenseite", "Link to the donation page"),
         B("&d✦ Hüte, Umhänge & Begleiter", "&d✦ Hats, capes & pets", "cosmetics", "minecraft:leather_helmet", "Kosmetik-Menü für Unterstützer", "Cosmetics menu for supporters"),
-        B("&d✦ Partikel, Papagei & Pferd", "&d✦ Particles, parrot & horse", "kosmetik", "minecraft:amethyst_shard", "Teile davon auch beim Event gewinnbar",
-          "Some of it can also be won at events"),
+        B("&d✦ Unterstützer-Extras", "&d✦ Supporter extras", "kosmetik", "minecraft:amethyst_shard", "Pferd, Tragen, Kosmetik an einem Ort",
+          "Horse, carrying, cosmetics in one place"),
         B("&6Pferd rufen", "&6Call horse", "reittier", "minecraft:saddle", "Stadt, Spawn, Shopwelt", "City, spawn, shop world"),
         C("Jemanden tragen...", "Carry someone...", "tragen", "minecraft:lead", "Der andere muss zustimmen", "They have to agree"),
         B("Absetzen", "Put down", "absetzen", "minecraft:feather"),
-        B("&b👒 Garderobe", "&b👒 Wardrobe", "garderobe", "minecraft:leather_helmet", "Hüte & Outfits, die du besitzt", "Hats & outfits you own"),
         B("&e💛 Spender-Wand", "&e💛 Donor wall", "spender", "minecraft:player_head"),
     ]))
 
@@ -568,6 +568,14 @@ def build():
         B("&e■ Pergament", "&e■ Parchment", "pergament", "minecraft:sandstone", type="theme"),
         B("&4■ Rubin", "&4■ Ruby", "rubin", "minecraft:red_concrete", type="theme"),
     ]
+    animated = [
+        B("&b❄ Winternacht", "&b❄ Winter Night", "winternacht", "minecraft:snow_block",
+          "Animiert: Schneefall in drei Ebenen, Frost", "Animated: snowfall in three layers, frost", type="theme"),
+        B("&3≈ Tiefsee", "&3≈ Deep Sea", "tiefsee", "minecraft:prismarine",
+          "Animiert: Lichtstrahlen, Luftblasen, Wellen", "Animated: light rays, bubbles, waves", type="theme"),
+        B("&6✹ Glut", "&6✹ Embers", "glut", "minecraft:magma_block",
+          "Animiert: aufsteigende Funken, Hitze", "Animated: rising sparks, heat", type="theme"),
+    ]
     premium = [
         B("&6✦ Dampfwerk", "&6✦ Steamworks", "dampfwerk", "minecraft:campfire",
           "Animiert: aufsteigender Dampf, glühender Kessel", "Animated: rising steam, glowing boiler", type="theme"),
@@ -577,6 +585,12 @@ def build():
           "Animiert: große drehende Zahnräder", "Animated: big turning gears", type="theme"),
         B("&6✦ Stadtrat &7(Team)", "&6✦ City Council &7(team)", "stadtrat", "minecraft:gold_block",
           "Animiert: Goldglanz, pulsierender Rahmen, Funken", "Animated: golden sheen, pulsing frame, sparks", type="theme"),
+        B("&d✦ Neonstadt", "&d✦ Neon City", "neonstadt", "minecraft:magenta_stained_glass",
+          "Animiert: Synthwave-Gitter, Sonne, Neonrahmen", "Animated: synthwave grid, sun, neon frame", type="theme"),
+        B("&d✦ Kirschblüte", "&d✦ Cherry Blossom", "kirschbluete", "minecraft:cherry_leaves",
+          "Animiert: fallende Blütenblätter", "Animated: falling petals", type="theme"),
+        B("&c✦ Schaltkreis", "&c✦ Circuit", "schaltkreis", "minecraft:redstone",
+          "Animiert: Redstone-Impulse auf Leiterbahnen", "Animated: redstone pulses on traces", type="theme"),
     ]
     accents = [
         B("&6● Messing", "&6● Brass", "#E8A33D", "minecraft:gold_ingot", type="theme"),
@@ -590,20 +604,21 @@ def build():
         "&fAlles hier gilt nur für dich und bleibt bei Updates erhalten.",
         "",
         "&6HUD: &fdie Info-Anzeige rechts am Bildschirm – Seite, Höhe, Größe, Deckkraft, Animationen und welche Bereiche du sehen willst.",
-        "&dDesigns: &f8 Farbwelten für dieses Menü und das HUD.",
+        "&dDesigns: &f8 Farbwelten und 3 animierte Designs für dieses Menü und das HUD.",
         "&6✦ Premium-Designs: &fanimiert – für &9Unterstützer&f, &dOrdensschwestern &fund das Team. Rein optisch, kein Vorteil im Spiel.",
         "&7Menütaste ändern: Optionen → Steuerung → Tastenbelegung → &fSteamland&7.",
     ], [
         "&fEverything here only applies to you and is kept across updates.",
         "",
         "&6HUD: &fthe info display on the right – side, height, size, opacity, animations and which sections you see.",
-        "&dThemes: &f8 colour schemes for this menu and the HUD.",
+        "&dThemes: &f8 colour schemes and 3 animated themes for this menu and the HUD.",
         "&6✦ Premium themes: &fanimated – for &9supporters&f, &dOrdensschwestern &fand the team. Purely cosmetic, no gameplay advantage.",
         "&7Change the menu key: Options → Controls → Key Binds → &fSteamland&7.",
     ], [
         B("&6⚙ HUD-Einstellungen", "&6⚙ HUD settings", "hudsettings", "minecraft:spyglass", "Alles rund um die Info-Anzeige", "Everything about the info display",
           type="hudsettings"),
         G("&dDesigns", "&dThemes", "minecraft:painting", "8 Farbwelten", "8 colour schemes", designs),
+        G("&b❄ Animierte Designs", "&b❄ Animated themes", "minecraft:snow_block", "Winternacht, Tiefsee, Glut – für alle", "Winter Night, Deep Sea, Embers – for everyone", animated),
         G("&6✦ Premium-Designs", "&6✦ Premium themes", "minecraft:nether_star", "Animiert – für Unterstützer, Ordensschwestern & Team",
           "Animated – for supporters, Ordensschwestern & team", premium,
           ["&6&lPremium-Designs", "&fAnimierte Designs als Dankeschön für &9Unterstützer&f, &dOrdensschwestern &fund das Team.",
@@ -614,6 +629,10 @@ def build():
         B("&ePreise im Tooltip an/aus", "&ePrices in tooltip on/off", "pricetip", "minecraft:gold_nugget",
           "Shop- & Auktionspreise beim Drüberfahren", "Shop & auction prices on hover", type="theme"),
         B("Alte Seitenleiste an/aus", "Old sidebar on/off", "sidebar", "minecraft:item_frame", "Nur ohne HUD sichtbar", "Only visible without the HUD"),
+        B("&eMenü-Animationen an/aus", "&eMenu animations on/off", "uianim", "minecraft:feather",
+          "Übergänge, Hover-Effekte, Design-Animationen", "Transitions, hover effects, theme animations", type="theme"),
+        B("&b✉ Neuigkeiten beim Joinen an/aus", "&b✉ News on join on/off", "news umschalten", "minecraft:bell",
+          "Fenster mit Serverupdates & Changelog", "Window with server updates & changelog"),
     ]))
 
     # ------------------------------------------------------------------ Admin: Spieler (aus alter Version, ergänzt)
@@ -703,6 +722,8 @@ def team_tabs():
                   [L("&7Mod, Architekt und Admin sehen diesen Tab. Knöpfe ohne Recht sind ausgegraut.", "&7Mods, architects and admins see this tab. Buttons you lack rights for are greyed out.")],
                   [L("&7Mod, Architekt und Admin sehen diesen Tab. Knöpfe ohne Recht sind ausgegraut.", "&7Mods, architects and admins see this tab. Buttons you lack rights for are greyed out.")], [
         B("&dSupport-Tickets", "&dSupport tickets", "tickets", "minecraft:name_tag"),
+        B("&b✉ Neuigkeit schreiben", "&b✉ Write news", "news schreiben", "minecraft:writable_book",
+          "Erscheint beim Joinen bei allen Spielern", "Shown to all players when they join"),
         B("&eOffene Einsprüche", "&eOpen appeals", "einspruch liste", "minecraft:writable_book"),
         B("&6⚒ Baumodus an/aus", "&6⚒ Build mode on/off", "baumodus", "minecraft:golden_pickaxe",
           "In gesperrten Bereichen bauen (Architekt & Admin)", "Build in protected areas (architect & admin)"),
@@ -904,7 +925,8 @@ if __name__ == '__main__':
         LANG = lang
         src = json.load(open(OUT_SRC[lang], encoding='utf-8'))
         cfg = {k: v for k, v in src.items() if k != 'tabs'}
-        cfg['configVersion'] = 27
+        cfg['configVersion'] = 28
+        cfg['serverAddress'] = 'city.steamland-n2p.de'
         cfg['firstJoinTab'] = L('&eStart', '&eStart')
         cfg['tabs'] = build()
         results[lang] = cfg

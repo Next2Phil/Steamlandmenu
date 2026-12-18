@@ -123,11 +123,7 @@ public class HudSettingsScreen extends Screen {
     @Override
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         // Kein Abdunkeln: das HUD soll live sichtbar bleiben
-        Theme t = Theme.c();
-        g.fill(left + 3, top + 3, left + panelW + 3, top + panelH + 3, 0x50000000);
-        g.fill(left, top, left + panelW, top + panelH, t.panel);
-        g.fill(left, top, left + panelW, top + 20, t.header);
-        g.renderOutline(left, top, panelW, panelH, t.btnLine | 0xFF000000);
+        Ui.panel(g, left, top, panelW, panelH, 20, 0, Theme.c(), Theme.accent(0xE0A54A));
     }
 
     @Override

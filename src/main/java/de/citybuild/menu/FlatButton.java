@@ -21,6 +21,15 @@ public class FlatButton extends AbstractButton {
     private boolean selected;
     private PlayerSkin face;
     private boolean folder;
+    /** Seitenleiste zeichnet den Auswahl-Balken selbst (gleitet zwischen den Tabs). */
+    private boolean externalBar;
+    // Animation
+    private float hoverT;
+    private long lastFrame;
+    private long born = System.currentTimeMillis();
+    private int delay = -1;
+    private long pressedAt;
+    private double pressX, pressY;
 
     public FlatButton(int x, int y, int width, int height, Component label, ItemStack icon, Style style, int accent, Runnable action) {
         super(x, y, width, height, label);
@@ -45,28 +54,81 @@ public class FlatButton extends AbstractButton {
         return this;
     }
 
+    public FlatButton externalBar() {
+        this.externalBar = true;
+        return this;
+    }
+
+    /** Nach delay ms von unten hereingleiten (gestaffelt für ganze Knopf-Reihen). */
+    public FlatButton appear(int delayMs) {
+        this.delay = Math.max(0, delayMs);
+        this.born = System.currentTimeMillis();
+        return this;
+    }
+
+    @Override
+    public void onClick(double mouseX, double mouseY) {
+        pressedAt = System.currentTimeMillis();
+        pressX = mouseX;
+        pressY = mouseY;
+        super.onClick(mouseX, mouseY);
+    }
+
     @Override
     public void onPress() {
         action.run();
     }
 
+    /** Hereingleiten: 0 = unsichtbar, 1 = fertig. */
+    private float appearT() {
+        if (delay < 0) {
+            return 1f;
+        }
+        return Ui.since(born + delay, 200);
+    }
+
     @Override
     protected void renderWidget(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        Font font = Minecraft.getInstance().font;
+        long now = System.currentTimeMillis();
+        float dt = lastFrame == 0 ? 0f : Math.min(0.1f, (now - lastFrame) / 1000f);
+        lastFrame = now;
+        float in = appearT();
+        if (in <= 0.01f) {
+            return;
+        }
+        boolean hover = isHoveredOrFocused() && this.active;
+        hoverT = Ui.approach(hoverT, hover ? 1f : 0f, 14f, dt);
+        boolean moved = in < 1f;
+        if (moved) {
+            g.pose().pushPose();
+            g.pose().translate(0, (1 - in) * 7f, 0);
+        }
+        draw(g, Minecraft.getInstance().font, hover, in);
+        if (moved) {
+            g.pose().popPose();
+        }
+    }
+
+    private void draw(GuiGraphics g, Font font, boolean hover, float in) {
         int x = getX();
         int y = getY();
         int w = getWidth();
         int h = getHeight();
-        boolean hover = isHoveredOrFocused() && this.active;
+        float ht = hoverT;
 
         switch (style) {
             case TAB -> {
                 Theme t = Theme.c();
-                if (selected) {
-                    g.fill(x, y, x + w, y + h, t.highlight);
-                    g.fill(x, y, x + 3, y + h, 0xFF000000 | accent);
-                } else if (hover) {
-                    g.fill(x, y, x + w, y + h, t.hoverBg);
+                if (selected && !externalBar) {
+                    Ui.round(g, x, y, w, h, 2, Ui.fade(t.highlight, in));
+                    Ui.round(g, x, y + 1, 3, h - 2, 1, 0xFF000000 | accent);
+                } else if (ht > 0.01f) {
+                    Ui.round(g, x, y, w, h, 2, Ui.fade(t.hoverBg, ht * in));
+                    g.fill(x, y + h / 2 - (int) (ht * (h / 2 - 2)), x + 2, y + h / 2 + (int) (ht * (h / 2 - 2)), Ui.rgba(accent, 0.6f * ht));
+                }
+                if (ht > 0.01f && !selected) {
+                    g.pose().pushPose();
+                    g.pose().translate(ht * 2f, 0, 0);
                 }
                 int textX = x + 8;
                 if (!icon.isEmpty() && h >= 16) {
@@ -82,7 +144,7 @@ public class FlatButton extends AbstractButton {
                     g.pose().popPose();
                     textX = x + 24;
                 }
-                int color = selected ? t.tabSelected : (hover ? t.btnText : t.tabText);
+                int color = selected ? t.tabSelected : Ui.mix(t.tabText, t.btnText, ht);
                 String label = getMessage().getString();
                 int maxW = x + w - 4 - textX;
                 if (font.width(label) > maxW && font.width(label) * 0.8f <= maxW) {
@@ -94,16 +156,31 @@ public class FlatButton extends AbstractButton {
                 } else {
                     drawFitted(g, font, label, textX, y + (h - 8) / 2, maxW, color);
                 }
+                if (ht > 0.01f && !selected) {
+                    g.pose().popPose();
+                }
             }
             case ACTION -> {
                 Theme t = Theme.c();
-                int bg = !this.active ? t.btnDisabled : (hover ? t.btnHover : t.btn);
-                g.fill(x, y, x + w, y + h, bg);
-                g.fill(x, y + h - 2, x + w, y + h, hover ? (0xFF000000 | accent) : t.btnLine);
-                if (selected) {
-                    g.fill(x, y, x + w, y + h, (t.light ? 0x30000000 : 0x40000000) | (accent & 0xFFFFFF));
-                    g.renderOutline(x, y, w, h, 0xFF000000 | accent);
+                int bg = !this.active ? t.btnDisabled : Ui.mix(t.btn, t.btnHover, ht);
+                if (ht > 0.01f && this.active) {
+                    // leichter Schein unter dem Knopf beim Drüberfahren
+                    Ui.round(g, x - 1, y + 1, w + 2, h + 1, 3, Ui.rgba(accent, 0.18f * ht * in));
                 }
+                Ui.round(g, x, y, w, h, 2, Ui.fade(bg, in));
+                // feine Lichtkante oben
+                g.fill(x + 2, y, x + w - 2, y + 1, t.light ? Ui.rgba(0xFFFFFF, 0.5f * in) : Ui.rgba(0xFFFFFF, (0.05f + 0.06f * ht) * in));
+                g.fill(x + 1, y + h - 2, x + w - 1, y + h, Ui.fade(t.btnLine, in));
+                if (ht > 0.01f) {
+                    // Akzentlinie wächst von der Mitte aus
+                    int half = (int) ((w - 2) / 2f * ht);
+                    g.fill(x + w / 2 - half, y + h - 2, x + w / 2 + half, y + h, 0xFF000000 | accent);
+                }
+                if (selected) {
+                    Ui.round(g, x, y, w, h, 2, (t.light ? 0x30000000 : 0x40000000) | (accent & 0xFFFFFF));
+                    Ui.outline(g, x, y, w, h, 2, 0xFF000000 | accent);
+                }
+                Ui.ripple(g, x, y, w, h, pressX, pressY, pressedAt, accent);
                 int textX = x + 7;
                 if (face != null) {
                     PlayerFaceRenderer.draw(g, face, x + 4, y + (h - 12) / 2 - 1, 12);
@@ -113,20 +190,20 @@ public class FlatButton extends AbstractButton {
                     textX = x + 24;
                 }
                 String msg = this.active ? getMessage().getString() : getMessage().getString().replaceAll("§.", "");
-                int color = this.active ? t.btnText : t.btnDisabledText;
+                int color = Ui.textAlpha(this.active ? t.btnText : t.btnDisabledText, in);
                 int right = x + w - 5;
                 if (folder) {
                     // Ordner-Pfeil rechts
-                    g.drawString(font, "»", right - font.width("»"), y + (h - 9) / 2, hover ? (0xFF000000 | accent) : t.muted, false);
+                    g.drawString(font, "»", right - font.width("»") + (int) (ht * 2), y + (h - 9) / 2, Ui.mix(t.muted, 0xFF000000 | accent, ht), false);
                     right -= font.width("»") + 3;
                 }
                 drawLabel(g, font, msg, textX, y, h, right - textX, color);
             }
             case ICON -> {
-                if (hover) {
-                    g.fill(x, y, x + w, y + h, 0x40FF5555);
+                if (ht > 0.01f) {
+                    Ui.round(g, x, y, w, h, 3, Ui.rgba(0xFF5555, 0.35f * ht));
                 }
-                g.drawCenteredString(font, getMessage(), x + w / 2, y + (h - 8) / 2, hover ? 0xFFFFFFFF : Theme.c().tabText);
+                g.drawCenteredString(font, getMessage(), x + w / 2, y + (h - 8) / 2, Ui.mix(Theme.c().tabText, 0xFFFFFFFF, ht));
             }
         }
     }

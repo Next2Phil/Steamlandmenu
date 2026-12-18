@@ -1,5 +1,5 @@
 {
-  "configVersion": 27,
+  "configVersion": 28,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -7,7 +7,7 @@
   "showOnFirstJoin": true,
   "firstJoinTab": "&eStart",
   "inventoryButton": true,
-  "serverAddress": "steamland.ddns.net:25565",
+  "serverAddress": "city.steamland-n2p.de",
   "serverName": "Steamland",
   "serverListName": "§6Steamland §7– Community Edition",
   "addToServerList": true,
@@ -123,11 +123,18 @@
           ]
         },
         {
-          "label": "&6📖 Leitfaden",
+          "label": "&6✎ Leitfaden",
           "type": "command",
           "value": "leitfaden",
           "icon": "minecraft:compass",
           "tooltip": "Erste Schritte mit Belohnung"
+        },
+        {
+          "label": "&b✉ Neuigkeiten",
+          "type": "command",
+          "value": "news",
+          "icon": "minecraft:bell",
+          "tooltip": "Serverupdates & Changelog"
         },
         {
           "label": "&dQuestbuch",
@@ -1927,7 +1934,7 @@
       "title": "Steamland unterstützen",
       "text": [
         "&6Spenden halten den Server am Laufen. &fAls Dank gibt es den Rang &9Unterstützer &fmit rein optischen Extras – kein Vorteil im Spiel (so wollen es auch die Regeln von Mojang).",
-        "&7Animierte Menü-Designs, Partikel-Spur, Papagei-Begleiter, Pferd in der Stadt, Freunde tragen – und jede Spende startet einen Lohn-Boost für ALLE."
+        "&7Animierte Menü-Designs, Hüte, Umhänge & Begleiter (CosmeticsLite), Pferd in der Stadt, Freunde tragen – und jede Spende startet einen Lohn-Boost für ALLE."
       ],
       "buttons": [
         {
@@ -1945,18 +1952,11 @@
           "tooltip": "Kosmetik-Menü für Unterstützer"
         },
         {
-          "label": "&d✦ Partikel, Papagei & Pferd",
+          "label": "&d✦ Unterstützer-Extras",
           "type": "command",
           "value": "kosmetik",
           "icon": "minecraft:amethyst_shard",
-          "tooltip": "Teile davon auch beim Event gewinnbar"
-        },
-        {
-          "label": "&b👒 Garderobe",
-          "type": "command",
-          "value": "garderobe",
-          "icon": "minecraft:leather_helmet",
-          "tooltip": "Hüte & Outfits, die du besitzt"
+          "tooltip": "Pferd, Tragen, Kosmetik an einem Ort"
         },
         {
           "label": "&e💛 Spender-Wand",
@@ -2101,7 +2101,7 @@
         "&fAlles hier gilt nur für dich und bleibt bei Updates erhalten.",
         "",
         "&6HUD: &fdie Info-Anzeige rechts am Bildschirm – Seite, Höhe, Größe, Deckkraft, Animationen und welche Bereiche du sehen willst.",
-        "&dDesigns: &f8 Farbwelten für dieses Menü und das HUD.",
+        "&dDesigns: &f8 Farbwelten und 3 animierte Designs für dieses Menü und das HUD.",
         "&6✦ Premium-Designs: &fanimiert – für &9Unterstützer&f, &dOrdensschwestern &fund das Team. Rein optisch, kein Vorteil im Spiel.",
         "&7Menütaste ändern: Optionen → Steuerung → Tastenbelegung → &fSteamland&7."
       ],
@@ -2180,6 +2180,37 @@
           "text": []
         },
         {
+          "label": "&b❄ Animierte Designs",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:snow_block",
+          "tooltip": "Winternacht, Tiefsee, Glut – für alle",
+          "buttons": [
+            {
+              "label": "&b❄ Winternacht",
+              "type": "theme",
+              "value": "winternacht",
+              "icon": "minecraft:snow_block",
+              "tooltip": "Animiert: Schneefall in drei Ebenen, Frost"
+            },
+            {
+              "label": "&3≈ Tiefsee",
+              "type": "theme",
+              "value": "tiefsee",
+              "icon": "minecraft:prismarine",
+              "tooltip": "Animiert: Lichtstrahlen, Luftblasen, Wellen"
+            },
+            {
+              "label": "&6✹ Glut",
+              "type": "theme",
+              "value": "glut",
+              "icon": "minecraft:magma_block",
+              "tooltip": "Animiert: aufsteigende Funken, Hitze"
+            }
+          ],
+          "text": []
+        },
+        {
           "label": "&6✦ Premium-Designs",
           "type": "group",
           "value": "",
@@ -2213,6 +2244,27 @@
               "value": "stadtrat",
               "icon": "minecraft:gold_block",
               "tooltip": "Animiert: Goldglanz, pulsierender Rahmen, Funken"
+            },
+            {
+              "label": "&d✦ Neonstadt",
+              "type": "theme",
+              "value": "neonstadt",
+              "icon": "minecraft:magenta_stained_glass",
+              "tooltip": "Animiert: Synthwave-Gitter, Sonne, Neonrahmen"
+            },
+            {
+              "label": "&d✦ Kirschblüte",
+              "type": "theme",
+              "value": "kirschbluete",
+              "icon": "minecraft:cherry_leaves",
+              "tooltip": "Animiert: fallende Blütenblätter"
+            },
+            {
+              "label": "&c✦ Schaltkreis",
+              "type": "theme",
+              "value": "schaltkreis",
+              "icon": "minecraft:redstone",
+              "tooltip": "Animiert: Redstone-Impulse auf Leiterbahnen"
             }
           ],
           "text": [
@@ -2286,6 +2338,20 @@
           "value": "sidebar",
           "icon": "minecraft:item_frame",
           "tooltip": "Nur ohne HUD sichtbar"
+        },
+        {
+          "label": "&eMenü-Animationen an/aus",
+          "type": "theme",
+          "value": "uianim",
+          "icon": "minecraft:feather",
+          "tooltip": "Übergänge, Hover-Effekte, Design-Animationen"
+        },
+        {
+          "label": "&b✉ Neuigkeiten beim Joinen an/aus",
+          "type": "command",
+          "value": "news umschalten",
+          "icon": "minecraft:bell",
+          "tooltip": "Fenster mit Serverupdates & Changelog"
         }
       ]
     },
@@ -2560,6 +2626,13 @@
           "value": "tickets",
           "icon": "minecraft:name_tag",
           "tooltip": ""
+        },
+        {
+          "label": "&b✉ Neuigkeit schreiben",
+          "type": "command",
+          "value": "news schreiben",
+          "icon": "minecraft:writable_book",
+          "tooltip": "Erscheint beim Joinen bei allen Spielern"
         },
         {
           "label": "&eOffene Einsprüche",

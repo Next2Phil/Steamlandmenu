@@ -1,0 +1,220 @@
+package de.citybuild.menu;
+
+import net.minecraft.client.gui.GuiGraphics;
+
+/**
+ * Gemeinsame Zeichen- und Animationshilfen für alle Steamland-Fenster:
+ * weiche Schatten, abgerundete Flächen, Öffnen-Animation, Farbübergänge, Klick-Wellen.
+ * Mit "Animationen aus" (Einstellungen) springt alles sofort ans Ziel.
+ */
+public final class Ui {
+    private Ui() {
+    }
+
+    public static boolean animated() {
+        return Theme.settings().uiAnim;
+    }
+
+    public static float clamp(float v) {
+        return v < 0 ? 0 : v > 1 ? 1 : v;
+    }
+
+    /** Weiches Abbremsen am Ende (easeOutCubic). */
+    public static float ease(float t) {
+        t = clamp(t);
+        float u = 1 - t;
+        return 1 - u * u * u;
+    }
+
+    /** Leichtes Überschwingen (easeOutBack) – für kleine Dinge wie Häkchen oder Knöpfe. */
+    public static float back(float t) {
+        t = clamp(t);
+        float c1 = 1.4f, c3 = c1 + 1;
+        float u = t - 1;
+        return 1 + c3 * u * u * u + c1 * u * u;
+    }
+
+    /** Fortschritt 0..1 seit einem Zeitpunkt, schon "geglättet". */
+    public static float since(long start, int ms) {
+        if (!animated()) {
+            return 1f;
+        }
+        return ease((System.currentTimeMillis() - start) / (float) ms);
+    }
+
+    /** Wert per Bildzeit in Richtung Ziel bewegen (unabhängig von den FPS). */
+    public static float approach(float cur, float target, float speed, float dtSeconds) {
+        if (!animated()) {
+            return target;
+        }
+        float k = 1f - (float) Math.exp(-speed * dtSeconds);
+        float v = cur + (target - cur) * k;
+        return Math.abs(target - v) < 0.002f ? target : v;
+    }
+
+    // Farben
+    public static int mix(int a, int b, float t) {
+        t = clamp(t);
+        int aa = a >>> 24, ar = (a >> 16) & 255, ag = (a >> 8) & 255, ab = a & 255;
+        int ba = b >>> 24, br = (b >> 16) & 255, bg = (b >> 8) & 255, bb = b & 255;
+        return ((int) (aa + (ba - aa) * t) << 24) | ((int) (ar + (br - ar) * t) << 16) | ((int) (ag + (bg - ag) * t) << 8) | (int) (ab + (bb - ab) * t);
+    }
+
+    /** Deckkraft einer ARGB-Farbe mit f (0..1) multiplizieren. */
+    public static int fade(int argb, float f) {
+        int a = (int) ((argb >>> 24) * clamp(f));
+        return (a << 24) | (argb & 0xFFFFFF);
+    }
+
+    public static int rgba(int rgb, float alpha) {
+        return ((int) (clamp(alpha) * 255) << 24) | (rgb & 0xFFFFFF);
+    }
+
+    /** Text-Farbe: Minecraft zeichnet Alpha < 4 als volle Farbe – also nie ganz durchsichtig übergeben. */
+    public static int textAlpha(int argb, float f) {
+        int a = Math.max(4, (int) ((argb >>> 24 == 0 ? 255 : argb >>> 24) * clamp(f)));
+        return (a << 24) | (argb & 0xFFFFFF);
+    }
+
+    // Formen
+    /** Fläche mit abgerundeten Ecken (Radius 1–3 Pixel). */
+    public static void round(GuiGraphics g, int x, int y, int w, int h, int r, int color) {
+        if (w <= 0 || h <= 0 || (color >>> 24) == 0) {
+            return;
+        }
+        r = Math.max(0, Math.min(r, Math.min(w, h) / 2));
+        if (r == 0) {
+            g.fill(x, y, x + w, y + h, color);
+            return;
+        }
+        g.fill(x, y + r, x + w, y + h - r, color);
+        for (int i = 0; i < r; i++) {
+            int inset = r - (int) Math.floor(Math.sqrt(r * r - (r - i) * (r - i)) + 0.35);
+            g.fill(x + inset, y + i, x + w - inset, y + i + 1, color);
+            g.fill(x + inset, y + h - i - 1, x + w - inset, y + h - i, color);
+        }
+    }
+
+    /** Ein Pixel breite Umrandung mit abgerundeten Ecken. */
+    public static void outline(GuiGraphics g, int x, int y, int w, int h, int r, int color) {
+        if ((color >>> 24) == 0) {
+            return;
+        }
+        r = Math.max(0, Math.min(r, 3));
+        // passt zu round(): Radius 3 = Ecken 3/1/0 Pixel, Radius 2 = 2/0
+        int edge = r >= 3 ? 3 : r;
+        int side = r >= 3 ? 2 : Math.min(r, 1);
+        g.fill(x + edge, y, x + w - edge, y + 1, color);
+        g.fill(x + edge, y + h - 1, x + w - edge, y + h, color);
+        g.fill(x, y + side, x + 1, y + h - side, color);
+        g.fill(x + w - 1, y + side, x + w, y + h - side, color);
+        if (r >= 3) {
+            g.fill(x + 1, y + 1, x + 3, y + 2, color);
+            g.fill(x + w - 3, y + 1, x + w - 1, y + 2, color);
+            g.fill(x + 1, y + h - 2, x + 3, y + h - 1, color);
+            g.fill(x + w - 3, y + h - 2, x + w - 1, y + h - 1, color);
+        } else if (r == 2) {
+            g.fill(x + 1, y, x + 2, y + 1, color);
+            g.fill(x + w - 2, y, x + w - 1, y + 1, color);
+        }
+    }
+
+    /** Weicher Schatten aus mehreren durchsichtigen Lagen. */
+    public static void shadow(GuiGraphics g, int x, int y, int w, int h, float strength) {
+        for (int i = 6; i >= 1; i--) {
+            int a = (int) (strength * (10 + (6 - i) * 5));
+            round(g, x - i + 2, y - i + 4, w + 2 * i - 4, h + 2 * i - 2, Math.min(4, i + 1), a << 24);
+        }
+    }
+
+    /**
+     * Fenster-Grundfläche: Schatten, abgerundete Platte, Kopfzeile mit Verlauf, optionale Seitenleiste,
+     * Design-Animation, Akzentlinie mit wanderndem Glanz und feiner Rahmen.
+     */
+    public static void panel(GuiGraphics g, int x, int y, int w, int h, int headerH, int sidebarW, Theme t, int accent) {
+        long now = System.currentTimeMillis();
+        shadow(g, x, y, w, h, 1f);
+        round(g, x, y, w, h, 3, t.panel);
+        if (headerH > 0) {
+            int top = t.header, bottom = mix(t.header, t.panel, 0.55f);
+            round(g, x, y, w, Math.min(h, 4), 3, top);
+            g.fillGradient(x, y + 2, x + w, y + headerH, top, bottom);
+        }
+        if (sidebarW > 0) {
+            g.fillGradient(x, y + headerH, x + sidebarW, y + h - 3, t.sidebar, mix(t.sidebar, t.panel, 0.4f));
+            g.fill(x + 1, y + h - 3, x + sidebarW, y + h - 1, mix(t.sidebar, t.panel, 0.4f));
+            g.fill(x + sidebarW, y + headerH, x + sidebarW + 1, y + h - 2, fade(t.border, 0.6f));
+        }
+        ThemeFx.render(g, x, y, w, h, t, animated() ? now : 600_000L);
+        if (headerH > 0) {
+            int line = 0xFF000000 | accent;
+            g.fillGradient(x + 1, y + headerH - 1, x + w - 1, y + headerH, fade(line, 0.9f), fade(line, 0.9f));
+            if (animated()) {
+                // wandernder Glanz auf der Akzentlinie
+                double ph = (now % 4200) / 4200.0;
+                int gx = x + (int) (ph * (w + 120)) - 60;
+                for (int i = 0; i < 60; i++) {
+                    float k = 1f - Math.abs(i - 30) / 30f;
+                    int px = gx + i;
+                    if (px > x && px < x + w - 1) {
+                        g.fill(px, y + headerH - 1, px + 1, y + headerH, rgba(0xFFFFFF, 0.55f * k));
+                    }
+                }
+            }
+        }
+        outline(g, x, y, w, h, 3, t.border);
+        // feine Lichtkante oben
+        g.fill(x + 3, y + 1, x + w - 3, y + 2, t.light ? 0x30FFFFFF : 0x14FFFFFF);
+    }
+
+    /** Öffnen-Animation: leicht vergrößern und von unten hereingleiten. Immer mit {@link #end} schließen. */
+    public static void begin(GuiGraphics g, long openedAt, int cx, int cy) {
+        g.pose().pushPose();
+        float p = since(openedAt, 220);
+        if (p < 1f) {
+            float s = 0.93f + 0.07f * p;
+            g.pose().translate(cx, cy + (1 - p) * 10f, 0);
+            g.pose().scale(s, s, 1f);
+            g.pose().translate(-cx, -cy, 0);
+        }
+    }
+
+    public static void end(GuiGraphics g) {
+        g.pose().popPose();
+    }
+
+    /** Läuft die Öffnen-Animation noch? (Dann den Hintergrund außerhalb der Verschiebung zeichnen.) */
+    public static boolean opening(long openedAt) {
+        return animated() && System.currentTimeMillis() - openedAt < 220;
+    }
+
+    /** Klick-Welle: Kreis wächst vom Klickpunkt aus und verblasst – auf den Knopf begrenzt. */
+    public static void ripple(GuiGraphics g, int x, int y, int w, int h, double cx, double cy, long at, int color) {
+        if (!animated() || at == 0) {
+            return;
+        }
+        long age = System.currentTimeMillis() - at;
+        if (age > 450) {
+            return;
+        }
+        float p = ease(age / 450f);
+        int r = (int) (Math.max(w, h) * 1.1f * p) + 2;
+        int col = rgba(color, 0.28f * (1 - p));
+        g.enableScissor(x, y, x + w, y + h);
+        int ix = (int) cx, iy = (int) cy;
+        for (int dy = -r; dy <= r; dy++) {
+            int yy = iy + dy;
+            if (yy < y || yy >= y + h) {
+                continue;
+            }
+            int half = (int) Math.sqrt((double) r * r - dy * dy);
+            g.fill(Math.max(x, ix - half), yy, Math.min(x + w, ix + half), yy + 1, col);
+        }
+        g.disableScissor();
+    }
+
+    /** Pille (z. B. Online-Anzeige, Status-Schild). */
+    public static void pill(GuiGraphics g, int x, int y, int w, int h, int color) {
+        round(g, x, y, w, h, Math.min(3, h / 2), color);
+    }
+}

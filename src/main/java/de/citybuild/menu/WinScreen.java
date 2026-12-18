@@ -35,6 +35,13 @@ public class WinScreen extends Screen {
     private int scroll;
     private int left, top, panelW, panelH, cols, tileW, visRows;
     private long openedAt = System.currentTimeMillis();
+    private final long panelAt = System.currentTimeMillis();
+    private final java.util.Map<Integer, Float> hover = new java.util.HashMap<>();
+    private float scrollAnim;
+    private long lastFrame;
+    private int pressedSlot = -1;
+    private long pressedAt;
+    private double pressX, pressY;
 
     public WinScreen(WinPayload p) {
         super(Component.literal("Steamland"));
@@ -47,7 +54,9 @@ public class WinScreen extends Screen {
         apply(p);
         if (!same) {
             scroll = 0;
+            scrollAnim = 0;
             openedAt = System.currentTimeMillis();
+            hover.clear();
         }
         rebuildWidgets();
     }
@@ -122,12 +131,22 @@ public class WinScreen extends Screen {
                 FlatButton.Style.ICON, ACCENT, this::onClose));
     }
 
+    /** Kachel-Rechteck mit weichem Scrollen; null = gerade nicht sichtbar. */
     private int[] rect(int index) {
-        int r = index / cols - scroll, c = index % cols;
-        if (r < 0 || r >= visRows) {
+        float r = index / cols - scrollAnim;
+        int c = index % cols;
+        if (r <= -1 || r >= visRows) {
             return null;
         }
-        return new int[]{left + 8 + c * (tileW + GAP), top + HEADER + 6 + r * (TILE_H + GAP), tileW, TILE_H};
+        return new int[]{left + 8 + c * (tileW + GAP), top + HEADER + 6 + Math.round(r * (TILE_H + GAP)), tileW, TILE_H};
+    }
+
+    private int gridTop() {
+        return top + HEADER + 6;
+    }
+
+    private int gridBottom() {
+        return gridTop() + visRows * (TILE_H + GAP) - GAP;
     }
 
     private int[] footRect(int index) {
@@ -147,7 +166,7 @@ public class WinScreen extends Screen {
         if (button == 0 || button == 1) {
             Tile hit = null;
             for (int i = 0; i < tiles.size() && hit == null; i++) {
-                if (in(rect(i), mx, my)) {
+                if (my >= gridTop() && my < gridBottom() && in(rect(i), mx, my)) {
                     hit = tiles.get(i);
                 }
             }
@@ -157,6 +176,12 @@ public class WinScreen extends Screen {
                 }
             }
             if (hit != null) {
+                if (hit.click) {
+                    pressedSlot = hit.slot;
+                    pressedAt = System.currentTimeMillis();
+                    pressX = mx;
+                    pressY = my;
+                }
                 if (hit.click && Minecraft.getInstance().getConnection() != null) {
                     Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
                     PacketDistributor.sendToServer(new WinClickPayload(id, hit.slot, (button == 1 ? 1 : 0) | (hasShiftDown() ? 2 : 0)));
@@ -169,8 +194,8 @@ public class WinScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double mx, double my, double sx, double sy) {
-        scroll -= (int) Math.signum(sy);
-        rebuildWidgets();
+        int gridRows = Math.max(1, (tiles.size() + cols - 1) / Math.max(1, cols));
+        scroll = Math.max(0, Math.min(scroll - (int) Math.signum(sy), Math.max(0, gridRows - visRows)));
         return true;
     }
 
@@ -193,45 +218,59 @@ public class WinScreen extends Screen {
 
     @Override
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        super.renderBackground(g, mouseX, mouseY, partialTick);
-        Theme t = Theme.c();
-        g.fill(left + 3, top + 3, left + panelW + 3, top + panelH + 3, 0x50000000);
-        g.fill(left, top, left + panelW, top + panelH, t.panel);
-        g.fill(left, top, left + panelW, top + HEADER, t.header);
-        g.fill(left, top + HEADER, left + panelW, top + HEADER + 1, t.border);
-        ThemeFx.render(g, left, top, panelW, panelH, t, System.currentTimeMillis());
-        g.renderOutline(left, top, panelW, panelH, t.btnLine | 0xFF000000);
-        if (!footer.isEmpty()) {
-            g.fill(left + 6, top + panelH - FOOT_H - 12, left + panelW - 6, top + panelH - FOOT_H - 11, t.border);
-        }
+        // gezeichnet in render() (wegen der Öffnen-Animation)
     }
 
-    private void drawTile(GuiGraphics g, Tile tile, int[] r, boolean hover, boolean compact, Theme t, float appear) {
-        int x = r[0], y = r[1], w = r[2], h = r[3];
-        int bg = tile.click ? (hover ? t.btnHover : t.btn) : t.hoverBg;
-        g.fill(x, y, x + w, y + h, bg);
+    private int accent() {
+        return Theme.accent(ACCENT);
+    }
+
+    private void drawTile(GuiGraphics g, Tile tile, int[] r, boolean hovered, boolean compact, Theme t, float appear, float dt) {
+        float ht = Ui.approach(hover.getOrDefault(tile.slot, 0f), hovered ? 1f : 0f, 14f, dt);
+        hover.put(tile.slot, ht);
+        int acc = accent();
+        int x = r[0], y = r[1] - Math.round(ht), w = r[2], h = r[3];
+        if (appear < 1f) {
+            y += Math.round((1 - appear) * 6);
+        }
+        if (tile.click && ht > 0.01f) {
+            Ui.round(g, x - 1, y + 2, w + 2, h, 3, Ui.rgba(acc, 0.20f * ht * appear));
+        }
+        int bg = tile.click ? Ui.mix(t.btn, t.btnHover, ht) : t.hoverBg;
+        Ui.round(g, x, y, w, h, 3, Ui.fade(bg, appear));
         if (tile.click) {
-            g.fill(x, y + h - 2, x + w, y + h, hover ? (0xFF000000 | ACCENT) : t.btnLine);
+            g.fill(x + 2, y, x + w - 2, y + 1, t.light ? Ui.rgba(0xFFFFFF, 0.5f * appear) : Ui.rgba(0xFFFFFF, (0.05f + 0.06f * ht) * appear));
+            g.fill(x + 1, y + h - 2, x + w - 1, y + h, Ui.fade(t.btnLine, appear));
+            int half = (int) ((w - 2) / 2f * ht);
+            if (half > 0) {
+                g.fill(x + w / 2 - half, y + h - 2, x + w / 2 + half, y + h, 0xFF000000 | acc);
+            }
         }
         if (tile.glow) {
-            g.renderOutline(x, y, w, h, 0xFF000000 | ACCENT);
+            float pulse = Ui.animated() ? 0.55f + 0.45f * (float) Math.sin(System.currentTimeMillis() / 380.0 + tile.slot) : 1f;
+            Ui.outline(g, x, y, w, h, 3, Ui.rgba(acc, pulse));
         }
-        int iy = y + (h - 16) / 2 - (tile.click ? 1 : 0);
-        g.pose().pushPose();
-        float s = 0.6f + 0.4f * appear;
-        g.pose().translate(x + 4 + 8, iy + 8, 0);
-        g.pose().scale(s, s, 1f);
-        g.renderItem(tile.stack, -8, -8);
-        g.renderItemDecorations(this.font, tile.stack, -8, -8);
-        g.pose().popPose();
-        int tx = x + 24, maxW = w - 28;
+        if (tile.slot == pressedSlot) {
+            Ui.ripple(g, x, y, w, h, pressX, pressY, pressedAt, acc);
+        }
+        if (appear > 0.25f) {
+            int iy = y + (h - 16) / 2 - (tile.click ? 1 : 0);
+            g.pose().pushPose();
+            float s = (0.6f + 0.4f * Ui.back(appear)) * (1f + 0.08f * ht);
+            g.pose().translate(x + 4 + 8, iy + 8, 0);
+            g.pose().scale(s, s, 1f);
+            g.renderItem(tile.stack, -8, -8);
+            g.renderItemDecorations(this.font, tile.stack, -8, -8);
+            g.pose().popPose();
+        }
+        int tx = x + 24 + Math.round(ht * 2), maxW = w - 28;
         String name = fit(tile.name, maxW);
-        int nameColor = tile.click ? t.btnText : t.text;
+        int nameColor = Ui.textAlpha(tile.click ? t.btnText : t.text, appear);
         if (compact || tile.sub.isEmpty()) {
             g.drawString(this.font, Theme.adapt(name), tx, y + (h - 8) / 2, nameColor, false);
         } else {
             g.drawString(this.font, Theme.adapt(name), tx, y + 5, nameColor, false);
-            g.drawString(this.font, Theme.adapt(fit(tile.sub, maxW)), tx, y + 16, t.muted, false);
+            g.drawString(this.font, Theme.adapt(fit(tile.sub, maxW)), tx, y + 16, Ui.textAlpha(t.muted, appear), false);
         }
     }
 
@@ -244,44 +283,58 @@ public class WinScreen extends Screen {
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        super.render(g, mouseX, mouseY, partialTick);
+        long now = System.currentTimeMillis();
+        float dt = lastFrame == 0 ? 0f : Math.min(0.1f, (now - lastFrame) / 1000f);
+        lastFrame = now;
+        scrollAnim = Ui.approach(scrollAnim, scroll, 16f, dt);
+        super.renderBackground(g, mouseX, mouseY, partialTick);
+        Ui.begin(g, panelAt, this.width / 2, this.height / 2);
         Theme t = Theme.c();
+        Ui.panel(g, left, top, panelW, panelH, HEADER, 0, t, accent());
+        if (!footer.isEmpty()) {
+            g.fill(left + 6, top + panelH - FOOT_H - 12, left + panelW - 6, top + panelH - FOOT_H - 11, t.border);
+        }
+        super.render(g, mouseX, mouseY, partialTick);
         String ti = winTitle.replaceAll("§[08]", "");
-        g.drawString(this.font, fit("▣ " + ti, panelW - 40), left + 8, top + 8, t.tabSelected, !t.light);
-        float appear = Math.min(1f, (System.currentTimeMillis() - openedAt) / 160f);
-        Tile hover = null;
+        float tin = Ui.since(openedAt, 240);
+        g.drawString(this.font, fit("▣ " + ti, panelW - 40), left + 8 + Math.round((1 - tin) * 8), top + 8, Ui.textAlpha(t.tabSelected, tin), !t.light);
+        Tile hoverTile = null;
+        g.enableScissor(left + 4, gridTop() - 2, left + panelW - 4, gridBottom() + 2);
         for (int i = 0; i < tiles.size(); i++) {
             int[] r = rect(i);
             if (r == null) {
                 continue;
             }
-            boolean h = in(r, mouseX, mouseY);
-            drawTile(g, tiles.get(i), r, h && tiles.get(i).click, false, t, appear);
+            float appear = Ui.since(openedAt + Math.min(260, i * 14L), 220);
+            boolean h = mouseY >= gridTop() && mouseY < gridBottom() && in(r, mouseX, mouseY);
+            drawTile(g, tiles.get(i), r, h && tiles.get(i).click, false, t, appear, dt);
             if (h) {
-                hover = tiles.get(i);
+                hoverTile = tiles.get(i);
             }
         }
+        g.disableScissor();
         for (int i = 0; i < footer.size(); i++) {
             int[] r = footRect(i);
             boolean h = in(r, mouseX, mouseY);
-            drawTile(g, footer.get(i), r, h && footer.get(i).click, true, t, appear);
+            drawTile(g, footer.get(i), r, h && footer.get(i).click, true, t, Ui.since(openedAt + 80, 220), dt);
             if (h) {
-                hover = footer.get(i);
+                hoverTile = footer.get(i);
             }
         }
         int gridRows = (tiles.size() + cols - 1) / Math.max(1, cols);
         if (gridRows > visRows) {
-            int trackTop = top + HEADER + 6, trackH = visRows * (TILE_H + GAP) - GAP;
+            int trackTop = gridTop(), trackH = visRows * (TILE_H + GAP) - GAP;
             int barH = Math.max(12, trackH * visRows / gridRows);
-            int barY = trackTop + (trackH - barH) * scroll / Math.max(1, gridRows - visRows);
-            g.fill(left + panelW - 5, trackTop, left + panelW - 3, trackTop + trackH, t.hoverBg);
-            g.fill(left + panelW - 5, barY, left + panelW - 3, barY + barH, 0xFF000000 | ACCENT);
+            int barY = trackTop + (int) ((trackH - barH) * scrollAnim / Math.max(1, gridRows - visRows));
+            Ui.round(g, left + panelW - 5, trackTop, 2, trackH, 1, t.hoverBg);
+            Ui.round(g, left + panelW - 5, barY, 2, barH, 1, 0xFF000000 | accent());
         }
         if (tiles.isEmpty() && footer.isEmpty()) {
             g.drawCenteredString(this.font, Theme.adapt("§7…"), left + panelW / 2, top + panelH / 2, t.muted);
         }
-        if (hover != null) {
-            g.renderTooltip(this.font, hover.stack, mouseX, mouseY);
+        Ui.end(g);
+        if (hoverTile != null) {
+            g.renderTooltip(this.font, hoverTile.stack, mouseX, mouseY);
         }
     }
 
