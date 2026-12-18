@@ -288,6 +288,16 @@ def build():
         B("&6⌂ Finanzen", "&6⌂ Finances", "finanzen", "minecraft:gold_block", "Kasse, Gebühren, Rechnungen, Auto-Zahlung, Urlaub, Kontoauszug",
           "Fund, fees, bills, auto-pay, vacation, statement"),
         B("&aAlles Offene bezahlen", "&aPay everything open", "finanzen bezahlen", "minecraft:gold_ingot"),
+        G("&a⌂ Grundstücksmarkt", "&a⌂ Land market", "minecraft:grass_block", "Grundstücke von Spielern kaufen und verkaufen",
+          "Buy and sell plots from players", [
+            B("&aGrundstücksmarkt", "&aLand market", "gsmarkt", "minecraft:grass_block", "Angebote ansehen, besichtigen, kaufen", "View, visit, buy offers"),
+            B("&eMein Grundstück verkaufen…", "&eSell my plot…", "gs verkaufen", "minecraft:oak_sign",
+              "Auf dem Grundstück stehen – die ganze Fläche kommt ins Angebot", "Stand on your plot – the whole area is offered"),
+            B("&cMeine Angebote zurückziehen", "&cWithdraw my offers", "gsverkaufen abbrechen", "minecraft:barrier", confirm=True),
+        ], [L("&a⌂ Grundstücksmarkt: &fverkaufe dein Grundstück mit allem, was darauf steht, an andere Spieler – auf Wunsch nur an einen bestimmten. "
+              "Die Stadt bekommt eine kleine Gebühr. Käufer zahlen danach die Grundgebühr.", "")],
+           ["&a⌂ Land market: &fsell your plot with everything on it to other players – or only to one specific player. "
+            "The city gets a small fee. Buyers pay the land fee afterwards."]),
         B("&aGrenzen anzeigen", "&aShow borders", "gs grenzen", "minecraft:lantern",
           "Partikel zeigen dein Land (grün), fremdes (rot) und freie Chunks", "Particles show your land (green), others' (red) and free chunks"),
         B("&eRechte", "&ePermissions", "gs rechte", "minecraft:tripwire_hook",
@@ -984,7 +994,7 @@ if __name__ == '__main__':
         LANG = lang
         src = json.load(open(OUT_SRC[lang], encoding='utf-8'))
         cfg = {k: v for k, v in src.items() if k != 'tabs'}
-        cfg['configVersion'] = 30
+        cfg['configVersion'] = 31
         cfg['serverAddress'] = 'city.steamland-n2p.de'
         cfg['firstJoinTab'] = L('&eStart', '&eStart')
         cfg['tabs'] = build()

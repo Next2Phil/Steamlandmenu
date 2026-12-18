@@ -1,5 +1,5 @@
 {
-  "configVersion": 30,
+  "configVersion": 31,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -416,6 +416,40 @@
           "value": "finanzen bezahlen",
           "icon": "minecraft:gold_ingot",
           "tooltip": ""
+        },
+        {
+          "label": "&a⌂ Land market",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:grass_block",
+          "tooltip": "Buy and sell plots from players",
+          "buttons": [
+            {
+              "label": "&aLand market",
+              "type": "command",
+              "value": "gsmarkt",
+              "icon": "minecraft:grass_block",
+              "tooltip": "View, visit, buy offers"
+            },
+            {
+              "label": "&eSell my plot…",
+              "type": "command",
+              "value": "gs verkaufen",
+              "icon": "minecraft:oak_sign",
+              "tooltip": "Stand on your plot – the whole area is offered"
+            },
+            {
+              "label": "&cWithdraw my offers",
+              "type": "command",
+              "value": "gsverkaufen abbrechen",
+              "icon": "minecraft:barrier",
+              "tooltip": "",
+              "confirm": true
+            }
+          ],
+          "text": [
+            "&a⌂ Land market: &fsell your plot with everything on it to other players – or only to one specific player. The city gets a small fee. Buyers pay the land fee afterwards."
+          ]
         },
         {
           "label": "&aShow borders",
