@@ -1,5 +1,5 @@
 {
-  "configVersion": 26,
+  "configVersion": 27,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -121,6 +121,20 @@
             "",
             "&7Fragen? &e/faq &7oder &e/support <Text>&7."
           ]
+        },
+        {
+          "label": "&6📖 Leitfaden",
+          "type": "command",
+          "value": "leitfaden",
+          "icon": "minecraft:compass",
+          "tooltip": "Erste Schritte mit Belohnung"
+        },
+        {
+          "label": "&dQuestbuch",
+          "type": "command",
+          "value": "quests",
+          "icon": "minecraft:enchanted_book",
+          "tooltip": "Kapitel zu Create, Bahn, Handel …"
         },
         {
           "label": "Zum Spawn",
@@ -923,31 +937,42 @@
               "type": "command",
               "value": "laeden",
               "icon": "minecraft:barrel",
-              "tooltip": ""
+              "tooltip": "Kategorien, Suche, Likes"
+            },
+            {
+              "label": "&6Meine Läden",
+              "type": "command",
+              "value": "laden meine",
+              "icon": "minecraft:writable_book",
+              "tooltip": "Eintragen, bearbeiten, öffnen/schließen"
             },
             {
               "label": "Laden eintragen…",
-              "type": "form",
-              "value": "laden setzen {name} {beschreibung}",
+              "type": "command",
+              "value": "laden neu",
               "icon": "minecraft:oak_sign",
-              "tooltip": "Name Beschreibung",
-              "fields": [
-                {
-                  "k": "name",
-                  "l": "Name des Ladens",
-                  "t": "text",
-                  "d": "",
-                  "h": "",
-                  "q": true
-                },
-                {
-                  "k": "beschreibung",
-                  "l": "Was gibt es dort?",
-                  "t": "text",
-                  "d": "",
-                  "h": ""
-                }
-              ]
+              "tooltip": "Am Eingang stehen, Icon-Item in der Hand"
+            },
+            {
+              "label": "&aLäden öffnen",
+              "type": "command",
+              "value": "laden offen",
+              "icon": "minecraft:lime_dye",
+              "tooltip": ""
+            },
+            {
+              "label": "&cLäden schließen",
+              "type": "command",
+              "value": "laden zu",
+              "icon": "minecraft:red_dye",
+              "tooltip": ""
+            },
+            {
+              "label": "So funktionieren Läden",
+              "type": "command",
+              "value": "laden hilfe",
+              "icon": "minecraft:book",
+              "tooltip": ""
             },
             {
               "label": "&bLadenlokale",
@@ -2926,6 +2951,51 @@
                   "h": ""
                 }
               ]
+            }
+          ],
+          "text": []
+        },
+        {
+          "label": "&6Bereiche (P1/P2)",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:blaze_rod",
+          "tooltip": "Ladenlokale, PvP-Zonen, Schutzzonen",
+          "buttons": [
+            {
+              "label": "&6Bereiche verwalten",
+              "type": "command",
+              "value": "bereich",
+              "icon": "minecraft:blaze_rod",
+              "tooltip": "Auswahl, anlegen, Einstellungen"
+            },
+            {
+              "label": "Bereichs-Stab holen",
+              "type": "command",
+              "value": "bereich stab",
+              "icon": "minecraft:blaze_rod",
+              "tooltip": "Linksklick = P1, Rechtsklick = P2"
+            },
+            {
+              "label": "&dP1 hier",
+              "type": "command",
+              "value": "bereich p1",
+              "icon": "minecraft:magenta_wool",
+              "tooltip": ""
+            },
+            {
+              "label": "&bP2 hier",
+              "type": "command",
+              "value": "bereich p2",
+              "icon": "minecraft:light_blue_wool",
+              "tooltip": ""
+            },
+            {
+              "label": "&6Ladenlokale verwalten",
+              "type": "command",
+              "value": "bereich ladenlokale",
+              "icon": "minecraft:oak_sign",
+              "tooltip": "Name, Preis, Steuer, Eingang, Grenzen"
             }
           ],
           "text": []
