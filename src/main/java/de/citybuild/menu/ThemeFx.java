@@ -5,7 +5,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 
-/** Animierte Hintergründe der Premium-Designs (Dampf, Sternenkuppel, Zahnwerk, Stadtrat). */
+/** Animierte Hintergründe der Designs (Dampf, Sterne, Zahnräder, Gold, Schnee, Tiefsee, Glut, Neon, Blüten, Schaltkreis). */
 public final class ThemeFx {
     private ThemeFx() {
     }
@@ -33,6 +33,12 @@ public final class ThemeFx {
             case "stars" -> stars(g, x, y, w, h, t, now);
             case "gears" -> gears(g, x, y, w, h, t, now);
             case "royal" -> royal(g, x, y, w, h, t, now);
+            case "snow" -> snow(g, x, y, w, h, t, now);
+            case "deep" -> deep(g, x, y, w, h, t, now);
+            case "embers" -> embers(g, x, y, w, h, t, now);
+            case "neon" -> neon(g, x, y, w, h, t, now);
+            case "petals" -> petals(g, x, y, w, h, t, now);
+            case "circuit" -> circuit(g, x, y, w, h, t, now);
             default -> {
             }
         }
@@ -140,6 +146,152 @@ public final class ThemeFx {
             int sx = x + (int) (hash(i, 6) * w) + (int) (Math.sin(now / 400.0 + i) * 3);
             int sy = y + h - (int) (p * h * 0.8);
             g.fill(sx, sy, sx + 1, sy + 1, a(0xFFE08A, 0.7 * Math.sin(Math.PI * p)));
+        }
+    }
+
+    // Winternacht: Schneeflocken in drei Ebenen, Frost an den Ecken
+    private static void snow(GuiGraphics g, int x, int y, int w, int h, Theme t, long now) {
+        double sec = now / 1000.0;
+        for (int i = 0; i < 90; i++) {
+            int layer = i % 3;
+            double speed = 9 + layer * 9 + hash(i, 1) * 6;
+            double fy = (hash(i, 2) * (h + 20) + sec * speed) % (h + 20) - 10;
+            double fx = hash(i, 3) * w + Math.sin(sec * (0.6 + hash(i, 4)) + i) * (4 + layer * 3);
+            int size = layer == 2 ? 2 : 1;
+            g.fill(x + (int) fx, y + (int) fy, x + (int) fx + size, y + (int) fy + size, a(0xFFFFFF, 0.25 + layer * 0.22));
+        }
+        // Frost-Verlauf unten und kalter Schimmer oben
+        g.fillGradient(x, y + h - 18, x + w, y + h, a(0xDDEEFF, 0), a(0xDDEEFF, 0.14));
+        double shimmer = 0.05 + 0.03 * Math.sin(now / 1400.0);
+        g.fillGradient(x, y, x + w, y + 30, a(0x9FD3FF, shimmer), a(0x9FD3FF, 0));
+    }
+
+    // Tiefsee: wandernde Lichtstrahlen, aufsteigende Blasen, Wellenkante oben
+    private static void deep(GuiGraphics g, int x, int y, int w, int h, Theme t, long now) {
+        double sec = now / 1000.0;
+        for (int r = 0; r < 6; r++) {
+            double cx = (hash(r, 11) * w + Math.sin(sec * 0.25 + r) * 30);
+            int bw = 10 + (int) (hash(r, 12) * 16);
+            double alpha = 0.035 + 0.025 * Math.sin(sec * 0.7 + r * 1.7);
+            for (int row = 0; row < h; row += 2) {
+                int bx = x + (int) (cx + row * 0.35);
+                g.fill(bx, y + row, bx + bw, y + row + 2, a(0x9FFFF0, alpha * (1 - row / (double) h)));
+            }
+        }
+        for (int i = 0; i < 26; i++) {
+            double period = 5 + hash(i, 13) * 6;
+            double p = ((sec + hash(i, 14) * period) % period) / period;
+            int bx = x + (int) (hash(i, 15) * w + Math.sin(sec * 2 + i) * 3);
+            int by = y + h - (int) (p * (h + 10));
+            int r = hash(i, 16) > 0.7 ? 2 : 1;
+            g.renderOutline(bx, by, r * 2 + 1, r * 2 + 1, a(0xCFFFFA, 0.45 * (1 - p)));
+        }
+        for (int px = 0; px < w; px += 2) {
+            int wy = (int) (Math.sin((px + now / 30.0) / 18.0) * 2 + Math.sin((px - now / 45.0) / 9.0));
+            g.fill(x + px, y + 2 + wy, x + px + 2, y + 4 + wy, a(0x7CFFE9, 0.12));
+        }
+    }
+
+    // Glut: flackernde Funken steigen auf, Hitze-Schimmer unten
+    private static void embers(GuiGraphics g, int x, int y, int w, int h, Theme t, long now) {
+        double sec = now / 1000.0;
+        double heat = 0.16 + 0.06 * Math.sin(sec * 3.1) + 0.03 * Math.sin(sec * 7.3);
+        g.fillGradient(x, y + h - 40, x + w, y + h, a(0xFF5A1E, 0), a(0xFF5A1E, heat));
+        for (int i = 0; i < 40; i++) {
+            double period = 2.5 + hash(i, 21) * 3.5;
+            double p = ((sec + hash(i, 22) * period) % period) / period;
+            int ex = x + (int) (hash(i, 23) * w + Math.sin(sec * 3 + i * 1.3) * (6 * p));
+            int ey = y + h - (int) (p * h * (0.5 + hash(i, 24) * 0.5));
+            double flicker = 0.6 + 0.4 * Math.sin(now / 60.0 + i * 2.1);
+            int col = p < 0.4 ? 0xFFD27A : p < 0.75 ? 0xFF8A3A : 0xC03A1A;
+            g.fill(ex, ey, ex + 1, ey + 2, a(col, (1 - p) * 0.85 * flicker));
+        }
+    }
+
+    // Neonstadt: Synthwave-Gitter im Boden, Sonne mit Streifen, pulsierender Rahmen
+    private static void neon(GuiGraphics g, int x, int y, int w, int h, Theme t, long now) {
+        int horizon = y + h * 3 / 5;
+        int cx = x + w / 2;
+        // Sonne
+        int sr = Math.min(36, h / 5);
+        for (int dy = -sr; dy <= 0; dy++) {
+            int half = (int) Math.sqrt(sr * sr - dy * dy);
+            boolean stripe = dy > -sr / 2 && ((dy + now / 120) % 6 + 6) % 6 < 2;
+            if (!stripe) {
+                int col = dy < -sr / 2 ? 0xFFD35A : 0xFF3FD0;
+                g.fill(cx - half, horizon + dy - 2, cx + half, horizon + dy - 1, a(col, 0.16));
+            }
+        }
+        // Gitter: Längslinien laufen zum Fluchtpunkt, Querlinien kommen auf einen zu
+        for (int k = -10; k <= 10; k++) {
+            int bx = cx + k * w / 10;
+            for (int s = 0; s < 24; s++) {
+                double f = s / 24.0;
+                int px = (int) (cx + (bx - cx) * f);
+                int py = (int) (horizon + (y + h - horizon) * f);
+                g.fill(px, py, px + 1, py + 1, a(0x00E5FF, 0.10 + 0.25 * f));
+            }
+        }
+        double move = (now % 1600) / 1600.0;
+        for (int l = 0; l < 8; l++) {
+            double f = Math.pow((l + move) / 8.0, 2);
+            int py = (int) (horizon + (y + h - horizon) * f);
+            g.fill(x, py, x + w, py + 1, a(0xFF3FD0, 0.08 + 0.3 * f));
+        }
+        double pulse = 0.35 + 0.3 * Math.sin(now / 350.0);
+        Ui.outline(g, x, y, w, h, 3, a(0xFF3FD0, pulse));
+    }
+
+    // Kirschblüte: drehende Blütenblätter fallen sanft, weiches Licht von oben
+    private static void petals(GuiGraphics g, int x, int y, int w, int h, Theme t, long now) {
+        double sec = now / 1000.0;
+        g.fillGradient(x, y, x + w, y + 40, a(0xFFE3EF, 0.10), a(0xFFE3EF, 0));
+        for (int i = 0; i < 34; i++) {
+            double speed = 10 + hash(i, 31) * 12;
+            double fy = (hash(i, 32) * (h + 20) + sec * speed) % (h + 20) - 10;
+            double fx = hash(i, 33) * w + Math.sin(sec * 0.9 + i) * 12 + sec * 6 % w;
+            fx = ((fx % w) + w) % w;
+            double spin = Math.sin(sec * (1.5 + hash(i, 34) * 2) + i);
+            int pw = Math.max(1, (int) Math.round(Math.abs(spin) * 3));
+            int col = hash(i, 35) > 0.5 ? 0xFFB7D5 : 0xFFD9E8;
+            g.fill(x + (int) fx, y + (int) fy, x + (int) fx + pw, y + (int) fy + 2, a(col, 0.55));
+        }
+    }
+
+    // Schaltkreis: Leiterbahnen mit wandernden Redstone-Impulsen
+    private static void circuit(GuiGraphics g, int x, int y, int w, int h, Theme t, long now) {
+        int lines = 9;
+        for (int i = 0; i < lines; i++) {
+            // jede Bahn: waagerecht, dann ein Knick nach unten, dann wieder waagerecht
+            int y1 = y + 14 + (int) (hash(i, 41) * (h - 40));
+            int y2 = Math.min(y + h - 6, y1 + 10 + (int) (hash(i, 42) * 30));
+            int kx = x + 20 + (int) (hash(i, 43) * (w - 40));
+            int c = a(0xB52222, 0.18);
+            g.fill(x, y1, kx, y1 + 1, c);
+            g.fill(kx, y1, kx + 1, y2, c);
+            g.fill(kx, y2, x + w, y2 + 1, c);
+            g.fill(kx - 1, y1 - 1, kx + 2, y1 + 2, a(0xB52222, 0.3));
+            // Impuls läuft die Bahn entlang
+            double len = (kx - x) + (y2 - y1) + (x + w - kx);
+            double p = ((now / 1000.0 * (60 + hash(i, 44) * 50) + hash(i, 45) * len) % len);
+            for (int tail = 0; tail < 14; tail++) {
+                double q = p - tail * 1.5;
+                if (q < 0) {
+                    continue;
+                }
+                int px, py;
+                if (q < kx - x) {
+                    px = x + (int) q;
+                    py = y1;
+                } else if (q < (kx - x) + (y2 - y1)) {
+                    px = kx;
+                    py = y1 + (int) (q - (kx - x));
+                } else {
+                    px = kx + (int) (q - (kx - x) - (y2 - y1));
+                    py = y2;
+                }
+                g.fill(px, py, px + 1, py + 1, a(tail == 0 ? 0xFFB0B0 : 0xFF3B3B, 0.9 * (1 - tail / 14.0)));
+            }
         }
     }
 }

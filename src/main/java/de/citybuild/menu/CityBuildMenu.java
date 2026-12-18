@@ -141,6 +141,14 @@ public class CityBuildMenu {
                 LOGGER.warn("Eingabe-Fenster vom Server unlesbar", e);
             }
         }));
+        event.registrar("1").optional().playToClient(NewsPayload.TYPE, NewsPayload.CODEC, (payload, ctx) -> ctx.enqueueWork(() -> {
+            var mc = net.minecraft.client.Minecraft.getInstance();
+            if (mc.screen instanceof NewsScreen ns) {
+                ns.update(payload.data());
+            } else {
+                mc.setScreen(new NewsScreen(payload.data()));
+            }
+        }));
         event.registrar("1").optional().playToClient(RestartPayload.TYPE, RestartPayload.CODEC, (payload, ctx) -> ctx.enqueueWork(() -> {
             if (payload.millis() < 0) {
                 RestartScreen.cancel();

@@ -1,5 +1,5 @@
 {
-  "configVersion": 27,
+  "configVersion": 28,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -7,7 +7,7 @@
   "showOnFirstJoin": true,
   "firstJoinTab": "&eStart",
   "inventoryButton": true,
-  "serverAddress": "steamland.ddns.net:25565",
+  "serverAddress": "city.steamland-n2p.de",
   "serverName": "Steamland",
   "serverListName": "§6Steamland §7– Community Edition",
   "addToServerList": true,
@@ -124,11 +124,18 @@
           ]
         },
         {
-          "label": "&6📖 Guide",
+          "label": "&6✎ Guide",
           "type": "command",
           "value": "leitfaden",
           "icon": "minecraft:compass",
           "tooltip": "First steps with rewards"
+        },
+        {
+          "label": "&b✉ News",
+          "type": "command",
+          "value": "news",
+          "icon": "minecraft:bell",
+          "tooltip": "Server updates & changelog"
         },
         {
           "label": "&dQuest book",
@@ -1928,7 +1935,7 @@
       "title": "Support Steamland",
       "text": [
         "&6Donations keep the server running. &fAs a thank-you you get the &9Supporter &frank with purely cosmetic extras – no gameplay advantage (as Mojang's rules require).",
-        "&7Animated menu themes, particle trail, parrot companion, horse in the city, carry friends – and every donation starts a wage boost for EVERYONE."
+        "&7Animated menu themes, hats, capes & pets (CosmeticsLite), horse in the city, carry friends – and every donation starts a wage boost for EVERYONE."
       ],
       "buttons": [
         {
@@ -1946,18 +1953,11 @@
           "tooltip": "Cosmetics menu for supporters"
         },
         {
-          "label": "&d✦ Particles, parrot & horse",
+          "label": "&d✦ Supporter extras",
           "type": "command",
           "value": "kosmetik",
           "icon": "minecraft:amethyst_shard",
-          "tooltip": "Some of it can also be won at events"
-        },
-        {
-          "label": "&b👒 Wardrobe",
-          "type": "command",
-          "value": "garderobe",
-          "icon": "minecraft:leather_helmet",
-          "tooltip": "Hats & outfits you own"
+          "tooltip": "Horse, carrying, cosmetics in one place"
         },
         {
           "label": "&e💛 Donor wall",
@@ -2103,7 +2103,7 @@
         "&fEverything here only applies to you and is kept across updates.",
         "",
         "&6HUD: &fthe info display on the right – side, height, size, opacity, animations and which sections you see.",
-        "&dThemes: &f8 colour schemes for this menu and the HUD.",
+        "&dThemes: &f8 colour schemes and 3 animated themes for this menu and the HUD.",
         "&6✦ Premium themes: &fanimated – for &9supporters&f, &dOrdensschwestern &fand the team. Purely cosmetic, no gameplay advantage.",
         "&7Change the menu key: Options → Controls → Key Binds → &fSteamland&7."
       ],
@@ -2182,6 +2182,37 @@
           "text": []
         },
         {
+          "label": "&b❄ Animated themes",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:snow_block",
+          "tooltip": "Winter Night, Deep Sea, Embers – for everyone",
+          "buttons": [
+            {
+              "label": "&b❄ Winter Night",
+              "type": "theme",
+              "value": "winternacht",
+              "icon": "minecraft:snow_block",
+              "tooltip": "Animated: snowfall in three layers, frost"
+            },
+            {
+              "label": "&3≈ Deep Sea",
+              "type": "theme",
+              "value": "tiefsee",
+              "icon": "minecraft:prismarine",
+              "tooltip": "Animated: light rays, bubbles, waves"
+            },
+            {
+              "label": "&6✹ Embers",
+              "type": "theme",
+              "value": "glut",
+              "icon": "minecraft:magma_block",
+              "tooltip": "Animated: rising sparks, heat"
+            }
+          ],
+          "text": []
+        },
+        {
           "label": "&6✦ Premium themes",
           "type": "group",
           "value": "",
@@ -2215,6 +2246,27 @@
               "value": "stadtrat",
               "icon": "minecraft:gold_block",
               "tooltip": "Animated: golden sheen, pulsing frame, sparks"
+            },
+            {
+              "label": "&d✦ Neon City",
+              "type": "theme",
+              "value": "neonstadt",
+              "icon": "minecraft:magenta_stained_glass",
+              "tooltip": "Animated: synthwave grid, sun, neon frame"
+            },
+            {
+              "label": "&d✦ Cherry Blossom",
+              "type": "theme",
+              "value": "kirschbluete",
+              "icon": "minecraft:cherry_leaves",
+              "tooltip": "Animated: falling petals"
+            },
+            {
+              "label": "&c✦ Circuit",
+              "type": "theme",
+              "value": "schaltkreis",
+              "icon": "minecraft:redstone",
+              "tooltip": "Animated: redstone pulses on traces"
             }
           ],
           "text": [
@@ -2288,6 +2340,20 @@
           "value": "sidebar",
           "icon": "minecraft:item_frame",
           "tooltip": "Only visible without the HUD"
+        },
+        {
+          "label": "&eMenu animations on/off",
+          "type": "theme",
+          "value": "uianim",
+          "icon": "minecraft:feather",
+          "tooltip": "Transitions, hover effects, theme animations"
+        },
+        {
+          "label": "&b✉ News on join on/off",
+          "type": "command",
+          "value": "news umschalten",
+          "icon": "minecraft:bell",
+          "tooltip": "Window with server updates & changelog"
         }
       ]
     },
@@ -2562,6 +2628,13 @@
           "value": "tickets",
           "icon": "minecraft:name_tag",
           "tooltip": ""
+        },
+        {
+          "label": "&b✉ Write news",
+          "type": "command",
+          "value": "news schreiben",
+          "icon": "minecraft:writable_book",
+          "tooltip": "Shown to all players when they join"
         },
         {
           "label": "&eOpen appeals",

@@ -41,11 +41,8 @@ public class RestartScreen extends Screen {
         long secs = (left + 999) / 1000;
         int w = Math.min(320, this.width - 20), h = 120;
         int x = (this.width - w) / 2, y = (this.height - h) / 2;
-        g.fill(x + 3, y + 3, x + w + 3, y + h + 3, 0x60000000);
-        g.fill(x, y, x + w, y + h, t.panel);
-        g.fill(x, y, x + w, y + 24, t.header);
-        ThemeFx.render(g, x, y, w, h, t, System.currentTimeMillis());
-        g.renderOutline(x, y, w, h, 0xFFE0A54A);
+        Ui.panel(g, x, y, w, h, 24, 0, t, 0xE0A54A);
+        Ui.outline(g, x, y, w, h, 3, 0xFFE0A54A);
         g.drawCenteredString(this.font, "§e§l⟳ " + Lang.tr("citybuildmenu.restart.title"), x + w / 2, y + 8, 0xFFFFFFFF);
 
         // große Zahl, pulsiert jede Sekunde

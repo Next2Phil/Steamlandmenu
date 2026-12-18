@@ -11,7 +11,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 
 /**
- * Menü-Designs (dunkel, hell, kupfer) und persönliche Client-Einstellungen
+ * Menü-Designs (Farbwelten, animierte Designs) und persönliche Client-Einstellungen
  * (config/citybuild-menu-client.json – wird bei Menü-Updates NICHT überschrieben).
  */
 public final class Theme {
@@ -21,7 +21,7 @@ public final class Theme {
     /** Heller Hintergrund: helle Farbcodes im Text werden abgedunkelt. */
     public boolean light;
     public String name = "abend";
-    /** Animierter Hintergrund (leer = keiner): steam, stars, gears, royal. */
+    /** Animierter Hintergrund (leer = keiner): steam, stars, gears, royal, snow, deep, embers, neon, petals, circuit. */
     public String fx = "";
     /** Freischaltung: "" = für alle, "supporter" = Unterstützer/Ordensschwester/Team, "team" = nur Team. */
     public String tier = "";
@@ -50,6 +50,8 @@ public final class Theme {
         public int hudVertical = 1;
         /** HUD-Deckkraft in Prozent (20–100). */
         public int hudOpacity = 100;
+        /** Menü-Animationen (Öffnen, Übergänge, Klick-Wellen, Design-Effekte). */
+        public boolean uiAnim = true;
         /** HUD-Animationen (Glanz, Hereingleiten, schwebende Beträge). */
         public boolean hudAnim = true;
         /** Ausgeblendete HUD-Bereiche (money, job, world, tasks, calendar, project, info, foot). */
@@ -60,7 +62,8 @@ public final class Theme {
 
     /** Alle Designs in Menü-Reihenfolge. */
     public static final String[] ALL = {"abend", "dunkel", "hell", "kupfer", "mitternacht", "moos", "pergament", "rubin",
-            "dampfwerk", "sternenkuppel", "zahnwerk", "stadtrat"};
+            "dampfwerk", "sternenkuppel", "zahnwerk", "stadtrat",
+            "winternacht", "tiefsee", "glut", "neonstadt", "kirschbluete", "schaltkreis"};
 
     public static boolean isTheme(String name) {
         for (String n : ALL) {
@@ -317,6 +320,45 @@ public final class Theme {
                 t.tier = "team";
                 set(t, 0xEE0E0E10, 0xFF18181C, 0xFF0A0A0C, 0xAAFFD27A, 0xFFF5EFE0, 0xFFB8AC8A, 0xFF1C1C22, 0xFF2A2A33, 0xFFC9A14A,
                         0xFFFFF8E8, 0xFF141418, 0xFF66604E, 0xFFE3CF94, 0xFFFFE08A, 0x40FFD27A, 0x22FFD27A);
+            }
+            case "winternacht" -> {
+                t.name = "winternacht";
+                t.fx = "snow";
+                set(t, 0xEE101A2A, 0xFF17253B, 0xFF0C1422, 0x88BFE3FF, 0xFFEAF4FF, 0xFF9DB4CC, 0xFF1B2A42, 0xFF26395A, 0xFF7FB2E5,
+                        0xFFF6FBFF, 0xFF141F31, 0xFF5D6E84, 0xFFB7CCE4, 0xFFFFFFFF, 0x33BFE3FF, 0x1EBFE3FF);
+            }
+            case "tiefsee" -> {
+                t.name = "tiefsee";
+                t.fx = "deep";
+                set(t, 0xEE06202A, 0xFF0A2E3B, 0xFF041820, 0x8838D9C9, 0xFFDDF7F4, 0xFF84B9B4, 0xFF0D3542, 0xFF134A5A, 0xFF22A39A,
+                        0xFFF0FFFD, 0xFF0A2832, 0xFF4E7A7A, 0xFF8FD6CF, 0xFF7CFFE9, 0x3338D9C9, 0x1E38D9C9);
+            }
+            case "glut" -> {
+                t.name = "glut";
+                t.fx = "embers";
+                set(t, 0xEE1A0D08, 0xFF28130B, 0xFF140905, 0x88FF7A2E, 0xFFFFE9DA, 0xFFC99478, 0xFF2E160D, 0xFF452012, 0xFFD2541E,
+                        0xFFFFF2E8, 0xFF22100A, 0xFF7A5446, 0xFFF0A27A, 0xFFFFB35A, 0x33FF7A2E, 0x1EFF7A2E);
+            }
+            case "neonstadt" -> {
+                t.name = "neonstadt";
+                t.fx = "neon";
+                t.tier = "supporter";
+                set(t, 0xEE120A22, 0xFF1C0F33, 0xFF0C0618, 0xAAFF3FD0, 0xFFF4E8FF, 0xFFB39BD6, 0xFF221240, 0xFF33195E, 0xFF00E5FF,
+                        0xFFFFFFFF, 0xFF180C2C, 0xFF6A5A88, 0xFFE0A8FF, 0xFF4DF3FF, 0x40FF3FD0, 0x24FF3FD0);
+            }
+            case "kirschbluete" -> {
+                t.name = "kirschbluete";
+                t.fx = "petals";
+                t.tier = "supporter";
+                set(t, 0xEE2A1622, 0xFF3A1F2F, 0xFF20101A, 0x88FFB7D5, 0xFFFFEEF5, 0xFFD6A5BC, 0xFF3F2233, 0xFF5A2F48, 0xFFE58FB5,
+                        0xFFFFF6FA, 0xFF2E1825, 0xFF84677A, 0xFFF2BBD3, 0xFFFFD1E6, 0x33FFB7D5, 0x1EFFB7D5);
+            }
+            case "schaltkreis" -> {
+                t.name = "schaltkreis";
+                t.fx = "circuit";
+                t.tier = "supporter";
+                set(t, 0xEE160A0A, 0xFF231010, 0xFF100606, 0x88FF3B3B, 0xFFF6E6E6, 0xFFB89090, 0xFF2A1313, 0xFF3E1A1A, 0xFFB52222,
+                        0xFFFFF0F0, 0xFF1E0E0E, 0xFF705454, 0xFFE89A9A, 0xFFFF5A5A, 0x33FF3B3B, 0x1EFF3B3B);
             }
             case "dunkel" -> {
                 t.name = "dunkel";

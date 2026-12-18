@@ -256,20 +256,23 @@ public class FormScreen extends Screen {
         Minecraft.getInstance().setScreen(parent);
     }
 
+    private final long openedAt = System.currentTimeMillis();
+
     @Override
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        super.renderBackground(g, mouseX, mouseY, partialTick);
-        Theme t = Theme.c();
-        g.fill(left + 3, top + 3, left + panelW + 3, top + panelH + 3, 0x50000000);
-        g.fill(left, top, left + panelW, top + panelH, t.panel);
-        g.fill(left, top, left + panelW, top + HEADER, t.header);
-        g.fill(left, top + HEADER, left + panelW, top + HEADER + 1, t.border);
-        ThemeFx.render(g, left, top, panelW, panelH, t, System.currentTimeMillis());
-        g.renderOutline(left, top, panelW, panelH, t.btnLine | 0xFF000000);
+        // in render() (Öffnen-Animation)
     }
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+        super.renderBackground(g, mouseX, mouseY, partialTick);
+        Ui.begin(g, openedAt, this.width / 2, this.height / 2);
+        Ui.panel(g, left, top, panelW, panelH, HEADER, 0, Theme.c(), Theme.accent(ACCENT));
+        renderInner(g, mouseX, mouseY, partialTick);
+        Ui.end(g);
+    }
+
+    private void renderInner(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         super.render(g, mouseX, mouseY, partialTick);
         Theme t = Theme.c();
         g.drawString(this.font, "✎ " + Theme.adapt(this.title.getString()), left + 8, top + 8, t.tabSelected, !t.light);

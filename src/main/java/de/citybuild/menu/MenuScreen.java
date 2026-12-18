@@ -61,6 +61,16 @@ public class MenuScreen extends Screen {
     private int playerCols = 3;
     private int playerScroll;
 
+    // Animation
+    private final long openedAt = System.currentTimeMillis();
+    private boolean firstInit = true;
+    private boolean animateContent = true;
+    private long tabChangedAt = System.currentTimeMillis();
+    private int tabTop, tabStep;
+    private static float barY = -1;
+    private float scrollAnim;
+    private long lastFrame;
+
     public MenuScreen(MenuConfig config, String openTab) {
         super(Component.literal(color(config.title)));
         this.config = config;
@@ -95,13 +105,17 @@ public class MenuScreen extends Screen {
         top = (this.height - panelH) / 2 - 4;
 
         // Seitenleiste
-        int tabTop = top + HEADER_H + 6;
+        tabTop = top + HEADER_H + 6;
         int tabH = Math.max(12, Math.min(20, (panelH - HEADER_H - 12) / Math.max(1, tabs.size())));
+        tabStep = tabH;
         for (int i = 0; i < tabs.size(); i++) {
             final int index = i;
             FlatButton tabButton = new FlatButton(left + 4, tabTop + i * tabH, SIDEBAR_W - 8, tabH - 1,
                     Component.literal(color(tabs.get(i).name)), tabIcons.get(i), FlatButton.Style.TAB, accent,
-                    () -> selectTab(index)).selected(i == currentTab);
+                    () -> selectTab(index)).selected(i == currentTab).externalBar();
+            if (firstInit) {
+                tabButton.appear(40 + i * 14);
+            }
             if (i < 9) {
                 tabButton.setTooltip(Tooltip.create(Component.literal(Lang.tr("citybuildmenu.tab.key", i + 1))));
             }
@@ -151,6 +165,9 @@ public class MenuScreen extends Screen {
                         buttonPage = (buttonPage + 1) % pages;
                         rebuildWidgets();
                     });
+            if (animateContent) {
+                more.appear((firstInit ? 120 : 0) + (perPage - 1) * 22);
+            }
             more.setTooltip(Tooltip.create(Component.literal(Lang.tr("citybuildmenu.more.tooltip"))));
             addRenderableWidget(more);
         }
@@ -163,6 +180,9 @@ public class MenuScreen extends Screen {
             boolean group = "group".equalsIgnoreCase(btn.type);
             FlatButton fb = new FlatButton(x, y, bw, BTN_H, Component.literal(color(btn.label)), itemOf(btn.icon),
                     FlatButton.Style.ACTION, accent, () -> runAction(btn)).folder(group);
+            if (animateContent) {
+                fb.appear((firstInit ? 120 : 0) + i * 22);
+            }
             if (group) {
                 String tip = colorRaw(btn.tooltip);
                 fb.setTooltip(Tooltip.create(Component.literal((tip.isBlank() ? "" : tip + "\n") + "§8" + Lang.tr("citybuildmenu.group", btn.buttons.size()))));
@@ -219,6 +239,11 @@ public class MenuScreen extends Screen {
             textH = Math.max(10, contentBottom - textY);
         }
         clampScroll();
+        if (animateContent) {
+            scrollAnim = scroll;
+        }
+        firstInit = false;
+        animateContent = true;
     }
 
     private void buildPlayerList() {
@@ -253,8 +278,12 @@ public class MenuScreen extends Screen {
             FlatButton b = new FlatButton(x, y, pw, BTN_H, Component.literal(name), ItemStack.EMPTY,
                     FlatButton.Style.ACTION, accent, () -> {
                         selectedPlayer = name.equals(selectedPlayer) ? null : name;
+                        animateContent = false;
                         rebuildWidgets();
                     }).selected(name.equals(selectedPlayer)).face(info.getSkin());
+            if (animateContent) {
+                b.appear((firstInit ? 120 : 0) + slot * 18);
+            }
             addRenderableWidget(b);
         }
     }
@@ -265,6 +294,7 @@ public class MenuScreen extends Screen {
         }
         currentTab = index;
         lastTab = index;
+        tabChangedAt = System.currentTimeMillis();
         openGroup = null;
         scroll = 0;
         buttonPage = 0;
@@ -336,6 +366,7 @@ public class MenuScreen extends Screen {
     // Aktionen
     private void runAction(MenuConfig.Btn btn) {
         if ("group".equalsIgnoreCase(btn.type)) {
+            tabChangedAt = System.currentTimeMillis();
             openGroup = btn;
             buttonPage = 0;
             scroll = 0;
@@ -343,6 +374,7 @@ public class MenuScreen extends Screen {
             return;
         }
         if ("back".equalsIgnoreCase(btn.type)) {
+            tabChangedAt = System.currentTimeMillis();
             openGroup = null;
             buttonPage = 0;
             scroll = 0;
@@ -399,6 +431,13 @@ public class MenuScreen extends Screen {
                     mc.player.displayClientMessage(Component.literal(msg), true);
                     return;
                 }
+                if (value.equalsIgnoreCase("uianim")) {
+                    Theme.settings().uiAnim = !Theme.settings().uiAnim;
+                    Theme.save();
+                    mc.player.displayClientMessage(Component.literal(Lang.tr(Theme.settings().uiAnim
+                            ? "citybuildmenu.uianim.on" : "citybuildmenu.uianim.off")), true);
+                    return;
+                }
                 if (value.equalsIgnoreCase("pricetip")) {
                     Theme.settings().priceTooltip = !Theme.settings().priceTooltip;
                     Theme.save();
@@ -440,23 +479,28 @@ public class MenuScreen extends Screen {
     // Zeichnen
     @Override
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        super.renderBackground(g, mouseX, mouseY, partialTick);
-        int right = left + panelW;
-        int bottom = top + panelH;
-        // Schatten
-        g.fill(left + 3, top + 3, right + 3, bottom + 3, 0x50000000);
-        // Fläche
+        // Fläche wird in render() gezeichnet – dort läuft auch die Öffnen-Animation
+    }
+
+    private void drawPanel(GuiGraphics g, float dt) {
         Theme t = Theme.c();
-        g.fill(left, top, right, bottom, t.panel);
-        g.fill(left, top, right, top + HEADER_H, t.header);
-        g.fillGradient(left, top + HEADER_H - 2, right, top + HEADER_H, 0xFF000000 | accent, 0x00000000 | accent);
-        g.fill(left, top + HEADER_H, left + SIDEBAR_W, bottom, t.sidebar);
-        ThemeFx.render(g, left, top, panelW, panelH, t, System.currentTimeMillis());
-        g.renderOutline(left, top, panelW, panelH, t.border);
+        Ui.panel(g, left, top, panelW, panelH, HEADER_H, SIDEBAR_W, t, accent);
+        // gleitender Auswahl-Balken in der Seitenleiste
+        float target = tabTop + currentTab * tabStep;
+        barY = barY < 0 || !Ui.animated() ? target : Ui.approach(barY, target, 16f, dt);
+        int by = Math.round(barY);
+        Ui.round(g, left + 4, by, SIDEBAR_W - 8, tabStep - 1, 2, t.highlight);
+        Ui.round(g, left + 4, by + 1, 3, tabStep - 3, 1, 0xFF000000 | accent);
     }
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+        long now = System.currentTimeMillis();
+        float dt = lastFrame == 0 ? 0f : Math.min(0.1f, (now - lastFrame) / 1000f);
+        lastFrame = now;
+        super.renderBackground(g, mouseX, mouseY, partialTick);
+        Ui.begin(g, openedAt, this.width / 2, this.height / 2);
+        drawPanel(g, dt);
         super.render(g, mouseX, mouseY, partialTick);
         Minecraft mc = Minecraft.getInstance();
         Theme t = Theme.c();
@@ -475,25 +519,33 @@ public class MenuScreen extends Screen {
             String online = "● " + Lang.tr("citybuildmenu.online", mc.getConnection().getOnlinePlayers().size());
             int w = this.font.width(online);
             int px = left + panelW - 34 - w;
-            g.fill(px - 6, top + 8, px + w + 6, top + 22, t.highlight);
-            g.drawString(this.font, Theme.adapt("§a●§f" + online.substring(1)), px, top + 11, t.btnText, false);
+            Ui.pill(g, px - 6, top + 8, w + 12, 14, t.highlight);
+            float pulse = Ui.animated() ? 0.55f + 0.45f * (float) Math.sin(now / 420.0) : 1f;
+            g.drawString(this.font, "●", px, top + 11, Ui.textAlpha(0xFF55FF55, pulse), false);
+            g.drawString(this.font, Theme.adapt("§f" + online.substring(1)), px + this.font.width("●"), top + 11, t.btnText, false);
         }
 
-        // Tab-Überschrift mit Akzentstrich
+        // Tab-Überschrift mit Akzentstrich – gleitet beim Wechsel herein
         MenuConfig.Tab tab = tabs.get(currentTab);
+        float tin = Ui.since(tabChangedAt, 260);
         g.pose().pushPose();
-        g.pose().translate(contentX, top + HEADER_H + 10, 0);
+        g.pose().translate(contentX + (1 - tin) * 10f, top + HEADER_H + 10, 0);
         g.pose().scale(1.2f, 1.2f, 1f);
-        g.drawString(this.font, color(tab.title), 0, 0, t.btnText, false);
+        g.drawString(this.font, color(tab.title), 0, 0, Ui.textAlpha(t.btnText, tin), false);
         g.pose().popPose();
-        g.fill(contentX, top + HEADER_H + 23, contentX + 28, top + HEADER_H + 25, 0xFF000000 | accent);
+        g.fill(contentX, top + HEADER_H + 23, contentX + (int) (28 * tin), top + HEADER_H + 25, 0xFF000000 | accent);
 
-        // Text
+        // Text – weich gescrollt
         int lineH = this.font.lineHeight + 2;
         int visible = Math.max(1, textH / lineH);
-        for (int i = 0; i < visible && i + scroll < lines.size(); i++) {
-            g.drawString(this.font, lines.get(i + scroll), contentX, textY + i * lineH, t.text, false);
+        scrollAnim = Ui.approach(scrollAnim, scroll, 14f, dt);
+        int firstLine = (int) Math.floor(scrollAnim);
+        int offset = Math.round((scrollAnim - firstLine) * lineH);
+        g.enableScissor(contentX - 2, textY - 1, contentX + contentW, textY + visible * lineH);
+        for (int i = 0; i <= visible && i + firstLine < lines.size(); i++) {
+            g.drawString(this.font, lines.get(i + firstLine), contentX, textY + i * lineH - offset, Ui.textAlpha(t.text, tin), false);
         }
+        g.disableScissor();
         // Scrollbalken
         if (lines.size() > visible) {
             int trackX = contentX + contentW - 2;
@@ -501,8 +553,8 @@ public class MenuScreen extends Screen {
             g.fill(trackX, textY, trackX + 2, textY + trackH, t.highlight);
             int maxScroll = lines.size() - visible;
             int thumbH = Math.max(12, trackH * visible / lines.size());
-            int thumbY = textY + (trackH - thumbH) * scroll / Math.max(1, maxScroll);
-            g.fill(trackX, thumbY, trackX + 2, thumbY + thumbH, 0xFF000000 | accent);
+            int thumbY = textY + (int) ((trackH - thumbH) * scrollAnim / Math.max(1, maxScroll));
+            Ui.round(g, trackX, thumbY, 2, thumbH, 1, 0xFF000000 | accent);
         }
 
         // Spieler-Tab: Hinweise
@@ -520,6 +572,7 @@ public class MenuScreen extends Screen {
             String footer = colorRaw(config.footer).replace("%key%", CityBuildMenu.keyName());
             g.drawCenteredString(this.font, footer, this.width / 2, top + panelH + 6, Theme.c().muted);
         }
+        Ui.end(g);
     }
 
     // Eingaben
@@ -528,6 +581,7 @@ public class MenuScreen extends Screen {
         boolean inContent = mouseX >= contentX && mouseX <= contentX + contentW;
         if (inContent && "players".equalsIgnoreCase(tabs.get(currentTab).type) && mouseY >= listY && mouseY <= listY + listH) {
             playerScroll = Math.max(0, playerScroll - (int) Math.signum(scrollY));
+            animateContent = false;
             rebuildWidgets();
             return true;
         }
