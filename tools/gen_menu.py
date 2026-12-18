@@ -229,6 +229,8 @@ def build():
             B("&6Bank", "&6Bank", "bank", "numismatics:cog"),
             B("&eTagesaufgaben", "&eDaily tasks", "aufgaben", "minecraft:writable_book"),
         ], OLD['&aStarthilfe']['de'] if False else None, None),
+        B("&6📖 Leitfaden", "&6📖 Guide", "leitfaden", "minecraft:compass", "Erste Schritte mit Belohnung", "First steps with rewards"),
+        B("&dQuestbuch", "&dQuest book", "quests", "minecraft:enchanted_book", "Kapitel zu Create, Bahn, Handel …", "Chapters on Create, trains, trading …"),
         B("&bHäufige Fragen", "&bFAQ", "faq", "minecraft:book"),
         C("&dSupport-Ticket...", "&dSupport ticket...", "/support ", "minecraft:name_tag",
           "Problem beschreiben – das Team sieht deinen Standort", "Describe the problem – the team sees your location"),
@@ -363,8 +365,12 @@ def build():
             B("&bBenachrichtigungen", "&bNotifications", "nachrichten", "minecraft:bell"),
         ]),
         G("&bLäden & Ladenlokale", "&bShops & storefronts", "minecraft:oak_door", "Spielerläden und Ladenlokale", "Player shops and storefronts", [
-            B("&bSpielerläden", "&bPlayer shops", "laeden", "minecraft:barrel"),
-            C("Laden eintragen...", "List your shop...", "/laden setzen ", "minecraft:oak_sign", "Name Beschreibung", "name description"),
+            B("&bSpielerläden", "&bPlayer shops", "laeden", "minecraft:barrel", "Kategorien, Suche, Likes", "Categories, search, likes"),
+            B("&6Meine Läden", "&6My shops", "laden meine", "minecraft:writable_book", "Eintragen, bearbeiten, öffnen/schließen", "List, edit, open/close"),
+            B("Laden eintragen…", "List your shop…", "laden neu", "minecraft:oak_sign", "Am Eingang stehen, Icon-Item in der Hand", "Stand at the entrance, icon item in hand"),
+            B("&aLäden öffnen", "&aOpen my shops", "laden offen", "minecraft:lime_dye"),
+            B("&cLäden schließen", "&cClose my shops", "laden zu", "minecraft:red_dye"),
+            B("So funktionieren Läden", "How shops work", "laden hilfe", "minecraft:book"),
             B("&bLadenlokale", "&bStorefronts", "ladenlokal", "minecraft:oak_door"),
             B("Ladenlokal hier kaufen", "Buy storefront here", "haus kaufen", "minecraft:emerald", confirm=True),
             B("Zu meinem Ladenlokal", "To my storefront", "haus home", "minecraft:red_bed"),
@@ -739,6 +745,13 @@ def team_tabs():
             FORM("Warp setzen…", "Set warp…", "warp setzen", "minecraft:ender_eye"),
             FORM("Warp löschen…", "Delete warp…", "warp loeschen", "minecraft:barrier"),
         ]),
+        G("&6Bereiche (P1/P2)", "&6Areas (P1/P2)", "minecraft:blaze_rod", "Ladenlokale, PvP-Zonen, Schutzzonen", "Shop lots, PvP zones, safe zones", [
+            B("&6Bereiche verwalten", "&6Manage areas", "bereich", "minecraft:blaze_rod", "Auswahl, anlegen, Einstellungen", "Select, create, settings"),
+            B("Bereichs-Stab holen", "Get area wand", "bereich stab", "minecraft:blaze_rod", "Linksklick = P1, Rechtsklick = P2", "Left click = P1, right click = P2"),
+            B("&dP1 hier", "&dP1 here", "bereich p1", "minecraft:magenta_wool"),
+            B("&bP2 hier", "&bP2 here", "bereich p2", "minecraft:light_blue_wool"),
+            B("&6Ladenlokale verwalten", "&6Manage shop lots", "bereich ladenlokale", "minecraft:oak_sign", "Name, Preis, Steuer, Eingang, Grenzen", "Name, price, tax, entrance, borders"),
+        ]),
         G("&bLadenlokale", "&bShop lots", "minecraft:oak_door", "", "", [
             FORM("Ladenlokal erstellen…", "Create shop lot…", "haus erstellen", "minecraft:oak_door"),
             FORM("Ladenlokal erweitern…", "Extend shop lot…", "haus erweitern", "minecraft:scaffolding"),
@@ -891,7 +904,7 @@ if __name__ == '__main__':
         LANG = lang
         src = json.load(open(OUT_SRC[lang], encoding='utf-8'))
         cfg = {k: v for k, v in src.items() if k != 'tabs'}
-        cfg['configVersion'] = 26
+        cfg['configVersion'] = 27
         cfg['firstJoinTab'] = L('&eStart', '&eStart')
         cfg['tabs'] = build()
         results[lang] = cfg

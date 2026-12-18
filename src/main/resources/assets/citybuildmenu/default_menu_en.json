@@ -1,5 +1,5 @@
 {
-  "configVersion": 26,
+  "configVersion": 27,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -122,6 +122,20 @@
             "",
             "&7Questions? &e/faq &7or &e/support <text>&7."
           ]
+        },
+        {
+          "label": "&6📖 Guide",
+          "type": "command",
+          "value": "leitfaden",
+          "icon": "minecraft:compass",
+          "tooltip": "First steps with rewards"
+        },
+        {
+          "label": "&dQuest book",
+          "type": "command",
+          "value": "quests",
+          "icon": "minecraft:enchanted_book",
+          "tooltip": "Chapters on Create, trains, trading …"
         },
         {
           "label": "To spawn",
@@ -924,31 +938,42 @@
               "type": "command",
               "value": "laeden",
               "icon": "minecraft:barrel",
-              "tooltip": ""
+              "tooltip": "Categories, search, likes"
+            },
+            {
+              "label": "&6My shops",
+              "type": "command",
+              "value": "laden meine",
+              "icon": "minecraft:writable_book",
+              "tooltip": "List, edit, open/close"
             },
             {
               "label": "List your shop…",
-              "type": "form",
-              "value": "laden setzen {name} {beschreibung}",
+              "type": "command",
+              "value": "laden neu",
               "icon": "minecraft:oak_sign",
-              "tooltip": "name description",
-              "fields": [
-                {
-                  "k": "name",
-                  "l": "Shop name",
-                  "t": "text",
-                  "d": "",
-                  "h": "",
-                  "q": true
-                },
-                {
-                  "k": "beschreibung",
-                  "l": "What do you sell?",
-                  "t": "text",
-                  "d": "",
-                  "h": ""
-                }
-              ]
+              "tooltip": "Stand at the entrance, icon item in hand"
+            },
+            {
+              "label": "&aOpen my shops",
+              "type": "command",
+              "value": "laden offen",
+              "icon": "minecraft:lime_dye",
+              "tooltip": ""
+            },
+            {
+              "label": "&cClose my shops",
+              "type": "command",
+              "value": "laden zu",
+              "icon": "minecraft:red_dye",
+              "tooltip": ""
+            },
+            {
+              "label": "How shops work",
+              "type": "command",
+              "value": "laden hilfe",
+              "icon": "minecraft:book",
+              "tooltip": ""
             },
             {
               "label": "&bStorefronts",
@@ -2928,6 +2953,51 @@
                   "h": ""
                 }
               ]
+            }
+          ],
+          "text": []
+        },
+        {
+          "label": "&6Areas (P1/P2)",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:blaze_rod",
+          "tooltip": "Shop lots, PvP zones, safe zones",
+          "buttons": [
+            {
+              "label": "&6Manage areas",
+              "type": "command",
+              "value": "bereich",
+              "icon": "minecraft:blaze_rod",
+              "tooltip": "Select, create, settings"
+            },
+            {
+              "label": "Get area wand",
+              "type": "command",
+              "value": "bereich stab",
+              "icon": "minecraft:blaze_rod",
+              "tooltip": "Left click = P1, right click = P2"
+            },
+            {
+              "label": "&dP1 here",
+              "type": "command",
+              "value": "bereich p1",
+              "icon": "minecraft:magenta_wool",
+              "tooltip": ""
+            },
+            {
+              "label": "&bP2 here",
+              "type": "command",
+              "value": "bereich p2",
+              "icon": "minecraft:light_blue_wool",
+              "tooltip": ""
+            },
+            {
+              "label": "&6Manage shop lots",
+              "type": "command",
+              "value": "bereich ladenlokale",
+              "icon": "minecraft:oak_sign",
+              "tooltip": "Name, price, tax, entrance, borders"
             }
           ],
           "text": []
