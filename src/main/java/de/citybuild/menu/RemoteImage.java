@@ -35,7 +35,61 @@ public final class RemoteImage {
         return FAILED.containsKey(url);
     }
 
+    // Bilder, die das Team im Spiel hochgeladen hat ("steamland:<hash>") – kommen in Stücken vom Server
+    private static final Map<String, java.io.ByteArrayOutputStream> PARTS = new ConcurrentHashMap<>();
+
+    static void receive(String hash, int part, int total, byte[] data) {
+        String url = "steamland:" + hash;
+        if (total <= 0) {
+            FAILED.put(url, true);
+            BUSY.remove(url);
+            return;
+        }
+        java.io.ByteArrayOutputStream buf = part == 0 ? new java.io.ByteArrayOutputStream() : PARTS.get(hash);
+        if (buf == null) {
+            return;
+        }
+        buf.write(data, 0, data.length);
+        if (part + 1 < total) {
+            PARTS.put(hash, buf);
+            return;
+        }
+        PARTS.remove(hash);
+        byte[] all = buf.toByteArray();
+        CompletableFuture.runAsync(() -> decode(url, all));
+    }
+
+    private static void decode(String url, byte[] data) {
+        try {
+            NativeImage img = BgImage.load(data, 1024);
+            if (img == null) {
+                throw new IllegalStateException("kein Bild");
+            }
+            Minecraft.getInstance().execute(() -> {
+                ResourceLocation id = ResourceLocation.fromNamespaceAndPath("citybuildmenu", "news_img_" + (counter++));
+                Minecraft.getInstance().getTextureManager().register(id, new DynamicTexture(img));
+                DONE.put(url, new BgImage.Tex(id, img.getWidth(), img.getHeight(), 0));
+                BUSY.remove(url);
+            });
+        } catch (Exception e) {
+            FAILED.put(url, true);
+            BUSY.remove(url);
+        }
+    }
+
     public static BgImage.Tex get(String url) {
+        if (url != null && url.matches("steamland:[0-9a-f]{40}")) {
+            BgImage.Tex t = DONE.get(url);
+            if (t == null && !FAILED.containsKey(url) && BUSY.putIfAbsent(url, true) == null) {
+                var conn = Minecraft.getInstance().getConnection();
+                if (conn != null && conn.hasChannel(ImgReqPayload.TYPE)) {
+                    net.neoforged.neoforge.network.PacketDistributor.sendToServer(new ImgReqPayload(url.substring(10)));
+                } else {
+                    FAILED.put(url, true);
+                }
+            }
+            return t;
+        }
         if (url == null || !url.startsWith("https://")) {
             return null;
         }

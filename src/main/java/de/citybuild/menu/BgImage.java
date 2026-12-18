@@ -62,11 +62,37 @@ public final class BgImage {
 
     /** Textur für eine Datei (maxW = Verkleinerung, z. B. 1600 fürs Menü, 160 für Vorschauen). */
     static Tex get(String file, int maxW) {
+        return get(folder(), file, maxW);
+    }
+
+    /** Ordner für Bilder, die das Team für Neuigkeiten hochlädt. */
+    public static Path newsFolder() {
+        Path p = FMLPaths.CONFIGDIR.get().resolve("steamland").resolve("news-bilder");
+        try {
+            Files.createDirectories(p);
+        } catch (Exception ignored) {
+            // dann eben nicht
+        }
+        return p;
+    }
+
+    static List<String> files(Path dir) {
+        List<String> l = new ArrayList<>();
+        try (Stream<Path> s = Files.list(dir)) {
+            s.filter(Files::isRegularFile).map(x -> x.getFileName().toString())
+                    .filter(n -> n.toLowerCase(Locale.ROOT).matches(".*\\.(png|jpe?g)$")).sorted().forEach(l::add);
+        } catch (Exception ignored) {
+            // leer
+        }
+        return l;
+    }
+
+    static Tex get(Path dir, String file, int maxW) {
         if (file == null || file.isBlank()) {
             return null;
         }
-        Path p = folder().resolve(file);
-        String key = file + "@" + maxW;
+        Path p = dir.resolve(file);
+        String key = dir.getFileName() + "/" + file + "@" + maxW;
         long mt;
         try {
             mt = Files.getLastModifiedTime(p).toMillis();

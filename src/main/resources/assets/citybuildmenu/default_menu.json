@@ -1,5 +1,5 @@
 {
-  "configVersion": 29,
+  "configVersion": 30,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -67,10 +67,10 @@
           "tooltip": "Schritt für Schritt erklärt",
           "buttons": [
             {
-              "label": "&eMeine Kosten",
+              "label": "&6⌂ Finanzen",
               "type": "command",
-              "value": "kosten",
-              "icon": "minecraft:paper",
+              "value": "finanzen",
+              "icon": "minecraft:gold_block",
               "tooltip": ""
             },
             {
@@ -378,12 +378,13 @@
       "type": "info",
       "title": "Grundstück & Claims",
       "text": [
-        "&fClaimen: &eM &fdrücken, Chunks mit Linksklick wählen, Rechtsklick gibt frei.",
-        "&eKaufpreis: &fjeder Chunk kostet einmalig – je weiter vom Zentrum, desto teurer. Beim Freigeben gibt es einen Teil zurück.",
-        "&eGrundgebühr: &ftäglich für dein gesamtes Land, automatisch vom Konto.",
-        "&eSchulden: &fnach 7 Tagen ohne Zahlung geht das Land an die Stadt. 7 Tage Rückkauf mit &e/gs zurueckkaufen&f, danach wird es zurückgesetzt (Kisteninhalte → Abholfach).",
+        "&fClaimen: &eM &fdrücken, Chunks mit Linksklick wählen, Rechtsklick gibt frei – nur in der &aStadtwelt&f.",
+        "&eKaufpreis: &fjeder Chunk kostet einmalig – je weiter vom Zentrum, desto teurer. Beim Freigeben gibt es einen Teil zurück (zuerst auf offene Gebühren).",
+        "&eGrundgebühr: &ftäglich – Grundbetrag plus ein kleiner Betrag je Chunk. Zusammen mit der Ladenlokal-Steuer und Miete in &6⌂ Finanzen&f.",
+        "&6Grundstückskasse: &fvorauszahlen, das ganze Team kann einzahlen. &eAuto-Zahlung &fan/aus je Bereich, &bUrlaubsmodus &fwenn du weg bist.",
+        "&cSchulden: &fHinweis → Mahnung (+Gebühr) → letzte Warnung (+Verwarnung) → nach 7 Tagen Einzug. Solange: keine neuen Claims, kein Auktionshaus-Verkauf. 7 Tage Rückkauf mit &e/gs zurueckkaufen&f.",
         "&eShift + Klick &fauf der Karte lädt einen Chunk dauerhaft (Create-Anlagen).",
-        "&eMit Freunden: &fTeam gründen und einladen – ihr teilt alle Claims.",
+        "&eMit Freunden: &fTeam gründen und einladen – ihr teilt alle Claims und die Kasse.",
         "&7Bitte mindestens 2 Chunks Abstand zu fremden Grundstücken halten."
       ],
       "buttons": [
@@ -402,16 +403,16 @@
           "tooltip": ""
         },
         {
-          "label": "&eMeine Kosten",
+          "label": "&6⌂ Finanzen",
           "type": "command",
-          "value": "kosten",
-          "icon": "minecraft:paper",
-          "tooltip": "Übersicht aller Grundkosten"
+          "value": "finanzen",
+          "icon": "minecraft:gold_block",
+          "tooltip": "Kasse, Gebühren, Rechnungen, Auto-Zahlung, Urlaub, Kontoauszug"
         },
         {
-          "label": "&aSchulden bezahlen",
+          "label": "&aAlles Offene bezahlen",
           "type": "command",
-          "value": "gs bezahlen",
+          "value": "finanzen bezahlen",
           "icon": "minecraft:gold_ingot",
           "tooltip": ""
         },
@@ -471,9 +472,97 @@
               "value": "adresse",
               "icon": "minecraft:oak_hanging_sign",
               "tooltip": ""
+            },
+            {
+              "label": "&eAlle Preise & Gebühren",
+              "type": "command",
+              "value": "kosten",
+              "icon": "minecraft:paper",
+              "tooltip": ""
             }
           ],
           "text": []
+        },
+        {
+          "label": "&6Kasse & Urlaub",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:gold_block",
+          "tooltip": "Vorauszahlen, Dauerauftrag, Auto-Zahlung, Urlaubsmodus",
+          "buttons": [
+            {
+              "label": "In die Kasse einzahlen…",
+              "type": "form",
+              "value": "finanzen einzahlen {betrag}",
+              "icon": "minecraft:gold_nugget",
+              "tooltip": "Jeder im Team kann einzahlen – Gebühren kommen zuerst aus der Kasse",
+              "fields": [
+                {
+                  "k": "betrag",
+                  "l": "Betrag (Spurs)",
+                  "t": "number",
+                  "d": "",
+                  "h": "kommt in die Grundstückskasse"
+                }
+              ]
+            },
+            {
+              "label": "&bUrlaub eintragen…",
+              "type": "form",
+              "value": "finanzen urlaub {tage}",
+              "icon": "minecraft:light_blue_bed",
+              "tooltip": "Gebühr reduziert, kein Einzug in der Zeit",
+              "fields": [
+                {
+                  "k": "tage",
+                  "l": "Wie viele Tage?",
+                  "t": "number",
+                  "d": "7",
+                  "h": ""
+                }
+              ]
+            },
+            {
+              "label": "Urlaub beenden",
+              "type": "command",
+              "value": "finanzen urlaub ende",
+              "icon": "minecraft:white_bed",
+              "tooltip": ""
+            },
+            {
+              "label": "Dauerauftrag…",
+              "type": "form",
+              "value": "finanzen dauerauftrag {tage}",
+              "icon": "minecraft:repeater",
+              "tooltip": "Kasse automatisch auffüllen (Tage im Voraus)",
+              "fields": [
+                {
+                  "k": "tage",
+                  "l": "Kasse reicht für … Tage (0 = aus)",
+                  "t": "number",
+                  "d": "3",
+                  "h": ""
+                }
+              ]
+            },
+            {
+              "label": "Auto-Zahlung: alles an",
+              "type": "command",
+              "value": "finanzen auto alle an",
+              "icon": "minecraft:lime_dye",
+              "tooltip": ""
+            },
+            {
+              "label": "Auto-Zahlung: alles aus",
+              "type": "command",
+              "value": "finanzen auto alle aus",
+              "icon": "minecraft:gray_dye",
+              "tooltip": "Dann kommen Rechnungen mit Zahlungsfrist"
+            }
+          ],
+          "text": [
+            "&6Grundstückskasse: &fGuthaben fürs Grundstück. Gebühren (Grundgebühr, Ladenlokal-Steuer, Miete) kommen zuerst aus der Kasse, dann vom Konto. &eAuto-Zahlung aus &f= du bekommst Rechnungen und bezahlst selbst. &bUrlaub: &fGebühr reduziert, kein Einzug."
+          ]
         },
         {
           "label": "&bTeam",
@@ -2695,6 +2784,29 @@
           "tooltip": ""
         },
         {
+          "label": "&6⌂ Schuldnerliste",
+          "type": "command",
+          "value": "finanzen schuldner",
+          "icon": "minecraft:paper",
+          "tooltip": "Offene Gebühren: ansehen, Frist verlängern, erlassen"
+        },
+        {
+          "label": "&d✦ Gutschein einlösen… &7(Test)",
+          "type": "form",
+          "value": "gutschein {code}",
+          "icon": "minecraft:name_tag",
+          "tooltip": "Alpha – nur fürs Team",
+          "fields": [
+            {
+              "k": "code",
+              "l": "Code",
+              "t": "word",
+              "d": "",
+              "h": "z. B. STL-ABCD-1234"
+            }
+          ]
+        },
+        {
           "label": "&b✉ Neuigkeiten verwalten",
           "type": "command",
           "value": "news verwalten",
@@ -3013,6 +3125,13 @@
         "&7Alles rund um Spawn, Ladenlokale, Stadtkasse und Events."
       ],
       "buttons": [
+        {
+          "label": "&d✦ Gutscheine &c(Alpha)",
+          "type": "command",
+          "value": "gutschein verwalten",
+          "icon": "minecraft:name_tag",
+          "tooltip": "Codes für Geld, Schlüssel, Rechte oder Titel – an/aus in den Einstellungen"
+        },
         {
           "label": "&d✦ Sonderangebote verwalten",
           "type": "command",

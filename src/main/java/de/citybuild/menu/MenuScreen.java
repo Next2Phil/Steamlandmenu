@@ -74,6 +74,13 @@ public class MenuScreen extends Screen {
 
     // Server-Fenster (Shop, Auktionshaus, Briefkasten …) erscheinen hier im Inhaltsbereich
     private WinView win;
+    /** Antwort eines Befehls (statt im Chat) und solange Chat-Nachrichten "eingesammelt" werden. */
+    private ReplyView reply;
+    private int badgeX, badgeW;
+    private boolean badgeHover;
+    private long captureUntil;
+    private net.minecraft.world.phys.Vec3 capturePos;
+    private net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> captureDim;
     private EditBox winSearch;
     private long closeAt;
     private static long lastClosedAt;
@@ -156,8 +163,9 @@ public class MenuScreen extends Screen {
         if (win != null && win.id < 0) {
             win = null; // Server hat es inzwischen vergessen (z. B. nach einem Eingabefenster)
         }
-        panelW = Math.min(win != null ? 600 : 520, this.width - 20);
-        panelH = Math.min(win != null ? 330 : 300, this.height - 24);
+        boolean big = win != null || reply != null;
+        panelW = Math.min(big ? 600 : 520, this.width - 20);
+        panelH = Math.min(big ? 330 : 300, this.height - 24);
         left = (this.width - panelW) / 2;
         top = (this.height - panelH) / 2 - 4;
 
@@ -189,6 +197,12 @@ public class MenuScreen extends Screen {
         contentW = panelW - SIDEBAR_W - 24;
         if (win == null) {
             seasonHint();
+        }
+        if (win == null && reply != null) {
+            initReply();
+            firstInit = false;
+            animateContent = true;
+            return;
         }
         if (win != null) {
             initWindow();
@@ -333,9 +347,108 @@ public class MenuScreen extends Screen {
         }
     }
 
+    private void initReply() {
+        int areaTop = top + HEADER_H + 28;
+        reply.layout(this.font, contentX, areaTop, contentW - 4, top + panelH - 8 - areaTop);
+        addRenderableWidget(new FlatButton(contentX + contentW - 70, top + HEADER_H + 6, 70, 16,
+                Component.literal("« " + Lang.tr("citybuildmenu.back")), ItemStack.EMPTY, FlatButton.Style.ACTION, accent, this::closeReply));
+        addRenderableWidget(new FlatButton(contentX + contentW - 70 - 74, top + HEADER_H + 6, 70, 16,
+                Component.literal("⟳ " + Lang.tr("citybuildmenu.reply.again")), ItemStack.EMPTY, FlatButton.Style.ACTION, accent, () -> {
+            if (!reply.cmd.isBlank()) {
+                runCaptured(reply.cmd);
+            }
+        }));
+    }
+
+    private void closeReply() {
+        if (reply != null) {
+            reply = null;
+            captureUntil = 0;
+            tabChangedAt = System.currentTimeMillis();
+            rebuildWidgets();
+        }
+    }
+
+    /** Befehl schicken und die Antwort hier im Menü zeigen. */
+    void runCaptured(String command) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || command.isBlank()) {
+            return;
+        }
+        startCapture(command);
+        if (reply != null) {
+            reply = new ReplyView(command);
+            rebuildWidgets();
+        }
+        mc.player.connection.sendCommand(command);
+    }
+
+    /** Wie runCaptured, aber ohne die alte Antwort zu leeren (z. B. nach einem Eingabefenster). */
+    void sendCaptured(String command) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null) {
+            return;
+        }
+        startCapture(command);
+        mc.player.connection.sendCommand(command);
+    }
+
+    private void startCapture(String command) {
+        Minecraft mc = Minecraft.getInstance();
+        captureUntil = System.currentTimeMillis() + 1800;
+        pendingCmd = command;
+        if (mc.player != null) {
+            capturePos = mc.player.position();
+            captureDim = mc.player.level().dimension();
+        }
+    }
+
+    private String pendingCmd = "";
+
+    /** Vom Chat-Ereignis: gehört diese Nachricht zu einem Menü-Klick? Dann hier zeigen statt im Chat. */
+    static boolean capture(Component msg) {
+        if (!(Minecraft.getInstance().screen instanceof MenuScreen ms)) {
+            return false;
+        }
+        long now = System.currentTimeMillis();
+        if (now > ms.captureUntil || ms.win != null) {
+            return false;
+        }
+        if (ms.reply == null || !ms.reply.cmd.equals(ms.pendingCmd)) {
+            ms.reply = new ReplyView(ms.pendingCmd);
+            ms.closeAt = 0;
+            ms.tabChangedAt = now;
+            ms.reply.add(msg);
+            ms.rebuildWidgets();
+        } else {
+            ms.reply.add(msg);
+        }
+        ms.captureUntil = Math.max(ms.captureUntil, now + 600);
+        return true;
+    }
+
+    @Override
+    public boolean handleComponentClicked(net.minecraft.network.chat.Style style) {
+        if (style != null && style.getClickEvent() != null) {
+            net.minecraft.network.chat.ClickEvent ce = style.getClickEvent();
+            if (ce.getAction() == net.minecraft.network.chat.ClickEvent.Action.RUN_COMMAND) {
+                String v = ce.getValue();
+                runCaptured(v.startsWith("/") ? v.substring(1) : v);
+                return true;
+            }
+            if (ce.getAction() == net.minecraft.network.chat.ClickEvent.Action.SUGGEST_COMMAND) {
+                Minecraft.getInstance().setScreen(new net.minecraft.client.gui.screens.ChatScreen(ce.getValue()));
+                return true;
+            }
+        }
+        return super.handleComponentClicked(style);
+    }
+
     /** Neues Server-Fenster (oder neuer Inhalt) – wird im Menü gezeigt statt als eigenes Fenster. */
     public void showWin(WinPayload p) {
         closeAt = 0;
+        reply = null;
+        captureUntil = 0;
         boolean fresh = win == null || !p.title().equals(win.title);
         if (win == null) {
             win = new WinView(0xE0A54A);
@@ -362,7 +475,7 @@ public class MenuScreen extends Screen {
 
     /** Gleich schließen, außer es kommt vorher ein Server-Fenster. */
     public void closeSoon() {
-        closeAt = System.currentTimeMillis() + 350;
+        closeAt = System.currentTimeMillis() + 700;
     }
 
     boolean hasWindow() {
@@ -388,6 +501,14 @@ public class MenuScreen extends Screen {
     @Override
     public void tick() {
         super.tick();
+        // Teleport nach einem Klick: Menü zu, die Meldungen gehen normal in den Chat
+        Minecraft mcT = Minecraft.getInstance();
+        if (captureUntil > System.currentTimeMillis() && mcT.player != null && capturePos != null
+                && (mcT.player.level().dimension() != captureDim || mcT.player.position().distanceToSqr(capturePos) > 36)) {
+            captureUntil = 0;
+            onClose();
+            return;
+        }
         // Befehl geschickt: kurz warten, ob ein Fenster kommt – sonst schließen
         if (closeAt > 0 && System.currentTimeMillis() >= closeAt) {
             closeAt = 0;
@@ -399,6 +520,13 @@ public class MenuScreen extends Screen {
     public void removed() {
         if (win != null) {
             win.close();
+        }
+        // Antworten landen trotzdem im Chat-Verlauf – zum Nachlesen
+        if (reply != null && Minecraft.getInstance().gui != null) {
+            for (Component c : reply.lines()) {
+                Minecraft.getInstance().gui.getChat().addMessage(c);
+            }
+            reply = null;
         }
         lastClosedAt = System.currentTimeMillis();
         lastClosedTab = tabs.isEmpty() ? "" : tabs.get(currentTab).name;
@@ -455,6 +583,8 @@ public class MenuScreen extends Screen {
             win.close();
             win = null;
         }
+        reply = null;
+        captureUntil = 0;
         currentTab = index;
         lastTab = index;
         tabChangedAt = System.currentTimeMillis();
@@ -629,12 +759,13 @@ public class MenuScreen extends Screen {
             default -> {
                 String command = stripSlash(value);
                 if (!command.isBlank()) {
+                    startCapture(command);
                     mc.player.connection.sendCommand(command);
                     mc.player.displayClientMessage(Component.literal("§7▶ §f/" + command), true);
                 }
                 if (btn.close) {
                     // kommt gleich ein Server-Fenster, bleibt das Menü offen
-                    closeAt = System.currentTimeMillis() + 350;
+                    closeAt = System.currentTimeMillis() + 700;
                 }
             }
         }
@@ -695,10 +826,28 @@ public class MenuScreen extends Screen {
             float pulse = Ui.animated() ? 0.55f + 0.45f * (float) Math.sin(now / 420.0) : 1f;
             g.drawString(this.font, "●", px, top + 11, Ui.textAlpha(0xFF55FF55, pulse), false);
             g.drawString(this.font, Theme.adapt("§f" + online.substring(1)), px + this.font.width("●"), top + 11, t.btnText, false);
+            // Ungelesenes: ✉ mit Zahl – Klick öffnet, was neu ist
+            badgeW = 0;
+            if (Badges.total() > 0 && win == null && reply == null) {
+                String bt = "✉ " + Badges.total();
+                badgeW = this.font.width(bt) + 12;
+                badgeX = px - 6 - 6 - badgeW;
+                boolean hov = mouseX >= badgeX && mouseX < badgeX + badgeW && mouseY >= top + 8 && mouseY < top + 22;
+                float bp = Ui.animated() ? 0.75f + 0.25f * (float) Math.sin(now / 300.0) : 1f;
+                Ui.pill(g, badgeX, top + 8, badgeW, 14, Ui.rgba(hov ? 0xF05A4A : 0xE0453A, bp));
+                g.drawString(this.font, bt, badgeX + 6, top + 11, 0xFFFFFFFF, false);
+                if (hov) {
+                    badgeHover = true;
+                }
+            }
         }
 
         if (win != null) {
             renderWindow(g, mouseX, mouseY, dt, t);
+            return;
+        }
+        if (reply != null) {
+            renderReply(g, mouseX, mouseY, dt, t);
             return;
         }
 
@@ -755,6 +904,12 @@ public class MenuScreen extends Screen {
 
     /** Eigene Tooltips im Menü-Design statt der Minecraft-Kästen. */
     private void buttonTooltip(GuiGraphics g, int mouseX, int mouseY) {
+        if (badgeHover) {
+            badgeHover = false;
+            Ui.tooltip(g, this.font, List.of(Component.literal(Lang.tr("citybuildmenu.badge.tip", Badges.news, Badges.post, Badges.notes))),
+                    mouseX, mouseY, accent);
+            return;
+        }
         for (var child : this.children()) {
             if (child instanceof FlatButton fb && fb.isHovered() && fb.tipText() != null && !fb.tipText().isBlank()) {
                 List<Component> tl = new ArrayList<>();
@@ -764,6 +919,25 @@ public class MenuScreen extends Screen {
                 Ui.tooltip(g, this.font, tl, mouseX, mouseY, accent);
                 return;
             }
+        }
+    }
+
+    private void renderReply(GuiGraphics g, int mouseX, int mouseY, float dt, Theme t) {
+        float tin = Ui.since(tabChangedAt, 260);
+        g.pose().pushPose();
+        g.pose().translate(contentX + (1 - tin) * 10f, top + HEADER_H + 10, 0);
+        g.pose().scale(1.15f, 1.15f, 1f);
+        String ti = "§7▶ §f/" + reply.cmd;
+        g.drawString(this.font, WinView.fit(this.font, ti, (int) ((contentW - 160) / 1.15f)), 0, 0, Ui.textAlpha(t.btnText, tin), false);
+        g.pose().popPose();
+        g.fill(contentX, top + HEADER_H + 23, contentX + (int) (28 * tin), top + HEADER_H + 25, 0xFF000000 | accent);
+        reply.render(g, t, accent, dt);
+        Ui.end(g);
+        net.minecraft.network.chat.Style st = reply.styleAt(mouseX, mouseY);
+        if (st != null && st.getHoverEvent() != null) {
+            g.renderComponentHoverEffect(this.font, st, mouseX, mouseY);
+        } else {
+            buttonTooltip(g, mouseX, mouseY);
         }
     }
 
@@ -803,6 +977,10 @@ public class MenuScreen extends Screen {
         if (win != null && inContent) {
             return win.mouseScrolled(scrollY);
         }
+        if (reply != null && inContent) {
+            reply.mouseScrolled(scrollY);
+            return true;
+        }
         if (inContent && "players".equalsIgnoreCase(tabs.get(currentTab).type) && mouseY >= listY && mouseY <= listY + listH) {
             playerScroll = Math.max(0, playerScroll - (int) Math.signum(scrollY));
             animateContent = false;
@@ -823,8 +1001,18 @@ public class MenuScreen extends Screen {
 
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
+        if (badgeW > 0 && button == 0 && mx >= badgeX && mx < badgeX + badgeW && my >= top + 8 && my < top + 22) {
+            runCaptured(Badges.news > 0 ? "news" : Badges.post > 0 ? "post" : "nachrichten");
+            return true;
+        }
         if (win != null && win.contains(mx, my) && win.mouseClicked(mx, my, button)) {
             return true;
+        }
+        if (reply != null && win == null && button == 0 && reply.contains(mx, my)) {
+            net.minecraft.network.chat.Style st = reply.styleAt(mx, my);
+            if (st != null && st.getClickEvent() != null) {
+                return handleComponentClicked(st);
+            }
         }
         return super.mouseClicked(mx, my, button);
     }
@@ -842,6 +1030,10 @@ public class MenuScreen extends Screen {
         }
         if (win != null && keyCode == InputConstants.KEY_BACKSPACE) {
             closeWindow();
+            return true;
+        }
+        if (reply != null && keyCode == InputConstants.KEY_BACKSPACE) {
+            closeReply();
             return true;
         }
         if (CityBuildMenu.OPEN_KEY.matches(keyCode, scanCode)) {

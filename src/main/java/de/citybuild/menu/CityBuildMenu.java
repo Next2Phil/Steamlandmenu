@@ -67,10 +67,22 @@ public class CityBuildMenu {
         NeoForge.EVENT_BUS.addListener(this::onScreenInit);
         NeoForge.EVENT_BUS.addListener(CityBuildMenu::onScreenPre);
         NeoForge.EVENT_BUS.addListener(this::onLogin);
+        // Antworten auf Menü-Klicks im Menü zeigen statt im Chat
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientChatReceivedEvent.System e) -> {
+            if (!e.isOverlay() && MenuScreen.capture(e.getMessage())) {
+                e.setCanceled(true);
+            }
+        });
         NeoForge.EVENT_BUS.addListener(PriceTooltip::onTooltip);
+        NeoForge.EVENT_BUS.addListener((ScreenEvent.Render.Post e) -> {
+            if (e.getScreen() instanceof InventoryScreen && config().inventoryButton && Badges.total() > 0) {
+                drawBadge(e.getGuiGraphics(), 4 + 64 - 4, 4 - 3, Badges.total());
+            }
+        });
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut e) -> {
             PriceTooltip.clear();
             HudOverlay.clear();
+            Badges.clear();
         });
     }
 
@@ -110,6 +122,28 @@ public class CityBuildMenu {
         // optional: Server ohne Steamland Core stört das nicht
         event.registrar("1").optional().playToServer(HelloPayload.TYPE, HelloPayload.CODEC, (payload, ctx) -> {
         });
+        event.registrar("1").optional().playToServer(ImgUpPayload.TYPE, ImgUpPayload.CODEC, (payload, ctx) -> {
+        });
+        event.registrar("1").optional().playToServer(ImgReqPayload.TYPE, ImgReqPayload.CODEC, (payload, ctx) -> {
+        });
+        event.registrar("1").optional().playToClient(ImgDataPayload.TYPE, ImgDataPayload.CODEC, (payload, ctx) -> ctx.enqueueWork(() ->
+                RemoteImage.receive(payload.hash(), payload.part(), payload.total(), payload.data())));
+        event.registrar("1").optional().playToClient(InfoPayload.TYPE, InfoPayload.CODEC, (payload, ctx) -> ctx.enqueueWork(() -> {
+            com.google.gson.JsonObject o;
+            try {
+                o = com.google.gson.JsonParser.parseString(payload.data()).getAsJsonObject();
+            } catch (Exception e) {
+                return;
+            }
+            String type = o.has("type") ? o.get("type").getAsString() : "";
+            switch (type) {
+                case "version" -> VersionScreen.show(o);
+                case "badges" -> Badges.read(o);
+                case "uploaded" -> UploadScreen.uploaded(o.has("ref") ? o.get("ref").getAsString() : "", o.has("msg") ? o.get("msg").getAsString() : "");
+                default -> {
+                }
+            }
+        }));
         event.registrar("1").optional().playToServer(MenuKeyPayload.TYPE, MenuKeyPayload.CODEC, (payload, ctx) -> {
         });
         event.registrar("1").optional().playToClient(PricesPayload.TYPE, PricesPayload.CODEC,
@@ -245,6 +279,18 @@ public class CityBuildMenu {
                 }
             }
         }
+    }
+
+    /** Kleine rote Zahl (z. B. am Menü-Knopf im Inventar). */
+    static void drawBadge(net.minecraft.client.gui.GuiGraphics g, int x, int y, int n) {
+        var font = Minecraft.getInstance().font;
+        String t = n > 99 ? "99+" : String.valueOf(n);
+        int w = Math.max(9, font.width(t) + 4);
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 400);
+        Ui.pill(g, x - w / 2, y, w, 9, 0xFFE0453A);
+        g.drawString(font, t, x - font.width(t) / 2, y + 1, 0xFFFFFFFF, false);
+        g.pose().popPose();
     }
 
     private void onScreenInit(ScreenEvent.Init.Post event) {
