@@ -21,6 +21,12 @@ public class FlatButton extends AbstractButton {
     private boolean selected;
     private PlayerSkin face;
     private boolean folder;
+    /** Zweite Zeile (Aktions-Knopf): kleiner, gedämpft – z. B. Erklärung oder Live-Wert. */
+    private String sub = "";
+    /** Seitenleiste: kleine Markierung rechts (Zahl oder "!"). */
+    private String badge = "";
+    /** Seitenleiste: Pfeil rechts (0 = keiner, 1 = zu, 2 = offen). */
+    private int chevron;
     /** Seitenleiste zeichnet den Auswahl-Balken selbst (gleitet zwischen den Tabs). */
     private boolean externalBar;
     // Animation
@@ -46,6 +52,21 @@ public class FlatButton extends AbstractButton {
 
     public FlatButton folder(boolean folder) {
         this.folder = folder;
+        return this;
+    }
+
+    public FlatButton sub(String text) {
+        this.sub = text == null ? "" : text;
+        return this;
+    }
+
+    public FlatButton badge(String text) {
+        this.badge = text == null ? "" : text;
+        return this;
+    }
+
+    public FlatButton chevron(boolean open) {
+        this.chevron = open ? 2 : 1;
         return this;
     }
 
@@ -158,7 +179,21 @@ public class FlatButton extends AbstractButton {
                 }
                 int color = selected ? t.tabSelected : Ui.mix(t.tabText, t.btnText, ht);
                 String label = getMessage().getString();
-                int maxW = x + w - 4 - textX;
+                int right = x + w - 4;
+                if (chevron > 0) {
+                    String arrow = chevron == 2 ? "▾" : "▸";
+                    right -= font.width(arrow);
+                    g.drawString(font, arrow, right, y + (h - 8) / 2, Ui.textAlpha(chevron == 2 ? (0xFF000000 | accent) : t.muted, in), false);
+                    right -= 3;
+                }
+                if (!badge.isEmpty()) {
+                    int bw = Math.max(9, font.width(badge) + 6);
+                    right -= bw;
+                    Ui.pill(g, right, y + (h - 10) / 2, bw, 10, Ui.rgba(0xE0453A, in));
+                    g.drawString(font, badge, right + (bw - font.width(badge)) / 2, y + (h - 8) / 2 + 1, 0xFFFFFFFF, false);
+                    right -= 3;
+                }
+                int maxW = right - textX;
                 if (font.width(label) > maxW && font.width(label) * 0.8f <= maxW) {
                     g.pose().pushPose();
                     g.pose().translate(textX, y + (h - 7) / 2f, 0);
@@ -209,7 +244,16 @@ public class FlatButton extends AbstractButton {
                     g.drawString(font, "»", right - font.width("»") + (int) (ht * 2), y + (h - 9) / 2, Ui.mix(t.muted, 0xFF000000 | accent, ht), false);
                     right -= font.width("»") + 3;
                 }
-                drawLabel(g, font, msg, textX, y, h, right - textX, color);
+                if (!sub.isEmpty() && h >= 24) {
+                    drawFitted(g, font, msg, textX, y + h / 2 - 9, right - textX, color);
+                    g.pose().pushPose();
+                    g.pose().translate(textX, y + h / 2 + 2, 0);
+                    g.pose().scale(0.8f, 0.8f, 1f);
+                    drawFitted(g, font, Theme.adapt(sub), 0, 0, (int) ((right - textX) / 0.8f), Ui.textAlpha(t.muted, in));
+                    g.pose().popPose();
+                } else {
+                    drawLabel(g, font, msg, textX, y, h, right - textX, color);
+                }
             }
             case ICON -> {
                 if (ht > 0.01f) {

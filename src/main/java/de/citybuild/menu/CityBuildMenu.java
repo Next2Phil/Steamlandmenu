@@ -83,6 +83,7 @@ public class CityBuildMenu {
             PriceTooltip.clear();
             HudOverlay.clear();
             Badges.clear();
+            Live.clear();
         });
     }
 
@@ -141,12 +142,15 @@ public class CityBuildMenu {
             switch (type) {
                 case "version" -> VersionScreen.show(o);
                 case "badges" -> Badges.read(o);
+                case "dash" -> Live.read(o);
                 case "uploaded" -> UploadScreen.uploaded(o.has("ref") ? o.get("ref").getAsString() : "", o.has("msg") ? o.get("msg").getAsString() : "");
                 default -> {
                 }
             }
         }));
         event.registrar("1").optional().playToServer(MenuKeyPayload.TYPE, MenuKeyPayload.CODEC, (payload, ctx) -> {
+        });
+        event.registrar("1").optional().playToServer(DashPayload.TYPE, DashPayload.CODEC, (payload, ctx) -> {
         });
         event.registrar("1").optional().playToClient(PricesPayload.TYPE, PricesPayload.CODEC,
                 (payload, ctx) -> ctx.enqueueWork(() -> PriceTooltip.receive(payload.data())));

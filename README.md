@@ -1,13 +1,15 @@
 # Steamland Menu
 
 In-game menu for the **Steamland – Community Edition** city-build server (Minecraft 1.21.1, NeoForge).
-Players press **B** and get a clean, tabbed menu for everything the server offers.
+Players press **B** (changeable under Controls → Steamland) and get one menu for everything the server offers.
 
 *Deutsch: Spieler-Menü für den Steamland-Server – Berufe, Shop, Grundstücke, Quests und Admin-Werkzeuge in einem Menü.*
 
 ## Features
 
-- Tabs with item icons and folders for jobs, daily job orders, shop, auction house, plots, contracts, notice board, police, leaderboards, quests and settings
+- Sidebar with eleven expandable main points (Start, Travel, Plot, Money & job, Trade, Community, Events, My profile, Donate, Help, Settings); clicking a main point opens an overview with cards and live values from the server (balance, plot, open bills, job, daily tasks, mail)
+- Search across the whole menu, number keys 1–9 for the main points, arrow keys to move through the sidebar
+- Server windows (shops, warps, commands) with a filter bar, section headers and clearly separated entries
 - Admin tabs (player management, jail, warnings & appeals, events, maintenance, in-game config editor) – only visible to the server team
 - Eight themes: Sunset (default), Dark, Light, Copper, Midnight, Moss, Parchment, Ruby – plus accent colours
 - Animated premium themes (Steamworks, Star Dome, Clockwork, City Council) – unlocked by the server for supporter ranks and the team, purely cosmetic
@@ -19,7 +21,7 @@ Players press **B** and get a clean, tabbed menu for everything the server offer
 - Quick keys for shop, sell all, auction house, jobs, plot, mail and notifications (unbound by default, see Controls → Steamland)
 - Buttons for mail, watchlist, friends, chat channels, address book, login streak, community projects, treasure maps and support tickets
 - "Join Steamland" button on the title screen, styled for the Steamland FancyMenu layout
-- Client-side only – the server does not need this mod
+- Client-side only – the server does not need this mod. Live values, filters and sections need Steamland Core 1.27.0 or newer
 
 ## Configuration
 
@@ -35,13 +37,16 @@ The default menu (German and English) is generated from `tools/gen_menu.py`:
 python3 tools/gen_menu.py src/main/resources/assets/citybuildmenu/default_menu.json src/main/resources/assets/citybuildmenu/default_menu_en.json
 ```
 
+Each tab can belong to a main point (`section`) and carry a one-line description (`desc`) and a live value key (`live`)
+for the overview page. Main points are listed under `sections`.
+
 ## Building
 
 ```
 ./gradlew build
 ```
 
-The jar ends up in `build/libs/`. Requires Java 21.
+The jar ends up in `build/libs/steamland-menu-<version>.jar`. Requires Java 21.
 
 ## License
 

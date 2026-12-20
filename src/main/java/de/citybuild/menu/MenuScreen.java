@@ -28,7 +28,9 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Das Menüfenster im flachen Design: Kopfzeile, Seitenleiste mit Tabs, Inhalt mit Text und Buttons.
+ * Das Menüfenster im flachen Design: Kopfzeile, Seitenleiste, Inhalt mit Text und Buttons.
+ * Mit "sections" in der Konfiguration ist die Seitenleiste aufklappbar: Hauptpunkt anklicken = Übersicht mit
+ * seinen Unterseiten (als Karten mit Live-Werten), darunter klappen die Unterseiten auf.
  * Tab-Typ "players" zeigt die Online-Spieler zum Auswählen (Platzhalter %player% in Buttons).
  */
 public class MenuScreen extends Screen {
@@ -45,6 +47,16 @@ public class MenuScreen extends Screen {
     private final int accent;
     private final List<MenuConfig.Tab> tabs = new ArrayList<>();
     private final List<ItemStack> tabIcons = new ArrayList<>();
+    /** Pro Tab: Index des Hauptpunkts (-1 = keiner) und ob er selbst in der Seitenleiste ganz oben steht. */
+    private final List<Integer> tabSection = new ArrayList<>();
+    private final List<Boolean> tabTopLevel = new ArrayList<>();
+    private final List<MenuConfig.Section> sectionList = new ArrayList<>();
+    private boolean sectionMode;
+    /** Y-Position jeder sichtbaren Zeile der Seitenleiste (Tab-Index → y). */
+    private final java.util.Map<Integer, Integer> rowY = new java.util.HashMap<>();
+    private final List<Integer> sideRows = new ArrayList<>();
+    private EditBox menuSearch;
+    private static String searchQuery = "";
     private int currentTab;
     private int scroll;
     private int buttonPage;
@@ -93,10 +105,52 @@ public class MenuScreen extends Screen {
         Minecraft mc = Minecraft.getInstance();
         boolean admin = isAdmin();
         boolean team = admin || isTeam();
+        List<MenuConfig.Tab> visible = new ArrayList<>();
         for (MenuConfig.Tab tab : config.tabs) {
             if ((!tab.adminOnly || admin) && (!tab.teamOnly || team)) {
-                tabs.add(tab);
-                tabIcons.add(itemOf(tab.icon));
+                visible.add(tab);
+            }
+        }
+        sectionMode = config.sections != null && !config.sections.isEmpty();
+        if (sectionMode) {
+            // Reihenfolge wie in der Konfiguration: ein Hauptpunkt erscheint dort, wo sein erster Tab steht.
+            java.util.Set<String> done = new java.util.HashSet<>();
+            for (MenuConfig.Tab tab : visible) {
+                if (tab.section == null || tab.section.isBlank()) {
+                    addTab(tab, -1, true); // ohne Hauptpunkt: steht für sich
+                    continue;
+                }
+                if (!done.add(tab.section)) {
+                    continue;
+                }
+                MenuConfig.Section sec = null;
+                for (MenuConfig.Section s : config.sections) {
+                    if (s.name.equals(tab.section)) {
+                        sec = s;
+                        break;
+                    }
+                }
+                if (sec == null || (sec.adminOnly && !admin) || (sec.teamOnly && !team)) {
+                    continue;
+                }
+                int si = sectionList.size();
+                sectionList.add(sec);
+                MenuConfig.Tab overview = new MenuConfig.Tab();
+                overview.name = sec.name;
+                overview.icon = sec.icon;
+                overview.type = "overview";
+                overview.title = sec.title.isBlank() ? sec.name : sec.title;
+                overview.text = sec.text;
+                addTab(overview, si, true);
+                for (MenuConfig.Tab child : visible) {
+                    if (sec.name.equals(child.section)) {
+                        addTab(child, si, false);
+                    }
+                }
+            }
+        } else {
+            for (MenuConfig.Tab tab : visible) {
+                addTab(tab, -1, true);
             }
         }
         if (tabs.isEmpty()) {
@@ -104,11 +158,40 @@ public class MenuScreen extends Screen {
             info.name = "Info";
             info.title = "Info";
             info.text.add(Lang.tr("citybuildmenu.notabs"));
-            tabs.add(info);
-            tabIcons.add(new ItemStack(Items.PAPER));
+            addTab(info, -1, true);
         }
         int wanted = indexOf(openTab);
         this.currentTab = wanted >= 0 ? wanted : Math.min(lastTab, tabs.size() - 1);
+    }
+
+    private void addTab(MenuConfig.Tab tab, int section, boolean topLevel) {
+        tabs.add(tab);
+        tabIcons.add(itemOf(tab.icon));
+        tabSection.add(section);
+        tabTopLevel.add(topLevel);
+    }
+
+    private boolean isOverview(int index) {
+        return "overview".equals(tabs.get(index).type);
+    }
+
+    /** Zeilen der Seitenleiste: alle Hauptpunkte, dazu die Unterseiten des geöffneten Hauptpunkts. */
+    private void computeSideRows() {
+        sideRows.clear();
+        int open = tabSection.get(currentTab);
+        for (int i = 0; i < tabs.size(); i++) {
+            if (tabTopLevel.get(i) || (open >= 0 && tabSection.get(i) == open)) {
+                sideRows.add(i);
+            }
+        }
+    }
+
+    /** Server-Werte sind angekommen: Übersicht und Markierungen neu zeichnen. */
+    void liveUpdated() {
+        if (win == null && reply == null) {
+            animateContent = false;
+            rebuildWidgets();
+        }
     }
 
     /** Passendes Design zur Jahreszeit: Saison-Schlüssel (z. B. "2026-winter") und Design-Name. */
@@ -170,19 +253,35 @@ public class MenuScreen extends Screen {
         top = (this.height - panelH) / 2 - 4;
 
         // Seitenleiste
+        if (firstInit) {
+            Live.request();
+        }
+        computeSideRows();
+        rowY.clear();
         tabTop = top + HEADER_H + 6;
-        int tabH = Math.max(12, Math.min(20, (panelH - HEADER_H - 12) / Math.max(1, tabs.size())));
+        int tabH = Math.max(12, Math.min(20, (panelH - HEADER_H - 12) / Math.max(1, sideRows.size())));
         tabStep = tabH;
-        for (int i = 0; i < tabs.size(); i++) {
-            final int index = i;
-            FlatButton tabButton = new FlatButton(left + 4, tabTop + i * tabH, SIDEBAR_W - 8, tabH - 1,
-                    Component.literal(color(tabs.get(i).name)), tabIcons.get(i), FlatButton.Style.TAB, accent,
-                    () -> selectTab(index)).selected(i == currentTab).externalBar();
-            if (firstInit) {
-                tabButton.appear(40 + i * 14);
+        int openSection = tabSection.get(currentTab);
+        int keyNo = 0;
+        for (int row = 0; row < sideRows.size(); row++) {
+            final int index = sideRows.get(row);
+            boolean child = !tabTopLevel.get(index);
+            int y = tabTop + row * tabH;
+            rowY.put(index, y);
+            int indent = child ? 12 : 0;
+            FlatButton tabButton = new FlatButton(left + 4 + indent, y, SIDEBAR_W - 8 - indent, tabH - 1,
+                    Component.literal(color(tabs.get(index).name)), child ? ItemStack.EMPTY : tabIcons.get(index), FlatButton.Style.TAB, accent,
+                    () -> selectTab(index)).selected(index == currentTab).externalBar();
+            int sec = tabSection.get(index);
+            if (!child && sec >= 0) {
+                tabButton.chevron(sec == openSection);
+                tabButton.badge(Live.get(sectionList.get(sec).badge));
             }
-            if (i < 9) {
-                tabButton.tip(Lang.tr("citybuildmenu.tab.key", i + 1));
+            if (firstInit) {
+                tabButton.appear(40 + row * 14);
+            }
+            if (!child && keyNo < 9) {
+                tabButton.tip(Lang.tr("citybuildmenu.tab.key", ++keyNo));
             }
             addRenderableWidget(tabButton);
         }
@@ -192,6 +291,30 @@ public class MenuScreen extends Screen {
                 ItemStack.EMPTY, FlatButton.Style.ICON, accent, this::onClose);
         close.tip(Lang.tr("citybuildmenu.close"));
         addRenderableWidget(close);
+        if (sectionMode && win == null && reply == null) {
+            int sw = Math.min(110, panelW / 5);
+            String keep = menuSearch != null ? menuSearch.getValue() : searchQuery;
+            boolean focused = menuSearch != null && menuSearch.isFocused();
+            menuSearch = new EditBox(this.font, left + panelW - 34 - sw - 150, top + 8, sw, 14, Component.literal(Lang.tr("citybuildmenu.search")));
+            menuSearch.setHint(Component.literal("§7⌕ " + Lang.tr("citybuildmenu.search.menu")));
+            menuSearch.setMaxLength(40);
+            menuSearch.setValue(keep);
+            menuSearch.setResponder(v -> {
+                if (!v.trim().equalsIgnoreCase(searchQuery)) {
+                    searchQuery = v.trim();
+                    buttonPage = 0;
+                    animateContent = false;
+                    rebuildWidgets();
+                }
+            });
+            addRenderableWidget(menuSearch);
+            if (focused) {
+                setFocused(menuSearch);
+                menuSearch.setFocused(true);
+            }
+        } else {
+            menuSearch = null;
+        }
 
         contentX = left + SIDEBAR_W + 12;
         contentW = panelW - SIDEBAR_W - 24;
@@ -214,7 +337,10 @@ public class MenuScreen extends Screen {
         // Inhalt
         MenuConfig.Tab tab = tabs.get(currentTab);
         List<MenuConfig.Btn> list = new ArrayList<>();
-        if (openGroup != null) {
+        boolean searching = sectionMode && !searchQuery.isBlank();
+        if (searching) {
+            list.addAll(searchResults(searchQuery));
+        } else if (openGroup != null) {
             MenuConfig.Btn back = new MenuConfig.Btn();
             back.type = "back";
             back.label = "&7« " + Lang.tr("citybuildmenu.back");
@@ -226,6 +352,10 @@ public class MenuScreen extends Screen {
         }
         contentX = left + SIDEBAR_W + 12;
         contentW = panelW - SIDEBAR_W - 24;
+        if (!searching && openGroup == null && "overview".equals(tab.type)) {
+            initOverview(tab);
+            return;
+        }
         int cols = contentW >= 280 ? 3 : 2;
         int bw = (contentW - (cols - 1) * BTN_GAP) / cols;
         int perPage = cols * 4;
@@ -295,7 +425,9 @@ public class MenuScreen extends Screen {
         int contentBottom = (count > 0 ? buttonsTop : top + panelH - 8) - 8;
         lines = new ArrayList<>();
         List<String> textSrc = tab.text;
-        if (openGroup != null) {
+        if (searching) {
+            textSrc = List.of(Lang.tr("citybuildmenu.search.hits", list.size(), searchQuery));
+        } else if (openGroup != null) {
             textSrc = new ArrayList<>();
             textSrc.add("&6&l" + openGroup.label.replaceAll("&[0-9a-fk-or]", ""));
             if (!openGroup.text.isEmpty()) {
@@ -328,6 +460,83 @@ public class MenuScreen extends Screen {
         }
         firstInit = false;
         animateContent = true;
+    }
+
+    /** Übersicht eines Hauptpunkts: kurzer Text, darunter je Unterseite eine Karte mit Erklärung oder Live-Wert. */
+    private void initOverview(MenuConfig.Tab overview) {
+        int section = tabSection.get(currentTab);
+        List<Integer> children = new ArrayList<>();
+        for (int i = 0; i < tabs.size(); i++) {
+            if (!tabTopLevel.get(i) && tabSection.get(i) == section) {
+                children.add(i);
+            }
+        }
+        int cols = contentW >= 300 ? 2 : 1;
+        int cardH = 30;
+        int cw = (contentW - (cols - 1) * BTN_GAP) / cols;
+        int rows = (children.size() + cols - 1) / cols;
+        int cardsTop = top + panelH - 10 - rows * (cardH + BTN_GAP) + BTN_GAP;
+        for (int n = 0; n < children.size(); n++) {
+            int index = children.get(n);
+            MenuConfig.Tab child = tabs.get(index);
+            int x = contentX + (n % cols) * (cw + BTN_GAP);
+            int y = cardsTop + (n / cols) * (cardH + BTN_GAP);
+            String live = Live.get(child.live);
+            FlatButton card = new FlatButton(x, y, cw, cardH, Component.literal(color(child.name)), tabIcons.get(index),
+                    FlatButton.Style.ACTION, accent, () -> selectTab(index)).folder(true)
+                    .sub(live.isBlank() ? colorRaw(child.desc) : live);
+            if (!child.desc.isBlank()) {
+                card.tip(colorRaw(child.desc));
+            }
+            if (animateContent) {
+                card.appear((firstInit ? 120 : 0) + n * 30);
+            }
+            addRenderableWidget(card);
+        }
+        textY = top + HEADER_H + 30;
+        winSearch = null;
+        lines = new ArrayList<>();
+        for (String raw : overview.text) {
+            if (raw == null || raw.isEmpty()) {
+                lines.add(FormattedCharSequence.EMPTY);
+            } else {
+                lines.addAll(this.font.split(Component.literal(color(raw)), contentW - 6));
+            }
+        }
+        textH = Math.max(10, cardsTop - 8 - textY);
+        clampScroll();
+        if (animateContent) {
+            scrollAnim = scroll;
+        }
+        firstInit = false;
+        animateContent = true;
+    }
+
+    /** Alle Knöpfe aus allen sichtbaren Seiten (auch aus Ordnern), deren Name oder Tooltip den Suchbegriff enthält. */
+    private List<MenuConfig.Btn> searchResults(String query) {
+        String q = query.toLowerCase(Locale.ROOT);
+        List<MenuConfig.Btn> out = new ArrayList<>();
+        java.util.Set<String> seen = new java.util.HashSet<>();
+        for (MenuConfig.Tab t : tabs) {
+            if ("players".equalsIgnoreCase(t.type)) {
+                continue; // braucht einen ausgewählten Spieler
+            }
+            collect(t.buttons, q, out, seen);
+        }
+        return out.size() > 36 ? out.subList(0, 36) : out;
+    }
+
+    private static void collect(List<MenuConfig.Btn> buttons, String q, List<MenuConfig.Btn> out, java.util.Set<String> seen) {
+        for (MenuConfig.Btn b : buttons) {
+            if ("group".equalsIgnoreCase(b.type)) {
+                collect(b.buttons, q, out, seen);
+                continue;
+            }
+            String hay = (strip(b.label) + " " + colorRaw(b.tooltip).replaceAll("§.", "")).toLowerCase(Locale.ROOT);
+            if (hay.contains(q) && seen.add(b.type + "|" + b.value)) {
+                out.add(b);
+            }
+        }
     }
 
     /** Server-Fenster im Inhaltsbereich: Zurück-Knopf, Suche und Info oben in der Kopfzeile. */
@@ -576,7 +785,7 @@ public class MenuScreen extends Screen {
     }
 
     private void selectTab(int index) {
-        if (index < 0 || index >= tabs.size() || index == currentTab) {
+        if (index < 0 || index >= tabs.size() || (index == currentTab && searchQuery.isBlank() && openGroup == null)) {
             return;
         }
         if (win != null) {
@@ -587,6 +796,10 @@ public class MenuScreen extends Screen {
         captureUntil = 0;
         currentTab = index;
         lastTab = index;
+        searchQuery = "";
+        if (menuSearch != null) {
+            menuSearch.setValue("");
+        }
         tabChangedAt = System.currentTimeMillis();
         openGroup = null;
         scroll = 0;
@@ -789,11 +1002,12 @@ public class MenuScreen extends Screen {
         Theme t = Theme.c();
         Ui.panel(g, left, top, panelW, panelH, HEADER_H, SIDEBAR_W, t, accent);
         // gleitender Auswahl-Balken in der Seitenleiste
-        float target = tabTop + currentTab * tabStep;
+        float target = rowY.getOrDefault(currentTab, tabTop);
         barY = barY < 0 || !Ui.animated() ? target : Ui.approach(barY, target, 16f, dt);
         int by = Math.round(barY);
-        Ui.round(g, left + 4, by, SIDEBAR_W - 8, tabStep - 1, 2, t.highlight);
-        Ui.round(g, left + 4, by + 1, 3, tabStep - 3, 1, 0xFF000000 | accent);
+        int indent = tabTopLevel.get(currentTab) ? 0 : 12;
+        Ui.round(g, left + 4 + indent, by, SIDEBAR_W - 8 - indent, tabStep - 1, 2, t.highlight);
+        Ui.round(g, left + 4 + indent, by + 1, 3, tabStep - 3, 1, 0xFF000000 | accent);
     }
 
     @Override
@@ -854,10 +1068,17 @@ public class MenuScreen extends Screen {
         // Tab-Überschrift mit Akzentstrich – gleitet beim Wechsel herein
         MenuConfig.Tab tab = tabs.get(currentTab);
         float tin = Ui.since(tabChangedAt, 260);
+        String heading = color(tab.title.isBlank() ? tab.name : tab.title);
+        if (sectionMode && !searchQuery.isBlank()) {
+            heading = Theme.adapt("§f" + Lang.tr("citybuildmenu.search.title"));
+        } else if (!tabTopLevel.get(currentTab) && tabSection.get(currentTab) >= 0) {
+            // Pfad: Hauptpunkt › Unterseite
+            heading = Theme.adapt("§7" + strip(sectionList.get(tabSection.get(currentTab)).name) + " › §r") + heading;
+        }
         g.pose().pushPose();
         g.pose().translate(contentX + (1 - tin) * 10f, top + HEADER_H + 10, 0);
         g.pose().scale(1.2f, 1.2f, 1f);
-        g.drawString(this.font, color(tab.title), 0, 0, Ui.textAlpha(t.btnText, tin), false);
+        g.drawString(this.font, WinView.fit(this.font, heading, (int) ((contentW - 10) / 1.2f)), 0, 0, Ui.textAlpha(t.btnText, tin), false);
         g.pose().popPose();
         g.fill(contentX, top + HEADER_H + 23, contentX + (int) (28 * tin), top + HEADER_H + 25, 0xFF000000 | accent);
 
@@ -993,7 +1214,7 @@ public class MenuScreen extends Screen {
             return true;
         }
         if (mouseX >= left && mouseX <= left + SIDEBAR_W) {
-            selectTab(Math.max(0, Math.min(tabs.size() - 1, currentTab - (int) Math.signum(scrollY))));
+            stepRow(-(int) Math.signum(scrollY));
             return true;
         }
         return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
@@ -1043,19 +1264,39 @@ public class MenuScreen extends Screen {
         if (win != null && keyCode >= InputConstants.KEY_1 && keyCode <= InputConstants.KEY_9) {
             return super.keyPressed(keyCode, scanCode, modifiers);
         }
+        if (menuSearch != null && menuSearch.isFocused() && keyCode != InputConstants.KEY_ESCAPE) {
+            return super.keyPressed(keyCode, scanCode, modifiers);
+        }
         if (keyCode >= InputConstants.KEY_1 && keyCode <= InputConstants.KEY_9) {
-            selectTab(keyCode - InputConstants.KEY_1);
+            int wanted = keyCode - InputConstants.KEY_1;
+            int n = 0;
+            for (int i = 0; i < tabs.size(); i++) {
+                if (tabTopLevel.get(i) && n++ == wanted) {
+                    selectTab(i);
+                    break;
+                }
+            }
             return true;
         }
         if (keyCode == InputConstants.KEY_DOWN || keyCode == InputConstants.KEY_PAGEDOWN) {
-            selectTab(Math.min(tabs.size() - 1, currentTab + 1));
+            stepRow(1);
             return true;
         }
         if (keyCode == InputConstants.KEY_UP || keyCode == InputConstants.KEY_PAGEUP) {
-            selectTab(Math.max(0, currentTab - 1));
+            stepRow(-1);
             return true;
         }
         return super.keyPressed(keyCode, scanCode, modifiers);
+    }
+
+    /** Eine Zeile in der Seitenleiste weiter (+1) oder zurück (-1). */
+    private void stepRow(int dir) {
+        computeSideRows();
+        int pos = sideRows.indexOf(currentTab);
+        int next = Math.max(0, Math.min(sideRows.size() - 1, pos + dir));
+        if (pos >= 0 && next != pos) {
+            selectTab(sideRows.get(next));
+        }
     }
 
     @Override

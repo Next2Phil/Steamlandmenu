@@ -22,25 +22,37 @@ import java.util.regex.Pattern;
 /**
  * Inhalt eines Server-Fensters (Kacheln + Fußleiste), unabhängig davon, wo es gezeichnet wird:
  * im Steamland-Menü rechts neben der Seitenleiste oder – als Notlösung – im eigenen Fenster.
- * Besondere Items oben (CUSTOM_DATA steamland_ui = info | search) landen in der Kopfzeile statt als Kachel.
+ * Besondere Items (CUSTOM_DATA steamland_ui):
+ * <ul>
+ *     <li>info, search: in der Kopfzeile statt als Kachel</li>
+ *     <li>filter: kleine Schalter in einer Leiste über den Kacheln (steamland_on = gewählt)</li>
+ *     <li>section: Überschrift mit Trennlinie über die ganze Breite</li>
+ * </ul>
  */
 public class WinView {
-    record Tile(int slot, ItemStack stack, boolean click, String name, String sub, boolean glow) {
+    record Tile(int slot, ItemStack stack, boolean click, String name, String sub, boolean glow, boolean on) {
     }
 
     private static final Pattern NAV = Pattern.compile("(?i)zurück|schließen|seite|weiter|vorherige|nächste|abbrechen|back|close|page|next|previous|cancel|[◀▶«»←→]");
-    static final int TILE_H = 30, GAP = 4, FOOT_H = 18;
+    static final int TILE_H = 30, GAP = 4, FOOT_H = 18, CHIP_H = 14, SECTION_H = 14;
 
     int id = -1;
     String title = "";
     private final List<Tile> tiles = new ArrayList<>();
     private final List<Tile> footer = new ArrayList<>();
+    private final List<Tile> filters = new ArrayList<>();
+    /** Überschriften im Kachel-Raster (gleiche Reihenfolge wie die Slots). */
+    private final java.util.Set<Integer> sections = new java.util.HashSet<>();
     /** Kopfzeile: Info-Item (Tooltip) und Such-Befehl mit {q}. */
     ItemStack info = ItemStack.EMPTY;
     String searchCmd = "";
     String searchHint = "";
 
-    private int x, y, w, h, cols, tileW, visRows;
+    private int x, y, w, h, cols, tileW;
+    /** Lage jeder Kachel relativ zum Raster-Anfang: x, y, Breite, Höhe. */
+    private final List<int[]> places = new ArrayList<>();
+    private final List<int[]> chipPlaces = new ArrayList<>();
+    private int gridY, contentH;
     private int scroll;
     private float scrollAnim;
     long openedAt = System.currentTimeMillis();
@@ -67,6 +79,8 @@ public class WinView {
         int rows = Math.max(1, p.rows());
         tiles.clear();
         footer.clear();
+        filters.clear();
+        sections.clear();
         info = ItemStack.EMPTY;
         searchCmd = "";
         searchHint = "";
@@ -105,6 +119,16 @@ public class WinView {
                 searchHint = n.replaceAll("§.", "");
                 continue;
             }
+            boolean click = (p.clickable() & (1L << s)) != 0;
+            if (ui != null && "filter".equals(ui.getString("steamland_ui"))) {
+                filters.add(new Tile(s, st, click, n, "", false, ui.getBoolean("steamland_on")));
+                continue;
+            }
+            if (ui != null && "section".equals(ui.getString("steamland_ui"))) {
+                sections.add(s);
+                tiles.add(new Tile(s, st, false, n, "", false, false));
+                continue;
+            }
             String sub = "";
             ItemLore lore = st.get(DataComponents.LORE);
             if (lore != null) {
@@ -117,7 +141,7 @@ public class WinView {
                 }
             }
             boolean glow = Boolean.TRUE.equals(st.get(DataComponents.ENCHANTMENT_GLINT_OVERRIDE));
-            Tile t = new Tile(s, st, (p.clickable() & (1L << s)) != 0, n, sub, glow);
+            Tile t = new Tile(s, st, click, n, sub, glow, false);
             (footerRow && s / 9 == last ? footer : tiles).add(t);
         }
         if (!sameTitle) {
@@ -144,13 +168,6 @@ public class WinView {
         return path.endsWith("glass_pane") && name.replaceAll("§.", "").isBlank();
     }
 
-    /** Wie hoch wäre das Fenster gerne (für das eigene Fenster)? */
-    int wantedHeight(int width) {
-        int c = Math.max(1, (width - 16 + GAP) / (170 + GAP));
-        int gridRows = Math.max(1, (tiles.size() + c - 1) / c);
-        return 6 + gridRows * (TILE_H + GAP) + (footer.isEmpty() ? 6 : FOOT_H + 12);
-    }
-
     /** Bereich festlegen, in dem gezeichnet wird. */
     void layout(int x, int y, int w, int h, int minTile) {
         this.x = x;
@@ -159,27 +176,69 @@ public class WinView {
         this.h = h;
         cols = Math.max(1, (w + GAP) / (minTile + GAP));
         tileW = (w - (cols - 1) * GAP) / cols;
-        int foot = footer.isEmpty() ? 0 : FOOT_H + 10;
-        visRows = Math.max(1, (h - foot + GAP) / (TILE_H + GAP));
-        int gridRows = Math.max(1, (tiles.size() + cols - 1) / cols);
-        scroll = Math.max(0, Math.min(scroll, Math.max(0, gridRows - visRows)));
+
+        // Filterleiste: Schalter nebeneinander, bei Bedarf in einer zweiten Reihe
+        chipPlaces.clear();
+        Font font = Minecraft.getInstance().font;
+        int cx = 0, cy = 0;
+        for (Tile f : filters) {
+            int cw = Math.min(w, 20 + font.width(Theme.adapt(f.name())) + 8);
+            if (cx > 0 && cx + cw > w) {
+                cx = 0;
+                cy += CHIP_H + 3;
+            }
+            chipPlaces.add(new int[]{cx, cy, cw, CHIP_H});
+            cx += cw + 3;
+        }
+        gridY = filters.isEmpty() ? 0 : cy + CHIP_H + 8;
+
+        // Kacheln; eine Überschrift beginnt immer eine neue Zeile und geht über die ganze Breite
+        places.clear();
+        int col = 0, ry = 0;
+        for (Tile t : tiles) {
+            if (sections.contains(t.slot())) {
+                if (col > 0) {
+                    ry += TILE_H + GAP;
+                    col = 0;
+                }
+                places.add(new int[]{0, ry, w, SECTION_H});
+                ry += SECTION_H + GAP;
+                continue;
+            }
+            places.add(new int[]{col * (tileW + GAP), ry, tileW, TILE_H});
+            if (++col == cols) {
+                col = 0;
+                ry += TILE_H + GAP;
+            }
+        }
+        contentH = Math.max(0, (col > 0 ? ry + TILE_H : ry - GAP));
+        scroll = Math.max(0, Math.min(scroll, maxScroll()));
+    }
+
+    private int maxScroll() {
+        return Math.max(0, contentH - (gridBottom() - gridTop()));
     }
 
     private int gridTop() {
-        return y;
+        return y + gridY;
     }
 
     private int gridBottom() {
-        return y + visRows * (TILE_H + GAP) - GAP;
+        return y + h - (footer.isEmpty() ? 0 : FOOT_H + 10);
     }
 
     private int[] rect(int index) {
-        float r = index / cols - scrollAnim;
-        int c = index % cols;
-        if (r <= -1 || r >= visRows) {
+        int[] pl = places.get(index);
+        int ry = gridTop() + pl[1] - Math.round(scrollAnim);
+        if (ry + pl[3] <= gridTop() - 1 || ry >= gridBottom()) {
             return null;
         }
-        return new int[]{x + c * (tileW + GAP), y + Math.round(r * (TILE_H + GAP)), tileW, TILE_H};
+        return new int[]{x + pl[0], ry, pl[2], pl[3]};
+    }
+
+    private int[] chipRect(int index) {
+        int[] pl = chipPlaces.get(index);
+        return new int[]{x + pl[0], y + pl[1], pl[2], pl[3]};
     }
 
     private int[] footRect(int index) {
@@ -203,6 +262,11 @@ public class WinView {
             return false;
         }
         Tile hit = null;
+        for (int i = 0; i < filters.size() && hit == null; i++) {
+            if (in(chipRect(i), mx, my)) {
+                hit = filters.get(i);
+            }
+        }
         for (int i = 0; i < tiles.size() && hit == null; i++) {
             if (my >= gridTop() && my < gridBottom() && in(rect(i), mx, my)) {
                 hit = tiles.get(i);
@@ -230,8 +294,7 @@ public class WinView {
     }
 
     public boolean mouseScrolled(double sy) {
-        int gridRows = Math.max(1, (tiles.size() + cols - 1) / Math.max(1, cols));
-        scroll = Math.max(0, Math.min(scroll - (int) Math.signum(sy), Math.max(0, gridRows - visRows)));
+        scroll = Math.max(0, Math.min(scroll - (int) Math.signum(sy) * (TILE_H + GAP), maxScroll()));
         return true;
     }
 
@@ -261,6 +324,17 @@ public class WinView {
         scrollAnim = Ui.approach(scrollAnim, scroll, 16f, dt);
         Theme t = Theme.c();
         ItemStack hoverStack = ItemStack.EMPTY;
+        for (int i = 0; i < filters.size(); i++) {
+            int[] r = chipRect(i);
+            boolean hv = in(r, mouseX, mouseY);
+            drawChip(g, font, filters.get(i), r, hv && filters.get(i).click(), t, Ui.since(openedAt + i * 18L, 200), dt);
+            if (hv) {
+                hoverStack = filters.get(i).stack();
+            }
+        }
+        if (!filters.isEmpty()) {
+            g.fill(x, gridTop() - 5, x + w, gridTop() - 4, t.border);
+        }
         g.enableScissor(x - 4, gridTop() - 2, x + w + 4, gridBottom() + 2);
         for (int i = 0; i < tiles.size(); i++) {
             int[] r = rect(i);
@@ -268,10 +342,15 @@ public class WinView {
                 continue;
             }
             float appear = Ui.since(openedAt + Math.min(260, i * 14L), 220);
+            Tile tile = tiles.get(i);
+            if (sections.contains(tile.slot())) {
+                drawSection(g, font, tile, r, t, appear);
+                continue;
+            }
             boolean hv = mouseY >= gridTop() && mouseY < gridBottom() && in(r, mouseX, mouseY);
-            drawTile(g, font, tiles.get(i), r, hv && tiles.get(i).click(), false, t, appear, dt);
+            drawTile(g, font, tile, r, hv && tile.click(), false, t, appear, dt);
             if (hv) {
-                hoverStack = tiles.get(i).stack();
+                hoverStack = tile.stack();
             }
         }
         g.disableScissor();
@@ -286,18 +365,50 @@ public class WinView {
                 hoverStack = footer.get(i).stack();
             }
         }
-        int gridRows = (tiles.size() + cols - 1) / Math.max(1, cols);
-        if (gridRows > visRows) {
+        int max = maxScroll();
+        if (max > 0) {
             int trackH = gridBottom() - gridTop();
-            int barH = Math.max(12, trackH * visRows / gridRows);
-            int barY = gridTop() + (int) ((trackH - barH) * scrollAnim / Math.max(1, gridRows - visRows));
+            int barH = Math.max(12, trackH * trackH / Math.max(1, contentH));
+            int barY = gridTop() + (int) ((trackH - barH) * scrollAnim / max);
             Ui.round(g, x + w + 2, gridTop(), 2, trackH, 1, t.hoverBg);
             Ui.round(g, x + w + 2, barY, 2, barH, 1, 0xFF000000 | accent());
         }
-        if (tiles.isEmpty() && footer.isEmpty()) {
+        if (tiles.isEmpty() && footer.isEmpty() && filters.isEmpty()) {
             g.drawCenteredString(font, Theme.adapt("§7…"), x + w / 2, y + h / 2, t.muted);
         }
         return hoverStack;
+    }
+
+    /** Filter-Schalter: klein und flach, der gewählte in Akzentfarbe. */
+    private void drawChip(GuiGraphics g, Font font, Tile chip, int[] r, boolean hovered, Theme t, float appear, float dt) {
+        float ht = Ui.approach(hover.getOrDefault(chip.slot(), 0f), hovered ? 1f : 0f, 14f, dt);
+        hover.put(chip.slot(), ht);
+        int acc = accent();
+        int bg = chip.on() ? Ui.rgba(acc, 0.85f) : Ui.mix(t.hoverBg, t.btnHover, ht);
+        Ui.round(g, r[0], r[1], r[2], r[3], r[3] / 2, Ui.fade(bg, appear));
+        if (!chip.on() && ht > 0.01f) {
+            Ui.outline(g, r[0], r[1], r[2], r[3], r[3] / 2, Ui.rgba(acc, 0.6f * ht));
+        }
+        g.pose().pushPose();
+        g.pose().translate(r[0] + 4, r[1] + 1, 0);
+        g.pose().scale(0.75f, 0.75f, 1f);
+        g.renderItem(chip.stack(), 0, 0);
+        g.pose().popPose();
+        String name = fit(font, chip.name().replaceAll("§[0-9a-fk-or]", ""), r[2] - 24);
+        int color = chip.on() ? 0xFF1B1B1B : (chip.click() ? t.btnText : t.muted);
+        g.drawString(font, name, r[0] + 19, r[1] + (r[3] - 8) / 2 + 1, Ui.textAlpha(color, appear), false);
+    }
+
+    /** Überschrift im Raster: Text links, Linie bis zum Rand. */
+    private void drawSection(GuiGraphics g, Font font, Tile sec, int[] r, Theme t, float appear) {
+        String text = Theme.adapt(sec.name());
+        int ty = r[1] + (r[3] - 8) / 2 + 1;
+        g.drawString(font, text, r[0] + 1, ty, Ui.textAlpha(t.text, appear), false);
+        int lx = r[0] + font.width(text) + 6;
+        if (lx < r[0] + r[2]) {
+            g.fill(lx, ty + 4, r[0] + r[2], ty + 5, Ui.fade(t.border, appear));
+        }
+        g.fill(r[0], r[1] + r[3] - 1, r[0] + 18, r[1] + r[3], Ui.rgba(accent(), appear));
     }
 
     private void drawTile(GuiGraphics g, Font font, Tile tile, int[] r, boolean hovered, boolean compact, Theme t, float appear, float dt) {

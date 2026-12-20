@@ -1,12 +1,23 @@
 #!/usr/bin/env python3
-"""Steamland-Menü v2: erzeugt default_menu.json (DE) und default_menu_en.json (EN) aus EINER Quelle.
-Aufruf: python3 gen_menu2.py <ausgabe_de.json> <ausgabe_en.json>
-Neu geordnet: 11 Spieler-Tabs statt 14, klare Gruppen, Einstellungen mit HUD-Fenster und Designs."""
+"""Erzeugt den Menü-Inhalt auf Deutsch und Englisch aus einer gemeinsamen Quelle.
+
+Aufruf (im Projektordner):
+    python3 tools/gen_menu.py src/main/resources/assets/citybuildmenu/default_menu.json \
+        src/main/resources/assets/citybuildmenu/default_menu_en.json
+
+Aufbau: build() beschreibt alle Knöpfe, restructure() ordnet sie in die aufklappbaren Hauptpunkte
+der Seitenleiste ein. Längere Texte (Regeln, Welten, Arena …) stehen in menu_texts.json."""
 import json
 import sys
 
-OLD = json.load(open(__file__.replace('gen_menu.py','menu_old_texts.json'), encoding='utf-8'))
+TEXTS = json.load(open(__file__.replace('gen_menu.py', 'menu_texts.json'), encoding='utf-8'))
 LANG = 'de'
+
+
+def plain(s):
+    """Name ohne Farbcodes und Symbole, als feste Kennung."""
+    import re as _re
+    return _re.sub(r"&[0-9a-fk-or]", "", s).strip()
 
 
 def L(de, en):
@@ -21,7 +32,7 @@ def B(de, en, value, icon="", tip_de="", tip_en="", type="command", confirm=Fals
 
 
 def C(de, en, value, icon="", tip_de="", tip_en=""):
-    """Früher: Text im Chat vorschreiben. Jetzt: Eingabe-Fenster, sofern bekannt."""
+    """Knopf mit Eingabe: öffnet ein Eingabe-Fenster, sonst wird der Befehl in den Chat geschrieben."""
     if value in forms():
         tpl, fields = forms()[value]
         b = B(de.rstrip('.').rstrip('…').rstrip(), en.rstrip('.').rstrip('…').rstrip(), tpl, icon, tip_de, tip_en, type="form")
@@ -59,7 +70,7 @@ RANKS = ["mod", "architekt", "unterstuetzer", "ordensschwester", "discord", "adm
 
 
 def forms():
-    """Befehl (mit {feld}) und Felder für jeden früheren Chat-Knopf."""
+    """Befehl (mit {feld}) und Eingabefelder für jeden Knopf mit Eingabe."""
     co = lambda: [f("u", "Spieler", "Player", "player", opt=True, h_de="leer = alle", h_en="empty = everyone"),
                   f("t", "Zeitraum", "Time", "word", d="1d", h_de="z. B. 30m, 6h, 2d", h_en="e.g. 30m, 6h, 2d"),
                   NUM("r", "Radius (Blöcke)", "Radius (blocks)", d="10")]
@@ -154,25 +165,26 @@ def FORM(de, en, key, icon="", tip_de="", tip_en="", confirm=False):
 
 def G(de, en, icon, tip_de, tip_en, buttons, text_de=None, text_en=None):
     return {"label": L(de, en), "type": "group", "value": "", "icon": icon, "tooltip": L(tip_de, tip_en),
-            "buttons": buttons, "text": L(text_de or [], text_en or [])}
+            "buttons": buttons, "text": L(text_de or [], text_en or []), "_id": plain(de)}
 
 
 def T(de, en, icon, title_de, title_en, text_de, text_en, buttons, admin=False, type="info"):
-    t = {"name": L(de, en), "icon": icon, "type": type, "title": L(title_de, title_en), "text": L(text_de, text_en), "buttons": buttons}
+    t = {"name": L(de, en), "icon": icon, "type": type, "title": L(title_de, title_en), "text": L(text_de, text_en), "buttons": buttons,
+         "_id": plain(de)}
     if admin:
         t["adminOnly"] = True
     return t
 
 
-def old(name):
-    return OLD[name][LANG]
+def text_of(name):
+    return TEXTS[name][LANG]
 
 
 def starthilfe():
-    """Alte Starthilfe, Abschnitt 'Sterben' an Corpse/zurueck angepasst."""
+    """Text der Starthilfe; der Abschnitt zum Sterben beschreibt Leiche und /zurueck."""
     out = []
     skip = False
-    for line in old('&aStarthilfe'):
+    for line in text_of('&aStarthilfe'):
         if line.startswith('&6&l4.'):
             skip = True
             out.append(line)
@@ -232,7 +244,7 @@ def build():
             B("&aJob wählen", "&aChoose a job", "job", "minecraft:iron_pickaxe"),
             B("&6Bank", "&6Bank", "bank", "numismatics:cog"),
             B("&eTagesaufgaben", "&eDaily tasks", "aufgaben", "minecraft:writable_book"),
-        ], OLD['&aStarthilfe']['de'] if False else None, None),
+        ]),
         B("&6✎ Leitfaden", "&6✎ Guide", "leitfaden", "minecraft:compass", "Erste Schritte mit Belohnung", "First steps with rewards"),
         B("&b✉ Neuigkeiten", "&b✉ News", "news", "minecraft:bell", "Serverupdates & Changelog", "Server updates & changelog"),
         B("&bHäufige Fragen", "&bFAQ", "faq", "minecraft:book"),
@@ -245,7 +257,7 @@ def build():
 
     # ------------------------------------------------------------------ Reisen
     tabs.append(T("Reisen", "Travel", "minecraft:ender_pearl", "Welten, Zuhause & Teleport", "Worlds, homes & teleport",
-                  old('Welten') + ["", L("&eHomes: &f/sethome <Name>, mehrere möglich. &eTPA: &fTeleport-Anfrage an einen Spieler.",
+                  text_of('Welten') + ["", L("&eHomes: &f/sethome <Name>, mehrere möglich. &eTPA: &fTeleport-Anfrage an einen Spieler.",
                                          "&eHomes: &f/sethome <name>, several allowed. &eTPA: &fteleport request to a player.")],
                   None, [
         B("&eSpawn", "&eSpawn", "spawn", "minecraft:beacon"),
@@ -274,11 +286,11 @@ def build():
             B("&6Adressbuch", "&6Address book", "adressbuch", "minecraft:book"),
         ]),
     ]))
-    tabs[-1]["text"] = old('Welten') + ["", L("&eHomes: &f/sethome <Name>, mehrere möglich. &eTPA: &fTeleport-Anfrage an einen Spieler.",
+    tabs[-1]["text"] = text_of('Welten') + ["", L("&eHomes: &f/sethome <Name>, mehrere möglich. &eTPA: &fTeleport-Anfrage an einen Spieler.",
                                               "&eHomes: &f/sethome <name>, several allowed. &eTPA: &fteleport request to a player.")]
 
     # ------------------------------------------------------------------ Grundstück
-    tabs.append(T("Grundstück", "Plot", "minecraft:golden_shovel", "Grundstück & Claims", "Plot & Claims", old('Grundstück'), old('Grundstück'), [
+    tabs.append(T("Grundstück", "Plot", "minecraft:golden_shovel", "Grundstück & Claims", "Plot & Claims", text_of('Grundstück'), text_of('Grundstück'), [
         B("&aZu meinem Grundstück", "&aTo my plot", "gs", "minecraft:grass_block"),
         B("&aFreies Land finden", "&aFind free land", "trigger cb_land", "minecraft:filled_map"),
         B("&6⌂ Finanzen", "&6⌂ Finances", "finanzen", "minecraft:gold_block", "Kasse, Gebühren, Rechnungen, Auto-Zahlung, Urlaub, Kontoauszug",
@@ -340,7 +352,7 @@ def build():
 
     # ------------------------------------------------------------------ Geld & Jobs
     tabs.append(T("Geld & Jobs", "Money & Jobs", "numismatics:cog", "Geld, Bank, Jobs & Verkaufen", "Money, bank, jobs & selling",
-                  old('Wirtschaft'), old('Wirtschaft'), [
+                  text_of('Wirtschaft'), text_of('Wirtschaft'), [
         B("&6Bank", "&6Bank", "bank", "numismatics:cog"),
         B("&aJob", "&aJob", "job", "minecraft:iron_pickaxe"),
         B("&eJob-Aufträge", "&eJob quests", "job auftraege", "minecraft:writable_book", "3 neue jeden Tag", "3 new ones every day"),
@@ -401,12 +413,12 @@ def build():
         "&6Laden &f= dein Angebot: der Eintrag im Verzeichnis. Steht er in deinem Ladenlokal (oder auf deinem Grundstück), "
         "erscheinen deine Verkaufsautomaten automatisch im &b▤ Schaufenster&f.",
         "&eSo geht's: &f1. Ladenlokal kaufen oder eigenes Gebäude nutzen  2. Numismatics-Verkaufsautomaten aufstellen  3. &eLaden eintragen &f(am Eingang stehen).",
-    ] + [l for l in old('Handel') if not l.startswith('&aUnter') and not l.startswith('&bLäden') and not l.startswith('&bAuktionshaus')], [
+    ] + [l for l in text_of('Handel') if not l.startswith('&aUnter') and not l.startswith('&bLäden') and not l.startswith('&bAuktionshaus')], [
         "&6Storefront &f= the room: a ready-made shop of the city in the shop world, with a daily tax.",
         "&6Shop &f= your offer: the entry in the directory. If it is in your storefront (or on your plot), "
         "your vending machines show up automatically in the &b▤ shop window&f.",
         "&eHow to: &f1. Buy a storefront or use your own building  2. Place Numismatics vending machines  3. &eList your shop &f(stand at the entrance).",
-    ] + [l for l in OLD['Handel']['en'] if not l.startswith('&aSub') and not l.startswith('&bShops') and not l.startswith('&bAuction')], [
+    ] + [l for l in TEXTS['Handel']['en'] if not l.startswith('&aSub') and not l.startswith('&bShops') and not l.startswith('&bAuction')], [
         B("&6Meine Läden", "&6My shops", "laden meine", "minecraft:writable_book", "Bearbeiten, Statistik, öffnen/schließen", "Edit, statistics, open/close"),
         B("&aLaden eintragen…", "&aList your shop…", "laden neu", "minecraft:oak_sign", "Am Eingang stehen, Icon-Item in der Hand", "Stand at the entrance, icon item in hand"),
         B("&aLäden öffnen", "&aOpen my shops", "laden offen", "minecraft:lime_dye"),
@@ -532,10 +544,10 @@ def build():
     ]))
 
     # ------------------------------------------------------------------ Arena & Polizei
-    arena_txt = old('&4Arena')
-    pol_txt = old('&9Polizei')
+    arena_txt = text_of('&4Arena')
+    pol_txt = text_of('&9Polizei')
     tabs.append(T("&cArena", "&cArena", "minecraft:iron_sword", "PvP & Wellen-Arena", "PvP & wave arena",
-                  ["&4&lWellen-Arena"] + arena_txt, ["&4&lWave arena"] + OLD['&4Arena']['en'], [
+                  ["&4&lWellen-Arena"] + arena_txt, ["&4&lWave arena"] + TEXTS['&4Arena']['en'], [
         G("&6⚔ PvP-Arena", "&6⚔ PvP arena", "minecraft:diamond_sword", "1v1, 2v2, 3v3 – Wetten, Saisons, Rangliste", "1v1, 2v2, 3v3 – bets, seasons, ranking", [
             B("&6PvP-Menü", "&6PvP menu", "pvp", "minecraft:diamond_sword", "Anstellen, wetten, Rangliste", "Queue, bet, ranking"),
             B("&a1 gegen 1", "&a1 vs 1", "pvp anstellen 1v1", "minecraft:iron_sword"),
@@ -557,7 +569,7 @@ def build():
 
     # ------------------------------------------------------------------ Polizei & Recht
     tabs.append(T("&9Polizei & Recht", "&9Police & Law", "minecraft:iron_bars", "Kopfgeld, Verwarnungen & Gefängnis", "Bounties, warnings & jail",
-                  pol_txt, OLD['&9Polizei']['en'], [
+                  pol_txt, TEXTS['&9Polizei']['en'], [
         B("&9Polizeibrett", "&9Police board", "kopfgeld", "minecraft:iron_bars", "Aufträge für Kopfgeldjäger", "Contracts for bounty hunters"),
         B("&cFahndungsliste", "&cWanted list", "fahndung", "minecraft:skeleton_skull"),
         B("Meine Verwarnungen", "My warnings", "verwarnungen", "minecraft:paper"),
@@ -599,12 +611,12 @@ def build():
     ], type="players"))
 
     # ------------------------------------------------------------------ Hilfe
-    info = old('&bInfo')
+    info = text_of('&bInfo')
     extra_de = ["", "&e&lHilfe", "&e/befehle &f– alle Befehle mit Kurzform  &e/faq &f– häufige Fragen  &e/support <Text> &f– Ticket ans Team",
                 "&7Kurzbefehle: &e/fin &7Finanzen, &e/sf &7Schaufenster, &e/bp &7Baupläne, &e/gsm &7Grundstücksmarkt, &e/ld &7Läden, &e/vk &7Alles verkaufen"]
     extra_en = ["", "&e&lHelp", "&e/befehle &f– all commands with short form  &e/faq &f– frequent questions  &e/support <text> &f– ticket to the team",
                 "&7Shortcuts: &e/fin &7finances, &e/sf &7shop window, &e/bp &7blueprints, &e/gsm &7land market, &e/ld &7shops, &e/vk &7sell all"]
-    rules = old('Regeln')
+    rules = text_of('Regeln')
     tabs.append(T("&6Unterstützen", "&6Support us", "minecraft:golden_apple", "Steamland unterstützen", "Support Steamland",
                   [L("&6Spenden halten den Server am Laufen. &fAls Dank gibt es den Rang &9Unterstützer &fmit rein optischen Extras – "
                      "kein Vorteil im Spiel (so wollen es auch die Regeln von Mojang).", ""),
@@ -626,7 +638,7 @@ def build():
     ]))
 
     tabs.append(T("&bHilfe", "&bHelp", "minecraft:book", "Hilfe, Befehle & Regeln", "Help, commands & rules",
-                  ["&6&lRegeln"] + rules + [""] + info + extra_de, ["&6&lRules"] + OLD['Regeln']['en'] + [""] + OLD['&bInfo']['en'] + extra_en, [
+                  ["&6&lRegeln"] + rules + [""] + info + extra_de, ["&6&lRules"] + TEXTS['Regeln']['en'] + [""] + TEXTS['&bInfo']['en'] + extra_en, [
         B("&bHäufige Fragen", "&bFAQ", "faq", "minecraft:book"),
         B("&e⌨ Befehle & Kurzbefehle", "&e⌨ Commands & shortcuts", "befehle", "minecraft:knowledge_book",
           "Alle Befehle nach Themen, mit Kurzform – Klick führt aus. Teambefehle fürs Team.",
@@ -711,7 +723,7 @@ def build():
         G("&eAkzentfarbe", "&eAccent colour", "minecraft:orange_dye", "Linien, Markierungen, Hover", "Lines, highlights, hover", accents),
         B("&ePreise im Tooltip an/aus", "&ePrices in tooltip on/off", "pricetip", "minecraft:gold_nugget",
           "Shop- & Auktionspreise beim Drüberfahren", "Shop & auction prices on hover", type="theme"),
-        B("Alte Seitenleiste an/aus", "Old sidebar on/off", "sidebar", "minecraft:item_frame", "Nur ohne HUD sichtbar", "Only visible without the HUD"),
+        B("Klassische Anzeige rechts an/aus", "Classic sidebar on/off", "sidebar", "minecraft:item_frame", "Die einfache Anzeige rechts – nur ohne HUD sichtbar", "The simple display on the right – only visible without the HUD"),
         B("&eMenü-Animationen an/aus", "&eMenu animations on/off", "uianim", "minecraft:feather",
           "Übergänge, Hover-Effekte, Design-Animationen", "Transitions, hover effects, theme animations", type="theme"),
         B("&b✉ Neuigkeiten beim Joinen an/aus", "&b✉ News on join on/off", "news umschalten", "minecraft:bell",
@@ -719,48 +731,347 @@ def build():
     ]))
 
     # ------------------------------------------------------------------ Admin: Spieler (aus alter Version, ergänzt)
-    dedupe(tabs)
-    tabs.extend(team_tabs())
-    return tabs
+    return restructure(tabs, team_tabs())
 
 
-# Knöpfe, die woanders schon besser aufgehoben sind (Tab-Name ohne Farbcode, Befehl)
-DROP = {
-    ("Start", "serie"), ("Start", "faq"), ("Start", "support {text}"),
-    ("Reisen", "arena"),
-    ("Geld & Jobs", "kosten"), ("Geld & Jobs", "saison"),
-    ("Polizei & Recht", "kopfgeld abgeben {spieler}"),
-    ("Unterstützen", "reittier"), ("Unterstützen", "tragen {spieler}"), ("Unterstützen", "absetzen"),
-}
-# gleiche Regeln für die englische Fassung
-for _de, _en in (("Start", "Start"), ("Reisen", "Travel"), ("Geld & Jobs", "Money & Jobs"),
-                 ("Polizei & Recht", "Police & Law"), ("Unterstützen", "Support us")):
-    DROP |= {(_en, v) for (t, v) in list(DROP) if t == _de}
+# ---------------------------------------------------------------- Aufbau der Seitenleiste
+EMOJI = "⌂✎▤🎉🗝🎰🗳🏁💛✦⚙⬆⌨✉🏅⚔⚒"
 
 
-def dedupe(tabs):
-    """Jeder Knopf nur einmal: in einer Gruppe fliegt raus, was im selben Tab schon oben steht; dazu die DROP-Liste."""
+def unify(s):
+    """„Spielerläden“ und „Läden“ sind dasselbe System – überall nur noch „Läden“."""
+    for a, z in (("Spielerläden", "Läden"), ("Spielerladen", "Laden"), ("Player shops", "Shops"), ("player shops", "shops"),
+                 ("player shop", "shop")):
+        s = s.replace(a, z)
+    return s
+
+
+def tidy(b):
+    """Einheitliche Beschriftung: keine Symbole vor dem Namen, „…“ nur bei Eingabe-Fenstern."""
     import re as _re
-    for t in tabs:
-        name = _re.sub(r"&[0-9a-fk-or]", "", t["name"]).strip()
-        top = {(b["type"], b.get("value", "")) for b in t["buttons"] if b["type"] != "group"}
+    if b.get("type") != "theme" and b.get("label"):
+        lab = b["label"]
+        for ch in EMOJI:
+            lab = lab.replace(ch + " ", "").replace(ch, "")
+        lab = _re.sub(r"(&[0-9a-fk-or])+\s+", lambda m: m.group(0).strip(), lab)
+        lab = lab.replace("...", "…").strip()
+        if b["type"] != "form" and lab.endswith("…") and b["type"] != "chat":
+            lab = lab.rstrip("…").rstrip()
+        b["label"] = lab
+    for t in ("label", "tooltip"):
+        if b.get(t):
+            b[t] = unify(b[t])
+    if b.get("text"):
+        b["text"] = [unify(x) for x in b["text"]]
+    for x in b.get("buttons", []):
+        tidy(x)
+    b.pop("_id", None)
+    return b
 
-        def keep(b, nested):
-            key = (b["type"], b.get("value", ""))
-            if (name, b.get("value", "")) in DROP:
-                return False
-            return not (nested and key in top)
 
-        new = []
-        for b in t["buttons"]:
-            if not keep(b, False):
-                continue
+def restructure(old_tabs, team):
+    """Ordnet die Knöpfe aus build() in Hauptpunkte mit Unterseiten.
+    Jeder Knopf wird über seinen Befehl gefunden, jede Gruppe über ihren deutschen Namen."""
+    import copy
+    pool_b, pool_g, pool_t = {}, {}, {}
+
+    def walk(bs):
+        for b in bs:
             if b["type"] == "group":
-                b["buttons"] = [x for x in b["buttons"] if keep(x, True)]
-                if not b["buttons"]:
-                    continue
-            new.append(b)
-        t["buttons"] = new
+                pool_g.setdefault(b["_id"], b)
+                walk(b["buttons"])
+            else:
+                pool_b.setdefault((b["type"], b.get("value", "")), b)
+    for t in old_tabs + team:
+        pool_t[t["_id"]] = t
+        walk(t["buttons"])
+    used = set()
+
+    def btn(value, type=None):
+        for (ty, v), b in pool_b.items():
+            if v == value and (type is None or ty == type):
+                used.add((ty, v))
+                return copy.deepcopy(b)
+        raise KeyError("Knopf fehlt: " + value)
+
+    def grp(gid, inline=False):
+        g = pool_g[gid]
+        for x in g["buttons"]:
+            used.add((x["type"], x.get("value", "")))
+        return copy.deepcopy(g["buttons"] if inline else g)
+
+    def grp_text(gid):
+        return list(pool_g[gid].get("text") or [])
+
+    def text(tid):
+        return list(pool_t[tid]["text"])
+
+    def sub(sec, de, en, icon, desc_de, desc_en, buttons, txt=None, live="", title_de=None, title_en=None, type="info"):
+        flat = []
+        for b in buttons:
+            flat.extend(b if isinstance(b, list) else [b])
+        t = {"name": L(de, en), "icon": icon, "type": type, "title": L(title_de or de, title_en or en),
+             "text": [unify(x) for x in (txt or [])], "buttons": [tidy(b) for b in flat], "section": sec,
+             "desc": L(desc_de, desc_en)}
+        if live:
+            t["live"] = live
+        return t
+
+    sections, tabs = [], []
+
+    def section(de, en, icon, title_de, title_en, text_de, text_en, badge="", team_only=False, admin_only=False):
+        s = {"name": L(de, en), "icon": icon, "title": L(title_de, title_en), "text": L(text_de, text_en)}
+        if badge:
+            s["badge"] = badge
+        if team_only:
+            s["teamOnly"] = True
+        if admin_only:
+            s["adminOnly"] = True
+        sections.append(s)
+        return s["name"]
+
+    # 1 ------------------------------------------------------------ Start
+    S = section("Start", "Start", "minecraft:compass", "Willkommen auf Steamland!", "Welcome to Steamland!",
+                ["Hier siehst du auf einen Blick, wie es dir geht. Klicke eine Karte an, um hinzukommen.",
+                 "&7Das Menü öffnest du mit der Taste &e%key%&7. Oben rechts kannst du das ganze Menü durchsuchen."],
+                ["See at a glance how you're doing. Click a card to open it.",
+                 "&7Open this menu with the &e%key% &7key. Use the search at the top right to search the whole menu.",
+                 "&7Commands on this server are in German – the menu buttons run them for you."])
+    start = pool_t["Start"]
+    tabs.append(sub(S, "Erste Schritte", "First steps", "minecraft:compass", "Die ersten fünf Schritte und die Starthilfe",
+                    "The first five steps and the beginner's guide",
+                    [btn("trigger cb_land"), btn("gs"), btn("job"), btn("leitfaden"),
+                     [b for b in copy.deepcopy(start["buttons"]) if b["type"] == "group"], btn("spawn")],
+                    start["text"], live="plot", title_de="Willkommen auf Steamland!", title_en="Welcome to Steamland!"))
+    tabs.append(sub(S, "Neuigkeiten", "News", "minecraft:bell", "Serverupdates, Umfragen und verpasste Nachrichten",
+                    "Server updates, polls and missed messages",
+                    [btn("news"), btn("nachrichten")],
+                    [L("&bNeuigkeiten: &fUpdates, Umfragen und der Changelog des Servers.",
+                       "&bNews: &fupdates, polls and the server changelog."),
+                     L("&bBenachrichtigungen: &fNachrichten, die du verpasst hast, während du offline warst.",
+                       "&bNotifications: &fmessages you missed while you were offline.")], live="notes"))
+
+    # 2 ------------------------------------------------------------ Reisen
+    S = section("Reisen", "Travel", "minecraft:ender_pearl", "Reisen", "Travel",
+                ["Welten, Warps, dein Zuhause und Teleports zu anderen Spielern."],
+                ["Worlds, warps, your homes and teleports to other players."])
+    tabs.append(sub(S, "Orte & Welten", "Places & worlds", "minecraft:beacon", "Spawn, Stadt, Farmwelten, Shopwelt und Warps",
+                    "Spawn, city, farm worlds, shop world and warps",
+                    [btn("spawn"), btn("stadt"), btn("farmwelt"), btn("farmnether"), btn("trigger cb_shop"), btn("warps"), btn("rtp")],
+                    text_of('Welten')))
+    tabs.append(sub(S, "Zuhause", "Homes", "minecraft:red_bed", "Homes setzen und hinreisen", "Set homes and travel there",
+                    [grp("Zuhause", True)],
+                    [L("&eHomes: &fdu kannst mehrere Homes mit eigenem Namen setzen.", "&eHomes: &fyou can set several homes with their own names.")]))
+    tabs.append(sub(S, "Teleport & Besuch", "Teleport & visits", "minecraft:ender_eye", "TPA, zurück, Todesort, Grundstücke besuchen",
+                    "TPA, back, death point, visit plots", [grp("Teleport & Besuch", True)],
+                    [L("&eTPA: &fTeleport-Anfrage an einen Spieler – er muss annehmen.", "&eTPA: &fteleport request to a player – they have to accept."),
+                     L("&eZum Todesort: &fnach dem Tod in Farmwelt, Nether oder End – kostet eine kleine Gebühr.",
+                       "&eTo death point: &fafter dying in the farm world, Nether or End – costs a small fee.")]))
+
+    # 3 ------------------------------------------------------------ Grundstück
+    S = section("Grundstück", "Plot", "minecraft:golden_shovel", "Dein Grundstück", "Your plot",
+                ["Land finden, claimen, verwalten und bezahlen. &aDie ersten 4 Chunks sind gratis."],
+                ["Find, claim, manage and pay for land. &aThe first 4 chunks are free."], badge="badge.plot")
+    tabs.append(sub(S, "Mein Grundstück", "My plot", "minecraft:grass_block", "Hinreisen, Grenzen, Rechte, Besucher",
+                    "Go there, borders, permissions, visitors",
+                    [btn("gs"), btn("trigger cb_land"), btn("gs grenzen"), btn("gs rechte"), grp("Verwaltung", True)],
+                    text_of('Grundstück'), live="plot"))
+    tabs[-1]["buttons"][0]["label"] = L("&aZu meinem Grundstück", "&aTo my plot")
+    tabs.append(sub(S, "Kosten & Kasse", "Costs & fund", "minecraft:gold_block", "Gebühren, Rechnungen, Kasse, Urlaub",
+                    "Fees, bills, fund, vacation",
+                    [btn("finanzen"), btn("finanzen bezahlen"), grp("Kasse & Urlaub", True)], grp_text("Kasse & Urlaub"), live="bills"))
+    tabs.append(sub(S, "Markt & Baupläne", "Market & blueprints", "minecraft:paper", "Grundstücke kaufen, verkaufen, Baupläne zurückholen",
+                    "Buy and sell plots, get blueprints back",
+                    [grp("⌂ Grundstücksmarkt", True), btn("bauplaene")],
+                    grp_text("⌂ Grundstücksmarkt") + [L("&bBaupläne: &fwird ein Grundstück gelöscht, bleibt es 90 Tage als Create-Bauplan erhalten.",
+                                                        "&bBlueprints: &fwhen a plot is deleted, it is kept as a Create schematic for 90 days.")],
+                    live="blueprints"))
+    tabs.append(sub(S, "Team & Vermieten", "Team & renting", "minecraft:white_banner", "Land mit Freunden teilen oder vermieten",
+                    "Share land with friends or rent it out",
+                    [grp("Team"), grp("Vermieten")],
+                    [L("&bTeam: &falle im Team bauen auf allen Grundstücken des Teams.", "&bTeam: &feveryone in the team can build on all team plots.")]
+                    + grp_text("Vermieten")))
+
+    # 4 ------------------------------------------------------------ Geld & Beruf
+    S = section("Geld & Beruf", "Money & job", "numismatics:cog", "Geld & Beruf", "Money & job",
+                ["Dein Konto, dein Beruf und die Stadtkasse."], ["Your account, your job and the city treasury."])
+    tabs.append(sub(S, "Konto", "Account", "numismatics:cog", "Bank, einzahlen, abheben, Geld senden, verkaufen",
+                    "Bank, deposit, withdraw, send money, sell",
+                    [btn("bank"), grp("Bank & Geld", True), btn("verkaufen")], text_of('Wirtschaft'), live="money"))
+    tabs.append(sub(S, "Beruf", "Job", "minecraft:iron_pickaxe", "Beruf wählen, Job-Aufträge, Schatzkarte",
+                    "Choose a job, job quests, treasure map",
+                    [btn("job"), btn("job auftraege"), grp("Beruf: mehr", True)],
+                    [L("&aBeruf: &fmit einem Beruf verdienst du bei jeder passenden Arbeit Geld und steigst im Level auf.",
+                       "&aJob: &fwith a job you earn money for every matching task and level up."),
+                     L("&eJob-Aufträge: &fjeden Tag 3 neue Aufträge für deinen Beruf.", "&eJob quests: &f3 new quests for your job every day."),
+                     L("&6Holzfäller: &fBäume fallen beim Fällen um – bezahlt wird jeder Stamm.",
+                       "&6Lumberjack: &ftrees fall over when you chop them – every log is paid.")], live="job"))
+    tabs.append(sub(S, "Stadtkasse", "City treasury", "minecraft:gold_block", "Kasse der Stadt ansehen und spenden",
+                    "View and donate to the city treasury", [grp("Stadtkasse", True)],
+                    [L("&6Stadtkasse: &fdavon bezahlt die Stadt Aufträge und Projekte. Jeder kann spenden.",
+                       "&6City treasury: &fthe city pays orders and projects from it. Anyone can donate.")]))
+
+    # 5 ------------------------------------------------------------ Handel
+    S = section("Handel", "Trade", "minecraft:emerald", "Handel", "Trade",
+                ["Einkaufen, verkaufen und dein eigener Laden."], ["Buy, sell and run your own shop."])
+    ein = pool_t["Einkaufen"]
+    tabs.append(sub(S, "Einkaufen", "Shopping", "minecraft:emerald", "Stadtladen, Schaufenster, Läden, Wochenware",
+                    "City store, shop window, shops, weekly goods",
+                    [btn("shop"), btn("schaufenster"), btn("laeden"), btn("wochenware"), btn("restposten"), btn("woher"), btn("koepfe"),
+                     btn("trigger cb_shop")],
+                    [l for l in ein["text"] if "uktion" not in l], live="shops"))
+    tabs.append(sub(S, "Auktionshaus", "Auction house", "minecraft:bell", "Kaufen, verkaufen, abholen, Merkliste",
+                    "Buy, sell, collect, watchlist",
+                    [btn("ah"), btn("ah verkaufen {preis}"), grp("Abholfach & Merkliste", True)],
+                    [l for l in ein["text"] if "uktion" in l]))
+    mg = pool_t["Mein Geschäft"]
+    tabs.append(sub(S, "Mein Laden", "My shop", "minecraft:oak_sign", "Laden eintragen, öffnen, schließen, Statistik",
+                    "List your shop, open, close, statistics",
+                    [btn("laden meine"), btn("laden neu"), btn("laden offen"), btn("laden zu"), btn("laden hilfe")], mg["text"][:3]))
+    tabs.append(sub(S, "Ladenlokal", "Storefront", "minecraft:oak_door", "Fertige Läden der Stadt in der Shopwelt",
+                    "Ready-made city shops in the shop world", [grp("Ladenlokal", True)], [mg["text"][0]]))
+    tabs.append(sub(S, "Aufträge & Brett", "Jobs & board", "minecraft:feather", "Auftragsbrett, Verträge, Schwarzes Brett, Handelschat",
+                    "Job board, contracts, notice board, trade chat",
+                    [grp("Aufträge & Verträge", True), btn("brett"), grp("Aushang machen"), btn("handel {text}")], mg["text"][3:]))
+    tabs.append(sub(S, "Firma", "Company", "minecraft:gold_block", "Firma mit gemeinsamer Kasse", "Company with a shared account",
+                    [grp("Firma", True)],
+                    [L("&6Firma: &fgemeinsame Kasse, eigener Chat (/fc) und ein Kürzel vor dem Namen.",
+                       "&6Company: &fshared account, own chat (/fc) and a tag in front of your name.")]))
+
+    # 6 ------------------------------------------------------------ Gemeinschaft
+    S = section("Gemeinschaft", "Community", "minecraft:poppy", "Gemeinschaft", "Community",
+                ["Freunde, Post, Chat und alle Spieler, die gerade online sind."],
+                ["Friends, mail, chat and everyone who is online right now."], badge="badge.community")
+    fp = pool_t["Freunde & Post"]
+    tabs.append(sub(S, "Freunde", "Friends", "minecraft:poppy", "Freunde hinzufügen, Anfragen, besuchen",
+                    "Add friends, requests, visit",
+                    [btn("freunde"), btn("freund {spieler}"), btn("freunde anfragen")], fp["text"][:1], live="friends"))
+    tabs.append(sub(S, "Post & Chat", "Mail & chat", "minecraft:chest", "Briefkasten, Pakete, Chat-Kanäle, Werben",
+                    "Mailbox, parcels, chat channels, referrals",
+                    [btn("post"), btn("post senden {spieler} {betrag} {nachricht}"), grp("Chat & Kontakte", True)], fp["text"][1:], live="mail"))
+    sp = pool_t["Spieler"]
+    tabs.append(sub(S, "Spieler online", "Players online", "minecraft:player_head", "Spieler anklicken: Profil, TPA, Geld, Freund",
+                    "Click a player: profile, TPA, money, friend", [copy.deepcopy(sp["buttons"])], sp["text"], live="online",
+                    type="players"))
+    for b in sp["buttons"]:
+        used.add((b["type"], b.get("value", "")))
+    pol = pool_t["Polizei & Recht"]
+    tabs.append(sub(S, "Polizei & Recht", "Police & law", "minecraft:iron_bars", "Kopfgeld, Fahndung, Verwarnungen, Gefängnis",
+                    "Bounties, wanted list, warnings, jail",
+                    [btn("fahndung"), grp("Kopfgeldjäger"), grp("Verwarnungen & Gefängnis")], pol["text"]))
+
+    # 7 ------------------------------------------------------------ Events
+    S = section("Events", "Events", "minecraft:firework_rocket", "Events & Belohnungen", "Events & rewards",
+                ["Tägliche Aufgaben, Server-Events, Glücksspiel, Arena und Wahlen."],
+                ["Daily tasks, server events, luck, arena and elections."])
+    ev = pool_t["Events & Gewinne"]
+    tabs.append(sub(S, "Aufgaben & Kalender", "Tasks & calendar", "minecraft:writable_book", "Tagesaufgaben, Monatskalender, Anmelde-Serie",
+                    "Daily tasks, monthly calendar, login streak",
+                    [btn("aufgaben"), btn("kalender"), btn("serie")], ev["text"][:2], live="tasks"))
+    tabs.append(sub(S, "Events & Feste", "Events & festivals", "minecraft:firework_rocket", "Server-Event, Gemeinschaftsprojekt, Saison",
+                    "Server event, community project, season",
+                    [btn("event"), btn("projekt"), btn("saison")], ev["text"][2:4]))
+    tabs.append(sub(S, "Glück & Belohnungen", "Luck & rewards", "minecraft:chest", "Kisten, Lotto, Voten, Parkour",
+                    "Crates, lottery, voting, parkour", [grp("Glück & Belohnungen", True)],
+                    [L("&6Belohnungskiste: &fSchlüssel gibt es fürs Voten, Spielzeit, Erfolge und Parkour. &eLotto: &fsonntags wird gezogen.",
+                       "&6Reward crate: &fkeys come from voting, playtime, achievements and parkour. &eLottery: &fdrawn on Sundays.")]))
+    ar = pool_t["Arena"]
+    tabs.append(sub(S, "Arena", "Arena", "minecraft:iron_sword", "PvP-Arena, Wellen-Arena, Bandenkrieg",
+                    "PvP arena, wave arena, gang war",
+                    [grp("⚔ PvP-Arena"), btn("arena"), btn("arena beitreten"), btn("arena verlassen"), btn("bandenkrieg")],
+                    grp_text("⚔ PvP-Arena") + [""] + ar["text"]))
+    tabs.append(sub(S, "Wahl & Wettbewerb", "Election & contest", "minecraft:golden_helmet", "Bürgermeisterwahl und Bauwettbewerb",
+                    "Mayor election and build contest", [grp("Wahl & Wettbewerb", True)], ev["text"][4:]))
+
+    # 8 ------------------------------------------------------------ Mein Profil
+    S = section("Mein Profil", "My profile", "minecraft:experience_bottle", "Mein Profil", "My profile",
+                ["Profil, Erfolge, Titel, Aufstieg und Ranglisten."], ["Profile, achievements, titles, rank-up and leaderboards."])
+    me = pool_t["Ich & Fortschritt"]
+    tabs.append(sub(S, "Profil & Erfolge", "Profile & achievements", "minecraft:player_head", "Steckbrief, Erfolge, Titel",
+                    "Profile, achievements, titles",
+                    [btn("profil"), btn("erfolge"), btn("titel"), btn("", "advancements"), btn("sit")], me["text"][:2]))
+    tabs.append(sub(S, "Aufstieg & Ranglisten", "Rank-up & leaderboards", "minecraft:gold_block", "Rang aufsteigen, Spielzeit, Bestenlisten",
+                    "Rank up, playtime, leaderboards",
+                    [btn("aufstieg"), btn("rangliste"), btn("spielzeit")], me["text"][2:], live="stage"))
+
+    # 9 ------------------------------------------------------------ Spenden
+    S = section("Spenden", "Donate", "minecraft:golden_apple", "Steamland unterstützen", "Support Steamland",
+                ["Spenden halten den Server am Laufen. Als Dank gibt es rein optische Extras – kein Vorteil im Spiel."],
+                ["Donations keep the server running. As a thank-you there are purely cosmetic extras – no gameplay advantage."])
+    un = pool_t["Unterstützen"]
+    tabs.append(sub(S, "Unterstützen", "Support us", "minecraft:golden_apple", "Spendenseite und Spender-Wand",
+                    "Donation page and donor wall", [btn("spenden"), btn("spender")], un["text"]))
+    tabs.append(sub(S, "Kosmetik & Extras", "Cosmetics & extras", "minecraft:leather_helmet", "Hüte, Umhänge, Begleiter, Pferd, Tragen",
+                    "Hats, capes, pets, horse, carrying",
+                    [btn("cosmetics"), btn("sonderangebote"), btn("kosmetik"), btn("reittier"), btn("tragen {spieler}"), btn("absetzen")],
+                    [L("&dKosmetik: &ffür Unterstützer. &dSonderangebote &fgibt es zu besonderen Anlässen für alle.",
+                       "&dCosmetics: &ffor supporters. &dSpecial offers &fare available to everyone on special occasions.")]))
+
+    # 10 ----------------------------------------------------------- Hilfe
+    S = section("Hilfe", "Help", "minecraft:book", "Hilfe", "Help",
+                ["Antworten, Befehle, Regeln und der direkte Draht zum Team."],
+                ["Answers, commands, rules and a direct line to the team."])
+    tabs.append(sub(S, "Fragen & Support", "Questions & support", "minecraft:name_tag", "Häufige Fragen, Support-Ticket, Discord",
+                    "FAQ, support ticket, Discord",
+                    [btn("faq"), btn("support {text}"), btn("https://discord.gg/ct5fDkJ5hU")], text_of('&bInfo')))
+    tabs.append(sub(S, "Befehle", "Commands", "minecraft:knowledge_book", "Alle Befehle mit Kurzform – Klick führt aus",
+                    "All commands with short form – click to run", [btn("befehle"), btn("hilfe")],
+                    [L("&e/befehle &f– alle Befehle nach Themen, mit Kurzform. Teambefehle sieht nur das Team.",
+                       "&e/befehle &f– all commands by topic, with short form. Team commands are only shown to the team."),
+                     L("&7Kurzbefehle: &e/fin &7Finanzen, &e/sf &7Schaufenster, &e/bp &7Baupläne, &e/gsm &7Grundstücksmarkt, &e/ld &7Läden, &e/vk &7Alles verkaufen",
+                       "&7Shortcuts: &e/fin &7finances, &e/sf &7shop window, &e/bp &7blueprints, &e/gsm &7land market, &e/ld &7shops, &e/vk &7sell all")]))
+    tabs.append(sub(S, "Regeln", "Rules", "minecraft:writable_book", "Die Serverregeln", "The server rules", [btn("regeln")], text_of('Regeln')))
+
+    # 11 ----------------------------------------------------------- Einstellungen
+    S = section("Einstellungen", "Settings", "minecraft:comparator", "Einstellungen", "Settings",
+                ["Alles hier gilt nur für dich und bleibt bei Updates erhalten."],
+                ["Everything here only applies to you and is kept across updates."])
+    es = pool_t["Einstellungen"]
+    tabs.append(sub(S, "Aussehen", "Appearance", "minecraft:painting", "Designs, Akzentfarbe, eigener Hintergrund, Animationen",
+                    "Themes, accent colour, custom background, animations",
+                    [grp("Designs"), grp("✦ Animierte Designs (ab Ordensschwester)"), btn("bgpick"), grp("Akzentfarbe"), btn("uianim")],
+                    es["text"][3:6]))
+    tabs.append(sub(S, "Anzeige & Hinweise", "Display & notices", "minecraft:spyglass", "HUD, Preise im Tooltip, Neuigkeiten, Tipps",
+                    "HUD, prices in tooltips, news, tips",
+                    [btn("hudsettings", "hudsettings"), btn("pricetip"), btn("sidebar"), btn("news umschalten"), btn("tipps")],
+                    [es["text"][2], es["text"][6]]))
+
+    # Team & Admin -------------------------------------------------
+    S = section("Team", "Team", "minecraft:spyglass", "Team", "Team",
+                ["Werkzeuge für Mods, Architekten und Admins. Knöpfe ohne Recht sind ausgegraut."],
+                ["Tools for mods, architects and admins. Buttons you lack rights for are greyed out."], team_only=True)
+    for t, de, en, d_de, d_en in ((team[0], "Spieler", "Players", "Spieler auswählen, dann handeln", "Pick a player, then act"),
+                                  (team[1], "Werkzeuge", "Tools", "Tickets, Schuldner, Gefängnis, Block-Historie, WorldEdit",
+                                   "Tickets, debtors, jail, block history, WorldEdit")):
+        n = sub(S, de, en, t["icon"], d_de, d_en, [t["buttons"]], t["text"], type=t["type"])
+        n["teamOnly"] = True
+        tabs.append(n)
+    S = section("Admin", "Admin", "minecraft:command_block", "Admin", "Admin",
+                ["Stadt, Events, Server und Spieler-Rechte."], ["City, events, server and player rights."], admin_only=True)
+    for t, de, en, d_de, d_en in ((team[2], "Stadt", "City", "Spawn, Bereiche, Ladenlokale, Events", "Spawn, areas, shop lots, events"),
+                                  (team[3], "Server", "Server", "Ränge, Neustart, Welten, Shop", "Ranks, restarts, worlds, shop")):
+        n = sub(S, de, en, t["icon"], d_de, d_en, [t["buttons"]], t["text"])
+        n["adminOnly"] = True
+        tabs.append(n)
+
+    # Nichts verloren? Jeder Knopf aus build() muss irgendwo stehen.
+    missing = sorted({k for k in pool_b if k not in used} - DROPPED)
+    team_vals = set()
+
+    def tv(bs):
+        for b in bs:
+            team_vals.add((b["type"], b.get("value", "")))
+            tv(b.get("buttons", []))
+    for t in team:
+        tv(t["buttons"])
+    missing = [m for m in missing if m not in team_vals]
+    if missing:
+        print("WARNUNG – nicht einsortiert:", missing, file=sys.stderr)
+    return sections, tabs
+
+
+# Bewusst weggelassen: doppelt oder woanders besser aufgehoben.
+DROPPED = set()
 
 
 def team_tabs():
@@ -969,44 +1280,8 @@ def team_tabs():
 
 
 
-def admin_tabs():
-    """Admin-Tabs aus der bisherigen Version übernehmen, /reload entfernen, Selbsterhaltung & Projekt-Vorlagen ergänzen."""
-    src = json.load(open(OUT_SRC[LANG], encoding='utf-8'))
-    tabs = [t for t in src['tabs'] if t.get('adminOnly')]
-    for t in tabs:
-        for b in t['buttons']:
-            if b['type'] == 'group':
-                b['buttons'] = [x for x in b['buttons'] if x['value'] != 'reload']
-                if b['label'].endswith('Gemeinschaftsprojekt') or b['label'].endswith('Community project'):
-                    if not any(x['value'] == 'projekt vorlage' for x in b['buttons']):
-                        b['buttons'].insert(0, B("&aAus Vorlage starten", "&aStart from template", "projekt vorlage", "minecraft:book",
-                                                 "Liste der Vorlagen – dann /projekt vorlage <Nr>", "List of templates – then /projekt vorlage <no>"))
-    server = tabs[2]
-    if not any(b['label'].endswith(L('Selbsterhaltung', 'Self-maintenance')) for b in server['buttons']):
-        server['buttons'].insert(1, G("&aSelbsterhaltung", "&aSelf-maintenance", "minecraft:redstone_torch",
-                                      "Neustarts, Lag-Bericht", "Restarts, lag report", [
-            B("Nächster Neustart", "Next restart", "neustart status", "minecraft:clock"),
-            B("&eNeustart in 5 Minuten", "&eRestart in 5 minutes", "neustart 5", "minecraft:redstone", confirm=True),
-            C("Neustart in ... Minuten", "Restart in ... minutes", "/neustart ", "minecraft:repeater"),
-            B("&cNeustart abbrechen", "&cCancel restart", "neustart abbrechen", "minecraft:barrier"),
-            B("&bLag-Bericht", "&bLag report", "lag", "minecraft:observer", "TPS, Items am Boden, volle Chunks", "TPS, ground items, crowded chunks"),
-        ], [L("&aSelbsterhaltung: &ftäglicher Neustart mit Ansage, Absturz-Meldung, Lag-Wächter (räumt Items auf, meldet volle Chunks), "
-              "alte Logs & unberührte Stadtwelt-Gebiete werden gelöscht. Alles unter &e⚙ Einstellungen → Selbsterhaltung&f.", ""),
-            L("&cWichtig: &fIn AMP 'Bei Absturz/Beenden automatisch neu starten' aktivieren, sonst bleibt der Server nach dem Neustart aus.", "")],
-           ["&aSelf-maintenance: &fdaily restart with announcements, crash notice, lag watchdog (clears items, reports crowded chunks), "
-            "old logs & untouched city areas are deleted. Settings under &e⚙ Settings → Selbsterhaltung&f.",
-            "&cImportant: &fenable 'restart automatically on crash/exit' in AMP, otherwise the server stays off after a restart."]))
-    note = L("&7Datapacks neu laden (/reload) gibt es nicht mehr als Knopf: Bei so vielen Mods dauert es zu lange "
-             "und der Server stürzt ab. Lieber neu starten.",
-                                                      "&7There is no /reload button anymore: with this many mods it takes too long and crashes the server. Restart instead.")
-    if note not in server['text']:
-        server['text'] = server['text'] + [note]
-    return tabs
-
-
 OUT_SRC = {'de': 'src/main/resources/assets/citybuildmenu/default_menu.json',
            'en': 'src/main/resources/assets/citybuildmenu/default_menu_en.json'}
-ADMIN = []
 
 if __name__ == '__main__':
     results = {}
@@ -1014,10 +1289,11 @@ if __name__ == '__main__':
         LANG = lang
         src = json.load(open(OUT_SRC[lang], encoding='utf-8'))
         cfg = {k: v for k, v in src.items() if k != 'tabs'}
-        cfg['configVersion'] = 32
+        cfg = {k: v for k, v in cfg.items() if k != 'sections'}
+        cfg['configVersion'] = 33
         cfg['serverAddress'] = 'city.steamland-n2p.de'
-        cfg['firstJoinTab'] = L('&eStart', '&eStart')
-        cfg['tabs'] = build()
+        cfg['firstJoinTab'] = 'Start'
+        cfg['sections'], cfg['tabs'] = build()
         results[lang] = cfg
     for lang, path in (('de', sys.argv[1]), ('en', sys.argv[2])):
         json.dump(results[lang], open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)

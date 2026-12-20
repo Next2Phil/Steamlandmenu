@@ -48,7 +48,22 @@ public class MenuConfig {
     public boolean addToServerList = true;
     /** Leer = auf allen Servern. Sonst nur, wenn die Serveradresse einen dieser Texte enthält (für Auto-Öffnen). */
     public List<String> onlyOnServers = new ArrayList<>();
+    /** Hauptpunkte der Seitenleiste. Leer = alte, flache Tab-Liste. */
+    public List<Section> sections = new ArrayList<>();
     public List<Tab> tabs = new ArrayList<>();
+
+    /** Aufklappbarer Hauptpunkt; seine Unterseiten sind die Tabs mit section = name. */
+    public static class Section {
+        public String name = "Bereich";
+        public String icon = "minecraft:paper";
+        /** Überschrift der Übersichtsseite. */
+        public String title = "";
+        public List<String> text = new ArrayList<>();
+        /** Schlüssel eines Server-Werts, der als kleine Zahl/Markierung neben dem Namen steht (z. B. badge.community). */
+        public String badge = "";
+        public boolean adminOnly = false;
+        public boolean teamOnly = false;
+    }
 
     public static class Tab {
         public String name = "Tab";
@@ -62,6 +77,12 @@ public class MenuConfig {
         public boolean teamOnly = false;
         public List<String> text = new ArrayList<>();
         public List<Btn> buttons = new ArrayList<>();
+        /** Name des Hauptpunkts, unter dem dieser Tab aufklappt. */
+        public String section = "";
+        /** Eine Zeile Erklärung auf der Übersichtsseite. */
+        public String desc = "";
+        /** Schlüssel eines Server-Werts für die Übersichtsseite (z. B. money, plot, job). */
+        public String live = "";
     }
 
     /** Eingabefeld eines Formular-Knopfs (type=form). */

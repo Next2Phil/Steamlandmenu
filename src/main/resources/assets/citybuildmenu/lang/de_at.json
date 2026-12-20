@@ -160,5 +160,8 @@
   "citybuildmenu.upload.busy": "§eWird hochgeladen … %s %%",
   "citybuildmenu.upload.done": "§aFertig! Code kopiert: §f%s",
   "citybuildmenu.upload.button": "Bild hochladen",
-  "citybuildmenu.badge.tip": "§fNeu für dich: §e%s §7Neuigkeiten · §e%s §7Pakete · §e%s §7Nachrichten"
+  "citybuildmenu.badge.tip": "§fNeu für dich: §e%s §7Neuigkeiten · §e%s §7Pakete · §e%s §7Nachrichten",
+  "citybuildmenu.search.menu": "Im Menü suchen",
+  "citybuildmenu.search.hits": "%s Treffer für „%s“ – klicken zum Ausführen.",
+  "citybuildmenu.search.title": "Suche"
 }
