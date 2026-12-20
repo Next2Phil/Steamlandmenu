@@ -40,6 +40,9 @@ public class WinView {
     String title = "";
     private final List<Tile> tiles = new ArrayList<>();
     private final List<Tile> footer = new ArrayList<>();
+    private final List<Tile> tools = new ArrayList<>();
+    private static final int TOOLS_SLOT = -100;
+    private static final Pattern PAGER = Pattern.compile("(?i)(vorherige|nächste|letzte|erste) seite|(previous|next) page|^[◀▶←→] ");
     private final List<Tile> filters = new ArrayList<>();
     /** Überschriften im Kachel-Raster (gleiche Reihenfolge wie die Slots). */
     private final java.util.Set<Integer> sections = new java.util.HashSet<>();
@@ -142,8 +145,25 @@ public class WinView {
             }
             boolean glow = Boolean.TRUE.equals(st.get(DataComponents.ENCHANTMENT_GLINT_OVERRIDE));
             Tile t = new Tile(s, st, click, n, sub, glow, false);
-            (footerRow && s / 9 == last ? footer : tiles).add(t);
+            String plain = n.replaceAll("§.", "");
+            if (PAGER.matcher(plain).find() || (footerRow && s / 9 == last && NAV.matcher(plain).find())) {
+                footer.add(t); // Blättern, Zurück, Schließen: kleine Knöpfe in der Leiste unten
+            } else if (footerRow && s / 9 == last) {
+                tools.add(t); // weitere Aktionen: als Kacheln unter eigener Überschrift
+            } else {
+                tiles.add(t);
+            }
         }
+        if (!tools.isEmpty()) {
+            if (!tiles.isEmpty()) {
+                sections.add(TOOLS_SLOT);
+                tiles.add(new Tile(TOOLS_SLOT, ItemStack.EMPTY, false, "§f" + Lang.tr("citybuildmenu.win.tools"), "", false, false));
+            }
+            tiles.addAll(tools);
+            tools.clear();
+        }
+        // Reihenfolge unten: zurück/vorherige links, weiter/nächste rechts daneben, Schließen ganz rechts
+        footer.sort(java.util.Comparator.comparingInt(WinView::footOrder));
         if (!sameTitle) {
             scroll = 0;
             scrollAnim = 0;
@@ -241,12 +261,43 @@ public class WinView {
         return new int[]{x + pl[0], y + pl[1], pl[2], pl[3]};
     }
 
+    private static int footOrder(Tile t) {
+        String n = t.name().replaceAll("§.", "").toLowerCase(java.util.Locale.ROOT);
+        if (n.contains("schließen") || n.contains("close")) {
+            return 3;
+        }
+        if (n.contains("nächste") || n.contains("next") || n.contains("weiter")) {
+            return 2;
+        }
+        if (n.contains("vorherige") || n.contains("previous")) {
+            return 1;
+        }
+        return 0;
+    }
+
+    /** Knöpfe der unteren Leiste: so breit wie ihr Text, Schließen rechts, der Rest links. */
     private int[] footRect(int index) {
-        int n = footer.size();
-        int bw = Math.min(150, (w - (n - 1) * GAP) / Math.max(1, n));
-        int total = n * bw + (n - 1) * GAP;
-        int fx = x + (w - total) / 2 + index * (bw + GAP);
-        return new int[]{fx, y + h - FOOT_H, bw, FOOT_H};
+        Font font = Minecraft.getInstance().font;
+        int[] widths = new int[footer.size()];
+        int total = 0;
+        for (int i = 0; i < footer.size(); i++) {
+            widths[i] = Math.min(140, 28 + font.width(Theme.adapt(footer.get(i).name())));
+            total += widths[i] + GAP;
+        }
+        if (total - GAP > w) { // zu eng: gleichmäßig verteilen
+            int bw = (w - (footer.size() - 1) * GAP) / Math.max(1, footer.size());
+            return new int[]{x + index * (bw + GAP), y + h - FOOT_H, bw, FOOT_H};
+        }
+        if (footOrder(footer.get(index)) == 3) {
+            return new int[]{x + w - widths[index], y + h - FOOT_H, widths[index], FOOT_H};
+        }
+        int fx = x;
+        for (int i = 0; i < index; i++) {
+            if (footOrder(footer.get(i)) != 3) {
+                fx += widths[i] + GAP;
+            }
+        }
+        return new int[]{fx, y + h - FOOT_H, widths[index], FOOT_H};
     }
 
     private static boolean in(int[] r, double mx, double my) {

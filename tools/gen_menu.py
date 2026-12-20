@@ -863,10 +863,15 @@ def restructure(old_tabs, team):
                     [grp("Zuhause", True)],
                     [L("&eHomes: &fdu kannst mehrere Homes mit eigenem Namen setzen.", "&eHomes: &fyou can set several homes with their own names.")]))
     tabs.append(sub(S, "Teleport & Besuch", "Teleport & visits", "minecraft:ender_eye", "TPA, zurück, Todesort, Grundstücke besuchen",
-                    "TPA, back, death point, visit plots", [grp("Teleport & Besuch", True)],
-                    [L("&eTPA: &fTeleport-Anfrage an einen Spieler – er muss annehmen.", "&eTPA: &fteleport request to a player – they have to accept."),
+                    "TPA, back, death point, visit plots",
+                    [btn("tpa %player%"), btn("tpahere %player%"), btn("besuchen %player%"), grp("Teleport & Besuch", True)[2:4],
+                     btn("adressbuch")],
+                    [L("&fSpieler anklicken, dann &eTPA&f, &eZu mir holen &foder &eGrundstück besuchen&f. TPA muss der andere annehmen.",
+                       "&fClick a player, then &eTPA&f, &eBring to me &for &eVisit plot&f. The other player has to accept a TPA."),
                      L("&eZum Todesort: &fnach dem Tod in Farmwelt, Nether oder End – kostet eine kleine Gebühr.",
-                       "&eTo death point: &fafter dying in the farm world, Nether or End – costs a small fee.")]))
+                       "&eTo death point: &fafter dying in the farm world, Nether or End – costs a small fee.")], type="players"))
+    for v in ("tpa {spieler}", "tpahere {spieler}", "besuchen {spieler}"):
+        used.add(("form", v))
 
     # 3 ------------------------------------------------------------ Grundstück
     S = section("Grundstück", "Plot", "minecraft:golden_shovel", "Dein Grundstück", "Your plot",
@@ -1290,7 +1295,7 @@ if __name__ == '__main__':
         src = json.load(open(OUT_SRC[lang], encoding='utf-8'))
         cfg = {k: v for k, v in src.items() if k != 'tabs'}
         cfg = {k: v for k, v in cfg.items() if k != 'sections'}
-        cfg['configVersion'] = 33
+        cfg['configVersion'] = 34
         cfg['serverAddress'] = 'city.steamland-n2p.de'
         cfg['firstJoinTab'] = 'Start'
         cfg['sections'], cfg['tabs'] = build()

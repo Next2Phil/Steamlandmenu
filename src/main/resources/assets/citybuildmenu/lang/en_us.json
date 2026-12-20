@@ -163,5 +163,6 @@
   "citybuildmenu.badge.tip": "§fNew for you: §e%s §7news · §e%s §7parcels · §e%s §7messages",
   "citybuildmenu.search.menu": "Search the menu",
   "citybuildmenu.search.hits": "%s results for \"%s\" – click to run.",
-  "citybuildmenu.search.title": "Search"
+  "citybuildmenu.search.title": "Search",
+  "citybuildmenu.win.tools": "Tools"
 }

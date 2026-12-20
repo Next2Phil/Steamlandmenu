@@ -62,6 +62,7 @@ public class MenuScreen extends Screen {
     private int buttonPage;
     /** Geöffneter Unterordner (type=group) – null = Tab-Ebene. */
     private MenuConfig.Btn openGroup;
+    private FlatButton backButton;
 
     private int left, top, panelW, panelH;
     private int contentX, contentW;
@@ -243,6 +244,7 @@ public class MenuScreen extends Screen {
     // Aufbau
     @Override
     protected void init() {
+        backButton = null;
         if (win != null && win.id < 0) {
             win = null; // Server hat es inzwischen vergessen (z. B. nach einem Eingabefenster)
         }
@@ -341,17 +343,19 @@ public class MenuScreen extends Screen {
         if (searching) {
             list.addAll(searchResults(searchQuery));
         } else if (openGroup != null) {
-            MenuConfig.Btn back = new MenuConfig.Btn();
-            back.type = "back";
-            back.label = "&7« " + Lang.tr("citybuildmenu.back");
-            back.icon = "minecraft:arrow";
-            list.add(back);
             list.addAll(openGroup.buttons);
         } else {
             list.addAll(tab.buttons);
         }
         contentX = left + SIDEBAR_W + 12;
         contentW = panelW - SIDEBAR_W - 24;
+        backButton = null;
+        if (!searching && (openGroup != null || overviewOf(currentTab) != currentTab && overviewOf(currentTab) >= 0)) {
+            backButton = new FlatButton(contentX, top + HEADER_H + 7, 14, 14, Component.literal("‹"), ItemStack.EMPTY,
+                    FlatButton.Style.ICON, accent, this::goBack);
+            backButton.tip(Lang.tr("citybuildmenu.back") + " §8(⌫)");
+            addRenderableWidget(backButton);
+        }
         if (!searching && openGroup == null && "overview".equals(tab.type)) {
             initOverview(tab);
             return;
@@ -1071,14 +1075,23 @@ public class MenuScreen extends Screen {
         String heading = color(tab.title.isBlank() ? tab.name : tab.title);
         if (sectionMode && !searchQuery.isBlank()) {
             heading = Theme.adapt("§f" + Lang.tr("citybuildmenu.search.title"));
-        } else if (!tabTopLevel.get(currentTab) && tabSection.get(currentTab) >= 0) {
-            // Pfad: Hauptpunkt › Unterseite
-            heading = Theme.adapt("§7" + strip(sectionList.get(tabSection.get(currentTab)).name) + " › §r") + heading;
+        } else if (openGroup != null || (!tabTopLevel.get(currentTab) && tabSection.get(currentTab) >= 0)) {
+            // Pfad: Hauptpunkt › Unterseite › Ordner
+            String path = "";
+            if (tabSection.get(currentTab) >= 0 && !tabTopLevel.get(currentTab)) {
+                path = "§7" + strip(sectionList.get(tabSection.get(currentTab)).name) + " › ";
+            }
+            if (openGroup != null) {
+                path += "§7" + strip(tab.title.isBlank() ? tab.name : tab.title) + " › ";
+                heading = color("§f" + strip(openGroup.label));
+            }
+            heading = Theme.adapt(path + "§r") + heading;
         }
+        boolean hasBack = backButton != null;
         g.pose().pushPose();
-        g.pose().translate(contentX + (1 - tin) * 10f, top + HEADER_H + 10, 0);
+        g.pose().translate(contentX + (hasBack ? 18 : 0) + (1 - tin) * 10f, top + HEADER_H + 10, 0);
         g.pose().scale(1.2f, 1.2f, 1f);
-        g.drawString(this.font, WinView.fit(this.font, heading, (int) ((contentW - 10) / 1.2f)), 0, 0, Ui.textAlpha(t.btnText, tin), false);
+        g.drawString(this.font, WinView.fit(this.font, heading, (int) ((contentW - 10 - (hasBack ? 18 : 0)) / 1.2f)), 0, 0, Ui.textAlpha(t.btnText, tin), false);
         g.pose().popPose();
         g.fill(contentX, top + HEADER_H + 23, contentX + (int) (28 * tin), top + HEADER_H + 25, 0xFF000000 | accent);
 
@@ -1214,7 +1227,7 @@ public class MenuScreen extends Screen {
             return true;
         }
         if (mouseX >= left && mouseX <= left + SIDEBAR_W) {
-            stepRow(-(int) Math.signum(scrollY));
+            stepInSection(-(int) Math.signum(scrollY));
             return true;
         }
         return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
@@ -1267,6 +1280,9 @@ public class MenuScreen extends Screen {
         if (menuSearch != null && menuSearch.isFocused() && keyCode != InputConstants.KEY_ESCAPE) {
             return super.keyPressed(keyCode, scanCode, modifiers);
         }
+        if (keyCode == InputConstants.KEY_BACKSPACE && (menuSearch == null || !menuSearch.isFocused()) && goBack()) {
+            return true;
+        }
         if (keyCode >= InputConstants.KEY_1 && keyCode <= InputConstants.KEY_9) {
             int wanted = keyCode - InputConstants.KEY_1;
             int n = 0;
@@ -1287,6 +1303,54 @@ public class MenuScreen extends Screen {
             return true;
         }
         return super.keyPressed(keyCode, scanCode, modifiers);
+    }
+
+    /** Mausrad über der Seitenleiste: nur innerhalb des geöffneten Hauptpunkts blättern, nichts anderes aufklappen. */
+    private void stepInSection(int dir) {
+        int sec = tabSection.get(currentTab);
+        if (!sectionMode || sec < 0) {
+            return;
+        }
+        List<Integer> inSection = new ArrayList<>();
+        for (int i = 0; i < tabs.size(); i++) {
+            if (tabSection.get(i) == sec) {
+                inSection.add(i);
+            }
+        }
+        int pos = inSection.indexOf(currentTab);
+        int next = Math.max(0, Math.min(inSection.size() - 1, pos + dir));
+        if (pos >= 0 && next != pos) {
+            selectTab(inSection.get(next));
+        }
+    }
+
+    /** Übersichtsseite des Hauptpunkts, zu dem die aktuelle Seite gehört (oder -1). */
+    private int overviewOf(int index) {
+        int sec = tabSection.get(index);
+        for (int i = 0; sec >= 0 && i < tabs.size(); i++) {
+            if (tabSection.get(i) == sec && tabTopLevel.get(i)) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    /** Eine Ebene zurück: Ordner schließen, sonst zur Übersicht des Hauptpunkts. */
+    private boolean goBack() {
+        if (openGroup != null) {
+            tabChangedAt = System.currentTimeMillis();
+            openGroup = null;
+            buttonPage = 0;
+            scroll = 0;
+            rebuildWidgets();
+            return true;
+        }
+        int ov = overviewOf(currentTab);
+        if (ov >= 0 && ov != currentTab) {
+            selectTab(ov);
+            return true;
+        }
+        return false;
     }
 
     /** Eine Zeile in der Seitenleiste weiter (+1) oder zurück (-1). */

@@ -1,5 +1,5 @@
 {
-  "configVersion": 33,
+  "configVersion": 34,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -434,44 +434,33 @@
     {
       "name": "Teleport & visits",
       "icon": "minecraft:ender_eye",
-      "type": "info",
+      "type": "players",
       "title": "Teleport & visits",
       "text": [
-        "&eTPA: &fteleport request to a player – they have to accept.",
+        "&fClick a player, then &eTPA&f, &eBring to me &for &eVisit plot&f. The other player has to accept a TPA.",
         "&eTo death point: &fafter dying in the farm world, Nether or End – costs a small fee."
       ],
       "buttons": [
         {
-          "label": "&dSend TPA…",
-          "type": "form",
-          "value": "tpa {spieler}",
+          "label": "&dSend TPA",
+          "type": "command",
+          "value": "tpa %player%",
           "icon": "minecraft:ender_eye",
-          "tooltip": "Type a player name + Enter",
-          "fields": [
-            {
-              "k": "spieler",
-              "l": "Player",
-              "t": "player",
-              "d": "",
-              "h": "Name (▼ = online players)"
-            }
-          ]
+          "tooltip": ""
         },
         {
-          "label": "TPA here…",
-          "type": "form",
-          "value": "tpahere {spieler}",
+          "label": "Bring to me",
+          "type": "command",
+          "value": "tpahere %player%",
           "icon": "minecraft:lead",
-          "tooltip": "Bring a player to you",
-          "fields": [
-            {
-              "k": "spieler",
-              "l": "Player",
-              "t": "player",
-              "d": "",
-              "h": "Name (▼ = online players)"
-            }
-          ]
+          "tooltip": ""
+        },
+        {
+          "label": "Visit plot",
+          "type": "command",
+          "value": "besuchen %player%",
+          "icon": "minecraft:oak_door",
+          "tooltip": ""
         },
         {
           "label": "Back",
@@ -486,22 +475,6 @@
           "value": "zurueck",
           "icon": "minecraft:skeleton_skull",
           "tooltip": "After dying in Farm World/Nether/End – costs a little"
-        },
-        {
-          "label": "&6Visit a plot…",
-          "type": "form",
-          "value": "besuchen {spieler}",
-          "icon": "minecraft:oak_door",
-          "tooltip": "Player name + Enter",
-          "fields": [
-            {
-              "k": "spieler",
-              "l": "Player",
-              "t": "player",
-              "d": "",
-              "h": "Name (▼ = online players)"
-            }
-          ]
         },
         {
           "label": "&6Address book",

@@ -1,5 +1,5 @@
 {
-  "configVersion": 33,
+  "configVersion": 34,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -432,44 +432,33 @@
     {
       "name": "Teleport & Besuch",
       "icon": "minecraft:ender_eye",
-      "type": "info",
+      "type": "players",
       "title": "Teleport & Besuch",
       "text": [
-        "&eTPA: &fTeleport-Anfrage an einen Spieler – er muss annehmen.",
+        "&fSpieler anklicken, dann &eTPA&f, &eZu mir holen &foder &eGrundstück besuchen&f. TPA muss der andere annehmen.",
         "&eZum Todesort: &fnach dem Tod in Farmwelt, Nether oder End – kostet eine kleine Gebühr."
       ],
       "buttons": [
         {
-          "label": "&dTPA senden…",
-          "type": "form",
-          "value": "tpa {spieler}",
+          "label": "&dTPA senden",
+          "type": "command",
+          "value": "tpa %player%",
           "icon": "minecraft:ender_eye",
-          "tooltip": "Spielernamen eingeben + Enter",
-          "fields": [
-            {
-              "k": "spieler",
-              "l": "Spieler",
-              "t": "player",
-              "d": "",
-              "h": "Name (▼ = Spieler online)"
-            }
-          ]
+          "tooltip": ""
         },
         {
-          "label": "TPA hierher…",
-          "type": "form",
-          "value": "tpahere {spieler}",
+          "label": "Zu mir holen",
+          "type": "command",
+          "value": "tpahere %player%",
           "icon": "minecraft:lead",
-          "tooltip": "Spieler zu dir holen",
-          "fields": [
-            {
-              "k": "spieler",
-              "l": "Spieler",
-              "t": "player",
-              "d": "",
-              "h": "Name (▼ = Spieler online)"
-            }
-          ]
+          "tooltip": ""
+        },
+        {
+          "label": "Grundstück besuchen",
+          "type": "command",
+          "value": "besuchen %player%",
+          "icon": "minecraft:oak_door",
+          "tooltip": ""
         },
         {
           "label": "Zurück",
@@ -484,22 +473,6 @@
           "value": "zurueck",
           "icon": "minecraft:skeleton_skull",
           "tooltip": "Nach dem Tod in Farmwelt/Nether/End – kostet etwas"
-        },
-        {
-          "label": "&6Grundstück besuchen…",
-          "type": "form",
-          "value": "besuchen {spieler}",
-          "icon": "minecraft:oak_door",
-          "tooltip": "Spielername + Enter",
-          "fields": [
-            {
-              "k": "spieler",
-              "l": "Spieler",
-              "t": "player",
-              "d": "",
-              "h": "Name (▼ = Spieler online)"
-            }
-          ]
         },
         {
           "label": "&6Adressbuch",
