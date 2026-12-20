@@ -1,5 +1,5 @@
 {
-  "configVersion": 31,
+  "configVersion": 32,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -22,7 +22,7 @@
         "Great to have you here! The most important steps:",
         "",
         "&e1. &fFind a piece of land in the &aCity World &7(Find free land).",
-        "&e2. &fOpen the map with &eM &fand claim it – this costs a one-time fee.",
+        "&e2. &fOpen the map with &eM &fand claim it – &athe first 4 chunks are free!",
         "&e3. &fChoose a &ajob &f– you earn money with every bit of work.",
         "&e4. &fGather resources in the &aFarm World&f.",
         "&e5. &fComplete &edaily tasks &fand log in every day &7(login streak)&f.",
@@ -138,13 +138,6 @@
           "tooltip": "Server updates & changelog"
         },
         {
-          "label": "&dQuest book",
-          "type": "command",
-          "value": "quests",
-          "icon": "minecraft:enchanted_book",
-          "tooltip": "Chapters on Create, trains, trading …"
-        },
-        {
           "label": "To spawn",
           "type": "command",
           "value": "spawn",
@@ -199,6 +192,13 @@
           "tooltip": ""
         },
         {
+          "label": "&bShop World",
+          "type": "command",
+          "value": "trigger cb_shop",
+          "icon": "minecraft:emerald",
+          "tooltip": "Storefronts & player shops"
+        },
+        {
           "label": "Go home",
           "type": "command",
           "value": "home",
@@ -213,28 +213,11 @@
           "tooltip": "Warp menu with categories"
         },
         {
-          "label": "&bMore worlds",
-          "type": "group",
-          "value": "",
-          "icon": "minecraft:emerald",
-          "tooltip": "Shop World, Arena, random TP",
-          "buttons": [
-            {
-              "label": "&bShop World",
-              "type": "command",
-              "value": "trigger cb_shop",
-              "icon": "minecraft:emerald",
-              "tooltip": ""
-            },
-            {
-              "label": "Random TP",
-              "type": "command",
-              "value": "rtp",
-              "icon": "minecraft:ender_eye",
-              "tooltip": ""
-            }
-          ],
-          "text": []
+          "label": "Random TP",
+          "type": "command",
+          "value": "rtp",
+          "icon": "minecraft:ender_eye",
+          "tooltip": "Random spot in the city world"
         },
         {
           "label": "&cHomes",
@@ -448,8 +431,15 @@
             }
           ],
           "text": [
-            "&a⌂ Land market: &fsell your plot with everything on it to other players – or only to one specific player. The city gets a small fee. Buyers pay the land fee afterwards."
+            "&a⌂ Land market: &fsell your plot with everything on it to other players – or only to one specific player. The city gets a small fee. Buyers pay the land fee afterwards. &cFree chunks cannot be sold."
           ]
+        },
+        {
+          "label": "&b✎ My blueprints",
+          "type": "command",
+          "value": "bauplaene",
+          "icon": "minecraft:paper",
+          "tooltip": "Get a former plot back as a Create schematic"
         },
         {
           "label": "&aShow borders",
@@ -735,13 +725,6 @@
           "tooltip": "3 new ones every day"
         },
         {
-          "label": "&6Admin shop",
-          "type": "command",
-          "value": "shop",
-          "icon": "minecraft:emerald",
-          "tooltip": ""
-        },
-        {
           "label": "&a&lSell all",
           "type": "command",
           "value": "verkaufen",
@@ -812,11 +795,11 @@
           "text": []
         },
         {
-          "label": "&aJob",
+          "label": "&aJob: more",
           "type": "group",
           "value": "",
           "icon": "minecraft:iron_pickaxe",
-          "tooltip": "Job, quests, treasure map",
+          "tooltip": "Treasure map, leave job",
           "buttons": [
             {
               "label": "Buy treasure map",
@@ -833,37 +816,6 @@
               "icon": "minecraft:barrier",
               "tooltip": "",
               "confirm": true
-            }
-          ],
-          "text": []
-        },
-        {
-          "label": "&6Shop & market",
-          "type": "group",
-          "value": "",
-          "icon": "minecraft:emerald",
-          "tooltip": "Shop, junk, weekly goods, season",
-          "buttons": [
-            {
-              "label": "&7Junk sale",
-              "type": "command",
-              "value": "restposten",
-              "icon": "minecraft:composter",
-              "tooltip": ""
-            },
-            {
-              "label": "&dWeekly goods",
-              "type": "command",
-              "value": "wochenware",
-              "icon": "minecraft:clock",
-              "tooltip": ""
-            },
-            {
-              "label": "&bWhere do I get this?",
-              "type": "command",
-              "value": "woher",
-              "icon": "minecraft:compass",
-              "tooltip": "Hold an item"
             }
           ],
           "text": []
@@ -904,23 +856,31 @@
       ]
     },
     {
-      "name": "Trade & Shops",
+      "name": "Shopping",
       "icon": "minecraft:emerald",
       "type": "info",
-      "title": "Auction house, shops, contracts & company",
+      "title": "City store, player shops & auction house",
       "text": [
-        "&bAuction house: &fitem in hand, &e/ah verkaufen <price>&f (the fee goes to the city treasury).",
-        "&bShops & storefronts: &fplayer shops in the directory, ready-made storefronts in the shop world.",
-        "&dContracts: &fthe money is held safely in escrow. Beforehand you agree on a &ccontract penalty&f: whoever misses the deadline or gives up pays it. In case of a dispute the team decides.",
-        "&6Notice board: &fpost requests, offers and jobs – with contact and contract buttons."
+        "&6City store: &fthe city's own shop (admin shop) – buys and sells at fixed prices.",
+        "&b▤ Shop window: &fall goods from the vending machines in player shops – search, compare prices, get there with one click.",
+        "&bPlayer shops: &fall listed shops with categories, likes and opening hours.",
+        "&bAuction house: &fitems at fixed prices from other players – even while they are offline.",
+        "&dWeekly goods: &fthis week the city store pays more for one item."
       ],
       "buttons": [
         {
-          "label": "&bAuction house",
+          "label": "&6City store",
           "type": "command",
-          "value": "ah",
-          "icon": "minecraft:bell",
-          "tooltip": ""
+          "value": "shop",
+          "icon": "minecraft:emerald",
+          "tooltip": "Admin shop: fixed prices"
+        },
+        {
+          "label": "&b▤ Shop window",
+          "type": "command",
+          "value": "schaufenster",
+          "icon": "minecraft:spyglass",
+          "tooltip": "All goods in player shops – search & compare"
         },
         {
           "label": "&bPlayer shops",
@@ -930,57 +890,60 @@
           "tooltip": "All shops & storefronts – search, likes"
         },
         {
-          "label": "&6Notice board",
+          "label": "&bAuction house",
           "type": "command",
-          "value": "brett",
-          "icon": "minecraft:oak_sign",
+          "value": "ah",
+          "icon": "minecraft:bell",
           "tooltip": ""
         },
         {
-          "label": "Trade chat…",
-          "type": "form",
-          "value": "handel {text}",
-          "icon": "minecraft:paper",
-          "tooltip": "Buying/selling – for everyone",
-          "fields": [
-            {
-              "k": "text",
-              "l": "Message in the trade chat",
-              "t": "text",
-              "d": "",
-              "h": "e.g. Selling 64 iron for 300"
-            }
-          ]
+          "label": "&dWeekly goods",
+          "type": "command",
+          "value": "wochenware",
+          "icon": "minecraft:clock",
+          "tooltip": ""
         },
         {
-          "label": "&bAuction house",
+          "label": "&7Junk sale",
+          "type": "command",
+          "value": "restposten",
+          "icon": "minecraft:composter",
+          "tooltip": "Get rid of small stuff for a little money"
+        },
+        {
+          "label": "&bWhere do I get this?",
+          "type": "command",
+          "value": "woher",
+          "icon": "minecraft:compass",
+          "tooltip": "Hold an item – also shows player shops"
+        },
+        {
+          "label": "Head shop",
+          "type": "command",
+          "value": "koepfe",
+          "icon": "minecraft:player_head",
+          "tooltip": "Buy decorative heads"
+        },
+        {
+          "label": "&bShop World",
+          "type": "command",
+          "value": "trigger cb_shop",
+          "icon": "minecraft:emerald_block",
+          "tooltip": "Go to the storefronts"
+        },
+        {
+          "label": "&bPickup & watchlist",
           "type": "group",
           "value": "",
-          "icon": "minecraft:bell",
-          "tooltip": "Sell, pickup, watchlist",
+          "icon": "minecraft:barrel",
+          "tooltip": "Auction house: collect, watch",
           "buttons": [
-            {
-              "label": "Sell item…",
-              "type": "form",
-              "value": "ah verkaufen {preis}",
-              "icon": "minecraft:gold_ingot",
-              "tooltip": "Hold the item, type a price",
-              "fields": [
-                {
-                  "k": "preis",
-                  "l": "Price (spurs)",
-                  "t": "number",
-                  "d": "",
-                  "h": "The item in your hand is listed"
-                }
-              ]
-            },
             {
               "label": "Pickup box",
               "type": "command",
               "value": "ah abholen",
               "icon": "minecraft:barrel",
-              "tooltip": ""
+              "tooltip": "Expired and withdrawn items"
             },
             {
               "label": "&eWatchlist",
@@ -1007,49 +970,57 @@
             }
           ],
           "text": []
+        }
+      ]
+    },
+    {
+      "name": "My Business",
+      "icon": "minecraft:oak_door",
+      "type": "info",
+      "title": "Shop, storefront, selling & company",
+      "text": [
+        "&6Storefront &f= the room: a ready-made shop of the city in the shop world, with a daily tax.",
+        "&6Shop &f= your offer: the entry in the directory. If it is in your storefront (or on your plot), your vending machines show up automatically in the &b▤ shop window&f.",
+        "&eHow to: &f1. Buy a storefront or use your own building  2. Place Numismatics vending machines  3. &eList your shop &f(stand at the entrance).",
+        "&dContracts: &fthe money is held safely in escrow. Beforehand you agree on a &ccontract penalty&f: whoever misses the deadline or gives up pays it. In case of a dispute the team decides.",
+        "&6Notice board: &fpost requests, offers and jobs – with contact and contract buttons."
+      ],
+      "buttons": [
+        {
+          "label": "&6My shops",
+          "type": "command",
+          "value": "laden meine",
+          "icon": "minecraft:writable_book",
+          "tooltip": "Edit, statistics, open/close"
         },
         {
-          "label": "&bMy shop & storefront",
+          "label": "&aList your shop…",
+          "type": "command",
+          "value": "laden neu",
+          "icon": "minecraft:oak_sign",
+          "tooltip": "Stand at the entrance, icon item in hand"
+        },
+        {
+          "label": "&aOpen my shops",
+          "type": "command",
+          "value": "laden offen",
+          "icon": "minecraft:lime_dye",
+          "tooltip": ""
+        },
+        {
+          "label": "&cClose my shops",
+          "type": "command",
+          "value": "laden zu",
+          "icon": "minecraft:red_dye",
+          "tooltip": ""
+        },
+        {
+          "label": "&6Storefront",
           "type": "group",
           "value": "",
           "icon": "minecraft:oak_door",
-          "tooltip": "List a shop, buy a storefront, open/close",
+          "tooltip": "Buy, visit, return a storefront",
           "buttons": [
-            {
-              "label": "&6My shops",
-              "type": "command",
-              "value": "laden meine",
-              "icon": "minecraft:writable_book",
-              "tooltip": "Your storefront is listed here too"
-            },
-            {
-              "label": "List your shop…",
-              "type": "command",
-              "value": "laden neu",
-              "icon": "minecraft:oak_sign",
-              "tooltip": "Stand at the entrance, icon item in hand"
-            },
-            {
-              "label": "&aOpen my shops",
-              "type": "command",
-              "value": "laden offen",
-              "icon": "minecraft:lime_dye",
-              "tooltip": ""
-            },
-            {
-              "label": "&cClose my shops",
-              "type": "command",
-              "value": "laden zu",
-              "icon": "minecraft:red_dye",
-              "tooltip": ""
-            },
-            {
-              "label": "How shops work",
-              "type": "command",
-              "value": "laden hilfe",
-              "icon": "minecraft:book",
-              "tooltip": ""
-            },
             {
               "label": "&bFree storefronts",
               "type": "command",
@@ -1079,6 +1050,124 @@
               "icon": "minecraft:barrier",
               "tooltip": "",
               "confirm": true
+            }
+          ],
+          "text": []
+        },
+        {
+          "label": "Sell in the auction house…",
+          "type": "form",
+          "value": "ah verkaufen {preis}",
+          "icon": "minecraft:gold_ingot",
+          "tooltip": "Hold the item, type a price",
+          "fields": [
+            {
+              "k": "preis",
+              "l": "Price (spurs)",
+              "t": "number",
+              "d": "",
+              "h": "The item in your hand is listed"
+            }
+          ]
+        },
+        {
+          "label": "&6Notice board",
+          "type": "command",
+          "value": "brett",
+          "icon": "minecraft:oak_sign",
+          "tooltip": ""
+        },
+        {
+          "label": "Trade chat…",
+          "type": "form",
+          "value": "handel {text}",
+          "icon": "minecraft:paper",
+          "tooltip": "Buying/selling – for everyone",
+          "fields": [
+            {
+              "k": "text",
+              "l": "Message in the trade chat",
+              "t": "text",
+              "d": "",
+              "h": "e.g. Selling 64 iron for 300"
+            }
+          ]
+        },
+        {
+          "label": "&6Post a notice",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:oak_sign",
+          "tooltip": "Offers, requests, jobs",
+          "buttons": [
+            {
+              "label": "I offer…",
+              "type": "form",
+              "value": "brett biete {preis} {text}",
+              "icon": "minecraft:emerald",
+              "tooltip": "",
+              "fields": [
+                {
+                  "k": "preis",
+                  "l": "Price (spurs)",
+                  "t": "number",
+                  "d": "",
+                  "h": "0 = negotiable"
+                },
+                {
+                  "k": "text",
+                  "l": "What do you offer?",
+                  "t": "text",
+                  "d": "",
+                  "h": ""
+                }
+              ]
+            },
+            {
+              "label": "I'm looking for…",
+              "type": "form",
+              "value": "brett suche {preis} {text}",
+              "icon": "minecraft:spyglass",
+              "tooltip": "",
+              "fields": [
+                {
+                  "k": "preis",
+                  "l": "Price (spurs)",
+                  "t": "number",
+                  "d": "",
+                  "h": "0 = negotiable"
+                },
+                {
+                  "k": "text",
+                  "l": "What are you looking for?",
+                  "t": "text",
+                  "d": "",
+                  "h": ""
+                }
+              ]
+            },
+            {
+              "label": "Give a job…",
+              "type": "form",
+              "value": "brett auftrag {preis} {text}",
+              "icon": "minecraft:feather",
+              "tooltip": "",
+              "fields": [
+                {
+                  "k": "preis",
+                  "l": "Pay (spurs)",
+                  "t": "number",
+                  "d": "",
+                  "h": ""
+                },
+                {
+                  "k": "text",
+                  "l": "What needs doing?",
+                  "t": "text",
+                  "d": "",
+                  "h": ""
+                }
+              ]
             }
           ],
           "text": []
@@ -1183,85 +1272,6 @@
           "text": []
         },
         {
-          "label": "&6Post a notice",
-          "type": "group",
-          "value": "",
-          "icon": "minecraft:oak_sign",
-          "tooltip": "Offers, requests, jobs",
-          "buttons": [
-            {
-              "label": "I offer…",
-              "type": "form",
-              "value": "brett biete {preis} {text}",
-              "icon": "minecraft:emerald",
-              "tooltip": "",
-              "fields": [
-                {
-                  "k": "preis",
-                  "l": "Price (spurs)",
-                  "t": "number",
-                  "d": "",
-                  "h": "0 = negotiable"
-                },
-                {
-                  "k": "text",
-                  "l": "What do you offer?",
-                  "t": "text",
-                  "d": "",
-                  "h": ""
-                }
-              ]
-            },
-            {
-              "label": "I'm looking for…",
-              "type": "form",
-              "value": "brett suche {preis} {text}",
-              "icon": "minecraft:spyglass",
-              "tooltip": "",
-              "fields": [
-                {
-                  "k": "preis",
-                  "l": "Price (spurs)",
-                  "t": "number",
-                  "d": "",
-                  "h": "0 = negotiable"
-                },
-                {
-                  "k": "text",
-                  "l": "What are you looking for?",
-                  "t": "text",
-                  "d": "",
-                  "h": ""
-                }
-              ]
-            },
-            {
-              "label": "Give a job…",
-              "type": "form",
-              "value": "brett auftrag {preis} {text}",
-              "icon": "minecraft:feather",
-              "tooltip": "",
-              "fields": [
-                {
-                  "k": "preis",
-                  "l": "Pay (spurs)",
-                  "t": "number",
-                  "d": "",
-                  "h": ""
-                },
-                {
-                  "k": "text",
-                  "l": "What needs doing?",
-                  "t": "text",
-                  "d": "",
-                  "h": ""
-                }
-              ]
-            }
-          ],
-          "text": []
-        },
-        {
           "label": "&6Company",
           "type": "group",
           "value": "",
@@ -1303,11 +1313,11 @@
           "text": []
         },
         {
-          "label": "Head shop",
+          "label": "How shops work",
           "type": "command",
-          "value": "koepfe",
-          "icon": "minecraft:player_head",
-          "tooltip": "Buy decorative heads"
+          "value": "laden hilfe",
+          "icon": "minecraft:book",
+          "tooltip": ""
         }
       ]
     },
@@ -1404,13 +1414,6 @@
           "value": "news",
           "icon": "minecraft:writable_book",
           "tooltip": "Server updates, polls & changelog"
-        },
-        {
-          "label": "&6Address book",
-          "type": "command",
-          "value": "adressbuch",
-          "icon": "minecraft:book",
-          "tooltip": "All plots – click to visit"
         },
         {
           "label": "&eChat & contacts",
@@ -1680,13 +1683,6 @@
           "value": "",
           "icon": "minecraft:knowledge_book",
           "tooltip": ""
-        },
-        {
-          "label": "&dQuest book",
-          "type": "command",
-          "value": "quests",
-          "icon": "minecraft:enchanted_book",
-          "tooltip": "Chapters on Create, trains, trading …"
         },
         {
           "label": "Sit down",
@@ -2237,7 +2233,8 @@
         "&f• Chests in structures in the wild have limited loot (no endgame loot) and refill for each player separately.",
         "",
         "&e&lHelp",
-        "&e/faq &f– frequent questions  &e/support <text> &f– ticket to the team  &e/hilfe &f– all commands in chat"
+        "&e/befehle &f– all commands with short form  &e/faq &f– frequent questions  &e/support <text> &f– ticket to the team",
+        "&7Shortcuts: &e/fin &7finances, &e/sf &7shop window, &e/bp &7blueprints, &e/gsm &7land market, &e/ld &7shops, &e/vk &7sell all"
       ],
       "buttons": [
         {
@@ -2248,10 +2245,17 @@
           "tooltip": ""
         },
         {
+          "label": "&e⌨ Commands & shortcuts",
+          "type": "command",
+          "value": "befehle",
+          "icon": "minecraft:knowledge_book",
+          "tooltip": "All commands by topic, with short form – click to run. Team commands for the team."
+        },
+        {
           "label": "All commands in chat",
           "type": "command",
           "value": "hilfe",
-          "icon": "minecraft:knowledge_book",
+          "icon": "minecraft:book",
           "tooltip": ""
         },
         {

@@ -128,6 +128,8 @@ public class CityBuildMenu {
         });
         event.registrar("1").optional().playToClient(ImgDataPayload.TYPE, ImgDataPayload.CODEC, (payload, ctx) -> ctx.enqueueWork(() ->
                 RemoteImage.receive(payload.hash(), payload.part(), payload.total(), payload.data())));
+        event.registrar("1").optional().playToClient(SchemPayload.TYPE, SchemPayload.CODEC, (payload, ctx) -> ctx.enqueueWork(() ->
+                SchemFiles.receive(payload.name(), payload.part(), payload.total(), payload.data())));
         event.registrar("1").optional().playToClient(InfoPayload.TYPE, InfoPayload.CODEC, (payload, ctx) -> ctx.enqueueWork(() -> {
             com.google.gson.JsonObject o;
             try {

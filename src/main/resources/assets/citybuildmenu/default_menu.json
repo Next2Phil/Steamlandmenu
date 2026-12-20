@@ -1,5 +1,5 @@
 {
-  "configVersion": 31,
+  "configVersion": 32,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -22,7 +22,7 @@
         "Schön, dass du da bist! Die wichtigsten Schritte:",
         "",
         "&e1. &fSuch dir in der &aStadtwelt &fein Stück Land &7(Freies Land finden).",
-        "&e2. &fÖffne mit &eM &fdie Karte und claime es – das kostet einmalig etwas Geld.",
+        "&e2. &fÖffne mit &eM &fdie Karte und claime es – &adie ersten 4 Chunks sind gratis!",
         "&e3. &fWähle einen &aJob &f– dann verdienst du bei jeder Arbeit Geld.",
         "&e4. &fRohstoffe holst du dir in der &aFarmwelt&f.",
         "&e5. &fErledige &eTagesaufgaben &fund logge dich täglich ein &7(Anmelde-Serie)&f.",
@@ -137,13 +137,6 @@
           "tooltip": "Serverupdates & Changelog"
         },
         {
-          "label": "&dQuestbuch",
-          "type": "command",
-          "value": "quests",
-          "icon": "minecraft:enchanted_book",
-          "tooltip": "Kapitel zu Create, Bahn, Handel …"
-        },
-        {
           "label": "Zum Spawn",
           "type": "command",
           "value": "spawn",
@@ -198,6 +191,13 @@
           "tooltip": ""
         },
         {
+          "label": "&bShopwelt",
+          "type": "command",
+          "value": "trigger cb_shop",
+          "icon": "minecraft:emerald",
+          "tooltip": "Ladenlokale & Spielerläden"
+        },
+        {
           "label": "Nach Hause",
           "type": "command",
           "value": "home",
@@ -212,28 +212,11 @@
           "tooltip": "Warp-Menü mit Kategorien"
         },
         {
-          "label": "&bWeitere Welten",
-          "type": "group",
-          "value": "",
-          "icon": "minecraft:emerald",
-          "tooltip": "Shopwelt, Arena, Zufalls-TP",
-          "buttons": [
-            {
-              "label": "&bShopwelt",
-              "type": "command",
-              "value": "trigger cb_shop",
-              "icon": "minecraft:emerald",
-              "tooltip": ""
-            },
-            {
-              "label": "Zufalls-TP",
-              "type": "command",
-              "value": "rtp",
-              "icon": "minecraft:ender_eye",
-              "tooltip": ""
-            }
-          ],
-          "text": []
+          "label": "Zufalls-TP",
+          "type": "command",
+          "value": "rtp",
+          "icon": "minecraft:ender_eye",
+          "tooltip": "Zufälliger Ort in der Stadtwelt"
         },
         {
           "label": "&cZuhause",
@@ -447,8 +430,15 @@
             }
           ],
           "text": [
-            "&a⌂ Grundstücksmarkt: &fverkaufe dein Grundstück mit allem, was darauf steht, an andere Spieler – auf Wunsch nur an einen bestimmten. Die Stadt bekommt eine kleine Gebühr. Käufer zahlen danach die Grundgebühr."
+            "&a⌂ Grundstücksmarkt: &fverkaufe dein Grundstück mit allem, was darauf steht, an andere Spieler – auf Wunsch nur an einen bestimmten. Die Stadt bekommt eine kleine Gebühr. Käufer zahlen danach die Grundgebühr. &cGratis-Chunks sind nicht verkäuflich."
           ]
+        },
+        {
+          "label": "&b✎ Meine Baupläne",
+          "type": "command",
+          "value": "bauplaene",
+          "icon": "minecraft:paper",
+          "tooltip": "Früheres Grundstück als Create-Bauplan zurückholen"
         },
         {
           "label": "&aGrenzen anzeigen",
@@ -734,13 +724,6 @@
           "tooltip": "3 neue jeden Tag"
         },
         {
-          "label": "&6Admin-Shop",
-          "type": "command",
-          "value": "shop",
-          "icon": "minecraft:emerald",
-          "tooltip": ""
-        },
-        {
           "label": "&a&lAlles verkaufen",
           "type": "command",
           "value": "verkaufen",
@@ -811,11 +794,11 @@
           "text": []
         },
         {
-          "label": "&aBeruf",
+          "label": "&aBeruf: mehr",
           "type": "group",
           "value": "",
           "icon": "minecraft:iron_pickaxe",
-          "tooltip": "Beruf, Aufträge, Schatzkarte",
+          "tooltip": "Schatzkarte, Beruf verlassen",
           "buttons": [
             {
               "label": "Schatzkarte kaufen",
@@ -832,37 +815,6 @@
               "icon": "minecraft:barrier",
               "tooltip": "",
               "confirm": true
-            }
-          ],
-          "text": []
-        },
-        {
-          "label": "&6Shop & Markt",
-          "type": "group",
-          "value": "",
-          "icon": "minecraft:emerald",
-          "tooltip": "Shop, Restposten, Wochenware, Saison",
-          "buttons": [
-            {
-              "label": "&7Restposten",
-              "type": "command",
-              "value": "restposten",
-              "icon": "minecraft:composter",
-              "tooltip": ""
-            },
-            {
-              "label": "&dWochenware",
-              "type": "command",
-              "value": "wochenware",
-              "icon": "minecraft:clock",
-              "tooltip": ""
-            },
-            {
-              "label": "&bWo bekomme ich das?",
-              "type": "command",
-              "value": "woher",
-              "icon": "minecraft:compass",
-              "tooltip": "Item in die Hand nehmen"
             }
           ],
           "text": []
@@ -903,23 +855,31 @@
       ]
     },
     {
-      "name": "Handel & Läden",
+      "name": "Einkaufen",
       "icon": "minecraft:emerald",
       "type": "info",
-      "title": "Auktionshaus, Läden, Verträge & Firma",
+      "title": "Stadtladen, Spielerläden & Auktionshaus",
       "text": [
-        "&bAuktionshaus: &fItem in die Hand, &e/ah verkaufen <Preis>&f (Gebühr geht an die Stadtkasse).",
-        "&bLäden & Ladenlokale: &fSpielerläden im Verzeichnis, fertige Ladenlokale in der Shopwelt.",
-        "&dVerträge: &fGeld wird sicher hinterlegt. Vorher legt ihr eine &cVertragsstrafe &ffest: Wer die Frist verpasst oder aufgibt, zahlt sie. Bei Streit entscheidet das Team.",
-        "&6Schwarzes Brett: &fGesuche, Angebote und Aufträge aushängen – mit Kontakt- und Vertrags-Knopf."
+        "&6Stadtladen: &fder Laden der Stadt (Admin-Shop) – kauft und verkauft zu festen Preisen.",
+        "&b▤ Schaufenster: &falle Waren aus den Verkaufsautomaten der Spielerläden – suchen, Preise vergleichen, mit einem Klick hin.",
+        "&bSpielerläden: &falle eingetragenen Läden mit Kategorien, Likes und Öffnungszeiten.",
+        "&bAuktionshaus: &fItems zum Festpreis von anderen Spielern – auch wenn sie offline sind.",
+        "&dWochenware: &fdiese Woche zahlt der Stadtladen für ein Item mehr."
       ],
       "buttons": [
         {
-          "label": "&bAuktionshaus",
+          "label": "&6Stadtladen",
           "type": "command",
-          "value": "ah",
-          "icon": "minecraft:bell",
-          "tooltip": ""
+          "value": "shop",
+          "icon": "minecraft:emerald",
+          "tooltip": "Admin-Shop: feste Preise"
+        },
+        {
+          "label": "&b▤ Schaufenster",
+          "type": "command",
+          "value": "schaufenster",
+          "icon": "minecraft:spyglass",
+          "tooltip": "Alle Waren der Spielerläden – suchen & vergleichen"
         },
         {
           "label": "&bSpielerläden",
@@ -929,57 +889,60 @@
           "tooltip": "Alle Läden & Ladenlokale – Suche, Likes"
         },
         {
-          "label": "&6Schwarzes Brett",
+          "label": "&bAuktionshaus",
           "type": "command",
-          "value": "brett",
-          "icon": "minecraft:oak_sign",
+          "value": "ah",
+          "icon": "minecraft:bell",
           "tooltip": ""
         },
         {
-          "label": "Handelschat…",
-          "type": "form",
-          "value": "handel {text}",
-          "icon": "minecraft:paper",
-          "tooltip": "Kaufe/Verkaufe – für alle",
-          "fields": [
-            {
-              "k": "text",
-              "l": "Nachricht im Handelschat",
-              "t": "text",
-              "d": "",
-              "h": "z. B. Verkaufe 64 Eisen für 300"
-            }
-          ]
+          "label": "&dWochenware",
+          "type": "command",
+          "value": "wochenware",
+          "icon": "minecraft:clock",
+          "tooltip": ""
         },
         {
-          "label": "&bAuktionshaus",
+          "label": "&7Restposten",
+          "type": "command",
+          "value": "restposten",
+          "icon": "minecraft:composter",
+          "tooltip": "Kleinkram für wenig Geld loswerden"
+        },
+        {
+          "label": "&bWo bekomme ich das?",
+          "type": "command",
+          "value": "woher",
+          "icon": "minecraft:compass",
+          "tooltip": "Item in die Hand nehmen – zeigt auch Spielerläden"
+        },
+        {
+          "label": "Kopf-Shop",
+          "type": "command",
+          "value": "koepfe",
+          "icon": "minecraft:player_head",
+          "tooltip": "Deko-Köpfe kaufen"
+        },
+        {
+          "label": "&bShopwelt",
+          "type": "command",
+          "value": "trigger cb_shop",
+          "icon": "minecraft:emerald_block",
+          "tooltip": "Hin zu den Ladenlokalen"
+        },
+        {
+          "label": "&bAbholfach & Merkliste",
           "type": "group",
           "value": "",
-          "icon": "minecraft:bell",
-          "tooltip": "Verkaufen, Abholfach, Merkliste",
+          "icon": "minecraft:barrel",
+          "tooltip": "Auktionshaus: abholen, beobachten",
           "buttons": [
-            {
-              "label": "Item verkaufen…",
-              "type": "form",
-              "value": "ah verkaufen {preis}",
-              "icon": "minecraft:gold_ingot",
-              "tooltip": "Item in die Hand, Preis eingeben",
-              "fields": [
-                {
-                  "k": "preis",
-                  "l": "Preis (Spurs)",
-                  "t": "number",
-                  "d": "",
-                  "h": "Das Item in deiner Hand wird angeboten"
-                }
-              ]
-            },
             {
               "label": "Abholfach",
               "type": "command",
               "value": "ah abholen",
               "icon": "minecraft:barrel",
-              "tooltip": ""
+              "tooltip": "Abgelaufene und zurückgezogene Items"
             },
             {
               "label": "&eMerkliste",
@@ -1006,49 +969,57 @@
             }
           ],
           "text": []
+        }
+      ]
+    },
+    {
+      "name": "Mein Geschäft",
+      "icon": "minecraft:oak_door",
+      "type": "info",
+      "title": "Laden, Ladenlokal, Verkaufen & Firma",
+      "text": [
+        "&6Ladenlokal &f= der Raum: ein fertiger Laden der Stadt in der Shopwelt, mit täglicher Steuer.",
+        "&6Laden &f= dein Angebot: der Eintrag im Verzeichnis. Steht er in deinem Ladenlokal (oder auf deinem Grundstück), erscheinen deine Verkaufsautomaten automatisch im &b▤ Schaufenster&f.",
+        "&eSo geht's: &f1. Ladenlokal kaufen oder eigenes Gebäude nutzen  2. Numismatics-Verkaufsautomaten aufstellen  3. &eLaden eintragen &f(am Eingang stehen).",
+        "&dVerträge: &fGeld wird sicher hinterlegt. Vorher legt ihr eine &cVertragsstrafe &ffest: Wer die Frist verpasst oder aufgibt, zahlt sie. Bei Streit entscheidet das Team.",
+        "&6Schwarzes Brett: &fGesuche, Angebote und Aufträge aushängen – mit Kontakt- und Vertrags-Knopf."
+      ],
+      "buttons": [
+        {
+          "label": "&6Meine Läden",
+          "type": "command",
+          "value": "laden meine",
+          "icon": "minecraft:writable_book",
+          "tooltip": "Bearbeiten, Statistik, öffnen/schließen"
         },
         {
-          "label": "&bMein Laden & Ladenlokal",
+          "label": "&aLaden eintragen…",
+          "type": "command",
+          "value": "laden neu",
+          "icon": "minecraft:oak_sign",
+          "tooltip": "Am Eingang stehen, Icon-Item in der Hand"
+        },
+        {
+          "label": "&aLäden öffnen",
+          "type": "command",
+          "value": "laden offen",
+          "icon": "minecraft:lime_dye",
+          "tooltip": ""
+        },
+        {
+          "label": "&cLäden schließen",
+          "type": "command",
+          "value": "laden zu",
+          "icon": "minecraft:red_dye",
+          "tooltip": ""
+        },
+        {
+          "label": "&6Ladenlokal",
           "type": "group",
           "value": "",
           "icon": "minecraft:oak_door",
-          "tooltip": "Laden eintragen, Ladenlokal kaufen, öffnen/schließen",
+          "tooltip": "Ladenlokal kaufen, besuchen, zurückgeben",
           "buttons": [
-            {
-              "label": "&6Meine Läden",
-              "type": "command",
-              "value": "laden meine",
-              "icon": "minecraft:writable_book",
-              "tooltip": "Auch dein Ladenlokal steht hier"
-            },
-            {
-              "label": "Laden eintragen…",
-              "type": "command",
-              "value": "laden neu",
-              "icon": "minecraft:oak_sign",
-              "tooltip": "Am Eingang stehen, Icon-Item in der Hand"
-            },
-            {
-              "label": "&aLäden öffnen",
-              "type": "command",
-              "value": "laden offen",
-              "icon": "minecraft:lime_dye",
-              "tooltip": ""
-            },
-            {
-              "label": "&cLäden schließen",
-              "type": "command",
-              "value": "laden zu",
-              "icon": "minecraft:red_dye",
-              "tooltip": ""
-            },
-            {
-              "label": "So funktionieren Läden",
-              "type": "command",
-              "value": "laden hilfe",
-              "icon": "minecraft:book",
-              "tooltip": ""
-            },
             {
               "label": "&bFreie Ladenlokale",
               "type": "command",
@@ -1078,6 +1049,124 @@
               "icon": "minecraft:barrier",
               "tooltip": "",
               "confirm": true
+            }
+          ],
+          "text": []
+        },
+        {
+          "label": "Im Auktionshaus verkaufen…",
+          "type": "form",
+          "value": "ah verkaufen {preis}",
+          "icon": "minecraft:gold_ingot",
+          "tooltip": "Item in die Hand, Preis eingeben",
+          "fields": [
+            {
+              "k": "preis",
+              "l": "Preis (Spurs)",
+              "t": "number",
+              "d": "",
+              "h": "Das Item in deiner Hand wird angeboten"
+            }
+          ]
+        },
+        {
+          "label": "&6Schwarzes Brett",
+          "type": "command",
+          "value": "brett",
+          "icon": "minecraft:oak_sign",
+          "tooltip": ""
+        },
+        {
+          "label": "Handelschat…",
+          "type": "form",
+          "value": "handel {text}",
+          "icon": "minecraft:paper",
+          "tooltip": "Kaufe/Verkaufe – für alle",
+          "fields": [
+            {
+              "k": "text",
+              "l": "Nachricht im Handelschat",
+              "t": "text",
+              "d": "",
+              "h": "z. B. Verkaufe 64 Eisen für 300"
+            }
+          ]
+        },
+        {
+          "label": "&6Aushang machen",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:oak_sign",
+          "tooltip": "Angebote, Gesuche, Aufträge",
+          "buttons": [
+            {
+              "label": "Ich biete…",
+              "type": "form",
+              "value": "brett biete {preis} {text}",
+              "icon": "minecraft:emerald",
+              "tooltip": "",
+              "fields": [
+                {
+                  "k": "preis",
+                  "l": "Preis (Spurs)",
+                  "t": "number",
+                  "d": "",
+                  "h": "0 = Verhandlungssache"
+                },
+                {
+                  "k": "text",
+                  "l": "Was bietest du?",
+                  "t": "text",
+                  "d": "",
+                  "h": ""
+                }
+              ]
+            },
+            {
+              "label": "Ich suche…",
+              "type": "form",
+              "value": "brett suche {preis} {text}",
+              "icon": "minecraft:spyglass",
+              "tooltip": "",
+              "fields": [
+                {
+                  "k": "preis",
+                  "l": "Preis (Spurs)",
+                  "t": "number",
+                  "d": "",
+                  "h": "0 = Verhandlungssache"
+                },
+                {
+                  "k": "text",
+                  "l": "Was suchst du?",
+                  "t": "text",
+                  "d": "",
+                  "h": ""
+                }
+              ]
+            },
+            {
+              "label": "Auftrag vergeben…",
+              "type": "form",
+              "value": "brett auftrag {preis} {text}",
+              "icon": "minecraft:feather",
+              "tooltip": "",
+              "fields": [
+                {
+                  "k": "preis",
+                  "l": "Lohn (Spurs)",
+                  "t": "number",
+                  "d": "",
+                  "h": ""
+                },
+                {
+                  "k": "text",
+                  "l": "Was soll gemacht werden?",
+                  "t": "text",
+                  "d": "",
+                  "h": ""
+                }
+              ]
             }
           ],
           "text": []
@@ -1182,85 +1271,6 @@
           "text": []
         },
         {
-          "label": "&6Aushang machen",
-          "type": "group",
-          "value": "",
-          "icon": "minecraft:oak_sign",
-          "tooltip": "Angebote, Gesuche, Aufträge",
-          "buttons": [
-            {
-              "label": "Ich biete…",
-              "type": "form",
-              "value": "brett biete {preis} {text}",
-              "icon": "minecraft:emerald",
-              "tooltip": "",
-              "fields": [
-                {
-                  "k": "preis",
-                  "l": "Preis (Spurs)",
-                  "t": "number",
-                  "d": "",
-                  "h": "0 = Verhandlungssache"
-                },
-                {
-                  "k": "text",
-                  "l": "Was bietest du?",
-                  "t": "text",
-                  "d": "",
-                  "h": ""
-                }
-              ]
-            },
-            {
-              "label": "Ich suche…",
-              "type": "form",
-              "value": "brett suche {preis} {text}",
-              "icon": "minecraft:spyglass",
-              "tooltip": "",
-              "fields": [
-                {
-                  "k": "preis",
-                  "l": "Preis (Spurs)",
-                  "t": "number",
-                  "d": "",
-                  "h": "0 = Verhandlungssache"
-                },
-                {
-                  "k": "text",
-                  "l": "Was suchst du?",
-                  "t": "text",
-                  "d": "",
-                  "h": ""
-                }
-              ]
-            },
-            {
-              "label": "Auftrag vergeben…",
-              "type": "form",
-              "value": "brett auftrag {preis} {text}",
-              "icon": "minecraft:feather",
-              "tooltip": "",
-              "fields": [
-                {
-                  "k": "preis",
-                  "l": "Lohn (Spurs)",
-                  "t": "number",
-                  "d": "",
-                  "h": ""
-                },
-                {
-                  "k": "text",
-                  "l": "Was soll gemacht werden?",
-                  "t": "text",
-                  "d": "",
-                  "h": ""
-                }
-              ]
-            }
-          ],
-          "text": []
-        },
-        {
           "label": "&6Firma",
           "type": "group",
           "value": "",
@@ -1302,11 +1312,11 @@
           "text": []
         },
         {
-          "label": "Kopf-Shop",
+          "label": "So funktionieren Läden",
           "type": "command",
-          "value": "koepfe",
-          "icon": "minecraft:player_head",
-          "tooltip": "Deko-Köpfe kaufen"
+          "value": "laden hilfe",
+          "icon": "minecraft:book",
+          "tooltip": ""
         }
       ]
     },
@@ -1403,13 +1413,6 @@
           "value": "news",
           "icon": "minecraft:writable_book",
           "tooltip": "Serverupdates, Umfragen & Changelog"
-        },
-        {
-          "label": "&6Adressbuch",
-          "type": "command",
-          "value": "adressbuch",
-          "icon": "minecraft:book",
-          "tooltip": "Alle Grundstücke – klicken zum Besuchen"
         },
         {
           "label": "&eChat & Kontakte",
@@ -1679,13 +1682,6 @@
           "value": "",
           "icon": "minecraft:knowledge_book",
           "tooltip": ""
-        },
-        {
-          "label": "&dQuestbuch",
-          "type": "command",
-          "value": "quests",
-          "icon": "minecraft:enchanted_book",
-          "tooltip": "Kapitel zu Create, Bahn, Handel …"
         },
         {
           "label": "Hinsetzen",
@@ -2235,7 +2231,8 @@
         "&f• Kisten in Bauwerken der Wildnis haben begrenzte Beute (kein Endgame-Loot) und füllen sich für jeden Spieler einzeln.",
         "",
         "&e&lHilfe",
-        "&e/faq &f– häufige Fragen  &e/support <Text> &f– Ticket ans Team  &e/hilfe &f– alle Befehle im Chat"
+        "&e/befehle &f– alle Befehle mit Kurzform  &e/faq &f– häufige Fragen  &e/support <Text> &f– Ticket ans Team",
+        "&7Kurzbefehle: &e/fin &7Finanzen, &e/sf &7Schaufenster, &e/bp &7Baupläne, &e/gsm &7Grundstücksmarkt, &e/ld &7Läden, &e/vk &7Alles verkaufen"
       ],
       "buttons": [
         {
@@ -2246,10 +2243,17 @@
           "tooltip": ""
         },
         {
+          "label": "&e⌨ Befehle & Kurzbefehle",
+          "type": "command",
+          "value": "befehle",
+          "icon": "minecraft:knowledge_book",
+          "tooltip": "Alle Befehle nach Themen, mit Kurzform – Klick führt aus. Teambefehle fürs Team."
+        },
+        {
           "label": "Alle Befehle im Chat",
           "type": "command",
           "value": "hilfe",
-          "icon": "minecraft:knowledge_book",
+          "icon": "minecraft:book",
           "tooltip": ""
         },
         {
