@@ -8,6 +8,7 @@ import net.minecraft.client.gui.components.PlayerFaceRenderer;
 import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
 /** Flacher, moderner Button im Stil des CityBuild-Menüs (Tabs, Aktionen, Icon-Buttons). */
@@ -16,6 +17,10 @@ public class FlatButton extends AbstractButton {
 
     private final Runnable action;
     private final ItemStack icon;
+    /** Eigenes Bild statt Item (32×32, wird verkleinert gezeichnet). */
+    private ResourceLocation tex;
+    /** Farbe des Bereichs: schmaler Streifen links am Knopf (0 = keiner). */
+    private int tint;
     private final Style style;
     private final int accent;
     private boolean selected;
@@ -63,6 +68,24 @@ public class FlatButton extends AbstractButton {
     public FlatButton badge(String text) {
         this.badge = text == null ? "" : text;
         return this;
+    }
+
+    public FlatButton texture(ResourceLocation texture) {
+        this.tex = texture;
+        return this;
+    }
+
+    public FlatButton tint(int rgb) {
+        this.tint = rgb;
+        return this;
+    }
+
+    private static void drawTex(GuiGraphics g, ResourceLocation tex, int x, int y, int size, float alpha) {
+        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+        com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1f, 1f, 1f, alpha);
+        g.blit(tex, x, y, size, size, 0, 0, 32, 32, 32, 32);
+        com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
+        com.mojang.blaze3d.systems.RenderSystem.disableBlend();
     }
 
     public FlatButton chevron(boolean open) {
@@ -164,7 +187,11 @@ public class FlatButton extends AbstractButton {
                     g.pose().translate(ht * 2f, 0, 0);
                 }
                 int textX = x + 8;
-                if (!icon.isEmpty() && h >= 16) {
+                if (tex != null && h >= 10) {
+                    int sz = Math.min(16, h - 2);
+                    drawTex(g, tex, x + 6, y + (h - sz) / 2, sz, in);
+                    textX = x + 10 + sz;
+                } else if (!icon.isEmpty() && h >= 16) {
                     g.renderItem(icon, x + 7, y + (h - 16) / 2);
                     textX = x + 28;
                 } else if (!icon.isEmpty() && h >= 10) {
@@ -228,8 +255,14 @@ public class FlatButton extends AbstractButton {
                     Ui.outline(g, x, y, w, h, 2, 0xFF000000 | accent);
                 }
                 Ui.ripple(g, x, y, w, h, pressX, pressY, pressedAt, accent);
+                if (tint != 0) {
+                    Ui.round(g, x, y + 2, 2, h - 4, 1, Ui.rgba(tint, (this.active ? 0.95f : 0.4f) * in));
+                }
                 int textX = x + 7;
-                if (face != null) {
+                if (tex != null) {
+                    drawTex(g, tex, x + 4, y + (h - 16) / 2 - 1, 16, in);
+                    textX = x + 24;
+                } else if (face != null) {
                     PlayerFaceRenderer.draw(g, face, x + 4, y + (h - 12) / 2 - 1, 12);
                     textX = x + 21;
                 } else if (!icon.isEmpty()) {

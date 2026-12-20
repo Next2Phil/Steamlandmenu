@@ -735,6 +735,63 @@ def build():
 
 
 # ---------------------------------------------------------------- Aufbau der Seitenleiste
+# Eigene Icons (assets/citybuildmenu/textures/gui/icons) und Farben der Hauptpunkte
+ICONS = {
+    "Start": "start",
+    "Erste Schritte": "start_steps",
+    "Neuigkeiten": "start_news",
+    "Reisen": "travel",
+    "Orte & Welten": "travel_places",
+    "Zuhause": "travel_homes",
+    "Teleport & Besuch": "travel_tp",
+    "Grundstück": "plot",
+    "Mein Grundstück": "plot_mine",
+    "Kosten & Kasse": "plot_costs",
+    "Markt & Baupläne": "plot_market",
+    "Team & Vermieten": "plot_team",
+    "Geld & Beruf": "money",
+    "Konto": "money_account",
+    "Beruf": "money_job",
+    "Stadtkasse": "money_city",
+    "Handel": "trade",
+    "Einkaufen": "trade_shop",
+    "Auktionshaus": "trade_auction",
+    "Mein Laden": "trade_myshop",
+    "Ladenlokal": "trade_lot",
+    "Aufträge & Brett": "trade_jobs",
+    "Firma": "trade_company",
+    "Gemeinschaft": "community",
+    "Freunde": "community_friends",
+    "Post & Chat": "community_mail",
+    "Spieler online": "community_online",
+    "Polizei & Recht": "community_police",
+    "Events": "events",
+    "Aufgaben & Kalender": "events_tasks",
+    "Events & Feste": "events_fests",
+    "Glück & Belohnungen": "events_luck",
+    "Arena": "events_arena",
+    "Wahl & Wettbewerb": "events_vote",
+    "Mein Profil": "profile",
+    "Profil & Erfolge": "profile_me",
+    "Aufstieg & Ranglisten": "profile_rank",
+    "Spenden": "donate",
+    "Unterstützen": "donate_support",
+    "Kosmetik & Extras": "donate_cosmetics",
+    "Hilfe": "help",
+    "Fragen & Support": "help_faq",
+    "Befehle": "help_commands",
+    "Regeln": "help_rules",
+    "Einstellungen": "settings",
+    "Aussehen": "settings_look",
+    "Anzeige & Hinweise": "settings_display",
+    "Team": "team",
+    "Admin": "admin",
+}
+# Team- und Admin-Seiten heißen kurz und könnten sich mit Spieler-Seiten überschneiden
+TEAM_ICONS = {"Spieler": "team_players", "Werkzeuge": "team_tools", "Stadt": "admin_city", "Server": "admin_server"}
+COLORS = {"Start": "#2FA39A", "Reisen": "#3B7DD8", "Grundstück": "#4E9F3D", "Geld & Beruf": "#C08A22", "Handel": "#D46F28", "Gemeinschaft": "#D24D67", "Events": "#9356C9", "Mein Profil": "#5466DB", "Spenden": "#D9A520", "Hilfe": "#3E98BF", "Einstellungen": "#6F7C84", "Team": "#2B8A5A", "Admin": "#B83A2E"}
+
+
 EMOJI = "⌂✎▤🎉🗝🎰🗳🏁💛✦⚙⬆⌨✉🏅⚔⚒"
 
 
@@ -807,6 +864,9 @@ def restructure(old_tabs, team):
         return list(pool_t[tid]["text"])
 
     def sub(sec, de, en, icon, desc_de, desc_en, buttons, txt=None, live="", title_de=None, title_en=None, type="info"):
+        own = (TEAM_ICONS if sec in ("Team", "Admin") else ICONS).get(de)
+        if own:
+            icon = "citybuildmenu:icons/" + own
         flat = []
         for b in buttons:
             flat.extend(b if isinstance(b, list) else [b])
@@ -820,7 +880,9 @@ def restructure(old_tabs, team):
     sections, tabs = [], []
 
     def section(de, en, icon, title_de, title_en, text_de, text_en, badge="", team_only=False, admin_only=False):
-        s = {"name": L(de, en), "icon": icon, "title": L(title_de, title_en), "text": L(text_de, text_en)}
+        if de in ICONS:
+            icon = "citybuildmenu:icons/" + ICONS[de]
+        s = {"name": L(de, en), "icon": icon, "title": L(title_de, title_en), "text": L(text_de, text_en), "color": COLORS.get(de, "")}
         if badge:
             s["badge"] = badge
         if team_only:
@@ -1295,7 +1357,7 @@ if __name__ == '__main__':
         src = json.load(open(OUT_SRC[lang], encoding='utf-8'))
         cfg = {k: v for k, v in src.items() if k != 'tabs'}
         cfg = {k: v for k, v in cfg.items() if k != 'sections'}
-        cfg['configVersion'] = 34
+        cfg['configVersion'] = 35
         cfg['serverAddress'] = 'city.steamland-n2p.de'
         cfg['firstJoinTab'] = 'Start'
         cfg['sections'], cfg['tabs'] = build()

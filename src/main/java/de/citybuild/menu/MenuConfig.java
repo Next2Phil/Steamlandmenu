@@ -61,6 +61,8 @@ public class MenuConfig {
         public List<String> text = new ArrayList<>();
         /** Schlüssel eines Server-Werts, der als kleine Zahl/Markierung neben dem Namen steht (z. B. badge.community). */
         public String badge = "";
+        /** Farbe des Bereichs (#RRGGBB) für Knöpfe und Karten. */
+        public String color = "";
         public boolean adminOnly = false;
         public boolean teamOnly = false;
     }

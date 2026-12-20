@@ -47,6 +47,7 @@ public class MenuScreen extends Screen {
     private final int accent;
     private final List<MenuConfig.Tab> tabs = new ArrayList<>();
     private final List<ItemStack> tabIcons = new ArrayList<>();
+    private final List<ResourceLocation> tabTex = new ArrayList<>();
     /** Pro Tab: Index des Hauptpunkts (-1 = keiner) und ob er selbst in der Seitenleiste ganz oben steht. */
     private final List<Integer> tabSection = new ArrayList<>();
     private final List<Boolean> tabTopLevel = new ArrayList<>();
@@ -168,6 +169,7 @@ public class MenuScreen extends Screen {
     private void addTab(MenuConfig.Tab tab, int section, boolean topLevel) {
         tabs.add(tab);
         tabIcons.add(itemOf(tab.icon));
+        tabTex.add(texOf(tab.icon));
         tabSection.add(section);
         tabTopLevel.add(topLevel);
     }
@@ -273,7 +275,7 @@ public class MenuScreen extends Screen {
             int indent = child ? 12 : 0;
             FlatButton tabButton = new FlatButton(left + 4 + indent, y, SIDEBAR_W - 8 - indent, tabH - 1,
                     Component.literal(color(tabs.get(index).name)), child ? ItemStack.EMPTY : tabIcons.get(index), FlatButton.Style.TAB, accent,
-                    () -> selectTab(index)).selected(index == currentTab).externalBar();
+                    () -> selectTab(index)).selected(index == currentTab).externalBar().texture(tabTex.get(index));
             int sec = tabSection.get(index);
             if (!child && sec >= 0) {
                 tabButton.chevron(sec == openSection);
@@ -396,7 +398,7 @@ public class MenuScreen extends Screen {
             int y = buttonsTop + (i / cols) * (BTN_H + BTN_GAP);
             boolean group = "group".equalsIgnoreCase(btn.type);
             FlatButton fb = new FlatButton(x, y, bw, BTN_H, Component.literal(color(btn.label)), itemOf(btn.icon),
-                    FlatButton.Style.ACTION, accent, () -> runAction(btn)).folder(group);
+                    FlatButton.Style.ACTION, accent, () -> runAction(btn)).folder(group).tint(searching ? 0 : sectionColor(currentTab));
             if (animateContent) {
                 fb.appear((firstInit ? 120 : 0) + i * 22);
             }
@@ -488,7 +490,7 @@ public class MenuScreen extends Screen {
             String live = Live.get(child.live);
             FlatButton card = new FlatButton(x, y, cw, cardH, Component.literal(color(child.name)), tabIcons.get(index),
                     FlatButton.Style.ACTION, accent, () -> selectTab(index)).folder(true)
-                    .sub(live.isBlank() ? colorRaw(child.desc) : live);
+                    .sub(live.isBlank() ? colorRaw(child.desc) : live).texture(tabTex.get(index)).tint(sectionColor(currentTab));
             if (!child.desc.isBlank()) {
                 card.tip(colorRaw(child.desc));
             }
@@ -1402,6 +1404,27 @@ public class MenuScreen extends Screen {
 
     private static String strip(String s) {
         return color(s).replaceAll("§.", "").trim();
+    }
+
+    /** Eigenes Menü-Icon: "citybuildmenu:icons/name" → textures/gui/icons/name.png. */
+    private static ResourceLocation texOf(String id) {
+        if (id == null || !id.startsWith(CityBuildMenu.MODID + ":icons/")) {
+            return null;
+        }
+        return ResourceLocation.fromNamespaceAndPath(CityBuildMenu.MODID, "textures/gui/" + id.substring(CityBuildMenu.MODID.length() + 1) + ".png");
+    }
+
+    /** Farbe des Hauptpunkts, zu dem die Seite gehört (0 = keine). */
+    private int sectionColor(int index) {
+        int sec = tabSection.get(index);
+        if (sec < 0 || sectionList.get(sec).color == null || sectionList.get(sec).color.isBlank()) {
+            return 0;
+        }
+        try {
+            return Integer.parseInt(sectionList.get(sec).color.replace("#", ""), 16) & 0xFFFFFF;
+        } catch (NumberFormatException e) {
+            return 0;
+        }
     }
 
     private static ItemStack itemOf(String id) {
