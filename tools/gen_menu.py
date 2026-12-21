@@ -976,7 +976,9 @@ def restructure(old_tabs, team):
                 ["Dein Konto, dein Beruf und die Stadtkasse."], ["Your account, your job and the city treasury."])
     tabs.append(sub(S, "Konto", "Account", "numismatics:cog", "Bank, einzahlen, abheben, Geld senden, verkaufen",
                     "Bank, deposit, withdraw, send money, sell",
-                    [btn("bank"), grp("Bank & Geld", True), btn("verkaufen"),
+                    [btn("bank"), B("&6▤ Kontoauszug", "&6▤ Account statement", "kontoauszug", "minecraft:book",
+                                    "Einnahmen und Ausgaben der letzten 7 Tage als Diagramm", "Income and spending of the last 7 days as a chart"),
+                     grp("Bank & Geld", True), btn("verkaufen"),
                      B("&6⛃ Wirtschaftslage", "&6⛃ Economy status", "wirtschaft", "minecraft:gold_ingot",
                        "Wie gut gerade Löhne und Ankauf sind", "How good wages and buying prices are right now")], text_of('Wirtschaft'), live="money"))
     tabs.append(sub(S, "Beruf", "Job", "minecraft:iron_pickaxe", "Beruf wählen, Job-Aufträge, Schatzkarte",
@@ -1051,7 +1053,9 @@ def restructure(old_tabs, team):
                     [btn("aufgaben"), btn("kalender"), btn("serie")], ev["text"][:2], live="tasks"))
     tabs.append(sub(S, "Events & Feste", "Events & festivals", "minecraft:firework_rocket", "Server-Event, Gemeinschaftsprojekt, Saison",
                     "Server event, community project, season",
-                    [btn("event"), btn("projekt"), btn("saison")], ev["text"][2:4]))
+                    [B("&d▦ Termine", "&d▦ Schedule", "termine", "minecraft:clock",
+                       "Monatskalender mit Events, Lotto, Projekten und Neustarts – mit Erinnerung", "Monthly calendar with events, lottery, projects and restarts – with reminders"),
+                     btn("event"), btn("projekt"), btn("saison")], ev["text"][2:4]))
     tabs.append(sub(S, "Glück & Belohnungen", "Luck & rewards", "minecraft:chest", "Kisten, Lotto, Voten, Parkour",
                     "Crates, lottery, voting, parkour", [grp("Glück & Belohnungen", True)],
                     [L("&6Belohnungskiste: &fSchlüssel gibt es fürs Voten, Spielzeit, Erfolge und Parkour. &eLotto: &fsonntags wird gezogen.",
@@ -1121,7 +1125,9 @@ def restructure(old_tabs, team):
                     [B("&6◐ Barrierefreiheit & Anzeige", "&6◐ Accessibility & display", "access", "minecraft:ender_eye",
                        "Kontrast, Farben, Textgröße, Animationen, TAB-Liste", "Contrast, colours, text size, animations, TAB list", type="access"),
                      B("&e⌕ Schnellsuche &7(Strg + K)", "&e⌕ Quick search &7(Ctrl + K)", "palette", "minecraft:compass",
-                       "Jede Aktion per Tippen finden", "Find any action by typing", type="palette")],
+                       "Jede Aktion per Tippen finden", "Find any action by typing", type="palette"),
+                     B("&b➜ Einführungs-Tour", "&b➜ Introduction tour", "tour", "minecraft:map",
+                       "Zeigt dir in einer Minute, wie das Menü funktioniert", "Shows you in one minute how the menu works", type="tour")],
                     [L("&fHier passt du das Menü an deine Augen an: &6starker Kontrast&f, &6Farbenblind-Modus &f(Blau/Orange statt Grün/Rot), &6Textgröße &fund Animationen einzeln.",
                        "&fAdjust the menu to your eyes: &6high contrast&f, &6colour-blind mode &f(blue/orange instead of green/red), &6text size &fand animations one by one."),
                      L("&7Tipp: &fStrg + K &7öffnet im Menü jederzeit die Schnellsuche. &fRechtsklick &7auf einen Knopf pinnt ihn als Favorit auf „Start“.",
@@ -1212,6 +1218,8 @@ def team_tabs():
     werkzeuge = T("&9Team: Werkzeuge", "&9Team: Tools", "minecraft:iron_pickaxe", "Für das ganze Team", "For the whole team",
                   [L("&7Mod, Architekt und Admin sehen diesen Tab. Knöpfe ohne Recht sind ausgegraut.", "&7Mods, architects and admins see this tab. Buttons you lack rights for are greyed out.")],
                   [L("&7Mod, Architekt und Admin sehen diesen Tab. Knöpfe ohne Recht sind ausgegraut.", "&7Mods, architects and admins see this tab. Buttons you lack rights for are greyed out.")], [
+        B("&d☰ Moderations-Zentrale", "&d☰ Moderation center", "modzentrale", "minecraft:lectern",
+          "Tickets, Einsprüche, Verwarnungen und Admin-Protokoll in einem Fenster", "Tickets, appeals, warnings and admin log in one window"),
         B("&dSupport-Tickets", "&dSupport tickets", "tickets", "minecraft:name_tag"),
         B("&6⛃ Wirtschaftsbericht", "&6⛃ Economy report", "wirtschaft bericht", "minecraft:gold_ingot",
           "Geldmenge, Verlauf, Quellen und Abflüsse mit Balken", "Money supply, trend, sources and sinks with bars"),
@@ -1398,7 +1406,7 @@ if __name__ == '__main__':
         src = json.load(open(OUT_SRC[lang], encoding='utf-8'))
         cfg = {k: v for k, v in src.items() if k != 'tabs'}
         cfg = {k: v for k, v in cfg.items() if k != 'sections'}
-        cfg['configVersion'] = 37
+        cfg['configVersion'] = 38
         cfg['serverAddress'] = 'city.steamland-n2p.de'
         cfg['firstJoinTab'] = 'Start'
         cfg['sections'], cfg['tabs'] = build()

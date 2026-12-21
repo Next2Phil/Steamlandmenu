@@ -67,6 +67,11 @@ public final class Theme {
         public boolean hudCompact = false;
         /** Eigene TAB-Liste im Menü-Design statt der Minecraft-Liste. */
         public boolean tabList = true;
+        /** Start-Seite: eigene Reihenfolge und ausgeblendete Kacheln (Seitennamen ohne Farbcodes). */
+        public java.util.List<String> startOrder = new java.util.ArrayList<>();
+        public java.util.List<String> startHidden = new java.util.ArrayList<>();
+        /** Einführungs-Tour schon gesehen. */
+        public boolean tourDone = false;
         /** Angepinnte Knöpfe (Favoriten) – Kennung "Reiter/Beschriftung". */
         public java.util.List<String> favorites = new java.util.ArrayList<>();
         /** Barrierefreiheit: größere Schrift im Menü, starker Kontrast, Farbenblind-Modus. */

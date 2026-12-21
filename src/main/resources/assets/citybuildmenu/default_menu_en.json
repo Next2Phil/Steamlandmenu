@@ -1,5 +1,5 @@
 {
-  "configVersion": 37,
+  "configVersion": 38,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -888,6 +888,13 @@
           "value": "bank",
           "icon": "numismatics:cog",
           "tooltip": ""
+        },
+        {
+          "label": "&6Account statement",
+          "type": "command",
+          "value": "kontoauszug",
+          "icon": "minecraft:book",
+          "tooltip": "Income and spending of the last 7 days as a chart"
         },
         {
           "label": "&aDeposit all coins",
@@ -2066,6 +2073,13 @@
       ],
       "buttons": [
         {
+          "label": "&d▦ Schedule",
+          "type": "command",
+          "value": "termine",
+          "icon": "minecraft:clock",
+          "tooltip": "Monthly calendar with events, lottery, projects and restarts – with reminders"
+        },
+        {
           "label": "&aServer event",
           "type": "command",
           "value": "event",
@@ -2996,6 +3010,13 @@
           "value": "palette",
           "icon": "minecraft:compass",
           "tooltip": "Find any action by typing"
+        },
+        {
+          "label": "&b➜ Introduction tour",
+          "type": "tour",
+          "value": "tour",
+          "icon": "minecraft:map",
+          "tooltip": "Shows you in one minute how the menu works"
         }
       ],
       "section": "Settings",
@@ -3293,6 +3314,13 @@
         "&7Mods, architects and admins see this tab. Buttons you lack rights for are greyed out."
       ],
       "buttons": [
+        {
+          "label": "&d☰ Moderation center",
+          "type": "command",
+          "value": "modzentrale",
+          "icon": "minecraft:lectern",
+          "tooltip": "Tickets, appeals, warnings and admin log in one window"
+        },
         {
           "label": "&dSupport tickets",
           "type": "command",

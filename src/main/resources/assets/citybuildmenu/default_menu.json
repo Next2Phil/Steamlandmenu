@@ -1,5 +1,5 @@
 {
-  "configVersion": 37,
+  "configVersion": 38,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -886,6 +886,13 @@
           "value": "bank",
           "icon": "numismatics:cog",
           "tooltip": ""
+        },
+        {
+          "label": "&6Kontoauszug",
+          "type": "command",
+          "value": "kontoauszug",
+          "icon": "minecraft:book",
+          "tooltip": "Einnahmen und Ausgaben der letzten 7 Tage als Diagramm"
         },
         {
           "label": "&aAlle Münzen einzahlen",
@@ -2065,6 +2072,13 @@
       ],
       "buttons": [
         {
+          "label": "&d▦ Termine",
+          "type": "command",
+          "value": "termine",
+          "icon": "minecraft:clock",
+          "tooltip": "Monatskalender mit Events, Lotto, Projekten und Neustarts – mit Erinnerung"
+        },
+        {
           "label": "&aServer-Event",
           "type": "command",
           "value": "event",
@@ -2994,6 +3008,13 @@
           "value": "palette",
           "icon": "minecraft:compass",
           "tooltip": "Jede Aktion per Tippen finden"
+        },
+        {
+          "label": "&b➜ Einführungs-Tour",
+          "type": "tour",
+          "value": "tour",
+          "icon": "minecraft:map",
+          "tooltip": "Zeigt dir in einer Minute, wie das Menü funktioniert"
         }
       ],
       "section": "Einstellungen",
@@ -3291,6 +3312,13 @@
         "&7Mod, Architekt und Admin sehen diesen Tab. Knöpfe ohne Recht sind ausgegraut."
       ],
       "buttons": [
+        {
+          "label": "&d☰ Moderations-Zentrale",
+          "type": "command",
+          "value": "modzentrale",
+          "icon": "minecraft:lectern",
+          "tooltip": "Tickets, Einsprüche, Verwarnungen und Admin-Protokoll in einem Fenster"
+        },
         {
           "label": "&dSupport-Tickets",
           "type": "command",

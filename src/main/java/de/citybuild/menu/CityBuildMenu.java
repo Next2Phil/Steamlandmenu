@@ -146,6 +146,10 @@ public class CityBuildMenu {
                 case "badges" -> Badges.read(o);
                 case "tab" -> TabOverlay.read(o);
                 case "card" -> PlayerCard.show(o);
+                case "ledger" -> LedgerWindow.show(o);
+                case "calendar" -> CalendarWindow.show(o);
+                case "modcenter" -> ModCenterWindow.show(o);
+                case "trophies" -> TrophyWindow.show(o);
                 case "dash" -> Live.read(o);
                 case "uploaded" -> UploadScreen.uploaded(o.has("ref") ? o.get("ref").getAsString() : "", o.has("msg") ? o.get("msg").getAsString() : "");
                 default -> {

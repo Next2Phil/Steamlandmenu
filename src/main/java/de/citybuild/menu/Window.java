@@ -45,6 +45,23 @@ public abstract class Window extends Screen {
         this.parent = parent;
     }
 
+    /** Eltern-Fenster für ein neues Fenster: ersetzt ein offenes Fenster derselben Art, statt sich zu stapeln. */
+    static Screen host(Class<? extends Window> kind) {
+        Screen cur = Minecraft.getInstance().screen;
+        if (cur != null && kind.isInstance(cur)) {
+            return ((Window) cur).parent;
+        }
+        return cur instanceof Window w && !(cur instanceof MenuScreen) ? w : cur;
+    }
+
+    /** Befehl ausführen: im Menü mit Antwort im Menü, sonst normal. Das Fenster bleibt offen. */
+    protected void command(String cmd) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player != null) {
+            mc.player.connection.sendCommand(cmd);
+        }
+    }
+
     // ---- Einstellungen der Unterklassen -------------------------------------------------------
 
     protected abstract Size size();

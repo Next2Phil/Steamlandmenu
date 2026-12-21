@@ -306,13 +306,6 @@ public class NewsScreen extends Window {
         }
     }
 
-    private void command(String cmd) {
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.player != null) {
-            mc.player.connection.sendCommand(cmd);
-        }
-    }
-
     private int maxScroll() {
         return Math.max(0, contentH - (listBottom - listTop));
     }
