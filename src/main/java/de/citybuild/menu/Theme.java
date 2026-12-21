@@ -110,11 +110,15 @@ public final class Theme {
     /** Neue Freischaltungen vom Server. */
     public static void setPerks(String perks) {
         String p = perks == null ? "" : perks;
-        if (!p.equals(settings().perks)) {
+        boolean changed = !p.equals(settings().perks);
+        if (changed) {
             settings().perks = p;
             save();
         }
         current = null;
+        if (changed) {
+            MenuScreen.rightsChanged();
+        }
     }
 
     private static Settings settings;

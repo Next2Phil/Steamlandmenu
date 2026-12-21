@@ -195,15 +195,15 @@ public class NewsScreen extends Screen {
         JsonObject d = detailId == null ? null : find(detailId);
         if (d != null) {
             contentH = 0; // wird beim Zeichnen ermittelt
-            addRenderableWidget(new FlatButton(left + PAD, top + HEADER + 3, 90, 16, Component.literal("« " + Lang.tr("citybuildmenu.news.back")),
-                    ItemStack.EMPTY, FlatButton.Style.ACTION, acc, this::back));
+            addRenderableWidget(new FlatButton(left + PAD, top + HEADER + 4, 14, 14, Component.literal("‹"),
+                    ItemStack.EMPTY, FlatButton.Style.ICON, acc, this::back).tip(Lang.tr("citybuildmenu.news.back") + " §8(⌫)"));
             if (team) {
                 addRenderableWidget(new FlatButton(left + panelW - PAD - 60, top + HEADER + 3, 28, 16, Component.literal("✎"), ItemStack.EMPTY,
                         FlatButton.Style.ACTION, acc, () -> command("news bearbeiten " + detailId)).tip(Lang.tr("citybuildmenu.news.edit")));
                 addRenderableWidget(new FlatButton(left + panelW - PAD - 28, top + HEADER + 3, 28, 16, Component.literal("§c✕"), ItemStack.EMPTY,
                         FlatButton.Style.ACTION, acc, () -> command("news loeschen " + detailId)).tip(Lang.tr("citybuildmenu.news.delete")));
             }
-            addRenderableWidget(new FlatButton(left + PAD, by, bw, 18, Component.literal("« " + Lang.tr("citybuildmenu.news.back")),
+            addRenderableWidget(new FlatButton(left + PAD, by, bw, 18, Component.literal(Lang.tr("citybuildmenu.news.back")),
                     new ItemStack(Items.ARROW), FlatButton.Style.ACTION, acc, this::back));
             String link = str(d, "link"), label = str(d, "button");
             if (!link.isEmpty()) {
@@ -266,11 +266,35 @@ public class NewsScreen extends Screen {
 
     private void action(String link) {
         if (link.startsWith("/")) {
-            onClose();
-            command(link.substring(1));
+            String cmd = link.substring(1).trim();
+            if (safeCommand(cmd)) {
+                onClose();
+                command(cmd);
+                return;
+            }
+            // Unbekannte Befehle aus Neuigkeiten erst bestätigen lassen (z. B. nichts heimlich bezahlen)
+            Minecraft.getInstance().setScreen(new net.minecraft.client.gui.screens.ConfirmScreen(yes -> {
+                if (yes) {
+                    Minecraft.getInstance().setScreen(null);
+                    command(cmd);
+                } else {
+                    Minecraft.getInstance().setScreen(this);
+                }
+            }, Component.literal(Lang.tr("citybuildmenu.news.confirmcmd")), Component.literal("§e/" + cmd)));
         } else if (link.startsWith("https://")) {
             ConfirmLinkScreen.confirmLinkNow(this, link);
         }
+    }
+
+    /** Befehle, die nur etwas anzeigen oder teleportieren – die laufen ohne Nachfrage. */
+    private static final java.util.Set<String> SAFE = java.util.Set.of("warp", "warps", "spawn", "besuchen", "event", "news", "regeln",
+            "hilfe", "faq", "shop", "ah", "laeden", "kalender", "aufgaben", "wahl", "wettbewerb", "arena", "projekt", "rangliste",
+            "saison", "lotto", "kisten", "vote", "spenden", "leitfaden", "befehle", "discord", "farmwelt", "stadt", "wochenware",
+            "sonderangebote", "restposten", "schaufenster", "brett", "profil", "erfolge");
+
+    static boolean safeCommand(String cmd) {
+        String first = cmd.split("\\s+", 2)[0].toLowerCase(java.util.Locale.ROOT);
+        return SAFE.contains(first) && !cmd.contains(";");
     }
 
     private void switchTab(String t) {

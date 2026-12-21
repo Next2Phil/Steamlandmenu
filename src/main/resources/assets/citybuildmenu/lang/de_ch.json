@@ -213,5 +213,6 @@
   "citybuildmenu.iconstyle.items": "Minecraft-Items",
   "citybuildmenu.iconstyle.gold": "Gold",
   "citybuildmenu.iconstyle.neon": "Neon",
-  "citybuildmenu.iconstyle.leuchtend": "Leuchtend"
+  "citybuildmenu.iconstyle.leuchtend": "Leuchtend",
+  "citybuildmenu.news.confirmcmd": "Dieser Knopf aus den Neuigkeiten möchte für dich einen Befehl ausführen. Ausführen?"
 }

@@ -354,10 +354,7 @@ public class MenuScreen extends Screen {
         contentW = panelW - SIDEBAR_W - 24;
         backButton = null;
         if (!searching && (openGroup != null || overviewOf(currentTab) != currentTab && overviewOf(currentTab) >= 0)) {
-            backButton = new FlatButton(contentX, top + HEADER_H + 7, 14, 14, Component.literal("‹"), ItemStack.EMPTY,
-                    FlatButton.Style.ICON, accent, this::goBack);
-            backButton.tip(Lang.tr("citybuildmenu.back") + " §8(⌫)");
-            addRenderableWidget(backButton);
+            addRenderableWidget(sharedBack(this::goBack));
         }
         if (!searching && openGroup == null && "overview".equals(tab.type)) {
             initOverview(tab);
@@ -558,9 +555,7 @@ public class MenuScreen extends Screen {
     private void initWindow() {
         int areaTop = top + HEADER_H + 28;
         win.layout(contentX, areaTop, contentW - 4, top + panelH - 8 - areaTop, 140);
-        FlatButton back = new FlatButton(contentX + contentW - 70, top + HEADER_H + 6, 70, 16,
-                Component.literal("« " + Lang.tr("citybuildmenu.back")), ItemStack.EMPTY, FlatButton.Style.ACTION, accent, this::closeWindow);
-        addRenderableWidget(back);
+        addRenderableWidget(sharedBack(this::closeWindow));
         winSearch = null;
         if (!win.searchCmd.isEmpty()) {
             int sw = Math.min(150, panelW / 4);
@@ -574,14 +569,37 @@ public class MenuScreen extends Screen {
     private void initReply() {
         int areaTop = top + HEADER_H + 28;
         reply.layout(this.font, contentX, areaTop, contentW - 4, top + panelH - 8 - areaTop);
+        addRenderableWidget(sharedBack(this::closeReply));
         addRenderableWidget(new FlatButton(contentX + contentW - 70, top + HEADER_H + 6, 70, 16,
-                Component.literal("« " + Lang.tr("citybuildmenu.back")), ItemStack.EMPTY, FlatButton.Style.ACTION, accent, this::closeReply));
-        addRenderableWidget(new FlatButton(contentX + contentW - 70 - 74, top + HEADER_H + 6, 70, 16,
                 Component.literal("⟳ " + Lang.tr("citybuildmenu.reply.again")), ItemStack.EMPTY, FlatButton.Style.ACTION, accent, () -> {
             if (!reply.cmd.isBlank()) {
                 runCaptured(reply.cmd);
             }
         }));
+    }
+
+    /** Der eine Zurück-Knopf „‹“ links neben der Überschrift – gleich für Seiten, Ordner, Server-Fenster und Antworten. */
+    private FlatButton sharedBack(Runnable action) {
+        backButton = new FlatButton(contentX, top + HEADER_H + 7, 14, 14, Component.literal("‹"), ItemStack.EMPTY,
+                FlatButton.Style.ICON, accent, action);
+        backButton.tip(Lang.tr("citybuildmenu.back") + " §8(⌫)");
+        return backButton;
+    }
+
+    /** Pfad „Hauptpunkt › Seite › “ für die Überschrift (leer auf obersten Seiten). */
+    private String crumbPath(boolean includeTab) {
+        if (tabs.isEmpty()) {
+            return "";
+        }
+        MenuConfig.Tab tab = tabs.get(currentTab);
+        String path = "";
+        if (tabSection.get(currentTab) >= 0 && !tabTopLevel.get(currentTab)) {
+            path = "§7" + strip(sectionList.get(tabSection.get(currentTab)).name) + " › ";
+        }
+        if (includeTab) {
+            path += "§7" + strip(tab.title.isBlank() ? tab.name : tab.title) + " › ";
+        }
+        return path;
     }
 
     private void closeReply() {
@@ -839,9 +857,13 @@ public class MenuScreen extends Screen {
     // Befehle prüfen
     /** Admin = OP-Level 2 ODER Zugriff auf /ftbranks (FTB-Rang Admin/Inhaber mit command: true). */
     /** Team = vom Steamland Core gemeldet (Mod, Architekt, Admin). */
-    static boolean isTeam() {
+    private static boolean perk(String name) {
         String p = Theme.settings().perks == null ? "" : Theme.settings().perks;
-        return ("," + p + ",").contains(",team,");
+        return ("," + p + ",").contains("," + name + ",");
+    }
+
+    static boolean isTeam() {
+        return perk("team");
     }
 
     static boolean isAdmin() {
@@ -852,8 +874,24 @@ public class MenuScreen extends Screen {
         if (mc.player.hasPermissions(2)) {
             return true;
         }
+        if (perk("sync")) {
+            // Core 1.29+: der Server sagt direkt, ob jemand Admin ist (und meldet Änderungen sofort)
+            return perk("admin");
+        }
         CommandDispatcher<SharedSuggestionProvider> tree = commandTree();
         return tree != null && tree.getRoot().getChild("ftbranks") != null;
+    }
+
+    /** Rechte haben sich geändert (Rang gegeben oder genommen): offenes Menü sofort neu aufbauen, Team-Fenster schließen. */
+    static void rightsChanged() {
+        Minecraft mc = Minecraft.getInstance();
+        Screen s = mc.screen;
+        if (s instanceof MenuScreen ms) {
+            String tab = ms.tabs.isEmpty() ? "" : ms.tabs.get(ms.currentTab).name;
+            mc.setScreen(new MenuScreen(ms.config, tab));
+        } else if (s instanceof ConfigScreen && !isAdmin() && !isTeam()) {
+            mc.setScreen(null);
+        }
     }
 
     private static CommandDispatcher<SharedSuggestionProvider> commandTree() {
@@ -1186,10 +1224,10 @@ public class MenuScreen extends Screen {
     private void renderReply(GuiGraphics g, int mouseX, int mouseY, float dt, Theme t) {
         float tin = Ui.since(tabChangedAt, 260);
         g.pose().pushPose();
-        g.pose().translate(contentX + (1 - tin) * 10f, top + HEADER_H + 10, 0);
-        g.pose().scale(1.15f, 1.15f, 1f);
+        g.pose().translate(contentX + 18 + (1 - tin) * 10f, top + HEADER_H + 10, 0);
+        g.pose().scale(1.2f, 1.2f, 1f);
         String ti = "§7▶ §f/" + reply.cmd;
-        g.drawString(this.font, WinView.fit(this.font, ti, (int) ((contentW - 160) / 1.15f)), 0, 0, Ui.textAlpha(t.btnText, tin), false);
+        g.drawString(this.font, WinView.fit(this.font, ti, (int) ((contentW - 100) / 1.2f)), 0, 0, Ui.textAlpha(t.btnText, tin), false);
         g.pose().popPose();
         g.fill(contentX, top + HEADER_H + 23, contentX + (int) (28 * tin), top + HEADER_H + 25, 0xFF000000 | accent);
         reply.render(g, t, accent, dt);
@@ -1204,11 +1242,11 @@ public class MenuScreen extends Screen {
 
     private void renderWindow(GuiGraphics g, int mouseX, int mouseY, float dt, Theme t) {
         float tin = Ui.since(tabChangedAt, 260);
-        String ti = win.title.replaceAll("§[08]", "");
+        String ti = Theme.adapt(crumbPath(openGroup == null && !"overview".equals(tabs.get(currentTab).type)) + "§r") + win.title.replaceAll("§[08]", "");
         g.pose().pushPose();
-        g.pose().translate(contentX + (1 - tin) * 10f, top + HEADER_H + 10, 0);
-        g.pose().scale(1.15f, 1.15f, 1f);
-        g.drawString(this.font, WinView.fit(this.font, ti, (int) ((contentW - 80) / 1.15f)), 0, 0, Ui.textAlpha(t.btnText, tin), false);
+        g.pose().translate(contentX + 18 + (1 - tin) * 10f, top + HEADER_H + 10, 0);
+        g.pose().scale(1.2f, 1.2f, 1f);
+        g.drawString(this.font, WinView.fit(this.font, ti, (int) ((contentW - 28) / 1.2f)), 0, 0, Ui.textAlpha(t.btnText, tin), false);
         g.pose().popPose();
         g.fill(contentX, top + HEADER_H + 23, contentX + (int) (28 * tin), top + HEADER_H + 25, 0xFF000000 | accent);
         ItemStack hoverStack = win.render(g, this.font, mouseX, mouseY, dt);

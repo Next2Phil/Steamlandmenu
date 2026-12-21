@@ -88,47 +88,62 @@ public class FormScreen extends Screen {
     private final List<int[]> labels = new ArrayList<>();
     private static final int AREA_H = 54;
 
+    /** Fehlerzeilen (umgebrochen auf Fensterbreite). */
+    private List<net.minecraft.util.FormattedCharSequence> errLines = List.of();
+    private int rowH = ROW, areaH = AREA_H;
+
+    private int contentHeight(boolean two) {
+        int contentH = 0, col = 0;
+        for (MenuConfig.Field f : fields) {
+            if (f.t.equals("area")) {
+                if (col != 0) {
+                    contentH += rowH;
+                    col = 0;
+                }
+                contentH += rowH + areaH - 18;
+            } else if (two) {
+                if (col == 1) {
+                    contentH += rowH;
+                }
+                col = 1 - col;
+            } else {
+                contentH += rowH;
+            }
+        }
+        return col == 1 ? contentH + rowH : contentH;
+    }
+
     @Override
     protected void init() {
         boxes.clear();
         labels.clear();
         // viele Felder: zwei Spalten (Textfelder über die ganze Breite)
-        boolean two = fields.size() > 5 && this.width >= 560;
+        boolean two = fields.size() > 5 && this.width >= 420;
         panelW = Math.min(two ? 560 : 380, this.width - 16);
-        int errH = error == null || error.isEmpty() ? 0 : 14;
+        errLines = error == null || error.isEmpty() ? List.of()
+                : this.font.split(Component.literal(Theme.adapt(error.startsWith("§") ? error : "§c" + error)), panelW - 20);
+        int errH = errLines.isEmpty() ? 0 : errLines.size() * 10 + 4;
         int colW = two ? (panelW - 30) / 2 : panelW - 20;
-        // Höhe vorab ausrechnen
-        int contentH = 0, col = 0;
-        for (MenuConfig.Field f : fields) {
-            if (f.t.equals("area")) {
-                if (col != 0) {
-                    contentH += ROW;
-                    col = 0;
-                }
-                contentH += ROW + AREA_H - 18;
-            } else if (two) {
-                if (col == 1) {
-                    contentH += ROW;
-                }
-                col = 1 - col;
-            } else {
-                contentH += ROW;
-            }
+        // Höhe vorab ausrechnen; passt es nicht, rücken die Felder enger zusammen
+        rowH = ROW;
+        areaH = AREA_H;
+        int need = HEADER + 8 + errH + contentHeight(two) + 30;
+        if (need > this.height - 16) {
+            rowH = 29;
+            areaH = 38;
+            need = HEADER + 8 + errH + contentHeight(two) + 30;
         }
-        if (col == 1) {
-            contentH += ROW;
-        }
-        panelH = Math.min(this.height - 16, HEADER + 8 + errH + contentH + 30);
+        panelH = Math.min(this.height - 16, need);
         left = (this.width - panelW) / 2;
         top = (this.height - panelH) / 2;
         int y = top + HEADER + 8 + errH;
         int w0 = panelW - 20;
         boolean focused = false;
-        col = 0;
+        int col = 0;
         for (MenuConfig.Field f : fields) {
             boolean area = f.t.equals("area");
             if (area && col != 0) {
-                y += ROW;
+                y += rowH;
                 col = 0;
             }
             int x = left + 10 + (two && !area ? col * (colW + 10) : 0);
@@ -138,7 +153,7 @@ public class FormScreen extends Screen {
             switch (f.t) {
                 case "area" -> {
                     net.minecraft.client.gui.components.MultiLineEditBox m = new net.minecraft.client.gui.components.MultiLineEditBox(
-                            this.font, x, fy, w, AREA_H, Component.literal(f.h == null ? "" : "§8" + f.h), Component.literal(f.l));
+                            this.font, x, fy, w, areaH, Component.literal(f.h == null ? "" : "§8" + f.h), Component.literal(f.l));
                     m.setCharacterLimit(1000);
                     m.setValue(values.get(f.k));
                     m.setValueListener(v -> values.put(f.k, v));
@@ -177,14 +192,14 @@ public class FormScreen extends Screen {
                 }
             }
             if (area) {
-                y += ROW + AREA_H - 18;
+                y += rowH + areaH - 18;
             } else if (two) {
                 if (col == 1) {
-                    y += ROW;
+                    y += rowH;
                 }
                 col = 1 - col;
             } else {
-                y += ROW;
+                y += rowH;
             }
         }
         int x = left + 10, w = w0;
@@ -375,15 +390,16 @@ public class FormScreen extends Screen {
         super.render(g, mouseX, mouseY, partialTick);
         Theme t = Theme.c();
         g.drawString(this.font, "✎ " + Theme.adapt(this.title.getString()), left + 8, top + 8, t.tabSelected, !t.light);
-        int errH = 0;
-        if (error != null && !error.isEmpty()) {
-            g.drawString(this.font, Theme.adapt(error.startsWith("§") ? error : "§c" + error), left + 10, top + HEADER + 6, 0xFFFF6B6B, false);
-            errH = 14;
+        int ey = top + HEADER + 6;
+        for (var line : errLines) {
+            g.drawString(this.font, line, left + 10, ey, 0xFFFF6B6B, false);
+            ey += 10;
         }
+        // Beschriftungen stehen schon an der richtigen Stelle (Fehlerzeilen sind in init eingerechnet)
         for (int i = 0; i < fields.size() && i < labels.size(); i++) {
             MenuConfig.Field f = fields.get(i);
             String l = f.l + (f.opt ? " §8(" + Lang.tr("citybuildmenu.form.optional") + ")" : "");
-            g.drawString(this.font, Theme.adapt("§7" + l), labels.get(i)[0], labels.get(i)[1] + errH, t.text, false);
+            g.drawString(this.font, Theme.adapt("§7" + l), labels.get(i)[0], labels.get(i)[1], t.text, false);
         }
     }
 

@@ -213,5 +213,6 @@
   "citybuildmenu.iconstyle.items": "Minecraft items",
   "citybuildmenu.iconstyle.gold": "Gold",
   "citybuildmenu.iconstyle.neon": "Neon",
-  "citybuildmenu.iconstyle.leuchtend": "Glowing"
+  "citybuildmenu.iconstyle.leuchtend": "Glowing",
+  "citybuildmenu.news.confirmcmd": "This news button wants to run a command for you. Run it?"
 }
