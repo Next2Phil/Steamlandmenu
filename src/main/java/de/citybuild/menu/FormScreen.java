@@ -22,10 +22,9 @@ import java.util.Map;
  * Eingabe-Fenster statt Chat: Knöpfe aus dem Menü (Befehl wird hier zusammengebaut)
  * oder Fenster, die der Steamland Core schickt (Antwort geht an den Server zurück).
  */
-public class FormScreen extends Screen {
-    private static final int ACCENT = 0xE0A54A, ROW = 34, HEADER = 24;
+public class FormScreen extends Window {
+    private static final int ACCENT = 0xE0A54A, ROW = 34;
 
-    private final Screen parent;
     private final String template;   // bei Menü-Knöpfen: Befehl mit {feld}
     private final int serverId;      // bei Server-Fenstern: Kennung, sonst -1
     private final List<MenuConfig.Field> fields;
@@ -33,12 +32,11 @@ public class FormScreen extends Screen {
     private String error;
     private final Map<String, String> values = new HashMap<>();
     private final Map<String, EditBox> boxes = new HashMap<>();
-    private int left, top, panelW, panelH;
     private boolean sent;
+    private boolean two;
 
     private FormScreen(Screen parent, String title, String template, int serverId, List<MenuConfig.Field> fields, String submit, String error) {
-        super(Component.literal(title));
-        this.parent = parent;
+        super(parent, Component.literal(title));
         this.template = template;
         this.serverId = serverId;
         this.fields = fields;
@@ -114,30 +112,45 @@ public class FormScreen extends Screen {
     }
 
     @Override
-    protected void init() {
-        boxes.clear();
-        labels.clear();
+    protected Size size() {
+        return two ? Size.L : Size.M;
+    }
+
+    @Override
+    protected String icon() {
+        return "✎";
+    }
+
+    @Override
+    protected void layout() {
         // viele Felder: zwei Spalten (Textfelder über die ganze Breite)
-        boolean two = fields.size() > 5 && this.width >= 420;
-        panelW = Math.min(two ? 560 : 380, this.width - 16);
+        two = fields.size() > 5 && this.width >= 420;
+        panelW = Math.min(size().w, this.width - 16);
         errLines = error == null || error.isEmpty() ? List.of()
-                : this.font.split(Component.literal(Theme.adapt(error.startsWith("§") ? error : "§c" + error)), panelW - 20);
+                : this.font.split(Component.literal(Theme.adapt(error.startsWith("§") ? error : "§c" + error)), panelW - 2 * PAD);
         int errH = errLines.isEmpty() ? 0 : errLines.size() * 10 + 4;
-        int colW = two ? (panelW - 30) / 2 : panelW - 20;
         // Höhe vorab ausrechnen; passt es nicht, rücken die Felder enger zusammen
         rowH = ROW;
         areaH = AREA_H;
-        int need = HEADER + 8 + errH + contentHeight(two) + 30;
+        int need = HEADER + 8 + errH + contentHeight(two) + FOOTER;
         if (need > this.height - 16) {
             rowH = 29;
             areaH = 38;
-            need = HEADER + 8 + errH + contentHeight(two) + 30;
+            need = HEADER + 8 + errH + contentHeight(two) + FOOTER;
         }
         panelH = Math.min(this.height - 16, need);
         left = (this.width - panelW) / 2;
         top = (this.height - panelH) / 2;
+    }
+
+    @Override
+    protected void build() {
+        boxes.clear();
+        labels.clear();
+        int errH = errLines.isEmpty() ? 0 : errLines.size() * 10 + 4;
+        int colW = two ? (bodyWidth() - 10) / 2 : bodyWidth();
         int y = top + HEADER + 8 + errH;
-        int w0 = panelW - 20;
+        int w0 = bodyWidth();
         boolean focused = false;
         int col = 0;
         for (MenuConfig.Field f : fields) {
@@ -146,7 +159,7 @@ public class FormScreen extends Screen {
                 y += rowH;
                 col = 0;
             }
-            int x = left + 10 + (two && !area ? col * (colW + 10) : 0);
+            int x = bodyLeft() + (two && !area ? col * (colW + 10) : 0);
             int w = area || !two ? w0 : colW;
             labels.add(new int[]{x, y});
             int fy = y + 11;
@@ -202,12 +215,8 @@ public class FormScreen extends Screen {
                 y += rowH;
             }
         }
-        int x = left + 10, w = w0;
-        int by = top + panelH - 24, bw = (w - 6) / 2;
-        addRenderableWidget(new FlatButton(x, by, bw, 18, Component.literal("§a" + submitLabel), new ItemStack(Items.LIME_DYE),
-                FlatButton.Style.ACTION, ACCENT, this::submit));
-        addRenderableWidget(new FlatButton(x + bw + 6, by, bw, 18, Component.literal(Lang.tr("citybuildmenu.form.cancel")), new ItemStack(Items.BARRIER),
-                FlatButton.Style.ACTION, ACCENT, this::onClose));
+        footCancel(this::onClose);
+        footMain(submitLabel, this::submit);
     }
 
     private EditBox box(int x, int y, int w, MenuConfig.Field f) {
@@ -271,7 +280,7 @@ public class FormScreen extends Screen {
             backToMenu(mc);
             return;
         }
-        String cmd = build();
+        String cmd = buildCommand();
         backToMenu(mc);
         if (mc.player != null && !cmd.isBlank()) {
             if (parent instanceof MenuScreen ms) {
@@ -284,7 +293,7 @@ public class FormScreen extends Screen {
     }
 
     /** Setzt die Eingaben in den Befehl ein. Teile mit leeren, freiwilligen Feldern fallen weg. */
-    private String build() {
+    private String buildCommand() {
         StringBuilder out = new StringBuilder();
         for (String part : template.split(" ")) {
             String p = part;
@@ -344,14 +353,6 @@ public class FormScreen extends Screen {
     }
 
     @Override
-    public void resize(Minecraft mc, int w, int h) {
-        if (parent != null) {
-            parent.resize(mc, w, h);
-        }
-        super.resize(mc, w, h);
-    }
-
-    @Override
     public void onClose() {
         if (serverId >= 0 && !sent) {
             sent = true;
@@ -360,51 +361,19 @@ public class FormScreen extends Screen {
         Minecraft.getInstance().setScreen(parent);
     }
 
-    private final long openedAt = System.currentTimeMillis();
-
     @Override
-    public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        // in render() (Öffnen-Animation)
-    }
-
-    @Override
-    public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        if (parent instanceof MenuScreen) {
-            // Menü bleibt sichtbar dahinter – das Eingabefenster liegt darüber
-            parent.render(g, -1, -1, partialTick);
-            g.pose().pushPose();
-            g.pose().translate(0, 0, 300);
-            g.fill(0, 0, this.width, this.height, 0x88000000);
-        } else {
-            super.renderBackground(g, mouseX, mouseY, partialTick);
-            g.pose().pushPose();
-        }
-        Ui.begin(g, openedAt, this.width / 2, this.height / 2);
-        Ui.panel(g, left, top, panelW, panelH, HEADER, 0, Theme.c(), Theme.accent(ACCENT));
-        renderInner(g, mouseX, mouseY, partialTick);
-        Ui.end(g);
-        g.pose().popPose();
-    }
-
-    private void renderInner(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        super.render(g, mouseX, mouseY, partialTick);
+    protected void renderBody(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         Theme t = Theme.c();
-        g.drawString(this.font, "✎ " + Theme.adapt(this.title.getString()), left + 8, top + 8, t.tabSelected, !t.light);
         int ey = top + HEADER + 6;
         for (var line : errLines) {
-            g.drawString(this.font, line, left + 10, ey, 0xFFFF6B6B, false);
+            g.drawString(this.font, line, bodyLeft(), ey, 0xFFFF6B6B, false);
             ey += 10;
         }
-        // Beschriftungen stehen schon an der richtigen Stelle (Fehlerzeilen sind in init eingerechnet)
+        // Beschriftung immer über dem Feld
         for (int i = 0; i < fields.size() && i < labels.size(); i++) {
             MenuConfig.Field f = fields.get(i);
             String l = f.l + (f.opt ? " §8(" + Lang.tr("citybuildmenu.form.optional") + ")" : "");
             g.drawString(this.font, Theme.adapt("§7" + l), labels.get(i)[0], labels.get(i)[1], t.text, false);
         }
-    }
-
-    @Override
-    public boolean isPauseScreen() {
-        return false;
     }
 }

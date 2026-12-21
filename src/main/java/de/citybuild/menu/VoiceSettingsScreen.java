@@ -17,15 +17,12 @@ import java.util.List;
  * alles läuft über Reflection, fehlt die Mod (oder ändert sie sich), zeigt das Fenster einen Hinweis
  * und bietet die Original-Einstellungen an, soweit vorhanden.
  */
-public class VoiceSettingsScreen extends Screen {
-    private final Screen parent;
-    private int left, top, panelW, panelH;
+public class VoiceSettingsScreen extends Window {
     private String msg = "";
     private long msgAt;
 
     public VoiceSettingsScreen(Screen parent) {
-        super(Component.literal(Lang.tr("citybuildmenu.voice.title")));
-        this.parent = parent;
+        super(parent, Component.literal(Lang.tr("citybuildmenu.voice.title")));
     }
 
     // ------------------------------------------------------------ Zugriff auf Simple Voice Chat
@@ -224,22 +221,40 @@ public class VoiceSettingsScreen extends Screen {
     }
 
     @Override
-    protected void init() {
-        panelW = Math.min(300, this.width - 16);
-        int accent = 0xE0A54A;
-        int x0 = (this.width - panelW) / 2;
-        left = x0;
-        int x = x0 + 8, bw = panelW - 16, half = (bw - 4) / 2, third = (bw - 8) / 3, bh = 16, gap = 3;
+    protected Size size() {
+        return Size.S;
+    }
+
+    @Override
+    protected String icon() {
+        return "♪";
+    }
+
+    @Override
+    protected String path() {
+        return Lang.tr("citybuildmenu.win.settings");
+    }
+
+    @Override
+    protected int wantHeight() {
         if (!Vc.present()) {
-            panelH = 110;
-            top = Math.max(8, (this.height - panelH) / 2);
-            addRenderableWidget(new FlatButton(x, top + panelH - 24, bw, bh, Component.literal("§a" + Lang.tr("citybuildmenu.hudset.done")),
-                    new ItemStack(Items.LIME_DYE), FlatButton.Style.ACTION, accent, this::onClose));
+            return 130;
+        }
+        Object type = Vc.get("microphoneActivationType");
+        boolean ptt = type != null && type.toString().equals("PTT");
+        int rows = ptt ? 9 : 10;
+        return HEADER + 6 + rows * 19 + 10 + 2 * 19 + FOOTER + 2;
+    }
+
+    @Override
+    protected void build() {
+        int accent = accent();
+        int x = bodyLeft(), bw = bodyWidth(), half = (bw - 4) / 2, third = (bw - 8) / 3, bh = 16, gap = 3;
+        if (!Vc.present()) {
+            footMain(Lang.tr("citybuildmenu.hudset.done"), this::onClose);
             return;
         }
-        // Höhe vorab schätzen, damit das Fenster mittig sitzt
-        top = Math.max(8, (this.height - (26 + 15 * (bh + gap) + 18)) / 2);
-        int y = top + 26;
+        int y = bodyTop();
 
         // Grundschalter
         boolean disabled = Vc.stateFlag("isDisabled", "disabled");
@@ -310,10 +325,12 @@ public class VoiceSettingsScreen extends Screen {
         open(x, y, half, bh, accent, "citybuildmenu.voice.players", Items.PLAYER_HEAD, () -> Vc.open("volume.AdjustVolumesScreen", this));
         open(x + half + 4, y, half, bh, accent, "citybuildmenu.voice.groups", Items.CAMPFIRE, Vc::openGroups);
         y += bh + gap;
-        open(x, y, half, bh, accent, "citybuildmenu.voice.original", Items.BOOK, () -> Vc.open("VoiceChatSettingsScreen", this));
-        addRenderableWidget(new FlatButton(x + half + 4, y, half, bh, Component.literal("§a" + Lang.tr("citybuildmenu.hudset.done")),
-                new ItemStack(Items.LIME_DYE), FlatButton.Style.ACTION, accent, this::onClose));
-        panelH = y + bh + 8 - top;
+        footButton(Lang.tr("citybuildmenu.voice.original") + " §8↗", new ItemStack(Items.BOOK), () -> {
+            if (!Vc.open("VoiceChatSettingsScreen", this)) {
+                note("§c" + Lang.tr("citybuildmenu.voice.unavailable"));
+            }
+        });
+        footMain(Lang.tr("citybuildmenu.hudset.done"), this::onClose);
     }
 
     private void add(int x, int y, int w, int h, String label, net.minecraft.world.item.Item icon, int accent, Runnable change, String tip) {
@@ -322,7 +339,7 @@ public class VoiceSettingsScreen extends Screen {
             rebuildWidgets();
         });
         if (tip != null) {
-            b.setTooltip(Tooltip.create(Component.literal(Lang.tr(tip))));
+            b.tip(Lang.tr(tip));
         }
         addRenderableWidget(b);
     }
@@ -334,7 +351,7 @@ public class VoiceSettingsScreen extends Screen {
             reset.run();
             rebuildWidgets();
         });
-        mid.setTooltip(Tooltip.create(Component.literal(Lang.tr(tip) + "\n§8" + Lang.tr("citybuildmenu.voice.clickreset"))));
+        mid.tip(Lang.tr(tip) + "\n§8" + Lang.tr("citybuildmenu.voice.clickreset"));
         addRenderableWidget(mid);
         add(x + 2 * (third + 4), y, third, h, "§f+", Items.AIR, accent, plus, null);
     }
@@ -347,42 +364,19 @@ public class VoiceSettingsScreen extends Screen {
         }));
     }
 
-    private final long openedAt = System.currentTimeMillis();
-
     @Override
-    public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        // in render() (Öffnen-Animation)
-    }
-
-    @Override
-    public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        super.renderBackground(g, mouseX, mouseY, partialTick);
-        Ui.begin(g, openedAt, this.width / 2, this.height / 2);
-        Ui.panel(g, left, top, panelW, panelH, 20, 0, Theme.c(), Theme.accent(0xE0A54A));
-        super.render(g, mouseX, mouseY, partialTick);
+    protected void renderOver(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         Theme t = Theme.c();
-        g.drawString(this.font, "♪ " + this.title.getString(), left + 8, top + 6, t.tabSelected, !t.light);
         if (!Vc.present()) {
-            List<net.minecraft.util.FormattedCharSequence> l = this.font.split(Component.literal(Lang.tr("citybuildmenu.voice.missing")), panelW - 16);
-            int yy = top + 30;
+            List<net.minecraft.util.FormattedCharSequence> l = this.font.split(Component.literal(Lang.tr("citybuildmenu.voice.missing")), bodyWidth());
+            int yy = bodyTop() + 2;
             for (var line : l) {
-                g.drawString(this.font, line, left + 8, yy, t.text, false);
+                g.drawString(this.font, line, bodyLeft(), yy, t.text, false);
                 yy += 10;
             }
         }
         if (!msg.isEmpty() && System.currentTimeMillis() - msgAt < 4000) {
             g.drawString(this.font, Theme.adapt(msg), left + 8, top + panelH + 4, t.text, false);
         }
-        Ui.end(g);
-    }
-
-    @Override
-    public boolean isPauseScreen() {
-        return false;
-    }
-
-    @Override
-    public void onClose() {
-        this.minecraft.setScreen(parent);
     }
 }

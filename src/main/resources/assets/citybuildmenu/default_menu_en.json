@@ -1,5 +1,5 @@
 {
-  "configVersion": 36,
+  "configVersion": 37,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -2971,6 +2971,35 @@
       ],
       "section": "Settings",
       "desc": "HUD, prices in tooltips, news, tips"
+    },
+    {
+      "name": "Accessibility",
+      "icon": "minecraft:spyglass",
+      "item": "minecraft:spyglass",
+      "type": "info",
+      "title": "Accessibility",
+      "text": [
+        "&fAdjust the menu to your eyes: &6high contrast&f, &6colour-blind mode &f(blue/orange instead of green/red), &6text size &fand animations one by one.",
+        "&7Tip: &fCtrl + K &7opens the quick search anywhere in the menu. &fRight-click &7a button to pin it as a favourite on “Start”."
+      ],
+      "buttons": [
+        {
+          "label": "&6◐ Accessibility & display",
+          "type": "access",
+          "value": "access",
+          "icon": "minecraft:ender_eye",
+          "tooltip": "Contrast, colours, text size, animations, TAB list"
+        },
+        {
+          "label": "&e⌕ Quick search &7(Ctrl + K)",
+          "type": "palette",
+          "value": "palette",
+          "icon": "minecraft:compass",
+          "tooltip": "Find any action by typing"
+        }
+      ],
+      "section": "Settings",
+      "desc": "Contrast, colour-blind mode, text size, animations"
     },
     {
       "name": "Voice chat",

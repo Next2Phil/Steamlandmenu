@@ -1,5 +1,5 @@
 {
-  "configVersion": 36,
+  "configVersion": 37,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -2969,6 +2969,35 @@
       ],
       "section": "Einstellungen",
       "desc": "HUD, Preise im Tooltip, Neuigkeiten, Tipps"
+    },
+    {
+      "name": "Barrierefreiheit",
+      "icon": "minecraft:spyglass",
+      "item": "minecraft:spyglass",
+      "type": "info",
+      "title": "Barrierefreiheit",
+      "text": [
+        "&fHier passt du das Menü an deine Augen an: &6starker Kontrast&f, &6Farbenblind-Modus &f(Blau/Orange statt Grün/Rot), &6Textgröße &fund Animationen einzeln.",
+        "&7Tipp: &fStrg + K &7öffnet im Menü jederzeit die Schnellsuche. &fRechtsklick &7auf einen Knopf pinnt ihn als Favorit auf „Start“."
+      ],
+      "buttons": [
+        {
+          "label": "&6◐ Barrierefreiheit & Anzeige",
+          "type": "access",
+          "value": "access",
+          "icon": "minecraft:ender_eye",
+          "tooltip": "Kontrast, Farben, Textgröße, Animationen, TAB-Liste"
+        },
+        {
+          "label": "&e⌕ Schnellsuche &7(Strg + K)",
+          "type": "palette",
+          "value": "palette",
+          "icon": "minecraft:compass",
+          "tooltip": "Jede Aktion per Tippen finden"
+        }
+      ],
+      "section": "Einstellungen",
+      "desc": "Kontrast, Farbenblind-Modus, Textgröße, Animationen"
     },
     {
       "name": "Sprachchat",

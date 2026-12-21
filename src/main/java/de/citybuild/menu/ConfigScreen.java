@@ -26,7 +26,7 @@ import java.util.Map;
  * Server-Einstellungen (nur Admins) und Mod-Einstellungen (Team sieht, Admins ändern) als Fenster im Stil des Steamland-Menüs.
  * Daten, Titel und Fußleiste kommen vom Steamland Core.
  */
-public class ConfigScreen extends Screen {
+public class ConfigScreen extends Window {
     private record Fld(String key, String label, String doc, String kind, String value, String def, boolean restart, List<String> options, String section) {
     }
 
@@ -50,16 +50,15 @@ public class ConfigScreen extends Screen {
     private int secScroll;
     private int fieldScroll;
     private String search = "";
-    private int left, top, panelW, panelH;
     private EditBox searchBox;
     private final Map<EditBox, Fld> boxes = new HashMap<>();
     private final List<int[]> labelRects = new ArrayList<>();
     private final List<Fld> labelFields = new ArrayList<>();
 
-    private static final int HEADER = 24, FOOTER = 26, SEC_W = 124, ROW = 22;
+    private static final int SEC_W = 124, ROW = 22;
 
     public ConfigScreen(String json) {
-        super(Component.literal(Lang.tr("citybuildmenu.cfg.title")));
+        super(null, Component.literal(Lang.tr("citybuildmenu.cfg.title")));
         parse(json);
     }
 
@@ -167,16 +166,37 @@ public class ConfigScreen extends Screen {
     }
 
     @Override
-    protected void init() {
+    protected Size size() {
+        return Size.L;
+    }
+
+    @Override
+    protected int wantHeight() {
+        return 330;
+    }
+
+    @Override
+    protected String icon() {
+        return "⚙";
+    }
+
+    @Override
+    protected int sidebarWidth() {
+        return SEC_W;
+    }
+
+    @Override
+    protected String headerTitle() {
+        return (titleText.isEmpty() ? this.title.getString() : titleText) + (readonly ? " §8(" + Lang.tr("citybuildmenu.cfg.readonly") + ")" : "");
+    }
+
+    @Override
+    protected void build() {
         boxes.clear();
-        panelW = Math.min(560, this.width - 16);
-        panelH = Math.min(320, this.height - 16);
-        left = (this.width - panelW) / 2;
-        top = (this.height - panelH) / 2;
-        int accent = 0xE0A54A;
+        int accent = accent();
 
         // Suche
-        searchBox = new EditBox(this.font, left + panelW - 150, top + 5, 120, 14, Component.literal("search"));
+        searchBox = new EditBox(this.font, left + panelW - 148, top + 5, 120, 14, Component.literal("search"));
         searchBox.setHint(Component.literal("§8" + Lang.tr("citybuildmenu.cfg.search")));
         searchBox.setValue(search);
         searchBox.setResponder(s -> {
@@ -189,8 +209,6 @@ public class ConfigScreen extends Screen {
             }
         });
         addRenderableWidget(searchBox);
-        addRenderableWidget(new FlatButton(left + panelW - 24, top + 4, 18, 16, Component.literal("✕"), ItemStack.EMPTY,
-                FlatButton.Style.ICON, accent, this::onClose));
 
         // Bereiche
         int sy = top + HEADER + 3;
@@ -275,28 +293,23 @@ public class ConfigScreen extends Screen {
             y += ROW;
         }
 
-        // Fußleiste (vom Server vorgegeben; ältere Core-Versionen schicken keine)
-        int by = top + panelH - FOOTER + 5, bx = left + SEC_W + 8;
+        // Fußleiste (vom Server vorgegeben; ältere Core-Versionen schicken keine). „Fertig“/Schließen ist immer der grüne Hauptknopf rechts.
         if (!footer.isEmpty()) {
-            int n = footer.size();
-            int fw2 = (panelW - SEC_W - 16 - (n - 1) * 4) / n;
-            for (int i = 0; i < n; i++) {
-                Foot f = footer.get(i);
-                Runnable act = f.action.equals("__close__") ? this::onClose : () -> send(f.action, f.value.equals("$section") ? currentSection() : f.value);
-                addRenderableWidget(new FlatButton(bx + i * (fw2 + 4), by, fw2, 16, Component.literal(f.label), item(f.icon),
-                        FlatButton.Style.ACTION, accent, act));
+            Foot close = null;
+            for (Foot f : footer) {
+                if (f.action.equals("__close__")) {
+                    close = f;
+                    continue;
+                }
+                footButton(f.label, item(f.icon), () -> send(f.action, f.value.equals("$section") ? currentSection() : f.value));
             }
+            footMain(close == null ? Lang.tr("citybuildmenu.hudset.done") : close.label.replaceAll("§.", ""), this::onClose);
             return;
         }
-        int bw = (panelW - SEC_W - 16 - 12) / 4;
-        addRenderableWidget(new FlatButton(bx, by, bw, 16, Component.literal(Lang.tr("citybuildmenu.cfg.gamerules")), new ItemStack(Items.KNOWLEDGE_BOOK),
-                FlatButton.Style.ACTION, accent, () -> send("__gamerules__", "")));
-        addRenderableWidget(new FlatButton(bx + bw + 4, by, bw, 16, Component.literal(Lang.tr("citybuildmenu.cfg.reload")), new ItemStack(Items.WRITABLE_BOOK),
-                FlatButton.Style.ACTION, accent, () -> send("__reload__", "")));
-        addRenderableWidget(new FlatButton(bx + 2 * (bw + 4), by, bw, 16, Component.literal(Lang.tr("citybuildmenu.cfg.ranks")), new ItemStack(Items.GOLDEN_HELMET),
-                FlatButton.Style.ACTION, accent, () -> send("__ranks__", "")));
-        addRenderableWidget(new FlatButton(bx + 3 * (bw + 4), by, bw, 16, Component.literal("§a" + Lang.tr("citybuildmenu.hudset.done")), new ItemStack(Items.LIME_DYE),
-                FlatButton.Style.ACTION, accent, this::onClose));
+        footButton(Lang.tr("citybuildmenu.cfg.gamerules"), new ItemStack(Items.KNOWLEDGE_BOOK), () -> send("__gamerules__", ""));
+        footButton(Lang.tr("citybuildmenu.cfg.reload"), new ItemStack(Items.WRITABLE_BOOK), () -> send("__reload__", ""));
+        footButton(Lang.tr("citybuildmenu.cfg.ranks"), new ItemStack(Items.GOLDEN_HELMET), () -> send("__ranks__", ""));
+        footMain(Lang.tr("citybuildmenu.hudset.done"), this::onClose);
     }
 
     private String currentSection() {
@@ -349,27 +362,9 @@ public class ConfigScreen extends Screen {
         return true;
     }
 
-    private final long openedAt = System.currentTimeMillis();
-
     @Override
-    public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        // in render() (Öffnen-Animation)
-    }
-
-    @Override
-    public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        super.renderBackground(g, mouseX, mouseY, partialTick);
-        Ui.begin(g, openedAt, this.width / 2, this.height / 2);
-        Ui.panel(g, left, top, panelW, panelH, HEADER, SEC_W, Theme.c(), Theme.accent(0xE0A54A));
-        g.fill(left + SEC_W, top + panelH - FOOTER, left + panelW, top + panelH - FOOTER + 1, Theme.c().border);
-        renderInner(g, mouseX, mouseY, partialTick);
-        Ui.end(g);
-    }
-
-    private void renderInner(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        super.render(g, mouseX, mouseY, partialTick);
+    protected void renderOver(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         Theme t = Theme.c();
-        g.drawString(this.font, "⚙ " + (titleText.isEmpty() ? this.title.getString() : titleText) + (readonly ? " §8(" + Lang.tr("citybuildmenu.cfg.readonly") + ")" : ""), left + 8, top + 8, t.tabSelected, !t.light);
         // Feldnamen
         Fld hover = null;
         for (int i = 0; i < labelRects.size(); i++) {
@@ -408,7 +403,7 @@ public class ConfigScreen extends Screen {
         // Rückmeldung
         if (!msg.isEmpty() && System.currentTimeMillis() - msgAt < 5000) {
             int mw = this.font.width(msg);
-            g.drawString(this.font, Theme.adapt(msg), left + panelW - 160 - mw, top + 8, t.text, false);
+            g.drawString(this.font, Theme.adapt(msg), left + panelW - 156 - mw, top + 8, t.text, false);
         }
         if (hover != null) {
             List<FormattedCharSequence> lines = new ArrayList<>(this.font.split(Component.literal("§6" + hover.label), 240));
@@ -424,7 +419,7 @@ public class ConfigScreen extends Screen {
             if (hover.restart) {
                 lines.addAll(this.font.split(Component.literal("§c" + Lang.tr("citybuildmenu.cfg.restart")), 240));
             }
-            g.renderTooltip(this.font, lines, mouseX, mouseY);
+            Ui.tooltipLines(g, this.font, lines, mouseX, mouseY, accent());
         }
     }
 

@@ -63,6 +63,16 @@ public final class Theme {
         public java.util.List<String> hudHidden = new java.util.ArrayList<>();
         /** Icon-Stil: weich (Standard), messing, items, gold, neon, leuchtend (die letzten drei ab Ordensschwester). */
         public String iconStyle = "weich";
+        /** HUD kompakt: nur eine Zeile pro Bereich (ohne Balken und Unterzeilen). */
+        public boolean hudCompact = false;
+        /** Eigene TAB-Liste im Menü-Design statt der Minecraft-Liste. */
+        public boolean tabList = true;
+        /** Angepinnte Knöpfe (Favoriten) – Kennung "Reiter/Beschriftung". */
+        public java.util.List<String> favorites = new java.util.ArrayList<>();
+        /** Barrierefreiheit: größere Schrift im Menü, starker Kontrast, Farbenblind-Modus. */
+        public boolean bigText = false;
+        public boolean highContrast = false;
+        public boolean colorBlind = false;
         /** Vom Server freigeschaltete Vorteile (supporter, team) – zuletzt bekannter Stand. */
         public String perks = "";
     }
@@ -165,6 +175,9 @@ public final class Theme {
         if (current == null) {
             String n = settings().theme;
             current = unlocked(n) ? of(n) : of("abend");
+            if (settings().highContrast) {
+                contrast(current);
+            }
         }
         return current;
     }
@@ -239,6 +252,34 @@ public final class Theme {
         t.tabSelected = tabSelected;
         t.highlight = highlight;
         t.hoverBg = hoverBg;
+    }
+
+    /** Starker Kontrast: fast schwarze Flächen, weißer Text, gelbe Markierung, deutliche Rahmen, keine Hintergrund-Effekte. */
+    private static void contrast(Theme t) {
+        set(t, 0xFA0A0A0A, 0xFF000000, 0xFF050505, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFE0E0E0, 0xFF1A1A1A, 0xFF333300,
+                0xFFFFFF00, 0xFFFFFFFF, 0xFF101010, 0xFF9A9A9A, 0xFFFFFFFF, 0xFFFFFF00, 0x66FFFF00, 0x33FFFF00);
+        t.light = false;
+        t.fx = "";
+    }
+
+    /** Neu laden (nach Änderung der Barrierefreiheit). */
+    public static void refresh() {
+        current = null;
+    }
+
+    /** Farbenblind-Modus: Grün → Blau, Rot → Orange (für Balken, Ping, Hinweise). */
+    public static int safe(int argb) {
+        if (!settings().colorBlind) {
+            return argb;
+        }
+        int r = (argb >> 16) & 0xFF, g = (argb >> 8) & 0xFF, b = argb & 0xFF, a = argb & 0xFF000000;
+        if (g > r + 40 && g > b + 20) {
+            return a | 0x3D8BFF; // grün → blau
+        }
+        if (r > g + 60 && r > b + 40) {
+            return a | 0xFF9A1F; // rot → orange
+        }
+        return argb;
     }
 
     private static Theme of(String name) {

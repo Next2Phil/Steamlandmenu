@@ -74,6 +74,7 @@ public class CityBuildMenu {
             }
         });
         NeoForge.EVENT_BUS.addListener(PriceTooltip::onTooltip);
+        NeoForge.EVENT_BUS.addListener(TabOverlay::onLayer);
         NeoForge.EVENT_BUS.addListener((ScreenEvent.Render.Post e) -> {
             if (e.getScreen() instanceof InventoryScreen && config().inventoryButton && Badges.total() > 0) {
                 drawBadge(e.getGuiGraphics(), 4 + 64 - 4, 4 - 3, Badges.total());
@@ -83,6 +84,7 @@ public class CityBuildMenu {
             PriceTooltip.clear();
             HudOverlay.clear();
             Badges.clear();
+            TabOverlay.clear();
             Live.clear();
         });
     }
@@ -142,6 +144,8 @@ public class CityBuildMenu {
             switch (type) {
                 case "version" -> VersionScreen.show(o);
                 case "badges" -> Badges.read(o);
+                case "tab" -> TabOverlay.read(o);
+                case "card" -> PlayerCard.show(o);
                 case "dash" -> Live.read(o);
                 case "uploaded" -> UploadScreen.uploaded(o.has("ref") ? o.get("ref").getAsString() : "", o.has("msg") ? o.get("msg").getAsString() : "");
                 default -> {

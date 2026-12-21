@@ -238,6 +238,14 @@ public final class Ui {
                 rows.addAll(font.split(c, 220));
             }
         }
+        tooltipLines(g, font, rows, mx, my, accent);
+    }
+
+    /** Wie {@link #tooltip}, aber mit bereits umgebrochenen Zeilen. */
+    public static void tooltipLines(GuiGraphics g, Font font, List<FormattedCharSequence> rows, int mx, int my, int accent) {
+        if (rows == null || rows.isEmpty()) {
+            return;
+        }
         int w = 0;
         for (FormattedCharSequence r : rows) {
             w = Math.max(w, font.width(r));

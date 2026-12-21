@@ -8,7 +8,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.ChatScreen;
-import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.advancements.AdvancementsScreen;
 import net.minecraft.client.multiplayer.ClientPacketListener;
@@ -340,6 +339,8 @@ public class MenuScreen extends Screen {
         }
 
         // Inhalt
+        btnOf.clear();
+        favLabelY = -1;
         MenuConfig.Tab tab = tabs.get(currentTab);
         List<MenuConfig.Btn> list = new ArrayList<>();
         boolean searching = sectionMode && !searchQuery.isBlank();
@@ -395,9 +396,12 @@ public class MenuScreen extends Screen {
             int x = contentX + (i % cols) * (bw + BTN_GAP);
             int y = buttonsTop + (i / cols) * (BTN_H + BTN_GAP);
             boolean group = "group".equalsIgnoreCase(btn.type);
-            FlatButton fb = new FlatButton(x, y, bw, BTN_H, Component.literal(color(btn.label)), itemOf(btn.icon),
+            FlatButton fb = new FlatButton(x, y, bw, BTN_H, Component.literal((isFavorite(btn) ? "§e★ §r" : "") + color(btn.label)), itemOf(btn.icon),
                     FlatButton.Style.ACTION, accent, () -> runAction(btn)).folder(group).tint(searching ? 0 : sectionColor(currentTab))
                     .texture(Icons.action(btn));
+            if (!group) {
+                btnOf.put(fb, btn);
+            }
             if (animateContent) {
                 fb.appear((firstInit ? 120 : 0) + i * 22);
             }
@@ -421,11 +425,12 @@ public class MenuScreen extends Screen {
             if (problem != null) {
                 fb.active = false;
                 fb.tip(problem);
-            } else if (!btn.tooltip.isBlank() || isCommand(btn)) {
+            } else {
                 String tip = colorRaw(btn.tooltip);
                 if (isCommand(btn)) {
                     tip = (tip.isBlank() ? "" : tip + "\n") + "§8/" + fill(stripSlash(btn.value));
                 }
+                tip = (tip.isBlank() ? "" : tip + "\n") + "§8" + Lang.tr(isFavorite(btn) ? "citybuildmenu.fav.unpin" : "citybuildmenu.fav.pin");
                 fb.tip(tip);
             }
             addRenderableWidget(fb);
@@ -488,6 +493,29 @@ public class MenuScreen extends Screen {
         int cw = (contentW - (cols - 1) * BTN_GAP) / cols;
         int rows = (children.size() + cols - 1) / cols;
         int cardsTop = top + panelH - 10 - rows * (cardH + BTN_GAP) + BTN_GAP;
+        // Favoriten oben auf der Start-Seite
+        favLabelY = -1;
+        int textBottom = cardsTop;
+        List<MenuConfig.Btn> favs = section == tabSection.get(0) ? favorites() : List.of();
+        if (!favs.isEmpty()) {
+            int fc = contentW >= 280 ? 3 : 2;
+            int fw = (contentW - (fc - 1) * BTN_GAP) / fc;
+            int frows = (favs.size() + fc - 1) / fc;
+            int favTop = cardsTop - 6 - frows * (BTN_H + BTN_GAP);
+            favLabelY = favTop - 11;
+            textBottom = favLabelY - 2;
+            for (int n = 0; n < favs.size(); n++) {
+                MenuConfig.Btn b = favs.get(n);
+                FlatButton fb = new FlatButton(contentX + (n % fc) * (fw + BTN_GAP), favTop + (n / fc) * (BTN_H + BTN_GAP), fw, BTN_H,
+                        Component.literal(color(b.label)), itemOf(b.icon), FlatButton.Style.ACTION, accent, () -> runAction(b))
+                        .texture(Icons.action(b)).tip("§8" + Lang.tr("citybuildmenu.fav.unpin"));
+                btnOf.put(fb, b);
+                if (animateContent) {
+                    fb.appear((firstInit ? 120 : 0) + n * 22);
+                }
+                addRenderableWidget(fb);
+            }
+        }
         for (int n = 0; n < children.size(); n++) {
             int index = children.get(n);
             MenuConfig.Tab child = tabs.get(index);
@@ -515,13 +543,91 @@ public class MenuScreen extends Screen {
                 lines.addAll(this.font.split(Component.literal(color(raw)), contentW - 6));
             }
         }
-        textH = Math.max(10, cardsTop - 8 - textY);
+        textH = Math.max(10, textBottom - 8 - textY);
         clampScroll();
         if (animateContent) {
             scrollAnim = scroll;
         }
         firstInit = false;
         animateContent = true;
+    }
+
+    /** Nach Design-/Barrierefreiheits-Änderung alles neu aufbauen. */
+    void rebuildAll() {
+        animateContent = false;
+        rebuildWidgets();
+    }
+
+    /** Für die Befehls-Palette: alle Einträge {Anzeige, Untertitel, Item, Aktion}. */
+    List<Object[]> paletteEntries() {
+        List<Object[]> out = new ArrayList<>();
+        for (int i = 0; i < tabs.size(); i++) {
+            int idx = i;
+            out.add(new Object[]{strip(tabs.get(i).name), Lang.tr("citybuildmenu.palette.page"), tabIcons.get(i), (Runnable) () -> selectTab(idx)});
+        }
+        List<MenuConfig.Btn> all = new ArrayList<>();
+        java.util.Set<String> seen = new java.util.HashSet<>();
+        for (MenuConfig.Tab t : tabs) {
+            if (!"players".equalsIgnoreCase(t.type)) {
+                collect(t.buttons, "", all, seen);
+            }
+        }
+        for (MenuConfig.Btn b : all) {
+            String sub = colorRaw(b.tooltip).replaceAll("§.", "");
+            if (isCommand(b)) {
+                sub = "/" + fill(stripSlash(b.value));
+            }
+            out.add(new Object[]{strip(b.label), sub, itemOf(b.icon), (Runnable) () -> runAction(b)});
+        }
+        return out;
+    }
+
+    // ---- Favoriten: Rechtsklick auf einen Knopf pinnt ihn an, die Favoriten stehen oben auf „Start“ ----
+    private final java.util.Map<FlatButton, MenuConfig.Btn> btnOf = new java.util.HashMap<>();
+    private int favLabelY = -1;
+
+    private static String favKey(MenuConfig.Btn b) {
+        return b.type + "|" + b.value + "|" + strip(b.label);
+    }
+
+    private static boolean isFavorite(MenuConfig.Btn b) {
+        return Theme.settings().favorites.contains(favKey(b));
+    }
+
+    private void toggleFavorite(MenuConfig.Btn b) {
+        java.util.List<String> f = Theme.settings().favorites;
+        if (!f.remove(favKey(b))) {
+            if (f.size() >= 9) {
+                f.remove(0);
+            }
+            f.add(favKey(b));
+        }
+        Theme.save();
+        Minecraft.getInstance().getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(
+                net.minecraft.sounds.SoundEvents.EXPERIENCE_ORB_PICKUP, isFavorite(b) ? 1.4f : 0.8f));
+        animateContent = false;
+        rebuildWidgets();
+    }
+
+    /** Angepinnte Knöpfe in gespeicherter Reihenfolge (nur, was es im Menü noch gibt). */
+    private List<MenuConfig.Btn> favorites() {
+        List<MenuConfig.Btn> all = new ArrayList<>();
+        java.util.Set<String> seen = new java.util.HashSet<>();
+        for (MenuConfig.Tab t : tabs) {
+            if (!"players".equalsIgnoreCase(t.type)) {
+                collect(t.buttons, "", all, seen);
+            }
+        }
+        List<MenuConfig.Btn> out = new ArrayList<>();
+        for (String k : Theme.settings().favorites) {
+            for (MenuConfig.Btn b : all) {
+                if (favKey(b).equals(k)) {
+                    out.add(b);
+                    break;
+                }
+            }
+        }
+        return out;
     }
 
     /** Alle Knöpfe aus allen sichtbaren Seiten (auch aus Ordnern), deren Name oder Tooltip den Suchbegriff enthält. */
@@ -806,10 +912,14 @@ public class MenuScreen extends Screen {
             int y = listY + (slot / playerCols) * (BTN_H + BTN_GAP);
             FlatButton b = new FlatButton(x, y, pw, BTN_H, Component.literal(name), ItemStack.EMPTY,
                     FlatButton.Style.ACTION, accent, () -> {
-                        selectedPlayer = name.equals(selectedPlayer) ? null : name;
+                        if (name.equals(selectedPlayer)) {
+                            PlayerCard.request(name); // zweiter Klick: Spielerkarte
+                            return;
+                        }
+                        selectedPlayer = name;
                         animateContent = false;
                         rebuildWidgets();
-                    }).selected(name.equals(selectedPlayer)).face(info.getSkin());
+                    }).selected(name.equals(selectedPlayer)).face(info.getSkin()).tip(name + "\n§7" + Lang.tr("citybuildmenu.card.hint"));
             if (animateContent) {
                 b.appear((firstInit ? 120 : 0) + slot * 18);
             }
@@ -941,14 +1051,12 @@ public class MenuScreen extends Screen {
             return;
         }
         if (btn.confirm) {
-            Minecraft.getInstance().setScreen(new ConfirmScreen(yes -> {
+            Minecraft.getInstance().setScreen(new ConfirmWindow(this, Lang.tr("citybuildmenu.confirm"), colorRaw(btn.label) + "§r\n§7" + fill(btn.value), null, yes -> {
+                Minecraft.getInstance().setScreen(this);
                 if (yes) {
-                    Minecraft.getInstance().setScreen(this);
                     execute(btn);
-                } else {
-                    Minecraft.getInstance().setScreen(this);
                 }
-            }, Component.literal(Lang.tr("citybuildmenu.confirm")), Component.literal(colorRaw(btn.label) + "§r\n§7" + fill(btn.value))));
+            }));
             return;
         }
         execute(btn);
@@ -973,6 +1081,8 @@ public class MenuScreen extends Screen {
             case "close" -> onClose();
             case "hudsettings" -> mc.setScreen(new HudSettingsScreen(this));
             case "voicesettings" -> mc.setScreen(new VoiceSettingsScreen(this));
+            case "access" -> mc.setScreen(new AccessWindow(this));
+            case "palette" -> mc.setScreen(new PaletteWindow(this));
             case "theme" -> {
                 if (value.equalsIgnoreCase("hud") || value.equalsIgnoreCase("hudside") || value.equalsIgnoreCase("hudsize")) {
                     Theme.Settings st = Theme.settings();
@@ -1109,16 +1219,25 @@ public class MenuScreen extends Screen {
             float pulse = Ui.animated() ? 0.55f + 0.45f * (float) Math.sin(now / 420.0) : 1f;
             g.drawString(this.font, "●", px, top + 11, Ui.textAlpha(0xFF55FF55, pulse), false);
             g.drawString(this.font, Theme.adapt("§f" + online.substring(1)), px + this.font.width("●"), top + 11, t.btnText, false);
-            // Ungelesenes: ✉ mit Zahl – Klick öffnet, was neu ist
+            // Glocke: Zahl = alles, was auf dich wartet – Klick klappt die Liste auf
             badgeW = 0;
-            if (Badges.total() > 0 && win == null && reply == null) {
-                String bt = "✉ " + Badges.total();
-                badgeW = this.font.width(bt) + 12;
+            if (win == null) {
+                int n = Badges.total();
+                String bt = n > 0 ? String.valueOf(n) : "";
+                badgeW = 20 + (n > 0 ? this.font.width(bt) + 4 : 0);
                 badgeX = px - 6 - 6 - badgeW;
                 boolean hov = mouseX >= badgeX && mouseX < badgeX + badgeW && mouseY >= top + 8 && mouseY < top + 22;
-                float bp = Ui.animated() ? 0.75f + 0.25f * (float) Math.sin(now / 300.0) : 1f;
-                Ui.pill(g, badgeX, top + 8, badgeW, 14, Ui.rgba(hov ? 0xF05A4A : 0xE0453A, bp));
-                g.drawString(this.font, bt, badgeX + 6, top + 11, 0xFFFFFFFF, false);
+                float bp = Ui.animated() && n > 0 ? 0.75f + 0.25f * (float) Math.sin(now / 300.0) : 1f;
+                int bg = n > 0 ? Ui.rgba(hov ? 0xF05A4A : 0xE0453A, bp) : (hov ? t.btnHover : t.highlight);
+                Ui.pill(g, badgeX, top + 8, badgeW, 14, bg);
+                g.pose().pushPose();
+                g.pose().translate(badgeX + 3, top + 9, 0);
+                g.pose().scale(0.75f, 0.75f, 1f);
+                g.renderItem(new ItemStack(Items.BELL), 0, 0);
+                g.pose().popPose();
+                if (n > 0) {
+                    g.drawString(this.font, bt, badgeX + 17, top + 11, 0xFFFFFFFF, false);
+                }
                 if (hov) {
                     badgeHover = true;
                 }
@@ -1197,16 +1316,75 @@ public class MenuScreen extends Screen {
             String footer = colorRaw(config.footer).replace("%key%", CityBuildMenu.keyName());
             g.drawCenteredString(this.font, footer, this.width / 2, top + panelH + 6, Theme.c().muted);
         }
+        if (favLabelY > 0 && win == null && reply == null) {
+            g.drawString(this.font, Theme.adapt("§e★ §l" + Lang.tr("citybuildmenu.fav.title")), contentX, favLabelY, t.tabSelected, false);
+        }
         Ui.end(g);
         buttonTooltip(g, mouseX, mouseY);
     }
 
+    private boolean bellOpen;
+    private static final int BELL_W = 190, BELL_ROW = 18;
+
+    private int bellX() {
+        return Math.max(left + 4, badgeX + badgeW - BELL_W);
+    }
+
+    /** Aufgeklappte Glocke: eine Zeile pro Art, Klick führt hin. */
+    private void renderBell(GuiGraphics g, int mouseX, int mouseY) {
+        Theme t = Theme.c();
+        List<Object[]> e = Badges.entries();
+        int x = bellX(), y = top + 24, h = 6 + Math.max(1, e.size()) * BELL_ROW + 4;
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 400);
+        Ui.shadow(g, x, y, BELL_W, h, 0.8f);
+        Ui.round(g, x, y, BELL_W, h, 3, Ui.mix(t.panel, 0xFF000000, 0.1f) | 0xFF000000);
+        Ui.outline(g, x, y, BELL_W, h, 3, t.border);
+        if (e.isEmpty()) {
+            g.drawString(this.font, Theme.adapt("§7" + Lang.tr("citybuildmenu.bell.empty")), x + 8, y + 10, t.muted, false);
+        }
+        int yy = y + 5;
+        for (Object[] it : e) {
+            boolean hov = mouseX >= x && mouseX < x + BELL_W && mouseY >= yy && mouseY < yy + BELL_ROW;
+            if (hov) {
+                Ui.round(g, x + 2, yy, BELL_W - 4, BELL_ROW, 2, t.btnHover);
+            }
+            g.renderItem(itemOf((String) it[3]), x + 5, yy + 1);
+            g.drawString(this.font, Theme.adapt(Lang.tr((String) it[0])), x + 25, yy + 5, t.btnText, false);
+            String n = String.valueOf(it[1]);
+            int nw = this.font.width(n) + 8;
+            Ui.pill(g, x + BELL_W - 8 - nw, yy + 3, nw, 12, 0xFFE0453A);
+            g.drawString(this.font, n, x + BELL_W - 4 - nw, yy + 5, 0xFFFFFFFF, false);
+            yy += BELL_ROW;
+        }
+        g.pose().popPose();
+    }
+
+    /** Klick in die aufgeklappte Glocke. true = verbraucht. */
+    private boolean bellClick(double mx, double my) {
+        List<Object[]> e = Badges.entries();
+        int x = bellX(), y = top + 24 + 5;
+        bellOpen = false;
+        for (int i = 0; i < e.size(); i++) {
+            int yy = y + i * BELL_ROW;
+            if (mx >= x && mx < x + BELL_W && my >= yy && my < yy + BELL_ROW) {
+                runCaptured((String) e.get(i)[2]);
+                return true;
+            }
+        }
+        return mx >= x && mx < x + BELL_W && my >= top + 24 && my < top + 24 + 10 + Math.max(1, e.size()) * BELL_ROW;
+    }
+
     /** Eigene Tooltips im Menü-Design statt der Minecraft-Kästen. */
     private void buttonTooltip(GuiGraphics g, int mouseX, int mouseY) {
+        if (bellOpen) {
+            renderBell(g, mouseX, mouseY);
+            badgeHover = false;
+            return;
+        }
         if (badgeHover) {
             badgeHover = false;
-            Ui.tooltip(g, this.font, List.of(Component.literal(Lang.tr("citybuildmenu.badge.tip", Badges.news, Badges.post, Badges.notes))),
-                    mouseX, mouseY, accent);
+            Ui.tooltip(g, this.font, List.of(Component.literal(Lang.tr("citybuildmenu.bell.tip"))), mouseX, mouseY, accent);
             return;
         }
         for (var child : this.children()) {
@@ -1300,8 +1478,19 @@ public class MenuScreen extends Screen {
 
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
+        if (button == 1 && win == null) {
+            for (var e : btnOf.entrySet()) {
+                if (e.getKey().isMouseOver(mx, my) && e.getKey().visible) {
+                    toggleFavorite(e.getValue());
+                    return true;
+                }
+            }
+        }
         if (badgeW > 0 && button == 0 && mx >= badgeX && mx < badgeX + badgeW && my >= top + 8 && my < top + 22) {
-            runCaptured(Badges.news > 0 ? "news" : Badges.post > 0 ? "post" : "nachrichten");
+            bellOpen = !bellOpen;
+            return true;
+        }
+        if (bellOpen && bellClick(mx, my)) {
             return true;
         }
         if (win != null && win.contains(mx, my) && win.mouseClicked(mx, my, button)) {
@@ -1318,6 +1507,11 @@ public class MenuScreen extends Screen {
 
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        // Strg + K: Befehls-Palette
+        if (keyCode == InputConstants.KEY_K && Screen.hasControlDown()) {
+            Minecraft.getInstance().setScreen(new PaletteWindow(this));
+            return true;
+        }
         if (winSearch != null && winSearch.isFocused()) {
             if (keyCode == InputConstants.KEY_RETURN || keyCode == InputConstants.KEY_NUMPADENTER) {
                 win.search(winSearch.getValue());

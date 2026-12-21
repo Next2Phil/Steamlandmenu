@@ -13,9 +13,7 @@ import java.util.List;
  * Einstellungen für das Steamland-HUD. Das Fenster sitzt auf der anderen Seite als das HUD,
  * damit man jede Änderung sofort am echten Panel sieht.
  */
-public class HudSettingsScreen extends Screen {
-    private final Screen parent;
-    private int left, top, panelW, panelH;
+public class HudSettingsScreen extends Window {
 
     private static final String[][] GROUPS = {
             {"money", "citybuildmenu.hudset.g.money", "numismatics:cog"},
@@ -24,12 +22,43 @@ public class HudSettingsScreen extends Screen {
             {"tasks", "citybuildmenu.hudset.g.tasks", "minecraft:writable_book"},
             {"calendar", "citybuildmenu.hudset.g.calendar", "minecraft:clock"},
             {"project", "citybuildmenu.hudset.g.project", "minecraft:bell"},
+            {"event", "citybuildmenu.hudset.g.event", "minecraft:firework_rocket"},
+            {"season", "citybuildmenu.hudset.g.season", "minecraft:sunflower"},
+            {"bills", "citybuildmenu.hudset.g.bills", "minecraft:paper"},
             {"info", "citybuildmenu.hudset.g.info", "minecraft:name_tag"},
             {"foot", "citybuildmenu.hudset.g.foot", "minecraft:paper"}};
 
     public HudSettingsScreen(Screen parent) {
-        super(Component.literal(Lang.tr("citybuildmenu.hudset.title")));
-        this.parent = parent;
+        super(parent, Component.literal(Lang.tr("citybuildmenu.hudset.title")));
+    }
+
+    @Override
+    protected Size size() {
+        return Size.S;
+    }
+
+    @Override
+    protected int wantHeight() {
+        return HEADER + 6 + 5 * 19 + 12 + ((GROUPS.length + 1) / 2) * 19 + 4 + FOOTER;
+    }
+
+    @Override
+    protected String icon() {
+        return "⚙";
+    }
+
+    @Override
+    protected boolean dimBackground() {
+        // Kein Abdunkeln: das HUD soll live sichtbar bleiben
+        return false;
+    }
+
+    @Override
+    protected void layout() {
+        super.layout();
+        // schmal und gegenüber dem HUD, damit man es sieht
+        panelW = Math.min(260, this.width - 20);
+        left = Theme.settings().hudLeft ? this.width - panelW - 10 : 10;
     }
 
     private static ItemStack item(String id) {
@@ -45,15 +74,10 @@ public class HudSettingsScreen extends Screen {
     }
 
     @Override
-    protected void init() {
+    protected void build() {
         Theme.Settings st = Theme.settings();
-        panelW = 236;
-        panelH = Math.min(this.height - 16, 252);
-        // gegenüber dem HUD, damit man es sieht
-        left = st.hudLeft ? this.width - panelW - 10 : 10;
-        top = (this.height - panelH) / 2;
-        int accent = 0xE0A54A;
-        int x = left + 8, y = top + 26, bw = panelW - 16, half = (bw - 4) / 2, bh = 16, gap = 3;
+        int accent = accent();
+        int x = bodyLeft(), y = bodyTop(), bw = bodyWidth(), half = (bw - 4) / 2, bh = 16, gap = 3;
 
         add(x, y, bw, bh, Lang.tr("citybuildmenu.hudset.show") + ": " + onOff(st.hud), Items.SPYGLASS, accent, () -> st.hud = !st.hud);
         y += bh + gap;
@@ -73,7 +97,8 @@ public class HudSettingsScreen extends Screen {
                 () -> st.hudOpacity = 100);
         add(x + 2 * (third + 4), y, third, bh, "§f+", ItemStack.EMPTY, accent, () -> st.hudOpacity = Math.min(100, st.hudOpacity + 10));
         y += bh + gap;
-        add(x, y, bw, bh, Lang.tr("citybuildmenu.hudset.anim") + ": " + onOff(st.hudAnim), Items.FIREWORK_ROCKET, accent, () -> st.hudAnim = !st.hudAnim);
+        add(x, y, half, bh, Lang.tr("citybuildmenu.hudset.anim") + ": " + onOff(st.hudAnim), Items.FIREWORK_ROCKET, accent, () -> st.hudAnim = !st.hudAnim);
+        add(x + half + 4, y, half, bh, Lang.tr("citybuildmenu.hudset.compact") + ": " + onOff(st.hudCompact), Items.PAPER, accent, () -> st.hudCompact = !st.hudCompact);
         y += bh + gap + 12;
 
         // Bereiche ein-/ausblenden
@@ -92,23 +117,19 @@ public class HudSettingsScreen extends Screen {
         }
         y += ((GROUPS.length + 1) / 2) * (bh + gap) + 4;
 
-        FlatButton reset = new FlatButton(x, y, half, bh, Component.literal(Lang.tr("citybuildmenu.hudset.reset")), new ItemStack(Items.BARRIER),
-                FlatButton.Style.ACTION, accent, () -> {
-                    st.hud = true;
-                    st.hudLeft = false;
-                    st.hudVertical = 1;
-                    st.hudScale = 1f;
-                    st.hudOpacity = 100;
-                    st.hudAnim = true;
-                    st.hudHidden.clear();
-                    Theme.save();
-                    rebuildWidgets();
-                });
-        reset.setTooltip(Tooltip.create(Component.literal(Lang.tr("citybuildmenu.hudset.reset.tip"))));
-        addRenderableWidget(reset);
-        addRenderableWidget(new FlatButton(x + half + 4, y, half, bh, Component.literal("§a" + Lang.tr("citybuildmenu.hudset.done")),
-                new ItemStack(Items.LIME_DYE), FlatButton.Style.ACTION, accent, this::onClose));
-        panelH = y + bh + 8 - top;
+        FlatButton reset = footButton(Lang.tr("citybuildmenu.hudset.reset"), new ItemStack(Items.BARRIER), () -> {
+            st.hud = true;
+            st.hudLeft = false;
+            st.hudVertical = 1;
+            st.hudScale = 1f;
+            st.hudOpacity = 100;
+            st.hudAnim = true;
+            st.hudHidden.clear();
+            Theme.save();
+            rebuildWidgets();
+        });
+        reset.tip(Lang.tr("citybuildmenu.hudset.reset.tip"));
+        footMain(Lang.tr("citybuildmenu.hudset.done"), this::onClose);
     }
 
     private void add(int x, int y, int w, int h, String label, Object icon, int accent, Runnable change) {
@@ -121,18 +142,14 @@ public class HudSettingsScreen extends Screen {
     }
 
     @Override
-    public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        // Kein Abdunkeln: das HUD soll live sichtbar bleiben
-        Ui.panel(g, left, top, panelW, panelH, 20, 0, Theme.c(), Theme.accent(0xE0A54A));
+    protected void renderBody(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+        Theme t = Theme.c();
+        int gy = bodyTop() + 5 * (16 + 3) + 1;
+        g.drawString(this.font, Theme.adapt("§7" + Lang.tr("citybuildmenu.hudset.rows")), bodyLeft(), gy, t.muted, false);
     }
 
     @Override
-    public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        super.render(g, mouseX, mouseY, partialTick);
-        Theme t = Theme.c();
-        g.drawString(this.font, "⚙ " + this.title.getString(), left + 8, top + 6, t.tabSelected, !t.light);
-        int gy = top + 26 + 5 * (16 + 3) + 1;
-        g.drawString(this.font, Theme.adapt("§7" + Lang.tr("citybuildmenu.hudset.rows")), left + 8, gy, t.muted, false);
+    protected void renderOver(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         if (!HudOverlay.hasData()) {
             List<net.minecraft.util.FormattedCharSequence> l = this.font.split(Component.literal(Lang.tr("citybuildmenu.hudset.nodata")), panelW - 16);
             int yy = top + panelH + 6;
@@ -141,15 +158,5 @@ public class HudSettingsScreen extends Screen {
                 yy += 10;
             }
         }
-    }
-
-    @Override
-    public boolean isPauseScreen() {
-        return false;
-    }
-
-    @Override
-    public void onClose() {
-        this.minecraft.setScreen(parent);
     }
 }

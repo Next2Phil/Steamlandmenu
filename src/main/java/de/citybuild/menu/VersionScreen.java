@@ -18,11 +18,9 @@ import java.util.List;
  * Warnfenster, wenn Menü und Server nicht zusammenpassen: rot, wenn das Menü zu alt ist,
  * orange, wenn der Server älter ist als das Menü. Mit den Schritten zum Aktualisieren.
  */
-public class VersionScreen extends Screen {
+public class VersionScreen extends Window {
     private final String mine, need, expected, core, hint, discord;
     private final boolean clientOld;
-    private int left, top, pw, ph;
-    private final long openedAt = System.currentTimeMillis();
     private final List<FormattedCharSequence> body = new ArrayList<>();
 
     /** null, wenn alles passt. */
@@ -40,7 +38,7 @@ public class VersionScreen extends Screen {
     }
 
     private VersionScreen(JsonObject o, String mine, boolean clientOld) {
-        super(Component.literal(Lang.tr(clientOld ? "citybuildmenu.version.title" : "citybuildmenu.version.title.server")));
+        super(null, Component.literal(Lang.tr(clientOld ? "citybuildmenu.version.title" : "citybuildmenu.version.title.server")));
         this.mine = mine;
         this.need = str(o, "need");
         this.expected = str(o, "expected");
@@ -77,8 +75,22 @@ public class VersionScreen extends Screen {
     }
 
     @Override
-    protected void init() {
-        pw = Math.min(360, this.width - 20);
+    protected Size size() {
+        return Size.S;
+    }
+
+    @Override
+    protected int accent() {
+        return color();
+    }
+
+    @Override
+    protected String icon() {
+        return clientOld ? "§c⚠" : "§6⚠";
+    }
+
+    @Override
+    protected int wantHeight() {
         body.clear();
         List<String> lines = new ArrayList<>();
         if (clientOld) {
@@ -98,62 +110,43 @@ public class VersionScreen extends Screen {
             lines.add("");
             lines.add(Lang.tr("citybuildmenu.version.server"));
         }
+        int w = Math.min(Size.S.w, Math.max(200, this.width - 16)) - 2 * PAD;
         for (String l : lines) {
             if (l.isEmpty()) {
                 body.add(FormattedCharSequence.EMPTY);
             } else {
-                body.addAll(this.font.split(Component.literal(l), pw - 24));
+                body.addAll(this.font.split(Component.literal(l), w));
             }
         }
-        ph = Math.min(this.height - 20, 40 + body.size() * 10 + 34);
-        left = (this.width - pw) / 2;
-        top = (this.height - ph) / 2;
-        int by = top + ph - 26;
-        int bw = (pw - 24 - 8) / 3;
-        int acc = color();
+        return HEADER + 10 + body.size() * 10 + 14 + FOOTER;
+    }
+
+    @Override
+    protected void build() {
         if (clientOld) {
-            addRenderableWidget(new FlatButton(left + 12, by, bw, 18, Component.literal(Lang.tr("citybuildmenu.version.mods")),
-                    new ItemStack(Items.CHEST), FlatButton.Style.ACTION, acc,
-                    () -> Util.getPlatform().openFile(FMLPaths.GAMEDIR.get().resolve("mods").toFile())));
+            footButton(Lang.tr("citybuildmenu.version.mods"), new ItemStack(Items.CHEST),
+                    () -> Util.getPlatform().openFile(FMLPaths.GAMEDIR.get().resolve("mods").toFile()));
             if (discord.startsWith("http")) {
-                addRenderableWidget(new FlatButton(left + 12 + bw + 4, by, bw, 18, Component.literal("§9Discord"),
-                        new ItemStack(Items.ENDER_EYE), FlatButton.Style.ACTION, acc, () -> Util.getPlatform().openUri(discord)));
+                footButton("§9Discord", new ItemStack(Items.ENDER_EYE), () -> Util.getPlatform().openUri(discord));
             }
         }
-        addRenderableWidget(new FlatButton(left + pw - 12 - bw, by, bw, 18, Component.literal("§a" + Lang.tr("citybuildmenu.version.ok")),
-                new ItemStack(Items.EMERALD), FlatButton.Style.ACTION, acc, this::onClose));
+        footMain(Lang.tr("citybuildmenu.version.ok"), this::onClose);
     }
 
     @Override
-    public void renderBackground(GuiGraphics g, int mx, int my, float pt) {
-        // in render()
-    }
-
-    @Override
-    public void render(GuiGraphics g, int mx, int my, float pt) {
-        super.renderBackground(g, mx, my, pt);
+    protected void renderBody(GuiGraphics g, int mx, int my, float pt) {
         Theme t = Theme.c();
         int acc = color();
-        Ui.begin(g, openedAt, this.width / 2, this.height / 2);
-        Ui.panel(g, left, top, pw, ph, 26, 0, t, acc);
         // pulsierender Warnrand
         float pulse = Ui.animated() ? 0.45f + 0.35f * (float) Math.sin(System.currentTimeMillis() / 260.0) : 0.7f;
-        g.fill(left + 1, top + 26, left + 4, top + ph - 1, Ui.rgba(acc, pulse));
-        super.render(g, mx, my, pt);
-        g.drawString(this.font, (clientOld ? "§c§l⚠ " : "§6§l⚠ ") + this.title.getString(), left + 10, top + 9, 0xFFFFFFFF, true);
-        int y = top + 36;
+        g.fill(left + 1, top + HEADER, left + 4, top + panelH - 1, Ui.rgba(acc, pulse));
+        int y = bodyTop() + 2;
         for (FormattedCharSequence l : body) {
-            g.drawString(this.font, l, left + 12, y, t.text, false);
+            g.drawString(this.font, l, bodyLeft(), y, t.text, false);
             y += 10;
         }
         String v = "§8Menü " + mine + (core.isEmpty() ? "" : " · Core " + core);
-        g.drawString(this.font, v, left + pw - 10 - this.font.width(v), top + 9, t.muted, false);
-        Ui.end(g);
-    }
-
-    @Override
-    public boolean isPauseScreen() {
-        return false;
+        g.drawString(this.font, v, left + panelW - PAD - this.font.width(v), bodyBottom() - 10, t.muted, false);
     }
 
     static void show(JsonObject o) {

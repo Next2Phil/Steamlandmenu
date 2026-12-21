@@ -1116,6 +1116,16 @@ def restructure(old_tabs, team):
                     "HUD, prices in tooltips, news, tips",
                     [btn("hudsettings", "hudsettings"), btn("pricetip"), btn("sidebar"), btn("news umschalten"), btn("tipps")],
                     [es["text"][2], es["text"][6]]))
+    tabs.append(sub(S, "Barrierefreiheit", "Accessibility", "minecraft:spyglass", "Kontrast, Farbenblind-Modus, Textgröße, Animationen",
+                    "Contrast, colour-blind mode, text size, animations",
+                    [B("&6◐ Barrierefreiheit & Anzeige", "&6◐ Accessibility & display", "access", "minecraft:ender_eye",
+                       "Kontrast, Farben, Textgröße, Animationen, TAB-Liste", "Contrast, colours, text size, animations, TAB list", type="access"),
+                     B("&e⌕ Schnellsuche &7(Strg + K)", "&e⌕ Quick search &7(Ctrl + K)", "palette", "minecraft:compass",
+                       "Jede Aktion per Tippen finden", "Find any action by typing", type="palette")],
+                    [L("&fHier passt du das Menü an deine Augen an: &6starker Kontrast&f, &6Farbenblind-Modus &f(Blau/Orange statt Grün/Rot), &6Textgröße &fund Animationen einzeln.",
+                       "&fAdjust the menu to your eyes: &6high contrast&f, &6colour-blind mode &f(blue/orange instead of green/red), &6text size &fand animations one by one."),
+                     L("&7Tipp: &fStrg + K &7öffnet im Menü jederzeit die Schnellsuche. &fRechtsklick &7auf einen Knopf pinnt ihn als Favorit auf „Start“.",
+                       "&7Tip: &fCtrl + K &7opens the quick search anywhere in the menu. &fRight-click &7a button to pin it as a favourite on “Start”.")]))
     tabs.append(sub(S, "Sprachchat", "Voice chat", "minecraft:note_block", "Mikrofon, Lautstärke, Sprechtaste, Geräte, Gruppen",
                     "Microphone, volume, talk key, devices, groups",
                     [B("&6♪ Sprachchat-Einstellungen", "&6♪ Voice chat settings", "voicesettings", "minecraft:note_block",
@@ -1388,7 +1398,7 @@ if __name__ == '__main__':
         src = json.load(open(OUT_SRC[lang], encoding='utf-8'))
         cfg = {k: v for k, v in src.items() if k != 'tabs'}
         cfg = {k: v for k, v in cfg.items() if k != 'sections'}
-        cfg['configVersion'] = 36
+        cfg['configVersion'] = 37
         cfg['serverAddress'] = 'city.steamland-n2p.de'
         cfg['firstJoinTab'] = 'Start'
         cfg['sections'], cfg['tabs'] = build()

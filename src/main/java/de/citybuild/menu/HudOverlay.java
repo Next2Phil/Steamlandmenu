@@ -152,6 +152,9 @@ public final class HudOverlay {
             if (!r.group.isEmpty() && hidden.contains(r.group)) {
                 continue;
             }
+            if (Theme.settings().hudCompact && (r.type.equals("sub") || r.type.equals("bar"))) {
+                continue;
+            }
             if (r.type.equals("sep") && (out.isEmpty() || out.get(out.size() - 1).type.equals("sep"))) {
                 continue;
             }
@@ -196,13 +199,13 @@ public final class HudOverlay {
             return 0xE0A54A;
         }
         try {
-            return Integer.parseInt(hex.replace("#", ""), 16) & 0xFFFFFF;
+            return Theme.safe(0xFF000000 | Integer.parseInt(hex.replace("#", ""), 16)) & 0xFFFFFF;
         } catch (NumberFormatException e) {
             return 0xE0A54A;
         }
     }
 
-    private static ItemStack icon(String id) {
+    static ItemStack icon(String id) {
         return ICONS.computeIfAbsent(id, k -> {
             ResourceLocation rl = ResourceLocation.tryParse(k);
             if (rl == null || !BuiltInRegistries.ITEM.containsKey(rl)) {

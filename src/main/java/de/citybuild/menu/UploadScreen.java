@@ -21,41 +21,61 @@ import java.util.concurrent.CompletableFuture;
  * werden auf höchstens 960 Pixel Breite verkleinert, als PNG in Stücken zum Server geschickt.
  * Den Code (steamland:…) gibt es danach in der Zwischenablage.
  */
-public class UploadScreen extends Screen {
-    private final Screen parent;
+public class UploadScreen extends Window {
     private List<String> files;
-    private int left, top, pw, ph;
-    private final long openedAt = System.currentTimeMillis();
     private static String status = "";
     private static int progress = -1;
     private static final int TW = 104, TH = 58;
 
     public UploadScreen(Screen parent) {
-        super(Component.literal(Lang.tr("citybuildmenu.upload.title")));
-        this.parent = parent;
+        super(parent, Component.literal(Lang.tr("citybuildmenu.upload.title")));
     }
 
     @Override
-    protected void init() {
+    protected Size size() {
+        return Size.M;
+    }
+
+    @Override
+    protected int wantHeight() {
+        return 300;
+    }
+
+    @Override
+    protected String icon() {
+        return "✎";
+    }
+
+    @Override
+    protected String path() {
+        return Lang.tr("citybuildmenu.news.title");
+    }
+
+    private int cols() {
+        return Math.max(1, (bodyWidth() + 8) / (TW + 8));
+    }
+
+    private int gridX(int i) {
+        int c = cols(), total = c * TW + (c - 1) * 8;
+        return bodyLeft() + (bodyWidth() - total) / 2 + (i % c) * (TW + 8);
+    }
+
+    private int gridY(int i) {
+        return bodyTop() + 26 + (i / cols()) * (TH + 18);
+    }
+
+    @Override
+    protected void build() {
         files = BgImage.files(BgImage.newsFolder());
-        pw = Math.min(4 * (TW + 8) + 24, this.width - 16);
-        ph = Math.min(this.height - 16, 260);
-        left = (this.width - pw) / 2;
-        top = (this.height - ph) / 2;
-        int acc = Theme.accent(0xE0A54A);
-        int cols = Math.max(1, (pw - 16) / (TW + 8));
-        int y0 = top + 60;
-        for (int i = 0; i < files.size() && i < cols * 3; i++) {
+        int acc = accent();
+        int rows = Math.max(1, (bodyBottom() - bodyTop() - 26) / (TH + 18));
+        for (int i = 0; i < files.size() && i < cols() * rows; i++) {
             String f = files.get(i);
-            int x = left + 12 + (i % cols) * (TW + 8), y = y0 + (i / cols) * (TH + 18);
-            addRenderableWidget(new FlatButton(x, y + TH + 1, TW, 14, Component.literal("§f" + WinView.fit(this.font, f, TW - 6)), ItemStack.EMPTY,
+            addRenderableWidget(new FlatButton(gridX(i), gridY(i) + TH + 1, TW, 14, Component.literal("§f" + WinView.fit(this.font, f, TW - 6)), ItemStack.EMPTY,
                     FlatButton.Style.ACTION, acc, () -> upload(f)));
         }
-        int by = top + ph - 26;
-        addRenderableWidget(new FlatButton(left + 12, by, 120, 18, Component.literal(Lang.tr("citybuildmenu.upload.folder")),
-                new ItemStack(Items.CHEST), FlatButton.Style.ACTION, acc, () -> Util.getPlatform().openFile(BgImage.newsFolder().toFile())));
-        addRenderableWidget(new FlatButton(left + pw - 12 - 100, by, 100, 18, Component.literal("§a" + Lang.tr("citybuildmenu.version.ok")),
-                new ItemStack(Items.EMERALD), FlatButton.Style.ACTION, acc, this::onClose));
+        footButton(Lang.tr("citybuildmenu.upload.folder"), new ItemStack(Items.CHEST), () -> Util.getPlatform().openFile(BgImage.newsFolder().toFile()));
+        footMain(Lang.tr("citybuildmenu.version.ok"), this::onClose);
     }
 
     private void upload(String file) {
@@ -109,32 +129,16 @@ public class UploadScreen extends Screen {
     }
 
     @Override
-    public void onClose() {
-        Minecraft.getInstance().setScreen(parent);
-    }
-
-    @Override
-    public void renderBackground(GuiGraphics g, int mx, int my, float pt) {
-        // in render()
-    }
-
-    @Override
-    public void render(GuiGraphics g, int mx, int my, float pt) {
-        super.renderBackground(g, mx, my, pt);
+    protected void renderBody(GuiGraphics g, int mx, int my, float pt) {
         Theme t = Theme.c();
-        int acc = Theme.accent(0xE0A54A);
-        Ui.begin(g, openedAt, this.width / 2, this.height / 2);
-        Ui.panel(g, left, top, pw, ph, 26, 0, t, acc);
-        g.drawString(this.font, "✎ " + this.title.getString(), left + 10, top + 9, t.tabSelected, !t.light);
-        int y = top + 32;
-        for (var l : this.font.split(Component.literal(Lang.tr("citybuildmenu.upload.hint")), pw - 24)) {
-            g.drawString(this.font, l, left + 12, y, t.muted, false);
+        int y = bodyTop();
+        for (var l : this.font.split(Component.literal(Lang.tr("citybuildmenu.upload.hint")), bodyWidth())) {
+            g.drawString(this.font, l, bodyLeft(), y, t.muted, false);
             y += 10;
         }
-        int cols = Math.max(1, (pw - 16) / (TW + 8));
-        int y0 = top + 60;
-        for (int i = 0; i < files.size() && i < cols * 3; i++) {
-            int x = left + 12 + (i % cols) * (TW + 8), yy = y0 + (i / cols) * (TH + 18);
+        int rows = Math.max(1, (bodyBottom() - bodyTop() - 26) / (TH + 18));
+        for (int i = 0; i < files.size() && i < cols() * rows; i++) {
+            int x = gridX(i), yy = gridY(i);
             Ui.round(g, x, yy, TW, TH, 3, t.btn);
             BgImage.Tex tex = BgImage.get(BgImage.newsFolder(), files.get(i), 220);
             if (tex != null) {
@@ -142,17 +146,14 @@ public class UploadScreen extends Screen {
             }
         }
         if (files.isEmpty()) {
-            g.drawCenteredString(this.font, Lang.tr("citybuildmenu.upload.empty"), left + pw / 2, top + ph / 2 - 4, t.muted);
+            g.drawCenteredString(this.font, Lang.tr("citybuildmenu.upload.empty"), left + panelW / 2, top + panelH / 2 - 4, t.muted);
         }
-        super.render(g, mx, my, pt);
-        if (!status.isEmpty()) {
-            g.drawString(this.font, status, left + 140, top + ph - 21, t.text, false);
-        }
-        Ui.end(g);
     }
 
     @Override
-    public boolean isPauseScreen() {
-        return false;
+    protected void renderOver(GuiGraphics g, int mx, int my, float pt) {
+        if (!status.isEmpty()) {
+            g.drawString(this.font, Theme.adapt(status), left + 8, top + panelH + 4, Theme.c().text, true);
+        }
     }
 }
