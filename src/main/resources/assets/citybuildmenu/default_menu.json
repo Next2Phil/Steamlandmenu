@@ -1,5 +1,5 @@
 {
-  "configVersion": 39,
+  "configVersion": 40,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -292,6 +292,37 @@
       "section": "Start",
       "desc": "Die ersten fünf Schritte und die Starthilfe",
       "live": "plot"
+    },
+    {
+      "name": "Questbuch",
+      "icon": "ftbquests:book",
+      "item": "ftbquests:book",
+      "type": "info",
+      "title": "Questbuch",
+      "text": [
+        "&6Hauptgeschichte: &fBürgermeisterin &6Ada&f, Ingenieur &bBruno&f und Händlerin &dLotte&f führen dich durch Steamland.",
+        "&eLeitfaden: &fdas Nachschlagewerk zu allen Systemen, ganz vorne im Buch.",
+        "&7Deine nächste Quest siehst du auch in der Info-Leiste (HUD)."
+      ],
+      "buttons": [
+        {
+          "label": "&6Questbuch",
+          "type": "command",
+          "value": "quests",
+          "icon": "ftbquests:book",
+          "tooltip": "Hauptgeschichte mit Ada, Bruno und Lotte"
+        },
+        {
+          "label": "&6Leitfaden",
+          "type": "command",
+          "value": "leitfaden",
+          "icon": "minecraft:compass",
+          "tooltip": "Erste Schritte mit Belohnung"
+        }
+      ],
+      "section": "Start",
+      "desc": "Die Geschichte von Steamland, Schritt für Schritt",
+      "live": "quests"
     },
     {
       "name": "Neuigkeiten",

@@ -251,6 +251,7 @@ def build():
         C("&dSupport-Ticket...", "&dSupport ticket...", "/support ", "minecraft:name_tag",
           "Problem beschreiben – das Team sieht deinen Standort", "Describe the problem – the team sees your location"),
         B("Zum Spawn", "To spawn", "spawn", "minecraft:beacon"),
+        B("&6Questbuch", "&6Quest book", "quests", "ftbquests:book", "Hauptgeschichte mit Ada, Bruno und Lotte", "Main story with Ada, Bruno and Lotte"),
     ]))
     # Starthilfe-Text in die Gruppe
     tabs[-1]["buttons"][5]["text"] = starthilfe()
@@ -917,6 +918,15 @@ def restructure(old_tabs, team):
                     [btn("trigger cb_land"), btn("gs"), btn("job"), btn("leitfaden"),
                      [b for b in copy.deepcopy(start["buttons"]) if b["type"] == "group"], btn("spawn")],
                     start["text"], live="plot", title_de="Willkommen auf Steamland!", title_en="Welcome to Steamland!"))
+    tabs.append(sub(S, "Questbuch", "Quest book", "ftbquests:book", "Die Geschichte von Steamland, Schritt für Schritt",
+                    "The story of Steamland, step by step",
+                    [btn("quests"), btn("leitfaden")],
+                    [L("&6Hauptgeschichte: &fBürgermeisterin &6Ada&f, Ingenieur &bBruno&f und Händlerin &dLotte&f führen dich durch Steamland.",
+                       "&6Main story: &fmayor &6Ada&f, engineer &bBruno&f and merchant &dLotte&f guide you through Steamland."),
+                     L("&eLeitfaden: &fdas Nachschlagewerk zu allen Systemen, ganz vorne im Buch.",
+                       "&eGuide: &fthe reference for every system, right at the front of the book."),
+                     L("&7Deine nächste Quest siehst du auch in der Info-Leiste (HUD).",
+                       "&7You can also see your next quest in the info panel (HUD).")], live="quests"))
     tabs.append(sub(S, "Neuigkeiten", "News", "minecraft:bell", "Serverupdates, Umfragen und verpasste Nachrichten",
                     "Server updates, polls and missed messages",
                     [btn("news"), btn("nachrichten")],
@@ -1409,7 +1419,7 @@ if __name__ == '__main__':
         src = json.load(open(OUT_SRC[lang], encoding='utf-8'))
         cfg = {k: v for k, v in src.items() if k != 'tabs'}
         cfg = {k: v for k, v in cfg.items() if k != 'sections'}
-        cfg['configVersion'] = 39
+        cfg['configVersion'] = 40
         cfg['serverAddress'] = 'city.steamland-n2p.de'
         cfg['firstJoinTab'] = 'Start'
         cfg['sections'], cfg['tabs'] = build()

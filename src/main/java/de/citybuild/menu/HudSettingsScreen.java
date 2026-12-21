@@ -20,6 +20,7 @@ public class HudSettingsScreen extends Window {
             {"job", "citybuildmenu.hudset.g.job", "minecraft:iron_pickaxe"},
             {"world", "citybuildmenu.hudset.g.world", "minecraft:filled_map"},
             {"tasks", "citybuildmenu.hudset.g.tasks", "minecraft:writable_book"},
+            {"quest", "citybuildmenu.hudset.g.quest", "ftbquests:book"},
             {"calendar", "citybuildmenu.hudset.g.calendar", "minecraft:clock"},
             {"project", "citybuildmenu.hudset.g.project", "minecraft:bell"},
             {"event", "citybuildmenu.hudset.g.event", "minecraft:firework_rocket"},

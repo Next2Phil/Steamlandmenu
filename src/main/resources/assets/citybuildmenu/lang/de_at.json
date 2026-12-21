@@ -360,7 +360,7 @@
   "citybuildmenu.tour.palette.title": "Schnellzugriff",
   "citybuildmenu.tour.palette.text": "Drücke Strg + K und tippe los: Du findest jeden Knopf und jede Seite sofort, ohne zu klicken.",
   "citybuildmenu.tour.end.title": "Fertig!",
-  "citybuildmenu.tour.end.text": "Unter Einstellungen findest du Design, Anzeige und Barrierefreiheit. Dort kannst du diese Tour auch jederzeit neu starten. Viel Spaß auf Steamland!",
+  "citybuildmenu.tour.end.text": "Unter Einstellungen findest du Design, Anzeige und Barrierefreiheit. Dort kannst du diese Tour auch jederzeit neu starten. Tipp: Das Questbuch unter Start führt dich Schritt für Schritt durch Steamland. Viel Spaß!",
   "citybuildmenu.plotmap.title": "Grundstücks-Karte",
   "citybuildmenu.plotmap.path": "Grundstück › Karte",
   "citybuildmenu.plotmap.pan": "Karte verschieben (auch Pfeiltasten oder WASD)",
@@ -381,5 +381,6 @@
   "citybuildmenu.plotmap.sale": "Grundstück zu verkaufen",
   "citybuildmenu.plotmap.outside": "Außerhalb der Weltgrenze",
   "citybuildmenu.plotmap.noland": "Hier kann man nicht claimen",
-  "citybuildmenu.plotmap.help": "Fahre über ein Feld für Besitzer und Preis. Claimen: hingehen, M drücken und den Chunk anklicken."
+  "citybuildmenu.plotmap.help": "Fahre über ein Feld für Besitzer und Preis. Claimen: hingehen, M drücken und den Chunk anklicken.",
+  "citybuildmenu.hudset.g.quest": "Questbuch"
 }

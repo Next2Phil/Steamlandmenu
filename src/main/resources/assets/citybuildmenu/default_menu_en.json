@@ -1,5 +1,5 @@
 {
-  "configVersion": 39,
+  "configVersion": 40,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -294,6 +294,37 @@
       "section": "Start",
       "desc": "The first five steps and the beginner's guide",
       "live": "plot"
+    },
+    {
+      "name": "Quest book",
+      "icon": "ftbquests:book",
+      "item": "ftbquests:book",
+      "type": "info",
+      "title": "Quest book",
+      "text": [
+        "&6Main story: &fmayor &6Ada&f, engineer &bBruno&f and merchant &dLotte&f guide you through Steamland.",
+        "&eGuide: &fthe reference for every system, right at the front of the book.",
+        "&7You can also see your next quest in the info panel (HUD)."
+      ],
+      "buttons": [
+        {
+          "label": "&6Quest book",
+          "type": "command",
+          "value": "quests",
+          "icon": "ftbquests:book",
+          "tooltip": "Main story with Ada, Bruno and Lotte"
+        },
+        {
+          "label": "&6Guide",
+          "type": "command",
+          "value": "leitfaden",
+          "icon": "minecraft:compass",
+          "tooltip": "First steps with rewards"
+        }
+      ],
+      "section": "Start",
+      "desc": "The story of Steamland, step by step",
+      "live": "quests"
     },
     {
       "name": "News",
