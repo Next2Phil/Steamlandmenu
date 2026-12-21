@@ -161,7 +161,7 @@ public class FormScreen extends Window {
             }
             int x = bodyLeft() + (two && !area ? col * (colW + 10) : 0);
             int w = area || !two ? w0 : colW;
-            labels.add(new int[]{x, y});
+            labels.add(new int[]{x, y, w});
             int fy = y + 11;
             switch (f.t) {
                 case "area" -> {
@@ -224,7 +224,7 @@ public class FormScreen extends Window {
         b.setMaxLength(f.t.equals("text") ? 256 : 64);
         b.setValue(values.get(f.k));
         if (f.h != null && !f.h.isEmpty()) {
-            b.setHint(Component.literal("§8" + f.h));
+            Ui.hint(b, "§8", f.h);
         }
         if (f.t.equals("number")) {
             b.setFilter(s -> s.matches("[0-9.,_]*"));
@@ -373,7 +373,12 @@ public class FormScreen extends Window {
         for (int i = 0; i < fields.size() && i < labels.size(); i++) {
             MenuConfig.Field f = fields.get(i);
             String l = f.l + (f.opt ? " §8(" + Lang.tr("citybuildmenu.form.optional") + ")" : "");
-            g.drawString(this.font, Theme.adapt("§7" + l), labels.get(i)[0], labels.get(i)[1], t.text, false);
+            String shown = Theme.adapt("§7" + l);
+            int max = labels.get(i)[2];
+            if (this.font.width(shown) > max) {
+                shown = this.font.plainSubstrByWidth(shown, max - this.font.width("…")) + "…";
+            }
+            g.drawString(this.font, shown, labels.get(i)[0], labels.get(i)[1], t.text, false);
         }
     }
 }

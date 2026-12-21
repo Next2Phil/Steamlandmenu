@@ -271,4 +271,19 @@ public final class Ui {
         }
         g.pose().popPose();
     }
+
+    /**
+     * Platzhalter-Text in ein Eingabefeld setzen, ohne dass er über den Rand hinausläuft:
+     * zu lange Hinweise werden mit „…“ gekürzt, der volle Text steht dann im Tooltip.
+     */
+    public static void hint(net.minecraft.client.gui.components.EditBox box, String color, String text) {
+        Font font = net.minecraft.client.Minecraft.getInstance().font;
+        int max = box.getInnerWidth() - 2;
+        String shown = text;
+        if (font.width(text) > max) {
+            shown = font.plainSubstrByWidth(text, Math.max(0, max - font.width("…"))).stripTrailing() + "…";
+            box.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(text)));
+        }
+        box.setHint(Component.literal(color + shown));
+    }
 }

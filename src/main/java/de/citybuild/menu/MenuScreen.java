@@ -303,7 +303,7 @@ public class MenuScreen extends Screen {
             String keep = menuSearch != null ? menuSearch.getValue() : searchQuery;
             boolean focused = menuSearch != null && menuSearch.isFocused();
             menuSearch = new EditBox(this.font, left + panelW - 34 - sw - 150, top + 8, sw, 14, Component.literal(Lang.tr("citybuildmenu.search")));
-            menuSearch.setHint(Component.literal("§7⌕ " + Lang.tr("citybuildmenu.search.menu")));
+            Ui.hint(menuSearch, "§7", "⌕ " + Lang.tr("citybuildmenu.search.menu"));
             menuSearch.setMaxLength(40);
             menuSearch.setValue(keep);
             menuSearch.setResponder(v -> {
@@ -727,7 +727,7 @@ public class MenuScreen extends Screen {
         if (!win.searchCmd.isEmpty()) {
             int sw = Math.min(150, panelW / 4);
             winSearch = new EditBox(this.font, left + panelW - 34 - sw - 70, top + 8, sw, 14, Component.literal(win.searchHint));
-            winSearch.setHint(Component.literal("§7⌕ " + (win.searchHint.isBlank() ? Lang.tr("citybuildmenu.search") : win.searchHint)));
+            Ui.hint(winSearch, "§7", "⌕ " + (win.searchHint.isBlank() ? Lang.tr("citybuildmenu.search") : win.searchHint));
             winSearch.setMaxLength(60);
             addRenderableWidget(winSearch);
         }

@@ -197,7 +197,7 @@ public class ConfigScreen extends Window {
 
         // Suche
         searchBox = new EditBox(this.font, left + panelW - 148, top + 5, 120, 14, Component.literal("search"));
-        searchBox.setHint(Component.literal("§8" + Lang.tr("citybuildmenu.cfg.search")));
+        Ui.hint(searchBox, "§8", Lang.tr("citybuildmenu.cfg.search"));
         searchBox.setValue(search);
         searchBox.setResponder(s -> {
             if (!s.equals(search)) {

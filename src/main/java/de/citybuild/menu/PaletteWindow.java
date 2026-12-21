@@ -67,7 +67,7 @@ public class PaletteWindow extends Window {
     @Override
     protected void build() {
         box = new EditBox(this.font, bodyLeft() + 1, bodyTop() + 1, bodyWidth() - 2, 16, Component.literal("palette"));
-        box.setHint(Component.literal("§8" + Lang.tr("citybuildmenu.palette.hint")));
+        Ui.hint(box, "§8", Lang.tr("citybuildmenu.palette.hint"));
         box.setValue(query);
         box.setResponder(v -> {
             query = v;
