@@ -1,5 +1,5 @@
 {
-  "configVersion": 38,
+  "configVersion": 39,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -546,6 +546,13 @@
           "value": "trigger cb_land",
           "icon": "minecraft:filled_map",
           "tooltip": ""
+        },
+        {
+          "label": "&a▦ Grundstücks-Karte",
+          "type": "command",
+          "value": "grundstueckskarte",
+          "icon": "minecraft:filled_map",
+          "tooltip": "Eigene, fremde und freie Chunks mit Preis"
         },
         {
           "label": "&aGrenzen anzeigen",

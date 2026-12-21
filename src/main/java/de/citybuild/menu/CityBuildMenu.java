@@ -148,6 +148,7 @@ public class CityBuildMenu {
                 case "card" -> PlayerCard.show(o);
                 case "ledger" -> LedgerWindow.show(o);
                 case "calendar" -> CalendarWindow.show(o);
+                case "plotmap" -> PlotMapWindow.show(o);
                 case "modcenter" -> ModCenterWindow.show(o);
                 case "trophies" -> TrophyWindow.show(o);
                 case "dash" -> Live.read(o);

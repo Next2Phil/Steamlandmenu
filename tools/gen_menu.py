@@ -953,7 +953,10 @@ def restructure(old_tabs, team):
                 ["Find, claim, manage and pay for land. &aThe first 4 chunks are free."], badge="badge.plot")
     tabs.append(sub(S, "Mein Grundstück", "My plot", "minecraft:grass_block", "Hinreisen, Grenzen, Rechte, Besucher",
                     "Go there, borders, permissions, visitors",
-                    [btn("gs"), btn("trigger cb_land"), btn("gs grenzen"), btn("gs rechte"), grp("Verwaltung", True)],
+                    [btn("gs"), btn("trigger cb_land"),
+                     B("&a▦ Grundstücks-Karte", "&a▦ Plot map", "grundstueckskarte", "minecraft:filled_map",
+                       "Eigene, fremde und freie Chunks mit Preis", "Own, foreign and free chunks with price"),
+                     btn("gs grenzen"), btn("gs rechte"), grp("Verwaltung", True)],
                     text_of('Grundstück'), live="plot"))
     tabs[-1]["buttons"][0]["label"] = L("&aZu meinem Grundstück", "&aTo my plot")
     tabs.append(sub(S, "Kosten & Kasse", "Costs & fund", "minecraft:gold_block", "Gebühren, Rechnungen, Kasse, Urlaub",
@@ -1406,7 +1409,7 @@ if __name__ == '__main__':
         src = json.load(open(OUT_SRC[lang], encoding='utf-8'))
         cfg = {k: v for k, v in src.items() if k != 'tabs'}
         cfg = {k: v for k, v in cfg.items() if k != 'sections'}
-        cfg['configVersion'] = 38
+        cfg['configVersion'] = 39
         cfg['serverAddress'] = 'city.steamland-n2p.de'
         cfg['firstJoinTab'] = 'Start'
         cfg['sections'], cfg['tabs'] = build()
