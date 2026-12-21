@@ -17,17 +17,29 @@ Players press **B** (changeable under Controls → Steamland) and get one menu f
 - Steamland HUD instead of the vanilla sidebar: brass panel with item icons, progress bars and animations (slide-in, rotating gears, value flashes, floating +/− money)
 - HUD settings screen with live preview: side, height, size, opacity, animations, which sections to show
 - Server settings window for admins (sections, search, toggles, numbers, text, reset to default) – data comes from Steamland Core
+- Mod settings window: every mod's .toml/.properties settings with search, toggles and numbers – admins edit, the team views; Steamland Core makes a backup before each change and offers undo; passwords and tokens are never shown
+- Voice chat settings (Simple Voice Chat) in the Steamland style: on/off, mute, talk via key or voice, threshold, volume, mic boost, noise filter, 3D sound, icons – device, player volume and group windows open the original screens. Works without the voice chat mod too
+- Icons on every main point, page and button, in six styles: Soft (default), Brass, Minecraft items, and Gold, Neon and Glowing for supporter ranks (purely cosmetic)
 - Prices in item tooltips (shop buy/sell price and cheapest auction offer) – sent by the Steamland server, can be turned off in the menu
 - Quick keys for shop, sell all, auction house, jobs, plot, mail and notifications (unbound by default, see Controls → Steamland)
 - Buttons for mail, watchlist, friends, chat channels, address book, login streak, community projects, treasure maps and support tickets
 - "Join Steamland" button on the title screen, styled for the Steamland FancyMenu layout
-- Client-side only – the server does not need this mod. Live values, filters and sections need Steamland Core 1.27.0 or newer
+- Client-side only – the server does not need this mod. Live values, filters and sections need Steamland Core 1.27.0 or newer (mod settings and economy report: 1.28.0)
 
 ## Configuration
 
 The menu contents live in `config/citybuild-menu.json` (German) and `config/citybuild-menu-en.json` (English).
 Newer bundled versions replace older files automatically (`configVersion`).
 Personal settings (design, accent colour) are stored in `config/citybuild-menu-client.json`.
+
+## Icons
+
+Icons are drawn by `tools/gen_icons.py` (64×64, styles `weich`, `messing`, `gold`, `neon`) into `textures/gui/icons/<style>/`.
+The same script writes `action_icons.json`, which maps button commands to icons (two words, then the verb, then the first word).
+
+```
+python3 tools/gen_icons.py src/main/resources/assets/citybuildmenu
+```
 
 ## Menu content
 

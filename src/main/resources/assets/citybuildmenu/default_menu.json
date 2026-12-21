@@ -1,5 +1,5 @@
 {
-  "configVersion": 35,
+  "configVersion": 36,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -16,6 +16,7 @@
     {
       "name": "Start",
       "icon": "citybuildmenu:icons/start",
+      "item": "minecraft:compass",
       "title": "Willkommen auf Steamland!",
       "text": [
         "Hier siehst du auf einen Blick, wie es dir geht. Klicke eine Karte an, um hinzukommen.",
@@ -26,6 +27,7 @@
     {
       "name": "Reisen",
       "icon": "citybuildmenu:icons/travel",
+      "item": "minecraft:ender_pearl",
       "title": "Reisen",
       "text": [
         "Welten, Warps, dein Zuhause und Teleports zu anderen Spielern."
@@ -35,6 +37,7 @@
     {
       "name": "Grundstück",
       "icon": "citybuildmenu:icons/plot",
+      "item": "minecraft:golden_shovel",
       "title": "Dein Grundstück",
       "text": [
         "Land finden, claimen, verwalten und bezahlen. &aDie ersten 4 Chunks sind gratis."
@@ -45,6 +48,7 @@
     {
       "name": "Geld & Beruf",
       "icon": "citybuildmenu:icons/money",
+      "item": "numismatics:cog",
       "title": "Geld & Beruf",
       "text": [
         "Dein Konto, dein Beruf und die Stadtkasse."
@@ -54,6 +58,7 @@
     {
       "name": "Handel",
       "icon": "citybuildmenu:icons/trade",
+      "item": "minecraft:emerald",
       "title": "Handel",
       "text": [
         "Einkaufen, verkaufen und dein eigener Laden."
@@ -63,6 +68,7 @@
     {
       "name": "Gemeinschaft",
       "icon": "citybuildmenu:icons/community",
+      "item": "minecraft:poppy",
       "title": "Gemeinschaft",
       "text": [
         "Freunde, Post, Chat und alle Spieler, die gerade online sind."
@@ -73,6 +79,7 @@
     {
       "name": "Events",
       "icon": "citybuildmenu:icons/events",
+      "item": "minecraft:firework_rocket",
       "title": "Events & Belohnungen",
       "text": [
         "Tägliche Aufgaben, Server-Events, Glücksspiel, Arena und Wahlen."
@@ -82,6 +89,7 @@
     {
       "name": "Mein Profil",
       "icon": "citybuildmenu:icons/profile",
+      "item": "minecraft:experience_bottle",
       "title": "Mein Profil",
       "text": [
         "Profil, Erfolge, Titel, Aufstieg und Ranglisten."
@@ -91,6 +99,7 @@
     {
       "name": "Spenden",
       "icon": "citybuildmenu:icons/donate",
+      "item": "minecraft:golden_apple",
       "title": "Steamland unterstützen",
       "text": [
         "Spenden halten den Server am Laufen. Als Dank gibt es rein optische Extras – kein Vorteil im Spiel."
@@ -100,6 +109,7 @@
     {
       "name": "Hilfe",
       "icon": "citybuildmenu:icons/help",
+      "item": "minecraft:book",
       "title": "Hilfe",
       "text": [
         "Antworten, Befehle, Regeln und der direkte Draht zum Team."
@@ -109,6 +119,7 @@
     {
       "name": "Einstellungen",
       "icon": "citybuildmenu:icons/settings",
+      "item": "minecraft:comparator",
       "title": "Einstellungen",
       "text": [
         "Alles hier gilt nur für dich und bleibt bei Updates erhalten."
@@ -118,6 +129,7 @@
     {
       "name": "Team",
       "icon": "citybuildmenu:icons/team",
+      "item": "minecraft:spyglass",
       "title": "Team",
       "text": [
         "Werkzeuge für Mods, Architekten und Admins. Knöpfe ohne Recht sind ausgegraut."
@@ -128,6 +140,7 @@
     {
       "name": "Admin",
       "icon": "citybuildmenu:icons/admin",
+      "item": "minecraft:command_block",
       "title": "Admin",
       "text": [
         "Stadt, Events, Server und Spieler-Rechte."
@@ -140,6 +153,7 @@
     {
       "name": "Erste Schritte",
       "icon": "citybuildmenu:icons/start_steps",
+      "item": "minecraft:compass",
       "type": "info",
       "title": "Willkommen auf Steamland!",
       "text": [
@@ -282,6 +296,7 @@
     {
       "name": "Neuigkeiten",
       "icon": "citybuildmenu:icons/start_news",
+      "item": "minecraft:bell",
       "type": "info",
       "title": "Neuigkeiten",
       "text": [
@@ -311,6 +326,7 @@
     {
       "name": "Orte & Welten",
       "icon": "citybuildmenu:icons/travel_places",
+      "item": "minecraft:beacon",
       "type": "info",
       "title": "Orte & Welten",
       "text": [
@@ -379,6 +395,7 @@
     {
       "name": "Zuhause",
       "icon": "citybuildmenu:icons/travel_homes",
+      "item": "minecraft:red_bed",
       "type": "info",
       "title": "Zuhause",
       "text": [
@@ -445,6 +462,7 @@
     {
       "name": "Teleport & Besuch",
       "icon": "citybuildmenu:icons/travel_tp",
+      "item": "minecraft:ender_eye",
       "type": "players",
       "title": "Teleport & Besuch",
       "text": [
@@ -501,6 +519,7 @@
     {
       "name": "Mein Grundstück",
       "icon": "citybuildmenu:icons/plot_mine",
+      "item": "minecraft:grass_block",
       "type": "info",
       "title": "Mein Grundstück",
       "text": [
@@ -593,6 +612,7 @@
     {
       "name": "Kosten & Kasse",
       "icon": "citybuildmenu:icons/plot_costs",
+      "item": "minecraft:gold_block",
       "type": "info",
       "title": "Kosten & Kasse",
       "text": [
@@ -690,6 +710,7 @@
     {
       "name": "Markt & Baupläne",
       "icon": "citybuildmenu:icons/plot_market",
+      "item": "minecraft:paper",
       "type": "info",
       "title": "Markt & Baupläne",
       "text": [
@@ -734,6 +755,7 @@
     {
       "name": "Team & Vermieten",
       "icon": "citybuildmenu:icons/plot_team",
+      "item": "minecraft:white_banner",
       "type": "info",
       "title": "Team & Vermieten",
       "text": [
@@ -846,6 +868,7 @@
     {
       "name": "Konto",
       "icon": "citybuildmenu:icons/money_account",
+      "item": "numismatics:cog",
       "type": "info",
       "title": "Konto",
       "text": [
@@ -930,6 +953,13 @@
           "value": "verkaufen",
           "icon": "minecraft:hopper",
           "tooltip": "Alles Verkaufbare mit Vorschau – Werkzeuge & Rüstung bleiben"
+        },
+        {
+          "label": "&6⛃ Wirtschaftslage",
+          "type": "command",
+          "value": "wirtschaft",
+          "icon": "minecraft:gold_ingot",
+          "tooltip": "Wie gut gerade Löhne und Ankauf sind"
         }
       ],
       "section": "Geld & Beruf",
@@ -939,6 +969,7 @@
     {
       "name": "Beruf",
       "icon": "citybuildmenu:icons/money_job",
+      "item": "minecraft:iron_pickaxe",
       "type": "info",
       "title": "Beruf",
       "text": [
@@ -985,6 +1016,7 @@
     {
       "name": "Stadtkasse",
       "icon": "citybuildmenu:icons/money_city",
+      "item": "minecraft:gold_block",
       "type": "info",
       "title": "Stadtkasse",
       "text": [
@@ -1021,6 +1053,7 @@
     {
       "name": "Einkaufen",
       "icon": "citybuildmenu:icons/trade_shop",
+      "item": "minecraft:emerald",
       "type": "info",
       "title": "Einkaufen",
       "text": [
@@ -1094,6 +1127,7 @@
     {
       "name": "Auktionshaus",
       "icon": "citybuildmenu:icons/trade_auction",
+      "item": "minecraft:bell",
       "type": "info",
       "title": "Auktionshaus",
       "text": [
@@ -1160,6 +1194,7 @@
     {
       "name": "Mein Laden",
       "icon": "citybuildmenu:icons/trade_myshop",
+      "item": "minecraft:oak_sign",
       "type": "info",
       "title": "Mein Laden",
       "text": [
@@ -1210,6 +1245,7 @@
     {
       "name": "Ladenlokal",
       "icon": "citybuildmenu:icons/trade_lot",
+      "item": "minecraft:oak_door",
       "type": "info",
       "title": "Ladenlokal",
       "text": [
@@ -1253,6 +1289,7 @@
     {
       "name": "Aufträge & Brett",
       "icon": "citybuildmenu:icons/trade_jobs",
+      "item": "minecraft:feather",
       "type": "info",
       "title": "Aufträge & Brett",
       "text": [
@@ -1458,6 +1495,7 @@
     {
       "name": "Firma",
       "icon": "citybuildmenu:icons/trade_company",
+      "item": "minecraft:gold_block",
       "type": "info",
       "title": "Firma",
       "text": [
@@ -1502,6 +1540,7 @@
     {
       "name": "Freunde",
       "icon": "citybuildmenu:icons/community_friends",
+      "item": "minecraft:poppy",
       "type": "info",
       "title": "Freunde",
       "text": [
@@ -1546,6 +1585,7 @@
     {
       "name": "Post & Chat",
       "icon": "citybuildmenu:icons/community_mail",
+      "item": "minecraft:chest",
       "type": "info",
       "title": "Post & Chat",
       "text": [
@@ -1653,6 +1693,7 @@
     {
       "name": "Spieler online",
       "icon": "citybuildmenu:icons/community_online",
+      "item": "minecraft:player_head",
       "type": "players",
       "title": "Spieler online",
       "text": [
@@ -1816,6 +1857,7 @@
     {
       "name": "Polizei & Recht",
       "icon": "citybuildmenu:icons/community_police",
+      "item": "minecraft:iron_bars",
       "type": "info",
       "title": "Polizei & Recht",
       "text": [
@@ -1977,6 +2019,7 @@
     {
       "name": "Aufgaben & Kalender",
       "icon": "citybuildmenu:icons/events_tasks",
+      "item": "minecraft:writable_book",
       "type": "info",
       "title": "Aufgaben & Kalender",
       "text": [
@@ -2013,6 +2056,7 @@
     {
       "name": "Events & Feste",
       "icon": "citybuildmenu:icons/events_fests",
+      "item": "minecraft:firework_rocket",
       "type": "info",
       "title": "Events & Feste",
       "text": [
@@ -2048,6 +2092,7 @@
     {
       "name": "Glück & Belohnungen",
       "icon": "citybuildmenu:icons/events_luck",
+      "item": "minecraft:chest",
       "type": "info",
       "title": "Glück & Belohnungen",
       "text": [
@@ -2089,6 +2134,7 @@
     {
       "name": "Arena",
       "icon": "citybuildmenu:icons/events_arena",
+      "item": "minecraft:iron_sword",
       "type": "info",
       "title": "Arena",
       "text": [
@@ -2199,6 +2245,7 @@
     {
       "name": "Wahl & Wettbewerb",
       "icon": "citybuildmenu:icons/events_vote",
+      "item": "minecraft:golden_helmet",
       "type": "info",
       "title": "Wahl & Wettbewerb",
       "text": [
@@ -2250,6 +2297,7 @@
     {
       "name": "Profil & Erfolge",
       "icon": "citybuildmenu:icons/profile_me",
+      "item": "minecraft:player_head",
       "type": "info",
       "title": "Profil & Erfolge",
       "text": [
@@ -2299,6 +2347,7 @@
     {
       "name": "Aufstieg & Ranglisten",
       "icon": "citybuildmenu:icons/profile_rank",
+      "item": "minecraft:gold_block",
       "type": "info",
       "title": "Aufstieg & Ranglisten",
       "text": [
@@ -2335,6 +2384,7 @@
     {
       "name": "Unterstützen",
       "icon": "citybuildmenu:icons/donate_support",
+      "item": "minecraft:golden_apple",
       "type": "info",
       "title": "Unterstützen",
       "text": [
@@ -2363,6 +2413,7 @@
     {
       "name": "Kosmetik & Extras",
       "icon": "citybuildmenu:icons/donate_cosmetics",
+      "item": "minecraft:leather_helmet",
       "type": "info",
       "title": "Kosmetik & Extras",
       "text": [
@@ -2427,6 +2478,7 @@
     {
       "name": "Fragen & Support",
       "icon": "citybuildmenu:icons/help_faq",
+      "item": "minecraft:name_tag",
       "type": "info",
       "title": "Fragen & Support",
       "text": [
@@ -2526,6 +2578,7 @@
     {
       "name": "Befehle",
       "icon": "citybuildmenu:icons/help_commands",
+      "item": "minecraft:knowledge_book",
       "type": "info",
       "title": "Befehle",
       "text": [
@@ -2554,6 +2607,7 @@
     {
       "name": "Regeln",
       "icon": "citybuildmenu:icons/help_rules",
+      "item": "minecraft:writable_book",
       "type": "info",
       "title": "Regeln",
       "text": [
@@ -2582,6 +2636,7 @@
     {
       "name": "Aussehen",
       "icon": "citybuildmenu:icons/settings_look",
+      "item": "minecraft:painting",
       "type": "info",
       "title": "Aussehen",
       "text": [
@@ -2741,6 +2796,61 @@
           ]
         },
         {
+          "label": "&bIcon-Stil",
+          "type": "group",
+          "value": "",
+          "icon": "minecraft:item_frame",
+          "tooltip": "Wie die Symbole im Menü aussehen",
+          "buttons": [
+            {
+              "label": "Weich &7(Standard)",
+              "type": "theme",
+              "value": "icons:weich",
+              "icon": "minecraft:white_wool",
+              "tooltip": "Runde, sanfte Kacheln"
+            },
+            {
+              "label": "Messing",
+              "type": "theme",
+              "value": "icons:messing",
+              "icon": "minecraft:copper_block",
+              "tooltip": "Kacheln mit Messingrand"
+            },
+            {
+              "label": "Minecraft-Items",
+              "type": "theme",
+              "value": "icons:items",
+              "icon": "minecraft:grass_block",
+              "tooltip": "Klassische Gegenstände statt Symbole"
+            },
+            {
+              "label": "&6✦ Gold",
+              "type": "theme",
+              "value": "icons:gold",
+              "icon": "minecraft:gold_block",
+              "tooltip": "Goldene Kacheln – ab Ordensschwester"
+            },
+            {
+              "label": "&6✦ Neon",
+              "type": "theme",
+              "value": "icons:neon",
+              "icon": "minecraft:glow_ink_sac",
+              "tooltip": "Leuchtende Umrisse – ab Ordensschwester"
+            },
+            {
+              "label": "&6✦ Leuchtend",
+              "type": "theme",
+              "value": "icons:leuchtend",
+              "icon": "minecraft:glowstone",
+              "tooltip": "Weiche Kacheln mit sanftem Pulsieren – ab Ordensschwester"
+            }
+          ],
+          "text": [
+            "&fWeich, Messing und Minecraft-Items gibt es für alle.",
+            "&6✦ Gold, Neon und Leuchtend: &fab dem Rang &dOrdensschwester &f(auch &9Unterstützer &fund Team). Rein optisch."
+          ]
+        },
+        {
           "label": "&d✎ Eigener Hintergrund…",
           "type": "theme",
           "value": "bgpick",
@@ -2813,6 +2923,7 @@
     {
       "name": "Anzeige & Hinweise",
       "icon": "citybuildmenu:icons/settings_display",
+      "item": "minecraft:spyglass",
       "type": "info",
       "title": "Anzeige & Hinweise",
       "text": [
@@ -2860,8 +2971,32 @@
       "desc": "HUD, Preise im Tooltip, Neuigkeiten, Tipps"
     },
     {
+      "name": "Sprachchat",
+      "icon": "citybuildmenu:icons/settings_voice",
+      "item": "minecraft:note_block",
+      "type": "info",
+      "title": "Sprachchat",
+      "text": [
+        "&fHier stellst du den &6Sprachchat &fein: an/aus, stumm, Lautstärke, Mikrofon-Verstärkung, Sprechen per Taste oder Stimme, Rauschfilter und Symbole.",
+        "&7Mikrofon und Lautsprecher wählen, einzelne Spieler leiser stellen und Gruppen öffnen die Fenster von Simple Voice Chat.",
+        "&7Die Sprechtaste änderst du unter Optionen → Steuerung → Tastenbelegung → &fVoice Chat&7."
+      ],
+      "buttons": [
+        {
+          "label": "&6♪ Sprachchat-Einstellungen",
+          "type": "voicesettings",
+          "value": "voicesettings",
+          "icon": "minecraft:note_block",
+          "tooltip": "Alles zum Sprachchat in einem Fenster"
+        }
+      ],
+      "section": "Einstellungen",
+      "desc": "Mikrofon, Lautstärke, Sprechtaste, Geräte, Gruppen"
+    },
+    {
       "name": "Spieler",
       "icon": "citybuildmenu:icons/team_players",
+      "item": "minecraft:spyglass",
       "type": "players",
       "title": "Spieler",
       "text": [
@@ -3120,6 +3255,7 @@
     {
       "name": "Werkzeuge",
       "icon": "citybuildmenu:icons/team_tools",
+      "item": "minecraft:iron_pickaxe",
       "type": "info",
       "title": "Werkzeuge",
       "text": [
@@ -3132,6 +3268,20 @@
           "value": "tickets",
           "icon": "minecraft:name_tag",
           "tooltip": ""
+        },
+        {
+          "label": "&6⛃ Wirtschaftsbericht",
+          "type": "command",
+          "value": "wirtschaft bericht",
+          "icon": "minecraft:gold_ingot",
+          "tooltip": "Geldmenge, Verlauf, Quellen und Abflüsse mit Balken"
+        },
+        {
+          "label": "&7Mod-Einstellungen ansehen",
+          "type": "command",
+          "value": "modeinstellungen",
+          "icon": "minecraft:command_block",
+          "tooltip": "Alle Mod-Einstellungen – ändern dürfen nur Admins"
         },
         {
           "label": "&6Schuldnerliste",
@@ -3471,6 +3621,7 @@
     {
       "name": "Stadt",
       "icon": "citybuildmenu:icons/admin_city",
+      "item": "minecraft:bell",
       "type": "info",
       "title": "Stadt",
       "text": [
@@ -4034,6 +4185,7 @@
     {
       "name": "Server",
       "icon": "citybuildmenu:icons/admin_server",
+      "item": "minecraft:command_block",
       "type": "info",
       "title": "Server",
       "text": [
@@ -4046,6 +4198,20 @@
           "value": "einstellungen",
           "icon": "minecraft:comparator",
           "tooltip": ""
+        },
+        {
+          "label": "&6Mod-Einstellungen",
+          "type": "command",
+          "value": "modeinstellungen",
+          "icon": "minecraft:command_block",
+          "tooltip": "Einstellungen aller Mods – mit Sicherung und Rückgängig"
+        },
+        {
+          "label": "&6⛃ Wirtschafts-Zentrale",
+          "type": "command",
+          "value": "wirtschaft",
+          "icon": "minecraft:gold_block",
+          "tooltip": "Lage, Stellknöpfe, Warnungen und Notbremse"
         },
         {
           "label": "&eRänge & Geld",
@@ -4379,13 +4545,6 @@
               "icon": "minecraft:barrier",
               "tooltip": "",
               "confirm": true
-            },
-            {
-              "label": "Wirtschaft",
-              "type": "command",
-              "value": "wirtschaft",
-              "icon": "minecraft:gold_ingot",
-              "tooltip": ""
             },
             {
               "label": "Server-Info",

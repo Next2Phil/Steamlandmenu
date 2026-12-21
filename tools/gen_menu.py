@@ -721,6 +721,15 @@ def build():
         B("&d✎ Eigener Hintergrund…", "&d✎ Custom background…", "bgpick", "minecraft:painting",
           "Eigenes Bild (PNG/JPG) als Menü-Hintergrund – ab Ordensschwester", "Your own image (PNG/JPG) as menu background – Ordensschwester+", type="theme"),
         G("&eAkzentfarbe", "&eAccent colour", "minecraft:orange_dye", "Linien, Markierungen, Hover", "Lines, highlights, hover", accents),
+        G("&bIcon-Stil", "&bIcon style", "minecraft:item_frame", "Wie die Symbole im Menü aussehen", "How the icons in the menu look", [
+            B("Weich &7(Standard)", "Soft &7(default)", "icons:weich", "minecraft:white_wool", "Runde, sanfte Kacheln", "Round, gentle tiles", type="theme"),
+            B("Messing", "Brass", "icons:messing", "minecraft:copper_block", "Kacheln mit Messingrand", "Tiles with a brass rim", type="theme"),
+            B("Minecraft-Items", "Minecraft items", "icons:items", "minecraft:grass_block", "Klassische Gegenstände statt Symbole", "Classic items instead of symbols", type="theme"),
+            B("&6✦ Gold", "&6✦ Gold", "icons:gold", "minecraft:gold_block", "Goldene Kacheln – ab Ordensschwester", "Golden tiles – Ordensschwester+", type="theme"),
+            B("&6✦ Neon", "&6✦ Neon", "icons:neon", "minecraft:glow_ink_sac", "Leuchtende Umrisse – ab Ordensschwester", "Glowing outlines – Ordensschwester+", type="theme"),
+            B("&6✦ Leuchtend", "&6✦ Glowing", "icons:leuchtend", "minecraft:glowstone", "Weiche Kacheln mit sanftem Pulsieren – ab Ordensschwester", "Soft tiles with a gentle pulse – Ordensschwester+", type="theme"),
+        ], ["&fWeich, Messing und Minecraft-Items gibt es für alle.", "&6✦ Gold, Neon und Leuchtend: &fab dem Rang &dOrdensschwester &f(auch &9Unterstützer &fund Team). Rein optisch."],
+           ["&fSoft, brass and Minecraft items are for everyone.", "&6✦ Gold, neon and glowing: &ffrom the &dOrdensschwester &frank up (also &9supporters &fand team). Purely cosmetic."]),
         B("&ePreise im Tooltip an/aus", "&ePrices in tooltip on/off", "pricetip", "minecraft:gold_nugget",
           "Shop- & Auktionspreise beim Drüberfahren", "Shop & auction prices on hover", type="theme"),
         B("Klassische Anzeige rechts an/aus", "Classic sidebar on/off", "sidebar", "minecraft:item_frame", "Die einfache Anzeige rechts – nur ohne HUD sichtbar", "The simple display on the right – only visible without the HUD"),
@@ -784,6 +793,7 @@ ICONS = {
     "Einstellungen": "settings",
     "Aussehen": "settings_look",
     "Anzeige & Hinweise": "settings_display",
+    "Sprachchat": "settings_voice",
     "Team": "team",
     "Admin": "admin",
 }
@@ -865,12 +875,13 @@ def restructure(old_tabs, team):
 
     def sub(sec, de, en, icon, desc_de, desc_en, buttons, txt=None, live="", title_de=None, title_en=None, type="info"):
         own = (TEAM_ICONS if sec in ("Team", "Admin") else ICONS).get(de)
+        item = icon
         if own:
             icon = "citybuildmenu:icons/" + own
         flat = []
         for b in buttons:
             flat.extend(b if isinstance(b, list) else [b])
-        t = {"name": L(de, en), "icon": icon, "type": type, "title": L(title_de or de, title_en or en),
+        t = {"name": L(de, en), "icon": icon, "item": item, "type": type, "title": L(title_de or de, title_en or en),
              "text": [unify(x) for x in (txt or [])], "buttons": [tidy(b) for b in flat], "section": sec,
              "desc": L(desc_de, desc_en)}
         if live:
@@ -880,9 +891,10 @@ def restructure(old_tabs, team):
     sections, tabs = [], []
 
     def section(de, en, icon, title_de, title_en, text_de, text_en, badge="", team_only=False, admin_only=False):
+        item = icon
         if de in ICONS:
             icon = "citybuildmenu:icons/" + ICONS[de]
-        s = {"name": L(de, en), "icon": icon, "title": L(title_de, title_en), "text": L(text_de, text_en), "color": COLORS.get(de, "")}
+        s = {"name": L(de, en), "icon": icon, "item": item, "title": L(title_de, title_en), "text": L(text_de, text_en), "color": COLORS.get(de, "")}
         if badge:
             s["badge"] = badge
         if team_only:
@@ -964,7 +976,9 @@ def restructure(old_tabs, team):
                 ["Dein Konto, dein Beruf und die Stadtkasse."], ["Your account, your job and the city treasury."])
     tabs.append(sub(S, "Konto", "Account", "numismatics:cog", "Bank, einzahlen, abheben, Geld senden, verkaufen",
                     "Bank, deposit, withdraw, send money, sell",
-                    [btn("bank"), grp("Bank & Geld", True), btn("verkaufen")], text_of('Wirtschaft'), live="money"))
+                    [btn("bank"), grp("Bank & Geld", True), btn("verkaufen"),
+                     B("&6⛃ Wirtschaftslage", "&6⛃ Economy status", "wirtschaft", "minecraft:gold_ingot",
+                       "Wie gut gerade Löhne und Ankauf sind", "How good wages and buying prices are right now")], text_of('Wirtschaft'), live="money"))
     tabs.append(sub(S, "Beruf", "Job", "minecraft:iron_pickaxe", "Beruf wählen, Job-Aufträge, Schatzkarte",
                     "Choose a job, job quests, treasure map",
                     [btn("job"), btn("job auftraege"), grp("Beruf: mehr", True)],
@@ -1096,12 +1110,22 @@ def restructure(old_tabs, team):
     es = pool_t["Einstellungen"]
     tabs.append(sub(S, "Aussehen", "Appearance", "minecraft:painting", "Designs, Akzentfarbe, eigener Hintergrund, Animationen",
                     "Themes, accent colour, custom background, animations",
-                    [grp("Designs"), grp("✦ Animierte Designs (ab Ordensschwester)"), btn("bgpick"), grp("Akzentfarbe"), btn("uianim")],
+                    [grp("Designs"), grp("✦ Animierte Designs (ab Ordensschwester)"), grp("Icon-Stil"), btn("bgpick"), grp("Akzentfarbe"), btn("uianim")],
                     es["text"][3:6]))
     tabs.append(sub(S, "Anzeige & Hinweise", "Display & notices", "minecraft:spyglass", "HUD, Preise im Tooltip, Neuigkeiten, Tipps",
                     "HUD, prices in tooltips, news, tips",
                     [btn("hudsettings", "hudsettings"), btn("pricetip"), btn("sidebar"), btn("news umschalten"), btn("tipps")],
                     [es["text"][2], es["text"][6]]))
+    tabs.append(sub(S, "Sprachchat", "Voice chat", "minecraft:note_block", "Mikrofon, Lautstärke, Sprechtaste, Geräte, Gruppen",
+                    "Microphone, volume, talk key, devices, groups",
+                    [B("&6♪ Sprachchat-Einstellungen", "&6♪ Voice chat settings", "voicesettings", "minecraft:note_block",
+                       "Alles zum Sprachchat in einem Fenster", "Everything about voice chat in one window", type="voicesettings")],
+                    [L("&fHier stellst du den &6Sprachchat &fein: an/aus, stumm, Lautstärke, Mikrofon-Verstärkung, Sprechen per Taste oder Stimme, Rauschfilter und Symbole.",
+                       "&fSet up &6voice chat &fhere: on/off, mute, volume, mic boost, talk via key or voice, noise filter and icons."),
+                     L("&7Mikrofon und Lautsprecher wählen, einzelne Spieler leiser stellen und Gruppen öffnen die Fenster von Simple Voice Chat.",
+                       "&7Picking microphone and speaker, turning single players down and groups open the Simple Voice Chat windows."),
+                     L("&7Die Sprechtaste änderst du unter Optionen → Steuerung → Tastenbelegung → &fVoice Chat&7.",
+                       "&7Change the talk key under Options → Controls → Key Binds → &fVoice Chat&7.")]))
 
     # Team & Admin -------------------------------------------------
     S = section("Team", "Team", "minecraft:spyglass", "Team", "Team",
@@ -1179,6 +1203,10 @@ def team_tabs():
                   [L("&7Mod, Architekt und Admin sehen diesen Tab. Knöpfe ohne Recht sind ausgegraut.", "&7Mods, architects and admins see this tab. Buttons you lack rights for are greyed out.")],
                   [L("&7Mod, Architekt und Admin sehen diesen Tab. Knöpfe ohne Recht sind ausgegraut.", "&7Mods, architects and admins see this tab. Buttons you lack rights for are greyed out.")], [
         B("&dSupport-Tickets", "&dSupport tickets", "tickets", "minecraft:name_tag"),
+        B("&6⛃ Wirtschaftsbericht", "&6⛃ Economy report", "wirtschaft bericht", "minecraft:gold_ingot",
+          "Geldmenge, Verlauf, Quellen und Abflüsse mit Balken", "Money supply, trend, sources and sinks with bars"),
+        B("&7⚙ Mod-Einstellungen ansehen", "&7⚙ View mod settings", "modeinstellungen", "minecraft:command_block",
+          "Alle Mod-Einstellungen – ändern dürfen nur Admins", "All mod settings – only admins can change them"),
         B("&6⌂ Schuldnerliste", "&6⌂ Debtor list", "finanzen schuldner", "minecraft:paper",
           "Offene Gebühren: ansehen, Frist verlängern, erlassen", "Open fees: view, extend deadline, forgive"),
         FORM("&d✦ Gutschein einlösen… &7(Test)", "&d✦ Redeem voucher… &7(test)", "gutschein", "minecraft:name_tag",
@@ -1287,6 +1315,10 @@ def team_tabs():
                [L("&7Neustarts, Wartung, Welten und Ränge. &8Datapacks neu laden (/reload) gibt es bewusst nicht – lieber neu starten.",
                   "&7Restarts, maintenance, worlds and ranks. &8There is deliberately no /reload – restart instead.")], [
         B("&6⚙ Einstellungen", "&6⚙ Settings", "einstellungen", "minecraft:comparator"),
+        B("&6⚙ Mod-Einstellungen", "&6⚙ Mod settings", "modeinstellungen", "minecraft:command_block",
+          "Einstellungen aller Mods – mit Sicherung und Rückgängig", "Settings of all mods – with backup and undo"),
+        B("&6⛃ Wirtschafts-Zentrale", "&6⛃ Economy center", "wirtschaft", "minecraft:gold_block",
+          "Lage, Stellknöpfe, Warnungen und Notbremse", "Status, knobs, warnings and emergency brake"),
         G("&eRänge & Geld", "&eRanks & money", "minecraft:golden_helmet", "Spieler-Rechte verwalten", "Manage player rights", [
             FORM("&aRang geben…", "&aGive rank…", "rang geben", "minecraft:golden_helmet"),
             FORM("&cRang nehmen…", "&cRemove rank…", "rang nehmen", "minecraft:leather_helmet"),
@@ -1319,7 +1351,6 @@ def team_tabs():
         G("&6Shop & Prüfen", "&6Shop & checks", "minecraft:emerald", "", "", [
             B("Neue Wochenware", "New weekly goods", "steamland wochenware_neu", "minecraft:emerald"),
             B("Shop-Preise zurücksetzen", "Reset shop prices", "steamland markt_reset", "minecraft:barrier", confirm=True),
-            B("Wirtschaft", "Economy", "wirtschaft", "minecraft:gold_ingot"),
             B("Server-Info", "Server info", "steamland info", "minecraft:paper"),
             B("Config neu laden", "Reload config", "steamland reload", "minecraft:redstone"),
             B("Rezeptkonflikte prüfen", "Check recipe conflicts", "steamland rezepte", "minecraft:crafting_table"),
@@ -1357,7 +1388,7 @@ if __name__ == '__main__':
         src = json.load(open(OUT_SRC[lang], encoding='utf-8'))
         cfg = {k: v for k, v in src.items() if k != 'tabs'}
         cfg = {k: v for k, v in cfg.items() if k != 'sections'}
-        cfg['configVersion'] = 35
+        cfg['configVersion'] = 36
         cfg['serverAddress'] = 'city.steamland-n2p.de'
         cfg['firstJoinTab'] = 'Start'
         cfg['sections'], cfg['tabs'] = build()

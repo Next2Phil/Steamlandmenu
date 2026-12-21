@@ -61,6 +61,8 @@ public final class Theme {
         public boolean hudAnim = true;
         /** Ausgeblendete HUD-Bereiche (money, job, world, tasks, calendar, project, info, foot). */
         public java.util.List<String> hudHidden = new java.util.ArrayList<>();
+        /** Icon-Stil: weich (Standard), messing, items, gold, neon, leuchtend (die letzten drei ab Ordensschwester). */
+        public String iconStyle = "weich";
         /** Vom Server freigeschaltete Vorteile (supporter, team) – zuletzt bekannter Stand. */
         public String perks = "";
     }

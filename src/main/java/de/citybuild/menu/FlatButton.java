@@ -80,10 +80,19 @@ public class FlatButton extends AbstractButton {
         return this;
     }
 
-    private static void drawTex(GuiGraphics g, ResourceLocation tex, int x, int y, int size, float alpha) {
+    private void drawTex(GuiGraphics g, ResourceLocation tex, int x, int y, int size, float alpha) {
+        if (Icons.glow()) {
+            // Icon-Stil "Leuchtend": sanft pulsierender Schein hinter dem Symbol
+            double t = (System.currentTimeMillis() % 2400L) / 2400.0 * Math.PI * 2;
+            float a = (float) (0.22 + 0.16 * Math.sin(t + (x + y) * 0.05));
+            int c = tint != 0 ? tint : accent;
+            Ui.round(g, x - 2, y - 2, size + 4, size + 4, 5, Ui.rgba(c, a * alpha));
+            Ui.round(g, x - 1, y - 1, size + 2, size + 2, 4, Ui.rgba(c, a * 0.8f * alpha));
+        }
+        Icons.smooth(tex);
         com.mojang.blaze3d.systems.RenderSystem.enableBlend();
         com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1f, 1f, 1f, alpha);
-        g.blit(tex, x, y, size, size, 0, 0, 32, 32, 32, 32);
+        g.blit(tex, x, y, size, size, 0, 0, 64, 64, 64, 64);
         com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
         com.mojang.blaze3d.systems.RenderSystem.disableBlend();
     }

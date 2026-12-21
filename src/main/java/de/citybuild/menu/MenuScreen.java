@@ -140,6 +140,7 @@ public class MenuScreen extends Screen {
                 MenuConfig.Tab overview = new MenuConfig.Tab();
                 overview.name = sec.name;
                 overview.icon = sec.icon;
+                overview.item = sec.item;
                 overview.type = "overview";
                 overview.title = sec.title.isBlank() ? sec.name : sec.title;
                 overview.text = sec.text;
@@ -168,7 +169,7 @@ public class MenuScreen extends Screen {
 
     private void addTab(MenuConfig.Tab tab, int section, boolean topLevel) {
         tabs.add(tab);
-        tabIcons.add(itemOf(tab.icon));
+        tabIcons.add(itemOf(tab.item != null && !tab.item.isBlank() ? tab.item : tab.icon));
         tabTex.add(texOf(tab.icon));
         tabSection.add(section);
         tabTopLevel.add(topLevel);
@@ -274,7 +275,7 @@ public class MenuScreen extends Screen {
             rowY.put(index, y);
             int indent = child ? 12 : 0;
             FlatButton tabButton = new FlatButton(left + 4 + indent, y, SIDEBAR_W - 8 - indent, tabH - 1,
-                    Component.literal(color(tabs.get(index).name)), child ? ItemStack.EMPTY : tabIcons.get(index), FlatButton.Style.TAB, accent,
+                    Component.literal(color(tabs.get(index).name)), child && !Icons.items() ? ItemStack.EMPTY : tabIcons.get(index), FlatButton.Style.TAB, accent,
                     () -> selectTab(index)).selected(index == currentTab).externalBar().texture(tabTex.get(index));
             int sec = tabSection.get(index);
             if (!child && sec >= 0) {
@@ -398,7 +399,8 @@ public class MenuScreen extends Screen {
             int y = buttonsTop + (i / cols) * (BTN_H + BTN_GAP);
             boolean group = "group".equalsIgnoreCase(btn.type);
             FlatButton fb = new FlatButton(x, y, bw, BTN_H, Component.literal(color(btn.label)), itemOf(btn.icon),
-                    FlatButton.Style.ACTION, accent, () -> runAction(btn)).folder(group).tint(searching ? 0 : sectionColor(currentTab));
+                    FlatButton.Style.ACTION, accent, () -> runAction(btn)).folder(group).tint(searching ? 0 : sectionColor(currentTab))
+                    .texture(Icons.action(btn));
             if (animateContent) {
                 fb.appear((firstInit ? 120 : 0) + i * 22);
             }
@@ -411,6 +413,13 @@ public class MenuScreen extends Screen {
             String problem = problemWith(btn, commands);
             if (problem == null && "theme".equalsIgnoreCase(btn.type) && Theme.isTheme(btn.value) && !Theme.unlocked(btn.value)) {
                 problem = Lang.tr("team".equals(Theme.tierOf(btn.value)) ? "citybuildmenu.locked.team" : "citybuildmenu.locked.supporter");
+            }
+            if (problem == null && "theme".equalsIgnoreCase(btn.type) && btn.value.toLowerCase(Locale.ROOT).startsWith("icons:")
+                    && !Icons.allowed(btn.value.substring(6).toLowerCase(Locale.ROOT))) {
+                problem = Lang.tr("citybuildmenu.locked.supporter");
+            }
+            if ("theme".equalsIgnoreCase(btn.type) && btn.value.equalsIgnoreCase("icons:" + Icons.style())) {
+                fb.selected(true);
             }
             if (problem != null) {
                 fb.active = false;
@@ -925,6 +934,7 @@ public class MenuScreen extends Screen {
             case "advancements" -> mc.setScreen(new AdvancementsScreen(mc.player.connection.getAdvancements()));
             case "close" -> onClose();
             case "hudsettings" -> mc.setScreen(new HudSettingsScreen(this));
+            case "voicesettings" -> mc.setScreen(new VoiceSettingsScreen(this));
             case "theme" -> {
                 if (value.equalsIgnoreCase("hud") || value.equalsIgnoreCase("hudside") || value.equalsIgnoreCase("hudsize")) {
                     Theme.Settings st = Theme.settings();
@@ -941,6 +951,21 @@ public class MenuScreen extends Screen {
                     }
                     Theme.save();
                     mc.player.displayClientMessage(Component.literal(msg), true);
+                    return;
+                }
+                if (value.toLowerCase(Locale.ROOT).startsWith("icons:")) {
+                    String st = value.substring(6).toLowerCase(Locale.ROOT);
+                    if (!Icons.STYLES.contains(st)) {
+                        return;
+                    }
+                    if (!Icons.allowed(st)) {
+                        mc.player.displayClientMessage(Component.literal(Lang.tr("citybuildmenu.locked.supporter")), true);
+                        return;
+                    }
+                    Theme.settings().iconStyle = st;
+                    Theme.save();
+                    mc.setScreen(new MenuScreen(config, tabs.get(currentTab).name));
+                    mc.player.displayClientMessage(Component.literal(Lang.tr("citybuildmenu.iconstyle", Lang.tr("citybuildmenu.iconstyle." + st))), true);
                     return;
                 }
                 if (value.equalsIgnoreCase("bgpick")) {
@@ -1406,12 +1431,9 @@ public class MenuScreen extends Screen {
         return color(s).replaceAll("§.", "").trim();
     }
 
-    /** Eigenes Menü-Icon: "citybuildmenu:icons/name" → textures/gui/icons/name.png. */
+    /** Eigenes Menü-Icon: "citybuildmenu:icons/name" → Bild im gewählten Icon-Stil (null bei "Minecraft-Items"). */
     private static ResourceLocation texOf(String id) {
-        if (id == null || !id.startsWith(CityBuildMenu.MODID + ":icons/")) {
-            return null;
-        }
-        return ResourceLocation.fromNamespaceAndPath(CityBuildMenu.MODID, "textures/gui/" + id.substring(CityBuildMenu.MODID.length() + 1) + ".png");
+        return Icons.tex(id);
     }
 
     /** Farbe des Hauptpunkts, zu dem die Seite gehört (0 = keine). */

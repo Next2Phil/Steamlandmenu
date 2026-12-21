@@ -56,6 +56,8 @@ public class MenuConfig {
     public static class Section {
         public String name = "Bereich";
         public String icon = "minecraft:paper";
+        /** Gegenstand für den Icon-Stil "Minecraft-Items" (wenn icon ein eigenes Bild ist). */
+        public String item = "";
         /** Überschrift der Übersichtsseite. */
         public String title = "";
         public List<String> text = new ArrayList<>();
@@ -70,6 +72,8 @@ public class MenuConfig {
     public static class Tab {
         public String name = "Tab";
         public String icon = "minecraft:paper";
+        /** Gegenstand für den Icon-Stil "Minecraft-Items" (wenn icon ein eigenes Bild ist). */
+        public String item = "";
         /** info (Standard) oder players (Liste der Online-Spieler zum Auswählen). */
         public String type = "info";
         public String title = "";
