@@ -56,7 +56,11 @@
   "vertrag admin": "a_contract",
   "mietvertrag admin": "a_rent",
   "schem list": "a_list",
-  "schem load": "a_copy"
+  "schem load": "a_copy",
+  "laden statistik": "a_economy",
+  "firma auftraege": "a_tasks",
+  "lag verlauf": "a_history",
+  "gaestebuch beliebt": "a_top"
  },
  "verbs": {
   "a_stop": [
@@ -245,7 +249,16 @@
   "wartung": "a_maintenance",
   "modupdates": "a_updates",
   "steamland": "a_settings",
-  "function": "a_function"
+  "function": "a_function",
+  "bahnhof": "a_travel",
+  "gueterbahnhof": "a_contract",
+  "gaestebuch": "a_notes",
+  "zeitung": "a_news",
+  "pate": "a_friends",
+  "stadtfest": "a_event",
+  "museum": "a_showcase",
+  "kredit": "a_money",
+  "testliste": "a_tasks"
  },
  "types": {
   "theme:#": "a_color",

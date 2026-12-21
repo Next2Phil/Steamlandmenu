@@ -1,5 +1,5 @@
 {
-  "configVersion": 40,
+  "configVersion": 41,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -343,6 +343,13 @@
           "tooltip": "Serverupdates & Changelog"
         },
         {
+          "label": "&6Steamland-Zeitung",
+          "type": "command",
+          "value": "zeitung",
+          "icon": "minecraft:paper",
+          "tooltip": "Jeden Sonntag eine neue Ausgabe"
+        },
+        {
           "label": "&bBenachrichtigungen",
           "type": "command",
           "value": "nachrichten",
@@ -418,6 +425,13 @@
           "value": "rtp",
           "icon": "minecraft:ender_eye",
           "tooltip": "Zufälliger Ort in der Stadtwelt"
+        },
+        {
+          "label": "&bBahnnetz",
+          "type": "command",
+          "value": "bahnhof",
+          "icon": "minecraft:rail",
+          "tooltip": "Alle Bahnhöfe und Linien, mit Wegweiser"
         }
       ],
       "section": "Reisen",
@@ -542,6 +556,20 @@
           "value": "adressbuch",
           "icon": "minecraft:book",
           "tooltip": ""
+        },
+        {
+          "label": "&6Beliebteste Grundstücke",
+          "type": "command",
+          "value": "gaestebuch beliebt",
+          "icon": "minecraft:poppy",
+          "tooltip": "Nach Likes sortiert, Klick besucht"
+        },
+        {
+          "label": "&dGästebuch hier",
+          "type": "command",
+          "value": "gaestebuch",
+          "icon": "minecraft:writable_book",
+          "tooltip": "Gruß oder Like auf dem Grundstück, auf dem du stehst"
         }
       ],
       "section": "Reisen",
@@ -641,6 +669,13 @@
           "value": "kosten",
           "icon": "minecraft:paper",
           "tooltip": ""
+        },
+        {
+          "label": "&dMein Gästebuch",
+          "type": "command",
+          "value": "gaestebuch meins",
+          "icon": "minecraft:writable_book",
+          "tooltip": "Grüße und Likes deiner Besucher"
         }
       ],
       "section": "Grundstück",
@@ -1005,6 +1040,13 @@
           "value": "wirtschaft",
           "icon": "minecraft:gold_ingot",
           "tooltip": "Wie gut gerade Löhne und Ankauf sind"
+        },
+        {
+          "label": "&6Stadtkredit",
+          "type": "command",
+          "value": "kredit",
+          "icon": "minecraft:gold_ingot",
+          "tooltip": "Kleiner Kredit nach Rang, Rückzahlung in Tagesraten"
         }
       ],
       "section": "Geld & Beruf",
@@ -1036,6 +1078,20 @@
           "value": "job auftraege",
           "icon": "minecraft:writable_book",
           "tooltip": "3 neue jeden Tag"
+        },
+        {
+          "label": "&6Güterbahnhof",
+          "type": "command",
+          "value": "gueterbahnhof",
+          "icon": "minecraft:chest_minecart",
+          "tooltip": "Logistiker: Lieferungen hier abgeben"
+        },
+        {
+          "label": "&eSchatzkarten-Sammlung",
+          "type": "command",
+          "value": "schatzkarte arten",
+          "icon": "minecraft:brush",
+          "tooltip": "Alle Arten und deine Funde"
         },
         {
           "label": "Schatzkarte kaufen",
@@ -1275,6 +1331,13 @@
           "value": "laden zu",
           "icon": "minecraft:red_dye",
           "tooltip": ""
+        },
+        {
+          "label": "&6Verkaufs-Statistik",
+          "type": "command",
+          "value": "laden statistik",
+          "icon": "minecraft:gold_ingot",
+          "tooltip": "Einnahmen pro Tag, beste Ware, Ausverkauftes"
         },
         {
           "label": "So funktionieren Läden",
@@ -1577,6 +1640,13 @@
               "h": ""
             }
           ]
+        },
+        {
+          "label": "&6Firmen-Aufträge",
+          "type": "command",
+          "value": "firma auftraege",
+          "icon": "minecraft:chest_minecart",
+          "tooltip": "Jede Woche drei Großaufträge für die ganze Firma"
         }
       ],
       "section": "Handel",
@@ -1621,6 +1691,13 @@
           "value": "freunde anfragen",
           "icon": "minecraft:bell",
           "tooltip": ""
+        },
+        {
+          "label": "&dPaten",
+          "type": "command",
+          "value": "pate",
+          "icon": "minecraft:poppy",
+          "tooltip": "Erfahrene Spieler helfen Neulingen"
         }
       ],
       "section": "Gemeinschaft",
@@ -2117,6 +2194,13 @@
           "tooltip": "Monatskalender mit Events, Lotto, Projekten und Neustarts – mit Erinnerung"
         },
         {
+          "label": "&dStadtfest",
+          "type": "command",
+          "value": "stadtfest",
+          "icon": "minecraft:firework_star",
+          "tooltip": "Einmal im Monat: Feuerwerk, mehr Lohn, Spiele"
+        },
+        {
           "label": "&aServer-Event",
           "type": "command",
           "value": "event",
@@ -2136,6 +2220,13 @@
           "value": "saison",
           "icon": "minecraft:sunflower",
           "tooltip": ""
+        },
+        {
+          "label": "&6Stadtmuseum",
+          "type": "command",
+          "value": "museum",
+          "icon": "minecraft:brush",
+          "tooltip": "Seltene Funde spenden, Sammlungen füllen"
         }
       ],
       "section": "Events",
@@ -4505,6 +4596,13 @@
               "tooltip": ""
             },
             {
+              "label": "&bLag-Verlauf",
+              "type": "command",
+              "value": "lag verlauf",
+              "icon": "minecraft:clock",
+              "tooltip": "Warnungen mit Zeit, Ort und vermuteter Ursache"
+            },
+            {
               "label": "&cWartung an…",
               "type": "form",
               "value": "wartung an {sekunden} {grund}",
@@ -4672,6 +4770,13 @@
           "icon": "minecraft:nether_star",
           "tooltip": "Mod-Updates, Spender, PvP, Parkour, Voten",
           "buttons": [
+            {
+              "label": "&aTest-Checkliste",
+              "type": "command",
+              "value": "testliste",
+              "icon": "minecraft:lime_dye",
+              "tooltip": "Neue Funktionen ausprobieren und abhaken"
+            },
             {
               "label": "&bMod-Updates",
               "type": "command",

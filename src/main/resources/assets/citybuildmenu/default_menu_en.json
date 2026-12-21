@@ -1,5 +1,5 @@
 {
-  "configVersion": 40,
+  "configVersion": 41,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -345,6 +345,13 @@
           "tooltip": "Server updates & changelog"
         },
         {
+          "label": "&6Steamland Gazette",
+          "type": "command",
+          "value": "zeitung",
+          "icon": "minecraft:paper",
+          "tooltip": "A new issue every Sunday"
+        },
+        {
           "label": "&bNotifications",
           "type": "command",
           "value": "nachrichten",
@@ -420,6 +427,13 @@
           "value": "rtp",
           "icon": "minecraft:ender_eye",
           "tooltip": "Random spot in the city world"
+        },
+        {
+          "label": "&bRail network",
+          "type": "command",
+          "value": "bahnhof",
+          "icon": "minecraft:rail",
+          "tooltip": "All stations and lines, with directions"
         }
       ],
       "section": "Travel",
@@ -544,6 +558,20 @@
           "value": "adressbuch",
           "icon": "minecraft:book",
           "tooltip": ""
+        },
+        {
+          "label": "&6Most popular plots",
+          "type": "command",
+          "value": "gaestebuch beliebt",
+          "icon": "minecraft:poppy",
+          "tooltip": "Sorted by likes, click to visit"
+        },
+        {
+          "label": "&dGuest book here",
+          "type": "command",
+          "value": "gaestebuch",
+          "icon": "minecraft:writable_book",
+          "tooltip": "Leave a greeting or like on the plot you are standing on"
         }
       ],
       "section": "Travel",
@@ -643,6 +671,13 @@
           "value": "kosten",
           "icon": "minecraft:paper",
           "tooltip": ""
+        },
+        {
+          "label": "&dMy guest book",
+          "type": "command",
+          "value": "gaestebuch meins",
+          "icon": "minecraft:writable_book",
+          "tooltip": "Greetings and likes from your visitors"
         }
       ],
       "section": "Plot",
@@ -1007,6 +1042,13 @@
           "value": "wirtschaft",
           "icon": "minecraft:gold_ingot",
           "tooltip": "How good wages and buying prices are right now"
+        },
+        {
+          "label": "&6City loan",
+          "type": "command",
+          "value": "kredit",
+          "icon": "minecraft:gold_ingot",
+          "tooltip": "Small loan by rank, paid back in daily instalments"
         }
       ],
       "section": "Money & job",
@@ -1038,6 +1080,20 @@
           "value": "job auftraege",
           "icon": "minecraft:writable_book",
           "tooltip": "3 new ones every day"
+        },
+        {
+          "label": "&6Freight yard",
+          "type": "command",
+          "value": "gueterbahnhof",
+          "icon": "minecraft:chest_minecart",
+          "tooltip": "Logisticians: hand in deliveries here"
+        },
+        {
+          "label": "&eTreasure map collection",
+          "type": "command",
+          "value": "schatzkarte arten",
+          "icon": "minecraft:brush",
+          "tooltip": "All kinds and your finds"
         },
         {
           "label": "Buy treasure map",
@@ -1276,6 +1332,13 @@
           "value": "laden zu",
           "icon": "minecraft:red_dye",
           "tooltip": ""
+        },
+        {
+          "label": "&6Sales statistics",
+          "type": "command",
+          "value": "laden statistik",
+          "icon": "minecraft:gold_ingot",
+          "tooltip": "Income per day, best product, sold out goods"
         },
         {
           "label": "How shops work",
@@ -1578,6 +1641,13 @@
               "h": ""
             }
           ]
+        },
+        {
+          "label": "&6Company orders",
+          "type": "command",
+          "value": "firma auftraege",
+          "icon": "minecraft:chest_minecart",
+          "tooltip": "Three big orders for the whole company every week"
         }
       ],
       "section": "Trade",
@@ -1622,6 +1692,13 @@
           "value": "freunde anfragen",
           "icon": "minecraft:bell",
           "tooltip": ""
+        },
+        {
+          "label": "&dMentors",
+          "type": "command",
+          "value": "pate",
+          "icon": "minecraft:poppy",
+          "tooltip": "Experienced players help newcomers"
         }
       ],
       "section": "Community",
@@ -2118,6 +2195,13 @@
           "tooltip": "Monthly calendar with events, lottery, projects and restarts – with reminders"
         },
         {
+          "label": "&dCity festival",
+          "type": "command",
+          "value": "stadtfest",
+          "icon": "minecraft:firework_star",
+          "tooltip": "Once a month: fireworks, higher wages, games"
+        },
+        {
           "label": "&aServer event",
           "type": "command",
           "value": "event",
@@ -2137,6 +2221,13 @@
           "value": "saison",
           "icon": "minecraft:sunflower",
           "tooltip": ""
+        },
+        {
+          "label": "&6City museum",
+          "type": "command",
+          "value": "museum",
+          "icon": "minecraft:brush",
+          "tooltip": "Donate rare finds, complete collections"
         }
       ],
       "section": "Events",
@@ -4507,6 +4598,13 @@
               "tooltip": ""
             },
             {
+              "label": "&bLag history",
+              "type": "command",
+              "value": "lag verlauf",
+              "icon": "minecraft:clock",
+              "tooltip": "Warnings with time, place and likely cause"
+            },
+            {
               "label": "&cMaintenance on…",
               "type": "form",
               "value": "wartung an {sekunden} {grund}",
@@ -4674,6 +4772,13 @@
           "icon": "minecraft:nether_star",
           "tooltip": "Mod updates, donors, PvP, parkour, votes",
           "buttons": [
+            {
+              "label": "&aTest checklist",
+              "type": "command",
+              "value": "testliste",
+              "icon": "minecraft:lime_dye",
+              "tooltip": "Try new features and tick them off"
+            },
             {
               "label": "&bMod updates",
               "type": "command",

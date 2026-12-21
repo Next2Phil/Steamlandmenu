@@ -929,7 +929,9 @@ def restructure(old_tabs, team):
                        "&7You can also see your next quest in the info panel (HUD).")], live="quests"))
     tabs.append(sub(S, "Neuigkeiten", "News", "minecraft:bell", "Serverupdates, Umfragen und verpasste Nachrichten",
                     "Server updates, polls and missed messages",
-                    [btn("news"), btn("nachrichten")],
+                    [btn("news"),
+                     B("&6Steamland-Zeitung", "&6Steamland Gazette", "zeitung", "minecraft:paper",
+                       "Jeden Sonntag eine neue Ausgabe", "A new issue every Sunday"), btn("nachrichten")],
                     [L("&bNeuigkeiten: &fUpdates, Umfragen und der Changelog des Servers.",
                        "&bNews: &fupdates, polls and the server changelog."),
                      L("&bBenachrichtigungen: &fNachrichten, die du verpasst hast, während du offline warst.",
@@ -941,7 +943,9 @@ def restructure(old_tabs, team):
                 ["Worlds, warps, your homes and teleports to other players."])
     tabs.append(sub(S, "Orte & Welten", "Places & worlds", "minecraft:beacon", "Spawn, Stadt, Farmwelten, Shopwelt und Warps",
                     "Spawn, city, farm worlds, shop world and warps",
-                    [btn("spawn"), btn("stadt"), btn("farmwelt"), btn("farmnether"), btn("trigger cb_shop"), btn("warps"), btn("rtp")],
+                    [btn("spawn"), btn("stadt"), btn("farmwelt"), btn("farmnether"), btn("trigger cb_shop"), btn("warps"), btn("rtp"),
+                     B("&bBahnnetz", "&bRail network", "bahnhof", "minecraft:rail",
+                       "Alle Bahnhöfe und Linien, mit Wegweiser", "All stations and lines, with directions")],
                     text_of('Welten')))
     tabs.append(sub(S, "Zuhause", "Homes", "minecraft:red_bed", "Homes setzen und hinreisen", "Set homes and travel there",
                     [grp("Zuhause", True)],
@@ -949,7 +953,11 @@ def restructure(old_tabs, team):
     tabs.append(sub(S, "Teleport & Besuch", "Teleport & visits", "minecraft:ender_eye", "TPA, zurück, Todesort, Grundstücke besuchen",
                     "TPA, back, death point, visit plots",
                     [btn("tpa %player%"), btn("tpahere %player%"), btn("besuchen %player%"), grp("Teleport & Besuch", True)[2:4],
-                     btn("adressbuch")],
+                     btn("adressbuch"),
+                     B("&6Beliebteste Grundstücke", "&6Most popular plots", "gaestebuch beliebt", "minecraft:poppy",
+                       "Nach Likes sortiert, Klick besucht", "Sorted by likes, click to visit"),
+                     B("&dGästebuch hier", "&dGuest book here", "gaestebuch", "minecraft:writable_book",
+                       "Gruß oder Like auf dem Grundstück, auf dem du stehst", "Leave a greeting or like on the plot you are standing on")],
                     [L("&fSpieler anklicken, dann &eTPA&f, &eZu mir holen &foder &eGrundstück besuchen&f. TPA muss der andere annehmen.",
                        "&fClick a player, then &eTPA&f, &eBring to me &for &eVisit plot&f. The other player has to accept a TPA."),
                      L("&eZum Todesort: &fnach dem Tod in Farmwelt, Nether oder End – kostet eine kleine Gebühr.",
@@ -966,7 +974,9 @@ def restructure(old_tabs, team):
                     [btn("gs"), btn("trigger cb_land"),
                      B("&a▦ Grundstücks-Karte", "&a▦ Plot map", "grundstueckskarte", "minecraft:filled_map",
                        "Eigene, fremde und freie Chunks mit Preis", "Own, foreign and free chunks with price"),
-                     btn("gs grenzen"), btn("gs rechte"), grp("Verwaltung", True)],
+                     btn("gs grenzen"), btn("gs rechte"), grp("Verwaltung", True),
+                     B("&dMein Gästebuch", "&dMy guest book", "gaestebuch meins", "minecraft:writable_book",
+                       "Grüße und Likes deiner Besucher", "Greetings and likes from your visitors")],
                     text_of('Grundstück'), live="plot"))
     tabs[-1]["buttons"][0]["label"] = L("&aZu meinem Grundstück", "&aTo my plot")
     tabs.append(sub(S, "Kosten & Kasse", "Costs & fund", "minecraft:gold_block", "Gebühren, Rechnungen, Kasse, Urlaub",
@@ -993,10 +1003,17 @@ def restructure(old_tabs, team):
                                     "Einnahmen und Ausgaben der letzten 7 Tage als Diagramm", "Income and spending of the last 7 days as a chart"),
                      grp("Bank & Geld", True), btn("verkaufen"),
                      B("&6⛃ Wirtschaftslage", "&6⛃ Economy status", "wirtschaft", "minecraft:gold_ingot",
-                       "Wie gut gerade Löhne und Ankauf sind", "How good wages and buying prices are right now")], text_of('Wirtschaft'), live="money"))
+                       "Wie gut gerade Löhne und Ankauf sind", "How good wages and buying prices are right now"),
+                     B("&6Stadtkredit", "&6City loan", "kredit", "minecraft:gold_ingot",
+                       "Kleiner Kredit nach Rang, Rückzahlung in Tagesraten", "Small loan by rank, paid back in daily instalments")], text_of('Wirtschaft'), live="money"))
     tabs.append(sub(S, "Beruf", "Job", "minecraft:iron_pickaxe", "Beruf wählen, Job-Aufträge, Schatzkarte",
                     "Choose a job, job quests, treasure map",
-                    [btn("job"), btn("job auftraege"), grp("Beruf: mehr", True)],
+                    [btn("job"), btn("job auftraege"),
+                     B("&6Güterbahnhof", "&6Freight yard", "gueterbahnhof", "minecraft:chest_minecart",
+                       "Logistiker: Lieferungen hier abgeben", "Logisticians: hand in deliveries here"),
+                     B("&eSchatzkarten-Sammlung", "&eTreasure map collection", "schatzkarte arten", "minecraft:brush",
+                       "Alle Arten und deine Funde", "All kinds and your finds"),
+                     grp("Beruf: mehr", True)],
                     [L("&aBeruf: &fmit einem Beruf verdienst du bei jeder passenden Arbeit Geld und steigst im Level auf.",
                        "&aJob: &fwith a job you earn money for every matching task and level up."),
                      L("&eJob-Aufträge: &fjeden Tag 3 neue Aufträge für deinen Beruf.", "&eJob quests: &f3 new quests for your job every day."),
@@ -1023,14 +1040,18 @@ def restructure(old_tabs, team):
     mg = pool_t["Mein Geschäft"]
     tabs.append(sub(S, "Mein Laden", "My shop", "minecraft:oak_sign", "Laden eintragen, öffnen, schließen, Statistik",
                     "List your shop, open, close, statistics",
-                    [btn("laden meine"), btn("laden neu"), btn("laden offen"), btn("laden zu"), btn("laden hilfe")], mg["text"][:3]))
+                    [btn("laden meine"), btn("laden neu"), btn("laden offen"), btn("laden zu"),
+                     B("&6Verkaufs-Statistik", "&6Sales statistics", "laden statistik", "minecraft:gold_ingot",
+                       "Einnahmen pro Tag, beste Ware, Ausverkauftes", "Income per day, best product, sold out goods"), btn("laden hilfe")], mg["text"][:3]))
     tabs.append(sub(S, "Ladenlokal", "Storefront", "minecraft:oak_door", "Fertige Läden der Stadt in der Shopwelt",
                     "Ready-made city shops in the shop world", [grp("Ladenlokal", True)], [mg["text"][0]]))
     tabs.append(sub(S, "Aufträge & Brett", "Jobs & board", "minecraft:feather", "Auftragsbrett, Verträge, Schwarzes Brett, Handelschat",
                     "Job board, contracts, notice board, trade chat",
                     [grp("Aufträge & Verträge", True), btn("brett"), grp("Aushang machen"), btn("handel {text}")], mg["text"][3:]))
     tabs.append(sub(S, "Firma", "Company", "minecraft:gold_block", "Firma mit gemeinsamer Kasse", "Company with a shared account",
-                    [grp("Firma", True)],
+                    [grp("Firma", True),
+                     B("&6Firmen-Aufträge", "&6Company orders", "firma auftraege", "minecraft:chest_minecart",
+                       "Jede Woche drei Großaufträge für die ganze Firma", "Three big orders for the whole company every week")],
                     [L("&6Firma: &fgemeinsame Kasse, eigener Chat (/fc) und ein Kürzel vor dem Namen.",
                        "&6Company: &fshared account, own chat (/fc) and a tag in front of your name.")]))
 
@@ -1041,7 +1062,9 @@ def restructure(old_tabs, team):
     fp = pool_t["Freunde & Post"]
     tabs.append(sub(S, "Freunde", "Friends", "minecraft:poppy", "Freunde hinzufügen, Anfragen, besuchen",
                     "Add friends, requests, visit",
-                    [btn("freunde"), btn("freund {spieler}"), btn("freunde anfragen")], fp["text"][:1], live="friends"))
+                    [btn("freunde"), btn("freund {spieler}"), btn("freunde anfragen"),
+                     B("&dPaten", "&dMentors", "pate", "minecraft:poppy",
+                       "Erfahrene Spieler helfen Neulingen", "Experienced players help newcomers")], fp["text"][:1], live="friends"))
     tabs.append(sub(S, "Post & Chat", "Mail & chat", "minecraft:chest", "Briefkasten, Pakete, Chat-Kanäle, Werben",
                     "Mailbox, parcels, chat channels, referrals",
                     [btn("post"), btn("post senden {spieler} {betrag} {nachricht}"), grp("Chat & Kontakte", True)], fp["text"][1:], live="mail"))
@@ -1068,7 +1091,11 @@ def restructure(old_tabs, team):
                     "Server event, community project, season",
                     [B("&d▦ Termine", "&d▦ Schedule", "termine", "minecraft:clock",
                        "Monatskalender mit Events, Lotto, Projekten und Neustarts – mit Erinnerung", "Monthly calendar with events, lottery, projects and restarts – with reminders"),
-                     btn("event"), btn("projekt"), btn("saison")], ev["text"][2:4]))
+                     B("&dStadtfest", "&dCity festival", "stadtfest", "minecraft:firework_star",
+                       "Einmal im Monat: Feuerwerk, mehr Lohn, Spiele", "Once a month: fireworks, higher wages, games"),
+                     btn("event"), btn("projekt"), btn("saison"),
+                     B("&6Stadtmuseum", "&6City museum", "museum", "minecraft:brush",
+                       "Seltene Funde spenden, Sammlungen füllen", "Donate rare finds, complete collections")], ev["text"][2:4]))
     tabs.append(sub(S, "Glück & Belohnungen", "Luck & rewards", "minecraft:chest", "Kisten, Lotto, Voten, Parkour",
                     "Crates, lottery, voting, parkour", [grp("Glück & Belohnungen", True)],
                     [L("&6Belohnungskiste: &fSchlüssel gibt es fürs Voten, Spielzeit, Erfolge und Parkour. &eLotto: &fsonntags wird gezogen.",
@@ -1364,6 +1391,8 @@ def team_tabs():
             FORM("Neustart in … Minuten", "Restart in … minutes", "neustart", "minecraft:repeater"),
             B("&cNeustart abbrechen", "&cCancel restart", "neustart abbrechen", "minecraft:barrier"),
             B("&bLag-Bericht", "&bLag report", "lag", "minecraft:observer"),
+            B("&bLag-Verlauf", "&bLag history", "lag verlauf", "minecraft:clock",
+              "Warnungen mit Zeit, Ort und vermuteter Ursache", "Warnings with time, place and likely cause"),
             FORM("&cWartung an…", "&cMaintenance on…", "wartung", "minecraft:anvil", confirm=True),
             B("&aWartung AUS", "&aMaintenance OFF", "wartung aus", "minecraft:lime_dye"),
             B("Wartung Status", "Maintenance status", "wartung status", "minecraft:paper"),
@@ -1387,6 +1416,8 @@ def team_tabs():
             B("Rezeptkonflikte prüfen", "Check recipe conflicts", "steamland rezepte", "minecraft:crafting_table"),
         ]),
         G("&bErweiterungen", "&bExtras", "minecraft:nether_star", "Mod-Updates, Spender, PvP, Parkour, Voten", "Mod updates, donors, PvP, parkour, votes", [
+            B("&aTest-Checkliste", "&aTest checklist", "testliste", "minecraft:lime_dye",
+              "Neue Funktionen ausprobieren und abhaken", "Try new features and tick them off"),
             B("&b⬆ Mod-Updates", "&b⬆ Mod updates", "modupdates", "minecraft:compass", "Welche Mods haben Updates?", "Which mods have updates?"),
             FORM("&6💛 Spender danken…", "&6💛 Thank donor…", "spender danke", "minecraft:golden_apple", "Startet den Lohn-Boost für alle", "Starts the wage boost for everyone"),
             B("PvP-Arena (neu) bauen", "(Re)build PvP arena", "pvp aufbauen", "minecraft:bricks", confirm=True),
@@ -1419,7 +1450,7 @@ if __name__ == '__main__':
         src = json.load(open(OUT_SRC[lang], encoding='utf-8'))
         cfg = {k: v for k, v in src.items() if k != 'tabs'}
         cfg = {k: v for k, v in cfg.items() if k != 'sections'}
-        cfg['configVersion'] = 40
+        cfg['configVersion'] = 41
         cfg['serverAddress'] = 'city.steamland-n2p.de'
         cfg['firstJoinTab'] = 'Start'
         cfg['sections'], cfg['tabs'] = build()

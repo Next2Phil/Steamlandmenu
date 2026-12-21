@@ -74,6 +74,8 @@ public class CalendarWindow extends Window {
             case "event", "eventend" -> 0xFFC77DFF;
             case "lotto" -> 0xFFE0C04A;
             case "project" -> 0xFFE0A54A;
+            case "fest" -> 0xFFE86FA8;
+            case "paper" -> 0xFFB8C4CC;
             default -> 0xFF5AB8E0;
         };
     }
