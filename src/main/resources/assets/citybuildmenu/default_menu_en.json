@@ -1,5 +1,5 @@
 {
-  "configVersion": 44,
+  "configVersion": 45,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -441,6 +441,27 @@
           "value": "bahnhof",
           "icon": "minecraft:rail",
           "tooltip": "All stations and lines, with directions"
+        },
+        {
+          "label": "&eTickets",
+          "type": "command",
+          "value": "fahrkarte",
+          "icon": "minecraft:paper",
+          "tooltip": "Buy a ticket or have it bought automatically"
+        },
+        {
+          "label": "&6Rail corridors",
+          "type": "command",
+          "value": "bahntrasse",
+          "icon": "minecraft:powered_rail",
+          "tooltip": "Routes that stay free for trains"
+        },
+        {
+          "label": "&bMy airships",
+          "type": "command",
+          "value": "luftschiff",
+          "icon": "minecraft:elytra",
+          "tooltip": "Register, store and bring back"
         }
       ],
       "section": "Travel",
@@ -574,6 +595,13 @@
           "tooltip": "Sorted by likes, click to visit"
         },
         {
+          "label": "&dCity districts",
+          "type": "command",
+          "value": "viertel",
+          "icon": "minecraft:brick",
+          "tooltip": "Names, style and ranking of the districts"
+        },
+        {
           "label": "&aNeighbourhood",
           "type": "command",
           "value": "nachbarn",
@@ -649,6 +677,13 @@
           "value": "gs rechte",
           "icon": "minecraft:tripwire_hook",
           "tooltip": "Build, use, animals, map – team only, allies or everyone"
+        },
+        {
+          "label": "&eMachine load",
+          "type": "command",
+          "value": "maschinen",
+          "icon": "create:cogwheel",
+          "tooltip": "How much does your land strain the server?"
         },
         {
           "label": "Set arrival point",
@@ -2502,8 +2537,31 @@
           "type": "command",
           "value": "wettbewerb teilnehmen",
           "icon": "minecraft:scaffolding",
-          "tooltip": "Stand at your build",
+          "tooltip": "Stand at your build. The green frame shows what goes into the gallery",
           "confirm": true
+        },
+        {
+          "label": "Enter: small build",
+          "type": "command",
+          "value": "wettbewerb teilnehmen klein",
+          "icon": "minecraft:oak_stairs",
+          "tooltip": "Frame 16 blocks wide",
+          "confirm": true
+        },
+        {
+          "label": "Enter: large build",
+          "type": "command",
+          "value": "wettbewerb teilnehmen gross",
+          "icon": "minecraft:stone_bricks",
+          "tooltip": "Frame 64 blocks wide",
+          "confirm": true
+        },
+        {
+          "label": "&6Winners' gallery",
+          "type": "command",
+          "value": "galerie",
+          "icon": "minecraft:item_frame",
+          "tooltip": "All winning builds as small models"
         }
       ],
       "section": "Events",
@@ -3543,6 +3601,20 @@
           "tooltip": ""
         },
         {
+          "label": "&bAll airships",
+          "type": "command",
+          "value": "luftschiff alle",
+          "icon": "minecraft:elytra",
+          "tooltip": "Owner, location, store and teleport there"
+        },
+        {
+          "label": "&eMachine load",
+          "type": "command",
+          "value": "maschinen alle",
+          "icon": "create:cogwheel",
+          "tooltip": "Which plots strain the server the most?"
+        },
+        {
           "label": "&6⛃ Economy report",
           "type": "command",
           "value": "wirtschaft bericht",
@@ -4304,6 +4376,13 @@
               "value": "wettbewerb ende",
               "icon": "minecraft:barrier",
               "tooltip": ""
+            },
+            {
+              "label": "&6Gallery place here",
+              "type": "command",
+              "value": "galerie platz",
+              "icon": "minecraft:item_frame",
+              "tooltip": "A winning build appears here as a small model"
             }
           ],
           "text": []

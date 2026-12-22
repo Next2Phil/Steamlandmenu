@@ -1,5 +1,5 @@
 {
-  "configVersion": 44,
+  "configVersion": 45,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -439,6 +439,27 @@
           "value": "bahnhof",
           "icon": "minecraft:rail",
           "tooltip": "Alle Bahnhöfe und Linien, mit Wegweiser"
+        },
+        {
+          "label": "&eFahrkarten",
+          "type": "command",
+          "value": "fahrkarte",
+          "icon": "minecraft:paper",
+          "tooltip": "Fahrkarte kaufen oder automatisch kaufen lassen"
+        },
+        {
+          "label": "&6Bahntrassen",
+          "type": "command",
+          "value": "bahntrasse",
+          "icon": "minecraft:powered_rail",
+          "tooltip": "Strecken, die für Züge frei bleiben"
+        },
+        {
+          "label": "&bMeine Luftschiffe",
+          "type": "command",
+          "value": "luftschiff",
+          "icon": "minecraft:elytra",
+          "tooltip": "Zulassen, einlagern und zurückholen"
         }
       ],
       "section": "Reisen",
@@ -572,6 +593,13 @@
           "tooltip": "Nach Likes sortiert, Klick besucht"
         },
         {
+          "label": "&dStadtviertel",
+          "type": "command",
+          "value": "viertel",
+          "icon": "minecraft:brick",
+          "tooltip": "Namen, Stil und Rangliste der Viertel"
+        },
+        {
           "label": "&aNachbarschaft",
           "type": "command",
           "value": "nachbarn",
@@ -647,6 +675,13 @@
           "value": "gs rechte",
           "icon": "minecraft:tripwire_hook",
           "tooltip": "Bauen, Benutzen, Tiere, Karte – nur Team, Verbündete oder alle"
+        },
+        {
+          "label": "&eMaschinen-Anzeige",
+          "type": "command",
+          "value": "maschinen",
+          "icon": "create:cogwheel",
+          "tooltip": "Wie stark belastet dein Land den Server?"
         },
         {
           "label": "Ankunftspunkt setzen",
@@ -2501,8 +2536,31 @@
           "type": "command",
           "value": "wettbewerb teilnehmen",
           "icon": "minecraft:scaffolding",
-          "tooltip": "Am eigenen Bauwerk stehen",
+          "tooltip": "Am eigenen Bauwerk stehen. Der grüne Rahmen zeigt, was in die Galerie kommt",
           "confirm": true
+        },
+        {
+          "label": "Teilnehmen: kleines Bauwerk",
+          "type": "command",
+          "value": "wettbewerb teilnehmen klein",
+          "icon": "minecraft:oak_stairs",
+          "tooltip": "Rahmen 16 Blöcke breit",
+          "confirm": true
+        },
+        {
+          "label": "Teilnehmen: großes Bauwerk",
+          "type": "command",
+          "value": "wettbewerb teilnehmen gross",
+          "icon": "minecraft:stone_bricks",
+          "tooltip": "Rahmen 64 Blöcke breit",
+          "confirm": true
+        },
+        {
+          "label": "&6Sieger-Galerie",
+          "type": "command",
+          "value": "galerie",
+          "icon": "minecraft:item_frame",
+          "tooltip": "Alle Siegerbauten als kleine Modelle"
         }
       ],
       "section": "Events",
@@ -3541,6 +3599,20 @@
           "tooltip": ""
         },
         {
+          "label": "&bAlle Luftschiffe",
+          "type": "command",
+          "value": "luftschiff alle",
+          "icon": "minecraft:elytra",
+          "tooltip": "Besitzer, Ort, einlagern und hinteleportieren"
+        },
+        {
+          "label": "&eMaschinenlast",
+          "type": "command",
+          "value": "maschinen alle",
+          "icon": "create:cogwheel",
+          "tooltip": "Welche Grundstücke belasten den Server am meisten?"
+        },
+        {
           "label": "&6⛃ Wirtschaftsbericht",
           "type": "command",
           "value": "wirtschaft bericht",
@@ -4302,6 +4374,13 @@
               "value": "wettbewerb ende",
               "icon": "minecraft:barrier",
               "tooltip": ""
+            },
+            {
+              "label": "&6Galerie-Platz hier",
+              "type": "command",
+              "value": "galerie platz",
+              "icon": "minecraft:item_frame",
+              "tooltip": "Hier erscheint ein Siegerbau als kleines Modell"
             }
           ],
           "text": []

@@ -15,7 +15,7 @@ import java.util.List;
 /** Grundstücks-Karte: eigene, fremde und freie Chunks mit Claim-Preis. Daten kommen als Info "plotmap" vom Server. */
 public class PlotMapWindow extends Window {
     // Codes wie im Server (PlotMap.java)
-    static final int WILD = 0, OWN = 1, CITY = 2, LOT_FREE = 3, LOT = 4, SALE = 5, ALLY = 6, OUTSIDE = 7, NOLAND = 8, FOREIGN = 10;
+    static final int WILD = 0, OWN = 1, CITY = 2, LOT_FREE = 3, LOT = 4, SALE = 5, ALLY = 6, OUTSIDE = 7, NOLAND = 8, CORRIDOR = 9, FOREIGN = 10;
     private static final int[] FOREIGN_COLORS = {0xC0453A, 0xB5533C, 0xC94A6B, 0xA83E52, 0xD0603A, 0xB0405E, 0xC25A48, 0x9E3A3A};
     private static final int PAN = 8;
     private static final int SIDE_W = 150;
@@ -105,6 +105,7 @@ public class PlotMapWindow extends Window {
             case LOT_FREE -> 0x5AB8E0;
             case LOT -> 0x2F6F8F;
             case SALE -> 0xE8D44D;
+            case CORRIDOR -> 0xE07B28;
             case OUTSIDE, NOLAND -> 0x1A1A1A;
             default -> Theme.safe(0xFF000000 | FOREIGN_COLORS[(code - FOREIGN) % FOREIGN_COLORS.length]) & 0xFFFFFF;
         };
@@ -120,6 +121,7 @@ public class PlotMapWindow extends Window {
             case LOT_FREE -> "§b" + Lang.tr("citybuildmenu.plotmap.lotfree");
             case LOT -> "§3" + Lang.tr("citybuildmenu.plotmap.lot");
             case SALE -> "§e" + Lang.tr("citybuildmenu.plotmap.sale");
+            case CORRIDOR -> "§6" + Lang.tr("citybuildmenu.plotmap.corridor");
             case OUTSIDE -> "§8" + Lang.tr("citybuildmenu.plotmap.outside");
             case NOLAND -> "§8" + Lang.tr("citybuildmenu.plotmap.noland");
             default -> {
@@ -188,8 +190,8 @@ public class PlotMapWindow extends Window {
             sy += 10;
         }
         sy += 6;
-        int[][] legend = {{OWN}, {ALLY}, {FOREIGN}, {CITY}, {LOT_FREE}, {LOT}, {SALE}, {WILD}};
-        String[] names = {"own", "ally", "foreign", "city", "lotfree", "lot", "sale", "wild"};
+        int[][] legend = {{OWN}, {ALLY}, {FOREIGN}, {CITY}, {LOT_FREE}, {LOT}, {SALE}, {CORRIDOR}, {WILD}};
+        String[] names = {"own", "ally", "foreign", "city", "lotfree", "lot", "sale", "corridor", "wild"};
         for (int i = 0; i < legend.length; i++) {
             g.fill(sx, sy + 1, sx + 8, sy + 9, color(legend[i][0]));
             g.drawString(this.font, Theme.adapt("§7" + Lang.tr("citybuildmenu.plotmap." + names[i])), sx + 12, sy + 1, t.muted, false);

@@ -379,6 +379,7 @@
   "citybuildmenu.plotmap.lotfree": "Ladengebäude zu kaufen",
   "citybuildmenu.plotmap.lot": "Ladengebäude (vergeben)",
   "citybuildmenu.plotmap.sale": "Grundstück zu verkaufen",
+  "citybuildmenu.plotmap.corridor": "Bahntrasse (bleibt frei)",
   "citybuildmenu.plotmap.outside": "Außerhalb der Weltgrenze",
   "citybuildmenu.plotmap.noland": "Hier kann man nicht claimen",
   "citybuildmenu.plotmap.help": "Fahre über ein Feld für Besitzer und Preis. Claimen: hingehen, M drücken und den Chunk anklicken.",

@@ -518,8 +518,14 @@ def build():
             B("&6Bürgermeisterwahl", "&6Mayor election", "wahl", "minecraft:golden_helmet"),
             C("Kandidieren...", "Run for mayor...", "/wahl kandidieren ", "minecraft:oak_sign", "Dein Wahl-Slogan", "Your slogan"),
             B("&bBauwettbewerb", "&bBuild contest", "wettbewerb", "minecraft:bricks"),
-            B("Teilnehmen (hier)", "Enter (here)", "wettbewerb teilnehmen", "minecraft:scaffolding", "Am eigenen Bauwerk stehen",
-              "Stand at your build", confirm=True),
+            B("Teilnehmen (hier)", "Enter (here)", "wettbewerb teilnehmen", "minecraft:scaffolding", "Am eigenen Bauwerk stehen. Der grüne Rahmen zeigt, was in die Galerie kommt",
+              "Stand at your build. The green frame shows what goes into the gallery", confirm=True),
+            B("Teilnehmen: kleines Bauwerk", "Enter: small build", "wettbewerb teilnehmen klein", "minecraft:oak_stairs", "Rahmen 16 Blöcke breit",
+              "Frame 16 blocks wide", confirm=True),
+            B("Teilnehmen: großes Bauwerk", "Enter: large build", "wettbewerb teilnehmen gross", "minecraft:stone_bricks", "Rahmen 64 Blöcke breit",
+              "Frame 64 blocks wide", confirm=True),
+            B("&6Sieger-Galerie", "&6Winners' gallery", "galerie", "minecraft:item_frame", "Alle Siegerbauten als kleine Modelle",
+              "All winning builds as small models"),
         ]),
     ]))
 
@@ -950,7 +956,13 @@ def restructure(old_tabs, team):
                     "Spawn, city, farm worlds, shop world and warps",
                     [btn("spawn"), btn("stadt"), btn("farmwelt"), btn("farmnether"), btn("trigger cb_shop"), btn("warps"), btn("rtp"),
                      B("&bBahnnetz", "&bRail network", "bahnhof", "minecraft:rail",
-                       "Alle Bahnhöfe und Linien, mit Wegweiser", "All stations and lines, with directions")],
+                       "Alle Bahnhöfe und Linien, mit Wegweiser", "All stations and lines, with directions"),
+                     B("&eFahrkarten", "&eTickets", "fahrkarte", "minecraft:paper",
+                       "Fahrkarte kaufen oder automatisch kaufen lassen", "Buy a ticket or have it bought automatically"),
+                     B("&6Bahntrassen", "&6Rail corridors", "bahntrasse", "minecraft:powered_rail",
+                       "Strecken, die für Züge frei bleiben", "Routes that stay free for trains"),
+                     B("&bMeine Luftschiffe", "&bMy airships", "luftschiff", "minecraft:elytra",
+                       "Zulassen, einlagern und zurückholen", "Register, store and bring back")],
                     text_of('Welten')))
     tabs.append(sub(S, "Zuhause", "Homes", "minecraft:red_bed", "Homes setzen und hinreisen", "Set homes and travel there",
                     [grp("Zuhause", True)],
@@ -961,6 +973,8 @@ def restructure(old_tabs, team):
                      btn("adressbuch"),
                      B("&6Beliebteste Grundstücke", "&6Most popular plots", "gaestebuch beliebt", "minecraft:poppy",
                        "Nach Likes sortiert, Klick besucht", "Sorted by likes, click to visit"),
+                     B("&dStadtviertel", "&dCity districts", "viertel", "minecraft:brick",
+                       "Namen, Stil und Rangliste der Viertel", "Names, style and ranking of the districts"),
                      B("&aNachbarschaft", "&aNeighbourhood", "nachbarn", "minecraft:oak_fence",
                        "Wer wohnt nebenan? Nachricht an alle Nachbarn", "Who lives next door? Message all neighbours"),
                      B("&dVerschönern", "&dBeautify", "verschoenern", "minecraft:glow_item_frame",
@@ -983,7 +997,10 @@ def restructure(old_tabs, team):
                     [btn("gs"), btn("trigger cb_land"),
                      B("&a▦ Grundstücks-Karte", "&a▦ Plot map", "grundstueckskarte", "minecraft:filled_map",
                        "Eigene, fremde und freie Chunks mit Preis", "Own, foreign and free chunks with price"),
-                     btn("gs grenzen"), btn("gs rechte"), grp("Verwaltung", True),
+                     btn("gs grenzen"), btn("gs rechte"),
+                     B("&eMaschinen-Anzeige", "&eMachine load", "maschinen", "create:cogwheel",
+                       "Wie stark belastet dein Land den Server?", "How much does your land strain the server?"),
+                     grp("Verwaltung", True),
                      B("&dMein Gästebuch", "&dMy guest book", "gaestebuch meins", "minecraft:writable_book",
                        "Grüße und Likes deiner Besucher", "Greetings and likes from your visitors")],
                     text_of('Grundstück'), live="plot"))
@@ -1284,6 +1301,10 @@ def team_tabs():
         B("&d☰ Moderations-Zentrale", "&d☰ Moderation center", "modzentrale", "minecraft:lectern",
           "Tickets, Einsprüche, Verwarnungen und Admin-Protokoll in einem Fenster", "Tickets, appeals, warnings and admin log in one window"),
         B("&dSupport-Tickets", "&dSupport tickets", "tickets", "minecraft:name_tag"),
+        B("&bAlle Luftschiffe", "&bAll airships", "luftschiff alle", "minecraft:elytra",
+          "Besitzer, Ort, einlagern und hinteleportieren", "Owner, location, store and teleport there"),
+        B("&eMaschinenlast", "&eMachine load", "maschinen alle", "create:cogwheel",
+          "Welche Grundstücke belasten den Server am meisten?", "Which plots strain the server the most?"),
         B("&6⛃ Wirtschaftsbericht", "&6⛃ Economy report", "wirtschaft bericht", "minecraft:gold_ingot",
           "Geldmenge, Verlauf, Quellen und Abflüsse mit Balken", "Money supply, trend, sources and sinks with bars"),
         B("&7⚙ Mod-Einstellungen ansehen", "&7⚙ View mod settings", "modeinstellungen", "minecraft:command_block",
@@ -1375,6 +1396,8 @@ def team_tabs():
             B("Bandenkrieg beenden", "End gang war", "bandenkrieg stopp", "minecraft:shield"),
             FORM("&bBauwettbewerb starten…", "&bStart build contest…", "wettbewerb", "minecraft:bricks"),
             B("Bauwettbewerb beenden", "End build contest", "wettbewerb ende", "minecraft:barrier"),
+            B("&6Galerie-Platz hier", "&6Gallery place here", "galerie platz", "minecraft:item_frame",
+              "Hier erscheint ein Siegerbau als kleines Modell", "A winning build appears here as a small model"),
         ]),
         G("&eGemeinschaftsprojekt", "&eCommunity project", "minecraft:beacon", "", "", [
             B("&aAus Vorlage starten", "&aStart from template", "projekt vorlage", "minecraft:book"),
@@ -1537,7 +1560,7 @@ if __name__ == '__main__':
         src = json.load(open(OUT_SRC[lang], encoding='utf-8'))
         cfg = {k: v for k, v in src.items() if k != 'tabs'}
         cfg = {k: v for k, v in cfg.items() if k not in ('sections', 'simpleTabs')}
-        cfg['configVersion'] = 44
+        cfg['configVersion'] = 45
         cfg['serverAddress'] = 'city.steamland-n2p.de'
         cfg['firstJoinTab'] = 'Start'
         cfg['sections'], cfg['tabs'] = build()

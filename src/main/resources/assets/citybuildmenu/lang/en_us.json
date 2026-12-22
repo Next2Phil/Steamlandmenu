@@ -379,6 +379,7 @@
   "citybuildmenu.plotmap.lotfree": "Shop lot for sale",
   "citybuildmenu.plotmap.lot": "Shop lot (taken)",
   "citybuildmenu.plotmap.sale": "Plot for sale",
+  "citybuildmenu.plotmap.corridor": "Rail corridor (stays free)",
   "citybuildmenu.plotmap.outside": "Outside the world border",
   "citybuildmenu.plotmap.noland": "No claiming here",
   "citybuildmenu.plotmap.help": "Hover a square for owner and price. To claim: go there, press M and click the chunk.",
