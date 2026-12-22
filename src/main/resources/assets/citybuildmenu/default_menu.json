@@ -1,5 +1,5 @@
 {
-  "configVersion": 43,
+  "configVersion": 44,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -196,6 +196,13 @@
           "value": "leitfaden",
           "icon": "minecraft:compass",
           "tooltip": "Erste Schritte mit Belohnung"
+        },
+        {
+          "label": "&bRundfahrt",
+          "type": "command",
+          "value": "rundfahrt",
+          "icon": "minecraft:minecart",
+          "tooltip": "Die Kamera zeigt dir Spawn, Güterbahnhof, Shopwelt und Arena"
         },
         {
           "label": "&6Starthilfe",
@@ -1841,6 +1848,14 @@
           "tooltip": "Einmalige Belohnung"
         },
         {
+          "label": "Discord trennen",
+          "type": "command",
+          "value": "discord trennen",
+          "icon": "minecraft:barrier",
+          "tooltip": "Rollen aus dem Spiel werden im Discord entfernt",
+          "confirm": true
+        },
+        {
           "label": "Wer hat mich geworben?…",
           "type": "form",
           "value": "geworben {spieler}",
@@ -3164,6 +3179,20 @@
           "value": "tipps",
           "icon": "minecraft:lantern",
           "tooltip": ""
+        },
+        {
+          "label": "&aLeistung",
+          "type": "perf",
+          "value": "perf",
+          "icon": "minecraft:redstone",
+          "tooltip": "Grafik mit einem Klick passend zu deinem PC"
+        },
+        {
+          "label": "Einfaches Menü an/aus",
+          "type": "simplemenu",
+          "value": "umschalten",
+          "icon": "minecraft:oak_sign",
+          "tooltip": "Wenige Knöpfe für den Einstieg oder alle Funktionen"
         }
       ],
       "section": "Einstellungen",
@@ -3899,6 +3928,13 @@
           "tooltip": "",
           "buttons": [
             {
+              "label": "&bRundfahrt einrichten",
+              "type": "command",
+              "value": "rundfahrt einrichten",
+              "icon": "minecraft:ender_eye",
+              "tooltip": "Eigene Halte für die Kamerafahrt"
+            },
+            {
               "label": "Spawn hier setzen",
               "type": "command",
               "value": "function citybuild:admin/set_spawn",
@@ -4434,6 +4470,13 @@
         "&7Neustarts, Wartung, Welten und Ränge. &8Datapacks neu laden (/reload) gibt es bewusst nicht – lieber neu starten."
       ],
       "buttons": [
+        {
+          "label": "&a☑ Einrichtung",
+          "type": "command",
+          "value": "einrichtung",
+          "icon": "minecraft:redstone_lamp",
+          "tooltip": "Ampel: Was ist fertig, was fehlt noch? Mit Knöpfen zum Beheben"
+        },
         {
           "label": "&6Einstellungen",
           "type": "command",
@@ -4987,6 +5030,308 @@
       "section": "Admin",
       "desc": "Ränge, Neustart, Welten, Shop",
       "adminOnly": true
+    }
+  ],
+  "simpleTabs": [
+    {
+      "name": "Los geht's",
+      "icon": "citybuildmenu:icons/start",
+      "item": "minecraft:compass",
+      "type": "info",
+      "title": "Los geht's",
+      "text": [
+        "&fSchön, dass du da bist! Das ist das &6einfache Menü &fmit den wichtigsten Knöpfen.",
+        "&7Am besten der Reihe nach: Rundfahrt ansehen, Leitfaden öffnen, Beruf wählen, Land aussuchen.",
+        "&7Du willst mehr? Unter &aAlles anzeigen &7schaltest du das volle Menü frei. Nach ein paar Spielstunden passiert das von selbst."
+      ],
+      "buttons": [
+        {
+          "label": "&bRundfahrt",
+          "type": "command",
+          "value": "rundfahrt",
+          "icon": "minecraft:minecart",
+          "tooltip": "Die Kamera zeigt dir Spawn, Güterbahnhof, Shopwelt und Arena"
+        },
+        {
+          "label": "&6Leitfaden",
+          "type": "command",
+          "value": "leitfaden",
+          "icon": "minecraft:compass",
+          "tooltip": "Erste Schritte mit Belohnung"
+        },
+        {
+          "label": "&6Questbuch",
+          "type": "command",
+          "value": "quests",
+          "icon": "ftbquests:book",
+          "tooltip": "Hauptgeschichte mit Ada, Bruno und Lotte"
+        },
+        {
+          "label": "&eTagesaufgaben",
+          "type": "command",
+          "value": "aufgaben",
+          "icon": "minecraft:writable_book",
+          "tooltip": ""
+        },
+        {
+          "label": "Zum Spawn",
+          "type": "command",
+          "value": "spawn",
+          "icon": "minecraft:beacon",
+          "tooltip": ""
+        }
+      ],
+      "section": "",
+      "desc": ""
+    },
+    {
+      "name": "Unterwegs",
+      "icon": "citybuildmenu:icons/travel",
+      "item": "minecraft:ender_pearl",
+      "type": "info",
+      "title": "Unterwegs",
+      "text": [
+        "&aFarmwelt: &fhier baust du Rohstoffe ab. Sie wird regelmäßig erneuert.",
+        "&bShopwelt: &fhier haben Spieler ihre Läden."
+      ],
+      "buttons": [
+        {
+          "label": "&aStadtwelt",
+          "type": "command",
+          "value": "stadt",
+          "icon": "minecraft:bricks",
+          "tooltip": ""
+        },
+        {
+          "label": "&aFarmwelt",
+          "type": "command",
+          "value": "farmwelt",
+          "icon": "minecraft:diamond_pickaxe",
+          "tooltip": ""
+        },
+        {
+          "label": "&bShopwelt",
+          "type": "command",
+          "value": "trigger cb_shop",
+          "icon": "minecraft:emerald",
+          "tooltip": "Ladengebäude & Läden"
+        },
+        {
+          "label": "Warps",
+          "type": "command",
+          "value": "warps",
+          "icon": "minecraft:lodestone",
+          "tooltip": "Warp-Menü mit Kategorien"
+        },
+        {
+          "label": "Zurück",
+          "type": "command",
+          "value": "back",
+          "icon": "minecraft:recovery_compass",
+          "tooltip": "Ort vor dem letzten Teleport"
+        }
+      ],
+      "section": "",
+      "desc": ""
+    },
+    {
+      "name": "Dein Land",
+      "icon": "citybuildmenu:icons/plot",
+      "item": "minecraft:grass_block",
+      "type": "info",
+      "title": "Dein Land",
+      "text": [
+        "&fDie ersten 4 Chunks sind gratis. Freies Land suchst du dir auf der Karte aus."
+      ],
+      "buttons": [
+        {
+          "label": "&aFreies Land finden",
+          "type": "command",
+          "value": "trigger cb_land",
+          "icon": "minecraft:filled_map",
+          "tooltip": ""
+        },
+        {
+          "label": "&aMein Grundstück",
+          "type": "command",
+          "value": "gs",
+          "icon": "minecraft:grass_block",
+          "tooltip": ""
+        },
+        {
+          "label": "&aGrenzen anzeigen",
+          "type": "command",
+          "value": "gs grenzen",
+          "icon": "minecraft:lantern",
+          "tooltip": "Partikel zeigen dein Land (grün), fremdes (rot) und freie Chunks"
+        },
+        {
+          "label": "Home setzen",
+          "type": "command",
+          "value": "sethome",
+          "icon": "minecraft:white_bed",
+          "tooltip": ""
+        },
+        {
+          "label": "Nach Hause",
+          "type": "command",
+          "value": "home",
+          "icon": "minecraft:red_bed",
+          "tooltip": ""
+        }
+      ],
+      "section": "",
+      "desc": ""
+    },
+    {
+      "name": "Geld verdienen",
+      "icon": "citybuildmenu:icons/money",
+      "item": "minecraft:gold_ingot",
+      "type": "info",
+      "title": "Geld verdienen",
+      "text": [
+        "&fEin Beruf bezahlt dich fürs Spielen. Was du übrig hast, verkaufst du im Stadtladen."
+      ],
+      "buttons": [
+        {
+          "label": "&aJob wählen",
+          "type": "command",
+          "value": "job",
+          "icon": "minecraft:iron_pickaxe",
+          "tooltip": ""
+        },
+        {
+          "label": "&eJob-Aufträge",
+          "type": "command",
+          "value": "job auftraege",
+          "icon": "minecraft:writable_book",
+          "tooltip": "3 neue jeden Tag"
+        },
+        {
+          "label": "&6Stadtladen",
+          "type": "command",
+          "value": "shop",
+          "icon": "minecraft:emerald",
+          "tooltip": "Admin-Shop: feste Preise"
+        },
+        {
+          "label": "&a&lAlles verkaufen",
+          "type": "command",
+          "value": "verkaufen",
+          "icon": "minecraft:hopper",
+          "tooltip": "Alles Verkaufbare mit Vorschau – Werkzeuge & Rüstung bleiben"
+        },
+        {
+          "label": "&6Bank",
+          "type": "command",
+          "value": "bank",
+          "icon": "numismatics:cog",
+          "tooltip": ""
+        },
+        {
+          "label": "&bAuktionshaus",
+          "type": "command",
+          "value": "ah",
+          "icon": "minecraft:bell",
+          "tooltip": ""
+        }
+      ],
+      "section": "",
+      "desc": ""
+    },
+    {
+      "name": "Leute & Hilfe",
+      "icon": "citybuildmenu:icons/community",
+      "item": "minecraft:bell",
+      "type": "info",
+      "title": "Leute & Hilfe",
+      "text": [
+        "&fFragen? Schau zuerst in die häufigen Fragen. Das Team hilft dir über ein Support-Ticket."
+      ],
+      "buttons": [
+        {
+          "label": "&aFreunde",
+          "type": "command",
+          "value": "freunde",
+          "icon": "minecraft:poppy",
+          "tooltip": ""
+        },
+        {
+          "label": "&eBriefkasten",
+          "type": "command",
+          "value": "post",
+          "icon": "minecraft:chest",
+          "tooltip": "Pakete abholen"
+        },
+        {
+          "label": "&bHäufige Fragen",
+          "type": "command",
+          "value": "faq",
+          "icon": "minecraft:book",
+          "tooltip": ""
+        },
+        {
+          "label": "&dSupport-Ticket…",
+          "type": "form",
+          "value": "support {text}",
+          "icon": "minecraft:name_tag",
+          "tooltip": "Problem beschreiben – das Team sieht deinen Standort",
+          "fields": [
+            {
+              "k": "text",
+              "l": "Worum geht es?",
+              "t": "text",
+              "d": "",
+              "h": "Dein Standort wird mitgeschickt"
+            }
+          ]
+        },
+        {
+          "label": "&eRegeln ansehen",
+          "type": "command",
+          "value": "regeln",
+          "icon": "minecraft:writable_book",
+          "tooltip": ""
+        }
+      ],
+      "section": "",
+      "desc": ""
+    },
+    {
+      "name": "Alles anzeigen",
+      "icon": "citybuildmenu:icons/settings",
+      "item": "minecraft:nether_star",
+      "type": "info",
+      "title": "Alles anzeigen",
+      "text": [
+        "&fDas volle Menü hat 11 Bereiche: Läden, Firmen, Events, Designs und vieles mehr.",
+        "&7Du kannst jederzeit zurück: Einstellungen → Anzeige & Hinweise → Einfaches Menü."
+      ],
+      "buttons": [
+        {
+          "label": "&aAlle Funktionen anzeigen",
+          "type": "simplemenu",
+          "value": "aus",
+          "icon": "minecraft:nether_star",
+          "tooltip": "Zurück geht es unter Einstellungen → Anzeige & Hinweise"
+        },
+        {
+          "label": "&aLeistung",
+          "type": "perf",
+          "value": "perf",
+          "icon": "minecraft:redstone",
+          "tooltip": "Grafik mit einem Klick passend zu deinem PC"
+        },
+        {
+          "label": "&e⌕ Schnellsuche &7(Strg + K)",
+          "type": "palette",
+          "value": "palette",
+          "icon": "minecraft:compass",
+          "tooltip": "Jede Aktion per Tippen finden"
+        }
+      ],
+      "section": "",
+      "desc": ""
     }
   ]
 }

@@ -51,6 +51,8 @@ public class MenuConfig {
     /** Hauptpunkte der Seitenleiste. Leer = alte, flache Tab-Liste. */
     public List<Section> sections = new ArrayList<>();
     public List<Tab> tabs = new ArrayList<>();
+    /** Einfaches Menü für neue Spieler: wenige Seiten ohne Hauptpunkte. Leer = es gibt nur das volle Menü. */
+    public List<Tab> simpleTabs = new ArrayList<>();
 
     /** Aufklappbarer Hauptpunkt; seine Unterseiten sind die Tabs mit section = name. */
     public static class Section {
@@ -203,8 +205,12 @@ public class MenuConfig {
         if (firstJoinTab == null) firstJoinTab = "";
         if (onlyOnServers == null) onlyOnServers = new ArrayList<>();
         if (tabs == null) tabs = new ArrayList<>();
+        if (simpleTabs == null) simpleTabs = new ArrayList<>();
         tabs.removeIf(t -> t == null);
-        for (Tab t : tabs) {
+        simpleTabs.removeIf(t -> t == null);
+        List<Tab> all = new ArrayList<>(tabs);
+        all.addAll(simpleTabs);
+        for (Tab t : all) {
             if (t.name == null) t.name = "Tab";
             if (t.icon == null) t.icon = "minecraft:paper";
             if (t.type == null) t.type = "info";

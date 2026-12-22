@@ -42,6 +42,8 @@
   "co rollback": "a_undo",
   "co restore": "a_redo",
   "firma buero": "a_office",
+  "rundfahrt einrichten": "a_tour",
+  "discord trennen": "a_stop",
   "firma auszug": "a_firmlog",
   "ftbranks reload": "a_reload",
   "geld geben": "a_money",
@@ -116,6 +118,8 @@
   "gaestebuch": "a_guestbook",
   "nachbarn": "a_neighbors",
   "zeitung": "a_paper",
+  "rundfahrt": "a_tour",
+  "einrichtung": "a_setup",
   "museum": "a_museum",
   "stadtfest": "a_festival",
   "melden": "a_report",
@@ -275,6 +279,8 @@
   "function": "a_function"
  },
  "types": {
+  "perf": "a_perf",
+  "simplemenu": "a_simple",
   "theme:#": "a_color",
   "theme:bgpick": "a_image",
   "theme:uianim": "a_anim",

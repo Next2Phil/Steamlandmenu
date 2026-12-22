@@ -478,6 +478,8 @@ def build():
             C("In der Nähe sprechen...", "Talk nearby...", "/l ", "minecraft:bell"),
             B("Ignorieren", "Ignore list", "ignorieren", "minecraft:barrier", "Keine Nachrichten, Anfragen, Teleports", "No messages, requests, teleports"),
             B("&9Discord verknüpfen", "&9Link Discord", "discord verknuepfen", "minecraft:ender_eye", "Einmalige Belohnung", "One-time reward"),
+            B("Discord trennen", "Unlink Discord", "discord trennen", "minecraft:barrier",
+              "Rollen aus dem Spiel werden im Discord entfernt", "Roles from the game are removed in Discord", confirm=True),
             C("Wer hat mich geworben?...", "Who referred me?...", "/geworben ", "minecraft:cake", "Name – ihr bekommt beide einen Bonus",
               "Name – you both get a bonus"),
         ]),
@@ -917,6 +919,8 @@ def restructure(old_tabs, team):
     tabs.append(sub(S, "Erste Schritte", "First steps", "minecraft:compass", "Die ersten fünf Schritte und die Starthilfe",
                     "The first five steps and the beginner's guide",
                     [btn("trigger cb_land"), btn("gs"), btn("job"), btn("leitfaden"),
+                     B("&bRundfahrt", "&bCity tour", "rundfahrt", "minecraft:minecart",
+                       "Die Kamera zeigt dir Spawn, Güterbahnhof, Shopwelt und Arena", "The camera shows you spawn, freight yard, shop world and arena"),
                      [b for b in copy.deepcopy(start["buttons"]) if b["type"] == "group"], btn("spawn")],
                     start["text"], live="plot", title_de="Willkommen auf Steamland!", title_en="Welcome to Steamland!"))
     tabs.append(sub(S, "Questbuch", "Quest book", "ftbquests:book", "Die Geschichte von Steamland, Schritt für Schritt",
@@ -1173,7 +1177,11 @@ def restructure(old_tabs, team):
                     es["text"][3:6]))
     tabs.append(sub(S, "Anzeige & Hinweise", "Display & notices", "minecraft:spyglass", "HUD, Preise im Tooltip, Neuigkeiten, Tipps",
                     "HUD, prices in tooltips, news, tips",
-                    [btn("hudsettings", "hudsettings"), btn("pricetip"), btn("sidebar"), btn("news umschalten"), btn("tipps")],
+                    [btn("hudsettings", "hudsettings"), btn("pricetip"), btn("sidebar"), btn("news umschalten"), btn("tipps"),
+                     B("&aLeistung", "&aPerformance", "perf", "minecraft:redstone",
+                       "Grafik mit einem Klick passend zu deinem PC", "Graphics to match your PC with one click", type="perf"),
+                     B("Einfaches Menü an/aus", "Simple menu on/off", "umschalten", "minecraft:oak_sign",
+                       "Wenige Knöpfe für den Einstieg oder alle Funktionen", "A few buttons to get started or all functions", type="simplemenu")],
                     [es["text"][2], es["text"][6]]))
     tabs.append(sub(S, "Barrierefreiheit", "Accessibility", "minecraft:spyglass", "Kontrast, Farbenblind-Modus, Textgröße, Animationen",
                     "Contrast, colour-blind mode, text size, animations",
@@ -1328,6 +1336,8 @@ def team_tabs():
         B("&b⌂ Spieler-Claims außerhalb der Stadt", "&b⌂ Player claims outside the city", "steamland claims_aufraeumen", "minecraft:map",
           "Zeigt sie an – Freigeben mit „bestätigen“", "Lists them – release with “bestaetigen”"),
         G("&eSpawn & Warps", "&eSpawn & warps", "minecraft:lodestone", "", "", [
+            B("&bRundfahrt einrichten", "&bSet up city tour", "rundfahrt einrichten", "minecraft:ender_eye",
+              "Eigene Halte für die Kamerafahrt", "Your own stops for the camera tour"),
             B("Spawn hier setzen", "Set spawn here", "function citybuild:admin/set_spawn", "minecraft:lodestone", confirm=True),
             B("Stadt-Ankunft hier", "City arrival here", "setworldspawn", "minecraft:compass", confirm=True),
             FORM("Spawn schützen…", "Protect spawn…", "stadt claim", "minecraft:shield"),
@@ -1387,6 +1397,8 @@ def team_tabs():
                   "&7Restarts, maintenance, worlds and ranks. &8There is deliberately no /reload – restart instead.")],
                [L("&7Neustarts, Wartung, Welten und Ränge. &8Datapacks neu laden (/reload) gibt es bewusst nicht – lieber neu starten.",
                   "&7Restarts, maintenance, worlds and ranks. &8There is deliberately no /reload – restart instead.")], [
+        B("&a☑ Einrichtung", "&a☑ Setup check", "einrichtung", "minecraft:redstone_lamp",
+          "Ampel: Was ist fertig, was fehlt noch? Mit Knöpfen zum Beheben", "Traffic light: what is done, what is missing? With buttons to fix it"),
         B("&6⚙ Einstellungen", "&6⚙ Settings", "einstellungen", "minecraft:comparator"),
         B("&6⚙ Mod-Einstellungen", "&6⚙ Mod settings", "modeinstellungen", "minecraft:command_block",
           "Einstellungen aller Mods – mit Sicherung und Rückgängig", "Settings of all mods – with backup and undo"),
@@ -1461,6 +1473,60 @@ def team_tabs():
 
 
 
+def simple(tabs):
+    """Einfaches Menü für neue Spieler: rund 25 Knöpfe, die es alle auch im vollen Menü gibt."""
+    import copy
+    pool = {}
+
+    def walk(bs):
+        for b in bs:
+            if b["type"] == "group":
+                walk(b["buttons"])
+            else:
+                pool.setdefault(b["value"], b)
+    for t in tabs:
+        walk(t["buttons"])
+
+    def page(de, en, icon, tex, text_de, text_en, values):
+        return {"name": L(de, en), "icon": "citybuildmenu:icons/" + tex, "item": icon, "type": "info", "title": L(de, en),
+                "text": [L(a, b) for a, b in zip(text_de, text_en)],
+                "buttons": [copy.deepcopy(v if isinstance(v, dict) else pool[v]) for v in values], "section": "", "desc": ""}
+    full = B("&aAlle Funktionen anzeigen", "&aShow all functions", "aus", "minecraft:nether_star",
+             "Zurück geht es unter Einstellungen → Anzeige & Hinweise", "Switch back under Settings → Display & notices", type="simplemenu")
+    return [
+        page("Los geht's", "Get started", "minecraft:compass", ICONS["Start"],
+             ["&fSchön, dass du da bist! Das ist das &6einfache Menü &fmit den wichtigsten Knöpfen.",
+              "&7Am besten der Reihe nach: Rundfahrt ansehen, Leitfaden öffnen, Beruf wählen, Land aussuchen.",
+              "&7Du willst mehr? Unter &aAlles anzeigen &7schaltest du das volle Menü frei. Nach ein paar Spielstunden passiert das von selbst."],
+             ["&fGreat to have you here! This is the &6simple menu &fwith the most important buttons.",
+              "&7Best in this order: watch the city tour, open the guide, choose a job, pick some land.",
+              "&7Want more? &aShow everything &7unlocks the full menu. After a few hours of play this happens by itself."],
+             ["rundfahrt", "leitfaden", "quests", "aufgaben", "spawn"]),
+        page("Unterwegs", "Getting around", "minecraft:ender_pearl", ICONS["Reisen"],
+             ["&aFarmwelt: &fhier baust du Rohstoffe ab. Sie wird regelmäßig erneuert.", "&bShopwelt: &fhier haben Spieler ihre Läden."],
+             ["&aFarm world: &fgather resources here. It is renewed regularly.", "&bShop world: &fplayers have their shops here."],
+             ["stadt", "farmwelt", "trigger cb_shop", "warps", "back"]),
+        page("Dein Land", "Your land", "minecraft:grass_block", ICONS["Grundstück"],
+             ["&fDie ersten 4 Chunks sind gratis. Freies Land suchst du dir auf der Karte aus."],
+             ["&fThe first 4 chunks are free. Pick free land on the map."],
+             ["trigger cb_land", "gs", "gs grenzen", "sethome", "home"]),
+        page("Geld verdienen", "Earn money", "minecraft:gold_ingot", ICONS["Geld & Beruf"],
+             ["&fEin Beruf bezahlt dich fürs Spielen. Was du übrig hast, verkaufst du im Stadtladen."],
+             ["&fA job pays you for playing. Sell what you don't need in the city shop."],
+             ["job", "job auftraege", "shop", "verkaufen", "bank", "ah"]),
+        page("Leute & Hilfe", "People & help", "minecraft:bell", ICONS["Gemeinschaft"],
+             ["&fFragen? Schau zuerst in die häufigen Fragen. Das Team hilft dir über ein Support-Ticket."],
+             ["&fQuestions? Check the FAQ first. The team helps you through a support ticket."],
+             ["freunde", "post", "faq", "support {text}", "regeln"]),
+        page("Alles anzeigen", "Show everything", "minecraft:nether_star", ICONS["Einstellungen"],
+             ["&fDas volle Menü hat 11 Bereiche: Läden, Firmen, Events, Designs und vieles mehr.",
+              "&7Du kannst jederzeit zurück: Einstellungen → Anzeige & Hinweise → Einfaches Menü."],
+             ["&fThe full menu has 11 areas: shops, companies, events, themes and much more.",
+              "&7You can go back any time: Settings → Display & notices → Simple menu."],
+             [full, "perf", "palette"]),
+    ]
+
+
 OUT_SRC = {'de': 'src/main/resources/assets/citybuildmenu/default_menu.json',
            'en': 'src/main/resources/assets/citybuildmenu/default_menu_en.json'}
 
@@ -1470,11 +1536,12 @@ if __name__ == '__main__':
         LANG = lang
         src = json.load(open(OUT_SRC[lang], encoding='utf-8'))
         cfg = {k: v for k, v in src.items() if k != 'tabs'}
-        cfg = {k: v for k, v in cfg.items() if k != 'sections'}
-        cfg['configVersion'] = 43
+        cfg = {k: v for k, v in cfg.items() if k not in ('sections', 'simpleTabs')}
+        cfg['configVersion'] = 44
         cfg['serverAddress'] = 'city.steamland-n2p.de'
         cfg['firstJoinTab'] = 'Start'
         cfg['sections'], cfg['tabs'] = build()
+        cfg['simpleTabs'] = simple(cfg['tabs'])
         results[lang] = cfg
     for lang, path in (('de', sys.argv[1]), ('en', sys.argv[2])):
         json.dump(results[lang], open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)

@@ -271,6 +271,9 @@ public class CityBuildMenu {
             return;
         }
         syncKey(mc);
+        if (mc.player.tickCount % 20 == 0) {
+            Perf.second(mc);
+        }
         while (OPEN_KEY.consumeClick()) {
             if (mc.screen == null) {
                 openMenu(null);
@@ -433,6 +436,7 @@ public class CityBuildMenu {
     }
 
     private void onLogin(ClientPlayerNetworkEvent.LoggingIn event) {
+        Perf.distantHorizons();
         sentKey = null;
         keyCheck = 35;
         config = MenuConfig.load();

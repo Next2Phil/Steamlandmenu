@@ -69,6 +69,7 @@ ACTIONS = [
  ("a_firmorders", "trade", "⚒"), ("a_stats", "trade", "↗"), ("a_report", "community", "⚑"), ("a_checklist", "admin", "☑"),
  ("a_savings", "money", "◷"), ("a_bids", "trade", "⚖"), ("a_supply", "trade", "⇄"), ("a_beautify", "plot", "✦"),
  ("a_earnings", "admin", "∑"), ("a_office", "trade", "⚙"), ("a_firmlog", "trade", "▤"),
+ ("a_tour", "travel", "◉"), ("a_setup", "admin", "✔"), ("a_perf", "settings", "⚡"), ("a_simple", "settings", "☰"),
  ("a_backup", "admin", "⛁"), ("a_insight", "team", "◎"),
  ("a_stop", "admin", "✕"), ("a_add", "team", "✚"), ("a_info", "help", "ℹ"), ("a_list", "help", "☰"),
 ]
@@ -84,7 +85,7 @@ TWO = {
  "steamland farm": "a_farm", "steamland info": "a_info", "steamland reload": "a_reload", "steamland markt_reset": "a_reset",
  "steamland arena_reset": "a_reset", "steamland rezepte": "a_list", "steamland wochenware_neu": "a_weekly", "neustart status": "a_info",
  "wartung status": "a_info", "co inspect": "a_inspect", "co lookup": "a_history", "co rollback": "a_undo", "co restore": "a_redo",
- "firma buero": "a_office", "firma auszug": "a_firmlog", "ftbranks reload": "a_reload", "geld geben": "a_money", "titel geben": "a_titles", "sonderangebote verwalten": "a_notes",
+ "firma buero": "a_office", "rundfahrt einrichten": "a_tour", "discord trennen": "a_stop", "firma auszug": "a_firmlog", "ftbranks reload": "a_reload", "geld geben": "a_money", "titel geben": "a_titles", "sonderangebote verwalten": "a_notes",
  "gefaengnis besuchen": "a_visit", "gefaengnis liste": "a_list", "gefaengnis frei": "a_stop", "einspruch liste": "a_list",
  "stadtkasse spenden": "a_donate", "stadtkasse auszahlen": "a_withdraw", "mietvertrag liste": "a_list", "freunde anfragen": "a_add",
  "discord verknuepfen": "a_discord", "vote test": "a_vote", "spender danke": "a_donate", "pvp anstellen": "a_add",
@@ -97,7 +98,7 @@ VERBS = {
 }
 ONE = {
  "bahnhof": "a_rail", "gueterbahnhof": "a_freight", "kredit": "a_loan", "festgeld": "a_savings", "auktion": "a_bids", "liefervertrag": "a_supply", "verschoenern": "a_beautify", "verdienst": "a_earnings", "pate": "a_mentor", "gaestebuch": "a_guestbook", "nachbarn": "a_neighbors",
- "zeitung": "a_paper", "museum": "a_museum", "stadtfest": "a_festival", "melden": "a_report", "testliste": "a_checklist", "datensicherung": "a_backup",
+ "zeitung": "a_paper", "rundfahrt": "a_tour", "einrichtung": "a_setup", "museum": "a_museum", "stadtfest": "a_festival", "melden": "a_report", "testliste": "a_checklist", "datensicherung": "a_backup",
  "termine": "a_calendar", "kontoauszug": "a_stats", "zurueckgekehrt": "a_news",
  "spawn": "a_spawn", "home": "a_home", "sethome": "a_sethome", "listhomes": "a_list", "warps": "a_warp", "rtp": "a_rtp", "back": "a_back",
  "zurueck": "a_back", "tpa": "a_tp", "tpahere": "a_tp", "tp": "a_tp", "besuchen": "a_visit", "besucher": "a_visit", "farmwelt": "a_farm",
@@ -128,7 +129,7 @@ ONE = {
  "einstellungen": "a_settings", "modeinstellungen": "a_settings", "ftbranks": "a_ranks", "geld": "a_money", "neustart": "a_restart",
  "lag": "a_lag", "wartung": "a_maintenance", "modupdates": "a_updates", "steamland": "a_settings", "function": "a_function",
 }
-TYPES = {"theme:#": "a_color", "theme:bgpick": "a_image", "theme:uianim": "a_anim", "theme:pricetip": "a_price", "theme:reset": "a_color",
+TYPES = {"perf": "a_perf", "simplemenu": "a_simple", "theme:#": "a_color", "theme:bgpick": "a_image", "theme:uianim": "a_anim", "theme:pricetip": "a_price", "theme:reset": "a_color",
          "theme": "a_theme", "hudsettings": "a_hud", "voicesettings": "a_voice", "url": "a_link", "advancements": "a_achievements",
          "chat": "a_chat", "close": "a_stop"}
 

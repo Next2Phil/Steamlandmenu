@@ -107,12 +107,13 @@ public class MenuScreen extends Screen {
         boolean admin = isAdmin();
         boolean team = admin || isTeam();
         List<MenuConfig.Tab> visible = new ArrayList<>();
-        for (MenuConfig.Tab tab : config.tabs) {
+        this.simple = simpleActive() && !config.simpleTabs.isEmpty() && fitsSimple(config, openTab);
+        for (MenuConfig.Tab tab : simple ? config.simpleTabs : config.tabs) {
             if ((!tab.adminOnly || admin) && (!tab.teamOnly || team)) {
                 visible.add(tab);
             }
         }
-        sectionMode = config.sections != null && !config.sections.isEmpty();
+        sectionMode = !simple && config.sections != null && !config.sections.isEmpty();
         if (sectionMode) {
             // Reihenfolge wie in der Konfiguration: ein Hauptpunkt erscheint dort, wo sein erster Tab steht.
             java.util.Set<String> done = new java.util.HashSet<>();
@@ -164,6 +165,28 @@ public class MenuScreen extends Screen {
         }
         int wanted = indexOf(openTab);
         this.currentTab = wanted >= 0 ? wanted : Math.min(lastTab, tabs.size() - 1);
+    }
+
+    /** Zeigt dieser Bildschirm das einfache Menü? */
+    private final boolean simple;
+
+    /** Einfaches Menü: selbst gewählt oder (auto) vom Server für neue Spieler vorgeschlagen. */
+    static boolean simpleActive() {
+        String mode = Theme.settings().simpleMenu;
+        return "an".equals(mode) || !"aus".equals(mode) && perk("neu");
+    }
+
+    /** Wird eine Seite verlangt, die es nur im vollen Menü gibt, öffnet sich das volle Menü. */
+    private static boolean fitsSimple(MenuConfig config, String openTab) {
+        if (openTab == null || openTab.isBlank() || openTab.equals(config.firstJoinTab)) {
+            return true;
+        }
+        for (MenuConfig.Tab t : config.simpleTabs) {
+            if (strip(t.name).equalsIgnoreCase(strip(openTab))) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private void addTab(MenuConfig.Tab tab, int section, boolean topLevel) {
@@ -1143,6 +1166,15 @@ public class MenuScreen extends Screen {
             case "hudsettings" -> mc.setScreen(new HudSettingsScreen(this));
             case "voicesettings" -> mc.setScreen(new VoiceSettingsScreen(this));
             case "access" -> mc.setScreen(new AccessWindow(this));
+            case "perf" -> mc.setScreen(new PerfWindow(this));
+            case "simplemenu" -> {
+                boolean on = value.equalsIgnoreCase("an") || !value.equalsIgnoreCase("aus") && !simpleActive();
+                Theme.settings().simpleMenu = on ? "an" : "aus";
+                Theme.save();
+                lastTab = 0;
+                mc.setScreen(new MenuScreen(config, null));
+                mc.player.displayClientMessage(Component.literal(Lang.tr(on ? "citybuildmenu.simple.on" : "citybuildmenu.simple.off")), true);
+            }
             case "palette" -> mc.setScreen(new PaletteWindow(this));
             case "tour" -> {
                 tourStep = 0;

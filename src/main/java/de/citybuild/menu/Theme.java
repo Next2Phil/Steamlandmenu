@@ -78,6 +78,12 @@ public final class Theme {
         public boolean bigText = false;
         public boolean highContrast = false;
         public boolean colorBlind = false;
+        /** Einfaches Menü mit wenigen Knöpfen: auto = der Server entscheidet (neue Spieler), an, aus. */
+        public String simpleMenu = "auto";
+        /** Gewähltes Leistungs-Profil (leer = eigene Werte), die Werte von vorher und ob der Tipp schon kam. */
+        public String perfProfile = "";
+        public java.util.Map<String, String> perfBackup = new java.util.LinkedHashMap<>();
+        public boolean perfHint = false;
         /** Vom Server freigeschaltete Vorteile (supporter, team) – zuletzt bekannter Stand. */
         public String perks = "";
     }
