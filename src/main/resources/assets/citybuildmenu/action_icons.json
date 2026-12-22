@@ -1,5 +1,10 @@
 {
  "two": {
+  "schatzkarte arten": "a_tmap",
+  "firma auftraege": "a_firmorders",
+  "laden statistik": "a_stats",
+  "lag verlauf": "a_history",
+  "leitfaden auswertung": "a_insight",
   "gs grenzen": "a_border",
   "gs rechte": "a_rights",
   "gs verkaufen": "a_sell",
@@ -56,11 +61,7 @@
   "vertrag admin": "a_contract",
   "mietvertrag admin": "a_rent",
   "schem list": "a_list",
-  "schem load": "a_copy",
-  "laden statistik": "a_economy",
-  "firma auftraege": "a_tasks",
-  "lag verlauf": "a_history",
-  "gaestebuch beliebt": "a_top"
+  "schem load": "a_copy"
  },
  "verbs": {
   "a_stop": [
@@ -101,6 +102,21 @@
   ]
  },
  "one": {
+  "bahnhof": "a_rail",
+  "gueterbahnhof": "a_freight",
+  "kredit": "a_loan",
+  "pate": "a_mentor",
+  "gaestebuch": "a_guestbook",
+  "nachbarn": "a_neighbors",
+  "zeitung": "a_paper",
+  "museum": "a_museum",
+  "stadtfest": "a_festival",
+  "melden": "a_report",
+  "testliste": "a_checklist",
+  "datensicherung": "a_backup",
+  "termine": "a_calendar",
+  "kontoauszug": "a_stats",
+  "zurueckgekehrt": "a_news",
   "spawn": "a_spawn",
   "home": "a_home",
   "sethome": "a_sethome",
@@ -249,16 +265,7 @@
   "wartung": "a_maintenance",
   "modupdates": "a_updates",
   "steamland": "a_settings",
-  "function": "a_function",
-  "bahnhof": "a_travel",
-  "gueterbahnhof": "a_contract",
-  "gaestebuch": "a_notes",
-  "zeitung": "a_news",
-  "pate": "a_friends",
-  "stadtfest": "a_event",
-  "museum": "a_showcase",
-  "kredit": "a_money",
-  "testliste": "a_tasks"
+  "function": "a_function"
  },
  "types": {
   "theme:#": "a_color",

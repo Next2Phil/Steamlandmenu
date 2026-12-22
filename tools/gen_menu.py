@@ -265,7 +265,7 @@ def build():
         B("&aStadtwelt", "&aCity World", "stadt", "minecraft:bricks"),
         B("&aFarmwelt", "&aFarm World", "farmwelt", "minecraft:diamond_pickaxe"),
         B("&cFarm-Nether", "&cFarm Nether", "farmnether", "minecraft:netherrack"),
-        B("&bShopwelt", "&bShop World", "trigger cb_shop", "minecraft:emerald", "Ladenlokale & Spielerläden", "Storefronts & player shops"),
+        B("&bShopwelt", "&bShop World", "trigger cb_shop", "minecraft:emerald", "Ladengebäude & Spielerläden", "Storefronts & player shops"),
         B("Nach Hause", "Go home", "home", "minecraft:red_bed"),
         B("Warps", "Warps", "warps", "minecraft:lodestone", "Warp-Menü mit Kategorien", "Warp menu with categories"),
         B("Zufalls-TP", "Random TP", "rtp", "minecraft:ender_eye", "Zufälliger Ort in der Stadtwelt", "Random spot in the city world"),
@@ -335,7 +335,7 @@ def build():
             B("Auto-Zahlung: alles an", "Auto-pay: all on", "finanzen auto alle an", "minecraft:lime_dye"),
             B("Auto-Zahlung: alles aus", "Auto-pay: all off", "finanzen auto alle aus", "minecraft:gray_dye",
               "Dann kommen Rechnungen mit Zahlungsfrist", "Then you get bills with a payment deadline"),
-        ], [L("&6Grundstückskasse: &fGuthaben fürs Grundstück. Gebühren (Grundgebühr, Ladenlokal-Steuer, Miete) kommen zuerst aus der Kasse, dann vom Konto. "
+        ], [L("&6Grundstückskasse: &fGuthaben fürs Grundstück. Gebühren (Grundgebühr, Ladengebäude-Steuer, Miete) kommen zuerst aus der Kasse, dann vom Konto. "
               "&eAuto-Zahlung aus &f= du bekommst Rechnungen und bezahlst selbst. &bUrlaub: &fGebühr reduziert, kein Einzug.", "")],
            ["&6Plot fund: &fprepaid money for your plot. Fees (land fee, storefront tax, rent) come from the fund first, then from the account. "
             "&eAuto-pay off &f= you get bills and pay yourself. &bVacation: &freduced fee, no seizure."]),
@@ -393,14 +393,14 @@ def build():
         B("&6Stadtladen", "&6City store", "shop", "minecraft:emerald", "Admin-Shop: feste Preise", "Admin shop: fixed prices"),
         B("&b▤ Schaufenster", "&b▤ Shop window", "schaufenster", "minecraft:spyglass", "Alle Waren der Spielerläden – suchen & vergleichen",
           "All goods in player shops – search & compare"),
-        B("&bSpielerläden", "&bPlayer shops", "laeden", "minecraft:barrel", "Alle Läden & Ladenlokale – Suche, Likes", "All shops & storefronts – search, likes"),
+        B("&bLäden finden", "&bFind shops", "laeden", "minecraft:barrel", "Bei anderen einkaufen: Verzeichnis mit Suche und Likes", "Shop at other players: directory with search and likes"),
         B("&bAuktionshaus", "&bAuction house", "ah", "minecraft:bell"),
         B("&dWochenware", "&dWeekly goods", "wochenware", "minecraft:clock"),
         B("&7Restposten", "&7Junk sale", "restposten", "minecraft:composter", "Kleinkram für wenig Geld loswerden", "Get rid of small stuff for a little money"),
         B("&bWo bekomme ich das?", "&bWhere do I get this?", "woher", "minecraft:compass", "Item in die Hand nehmen – zeigt auch Spielerläden",
           "Hold an item – also shows player shops"),
         B("Kopf-Shop", "Head shop", "koepfe", "minecraft:player_head", "Deko-Köpfe kaufen", "Buy decorative heads"),
-        B("&bShopwelt", "&bShop World", "trigger cb_shop", "minecraft:emerald_block", "Hin zu den Ladenlokalen", "Go to the storefronts"),
+        B("&bShopwelt", "&bShop World", "trigger cb_shop", "minecraft:emerald_block", "Hin zu den Ladengebäuden", "Go to the storefronts"),
         G("&bAbholfach & Merkliste", "&bPickup & watchlist", "minecraft:barrel", "Auktionshaus: abholen, beobachten", "Auction house: collect, watch", [
             B("Abholfach", "Pickup box", "ah abholen", "minecraft:barrel", "Abgelaufene und zurückgezogene Items", "Expired and withdrawn items"),
             B("&eMerkliste", "&eWatchlist", "merkliste", "minecraft:spyglass"),
@@ -409,11 +409,11 @@ def build():
     ]))
 
     # ------------------------------------------------------------------ Mein Geschäft
-    tabs.append(T("Mein Geschäft", "My Business", "minecraft:oak_door", "Laden, Ladenlokal, Verkaufen & Firma", "Shop, storefront, selling & company", [
-        "&6Ladenlokal &f= der Raum: ein fertiger Laden der Stadt in der Shopwelt, mit täglicher Steuer.",
-        "&6Laden &f= dein Angebot: der Eintrag im Verzeichnis. Steht er in deinem Ladenlokal (oder auf deinem Grundstück), "
+    tabs.append(T("Mein Geschäft", "My Business", "minecraft:oak_door", "Laden, Ladengebäude, Verkaufen & Firma", "Shop, storefront, selling & company", [
+        "&6Ladengebäude &f= der Raum: ein fertiger Laden der Stadt in der Shopwelt, mit täglicher Steuer.",
+        "&6Laden &f= dein Angebot: der Eintrag im Verzeichnis. Steht er in deinem Ladengebäude (oder auf deinem Grundstück), "
         "erscheinen deine Verkaufsautomaten automatisch im &b▤ Schaufenster&f.",
-        "&eSo geht's: &f1. Ladenlokal kaufen oder eigenes Gebäude nutzen  2. Numismatics-Verkaufsautomaten aufstellen  3. &eLaden eintragen &f(am Eingang stehen).",
+        "&eSo geht's: &f1. Ladengebäude kaufen oder eigenes Gebäude nutzen  2. Numismatics-Verkaufsautomaten aufstellen  3. &eLaden anmelden &f(am Eingang stehen).",
     ] + [l for l in text_of('Handel') if not l.startswith('&aUnter') and not l.startswith('&bLäden') and not l.startswith('&bAuktionshaus')], [
         "&6Storefront &f= the room: a ready-made shop of the city in the shop world, with a daily tax.",
         "&6Shop &f= your offer: the entry in the directory. If it is in your storefront (or on your plot), "
@@ -421,15 +421,15 @@ def build():
         "&eHow to: &f1. Buy a storefront or use your own building  2. Place Numismatics vending machines  3. &eList your shop &f(stand at the entrance).",
     ] + [l for l in TEXTS['Handel']['en'] if not l.startswith('&aSub') and not l.startswith('&bShops') and not l.startswith('&bAuction')], [
         B("&6Meine Läden", "&6My shops", "laden meine", "minecraft:writable_book", "Bearbeiten, Statistik, öffnen/schließen", "Edit, statistics, open/close"),
-        B("&aLaden eintragen…", "&aList your shop…", "laden neu", "minecraft:oak_sign", "Am Eingang stehen, Icon-Item in der Hand", "Stand at the entrance, icon item in hand"),
+        B("&aEigenen Laden anmelden…", "&aRegister your own shop…", "laden neu", "minecraft:oak_sign", "Kostet nichts. Am Eingang stehen, Icon-Item in der Hand", "Free. Stand at the entrance, icon item in hand"),
         B("&aLäden öffnen", "&aOpen my shops", "laden offen", "minecraft:lime_dye"),
         B("&cLäden schließen", "&cClose my shops", "laden zu", "minecraft:red_dye"),
-        G("&6Ladenlokal", "&6Storefront", "minecraft:oak_door", "Ladenlokal kaufen, besuchen, zurückgeben", "Buy, visit, return a storefront", [
-            B("&bFreie Ladenlokale", "&bFree storefronts", "ladenlokal", "minecraft:oak_door", "Fertige Läden in der Shopwelt – mit Laden-Eintrag",
+        G("&6Ladengebäude", "&6Storefront", "minecraft:oak_door", "Ladengebäude kaufen, besuchen, zurückgeben", "Buy, visit, return a storefront", [
+            B("&bFreie Ladengebäude ansehen", "&bView free storefronts", "ladenlokal", "minecraft:oak_door", "Fertige Läden in der Shopwelt – mit Laden-Eintrag",
               "Ready-made shops in the shop world – listed automatically"),
-            B("Ladenlokal hier kaufen", "Buy storefront here", "haus kaufen", "minecraft:emerald", confirm=True),
-            B("Zu meinem Ladenlokal", "To my storefront", "haus home", "minecraft:red_bed"),
-            B("&cLadenlokal zurückgeben", "&cReturn storefront", "haus verkaufen", "minecraft:barrier", confirm=True),
+            B("Ladengebäude hier kaufen", "Buy storefront here", "haus kaufen", "minecraft:emerald", confirm=True),
+            B("Zu meinem Ladengebäude", "To my storefront", "haus home", "minecraft:red_bed"),
+            B("&cLadengebäude zurückgeben", "&cReturn storefront", "haus verkaufen", "minecraft:barrier", confirm=True),
         ]),
         C("Im Auktionshaus verkaufen...", "Sell in the auction house...", "/ah verkaufen ", "minecraft:gold_ingot", "Item in die Hand, Preis eingeben",
           "Hold the item, type a price"),
@@ -608,6 +608,7 @@ def build():
           "Betrag Stunden Vertragsstrafe Aufgabe", "amount hours penalty task"),
         B("&dTragen anfragen", "&dOffer a piggyback", "tragen %player%", "minecraft:lead", "Nur für Unterstützer", "Supporters only"),
         B("Ignorieren an/aus", "Toggle ignore", "ignorieren %player%", "minecraft:barrier"),
+        B("&cSpieler melden", "&cReport player", "melden %player%", "minecraft:red_banner", "Grund, Orte und letzte Chat-Zeilen gehen ans Team", "Reason, places and recent chat lines go to the team"),
         B("Ins Team einladen", "Invite to team", "ftbteams party invite %player%", "minecraft:name_tag"),
     ], type="players"))
 
@@ -767,7 +768,7 @@ ICONS = {
     "Einkaufen": "trade_shop",
     "Auktionshaus": "trade_auction",
     "Mein Laden": "trade_myshop",
-    "Ladenlokal": "trade_lot",
+    "Ladengebäude kaufen": "trade_lot",
     "Aufträge & Brett": "trade_jobs",
     "Firma": "trade_company",
     "Gemeinschaft": "community",
@@ -956,6 +957,8 @@ def restructure(old_tabs, team):
                      btn("adressbuch"),
                      B("&6Beliebteste Grundstücke", "&6Most popular plots", "gaestebuch beliebt", "minecraft:poppy",
                        "Nach Likes sortiert, Klick besucht", "Sorted by likes, click to visit"),
+                     B("&aNachbarschaft", "&aNeighbourhood", "nachbarn", "minecraft:oak_fence",
+                       "Wer wohnt nebenan? Nachricht an alle Nachbarn", "Who lives next door? Message all neighbours"),
                      B("&dGästebuch hier", "&dGuest book here", "gaestebuch", "minecraft:writable_book",
                        "Gruß oder Like auf dem Grundstück, auf dem du stehst", "Leave a greeting or like on the plot you are standing on")],
                     [L("&fSpieler anklicken, dann &eTPA&f, &eZu mir holen &foder &eGrundstück besuchen&f. TPA muss der andere annehmen.",
@@ -1038,13 +1041,13 @@ def restructure(old_tabs, team):
                     [btn("ah"), btn("ah verkaufen {preis}"), grp("Abholfach & Merkliste", True)],
                     [l for l in ein["text"] if "uktion" in l]))
     mg = pool_t["Mein Geschäft"]
-    tabs.append(sub(S, "Mein Laden", "My shop", "minecraft:oak_sign", "Laden eintragen, öffnen, schließen, Statistik",
+    tabs.append(sub(S, "Mein Laden", "My shop", "minecraft:oak_sign", "Eigenen Laden anmelden, öffnen, schließen, Statistik",
                     "List your shop, open, close, statistics",
                     [btn("laden meine"), btn("laden neu"), btn("laden offen"), btn("laden zu"),
                      B("&6Verkaufs-Statistik", "&6Sales statistics", "laden statistik", "minecraft:gold_ingot",
                        "Einnahmen pro Tag, beste Ware, Ausverkauftes", "Income per day, best product, sold out goods"), btn("laden hilfe")], mg["text"][:3]))
-    tabs.append(sub(S, "Ladenlokal", "Storefront", "minecraft:oak_door", "Fertige Läden der Stadt in der Shopwelt",
-                    "Ready-made city shops in the shop world", [grp("Ladenlokal", True)], [mg["text"][0]]))
+    tabs.append(sub(S, "Ladengebäude kaufen", "Buy a storefront", "minecraft:oak_door", "Fertige Läden der Stadt in der Shopwelt",
+                    "Ready-made city shops in the shop world", [grp("Ladengebäude", True)], [mg["text"][0]]))
     tabs.append(sub(S, "Aufträge & Brett", "Jobs & board", "minecraft:feather", "Auftragsbrett, Verträge, Schwarzes Brett, Handelschat",
                     "Job board, contracts, notice board, trade chat",
                     [grp("Aufträge & Verträge", True), btn("brett"), grp("Aushang machen"), btn("handel {text}")], mg["text"][3:]))
@@ -1195,7 +1198,7 @@ def restructure(old_tabs, team):
         tabs.append(n)
     S = section("Admin", "Admin", "minecraft:command_block", "Admin", "Admin",
                 ["Stadt, Events, Server und Spieler-Rechte."], ["City, events, server and player rights."], admin_only=True)
-    for t, de, en, d_de, d_en in ((team[2], "Stadt", "City", "Spawn, Bereiche, Ladenlokale, Events", "Spawn, areas, shop lots, events"),
+    for t, de, en, d_de, d_en in ((team[2], "Stadt", "City", "Spawn, Bereiche, Ladengebäude, Events", "Spawn, areas, shop lots, events"),
                                   (team[3], "Server", "Server", "Ränge, Neustart, Welten, Shop", "Ranks, restarts, worlds, shop")):
         n = sub(S, de, en, t["icon"], d_de, d_en, [t["buttons"]], t["text"])
         n["adminOnly"] = True
@@ -1304,8 +1307,8 @@ def team_tabs():
     werkzeuge["teamOnly"] = True
 
     stadt = T("&cAdmin: Stadt", "&cAdmin: City", "minecraft:bell", "Stadt, Events & Wettbewerbe", "City, events & contests",
-              [L("&7Alles rund um Spawn, Ladenlokale, Stadtkasse und Events.", "&7Spawn, shop lots, city treasury and events.")],
-              [L("&7Alles rund um Spawn, Ladenlokale, Stadtkasse und Events.", "&7Spawn, shop lots, city treasury and events.")], [
+              [L("&7Alles rund um Spawn, Ladengebäude, Stadtkasse und Events.", "&7Spawn, shop lots, city treasury and events.")],
+              [L("&7Alles rund um Spawn, Ladengebäude, Stadtkasse und Events.", "&7Spawn, shop lots, city treasury and events.")], [
         B("&d✦ Gutscheine &c(Alpha)", "&d✦ Vouchers &c(alpha)", "gutschein verwalten", "minecraft:name_tag",
           "Codes für Geld, Schlüssel, Rechte oder Titel – an/aus in den Einstellungen", "Codes for money, keys, permissions or titles – toggle in settings"),
         B("&d✦ Sonderangebote verwalten", "&d✦ Manage special offers", "sonderangebote verwalten", "minecraft:nether_star",
@@ -1319,18 +1322,18 @@ def team_tabs():
             FORM("Warp setzen…", "Set warp…", "warp setzen", "minecraft:ender_eye"),
             FORM("Warp löschen…", "Delete warp…", "warp loeschen", "minecraft:barrier"),
         ]),
-        G("&6Bereiche (P1/P2)", "&6Areas (P1/P2)", "minecraft:blaze_rod", "Ladenlokale, PvP-Zonen, Schutzzonen", "Shop lots, PvP zones, safe zones", [
+        G("&6Bereiche (P1/P2)", "&6Areas (P1/P2)", "minecraft:blaze_rod", "Ladengebäude, PvP-Zonen, Schutzzonen", "Shop lots, PvP zones, safe zones", [
             B("&6Bereiche verwalten", "&6Manage areas", "bereich", "minecraft:blaze_rod", "Auswahl, anlegen, Einstellungen", "Select, create, settings"),
             B("Bereichs-Stab holen", "Get area wand", "bereich stab", "minecraft:blaze_rod", "Linksklick = P1, Rechtsklick = P2", "Left click = P1, right click = P2"),
             B("&dP1 hier", "&dP1 here", "bereich p1", "minecraft:magenta_wool"),
             B("&bP2 hier", "&bP2 here", "bereich p2", "minecraft:light_blue_wool"),
-            B("&6Ladenlokale verwalten", "&6Manage shop lots", "bereich ladenlokale", "minecraft:oak_sign", "Name, Preis, Steuer, Eingang, Grenzen", "Name, price, tax, entrance, borders"),
+            B("&6Ladengebäude verwalten", "&6Manage shop lots", "bereich ladenlokale", "minecraft:oak_sign", "Name, Preis, Steuer, Eingang, Grenzen", "Name, price, tax, entrance, borders"),
         ]),
-        G("&bLadenlokale", "&bShop lots", "minecraft:oak_door", "", "", [
-            FORM("Ladenlokal erstellen…", "Create shop lot…", "haus erstellen", "minecraft:oak_door"),
-            FORM("Ladenlokal erweitern…", "Extend shop lot…", "haus erweitern", "minecraft:scaffolding"),
-            B("Ladenlokal-Liste", "Shop lot list", "haus admin liste", "minecraft:book"),
-            FORM("Ladenlokal zurücknehmen…", "Take back shop lot…", "haus zuruecknehmen", "minecraft:barrier", confirm=True),
+        G("&bLadengebäude", "&bShop lots", "minecraft:oak_door", "", "", [
+            FORM("Ladengebäude erstellen…", "Create shop lot…", "haus erstellen", "minecraft:oak_door"),
+            FORM("Ladengebäude erweitern…", "Extend shop lot…", "haus erweitern", "minecraft:scaffolding"),
+            B("Ladengebäude-Liste", "Shop lot list", "haus admin liste", "minecraft:book"),
+            FORM("Ladengebäude zurücknehmen…", "Take back shop lot…", "haus zuruecknehmen", "minecraft:barrier", confirm=True),
         ]),
         G("&6Stadtkasse & Aufträge", "&6Treasury & orders", "minecraft:gold_block", "", "", [
             FORM("Stadtauftrag…", "City order…", "stadtauftrag", "minecraft:writable_book"),
@@ -1416,6 +1419,10 @@ def team_tabs():
             B("Rezeptkonflikte prüfen", "Check recipe conflicts", "steamland rezepte", "minecraft:crafting_table"),
         ]),
         G("&bErweiterungen", "&bExtras", "minecraft:nether_star", "Mod-Updates, Spender, PvP, Parkour, Voten", "Mod updates, donors, PvP, parkour, votes", [
+            B("&aDatensicherung", "&aData backups", "datensicherung", "minecraft:ender_chest",
+              "Kopien der Stadt-Daten, Konten und Einstellungen", "Copies of city data, accounts and settings"),
+            B("&bLeitfaden-Auswertung", "&bGuide statistics", "leitfaden auswertung", "minecraft:spyglass",
+              "Bei welchem Schritt hören Neulinge auf?", "At which step do newcomers quit?"),
             B("&aTest-Checkliste", "&aTest checklist", "testliste", "minecraft:lime_dye",
               "Neue Funktionen ausprobieren und abhaken", "Try new features and tick them off"),
             B("&b⬆ Mod-Updates", "&b⬆ Mod updates", "modupdates", "minecraft:compass", "Welche Mods haben Updates?", "Which mods have updates?"),
@@ -1450,7 +1457,7 @@ if __name__ == '__main__':
         src = json.load(open(OUT_SRC[lang], encoding='utf-8'))
         cfg = {k: v for k, v in src.items() if k != 'tabs'}
         cfg = {k: v for k, v in cfg.items() if k != 'sections'}
-        cfg['configVersion'] = 41
+        cfg['configVersion'] = 42
         cfg['serverAddress'] = 'city.steamland-n2p.de'
         cfg['firstJoinTab'] = 'Start'
         cfg['sections'], cfg['tabs'] = build()

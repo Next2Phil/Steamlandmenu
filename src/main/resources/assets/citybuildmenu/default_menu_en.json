@@ -1,5 +1,5 @@
 {
-  "configVersion": 41,
+  "configVersion": 42,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -565,6 +565,13 @@
           "value": "gaestebuch beliebt",
           "icon": "minecraft:poppy",
           "tooltip": "Sorted by likes, click to visit"
+        },
+        {
+          "label": "&aNeighbourhood",
+          "type": "command",
+          "value": "nachbarn",
+          "icon": "minecraft:oak_fence",
+          "tooltip": "Who lives next door? Message all neighbours"
         },
         {
           "label": "&dGuest book here",
@@ -1182,11 +1189,11 @@
           "tooltip": "All goods in shops – search & compare"
         },
         {
-          "label": "&bShops",
+          "label": "&bFind shops",
           "type": "command",
           "value": "laeden",
           "icon": "minecraft:barrel",
-          "tooltip": "All shops & storefronts – search, likes"
+          "tooltip": "Shop at other players: directory with search and likes"
         },
         {
           "label": "&dWeekly goods",
@@ -1313,11 +1320,11 @@
           "tooltip": "Edit, statistics, open/close"
         },
         {
-          "label": "&aList your shop",
+          "label": "&aRegister your own shop",
           "type": "command",
           "value": "laden neu",
           "icon": "minecraft:oak_sign",
-          "tooltip": "Stand at the entrance, icon item in hand"
+          "tooltip": "Free. Stand at the entrance, icon item in hand"
         },
         {
           "label": "&aOpen my shops",
@@ -1352,17 +1359,17 @@
       "desc": "List your shop, open, close, statistics"
     },
     {
-      "name": "Storefront",
+      "name": "Buy a storefront",
       "icon": "citybuildmenu:icons/trade_lot",
       "item": "minecraft:oak_door",
       "type": "info",
-      "title": "Storefront",
+      "title": "Buy a storefront",
       "text": [
         "&6Storefront &f= the room: a ready-made shop of the city in the shop world, with a daily tax."
       ],
       "buttons": [
         {
-          "label": "&bFree storefronts",
+          "label": "&bView free storefronts",
           "type": "command",
           "value": "ladenlokal",
           "icon": "minecraft:oak_door",
@@ -1964,6 +1971,13 @@
           "value": "ignorieren %player%",
           "icon": "minecraft:barrier",
           "tooltip": ""
+        },
+        {
+          "label": "&cReport player",
+          "type": "command",
+          "value": "melden %player%",
+          "icon": "minecraft:red_banner",
+          "tooltip": "Reason, places and recent chat lines go to the team"
         },
         {
           "label": "Invite to team",
@@ -4772,6 +4786,20 @@
           "icon": "minecraft:nether_star",
           "tooltip": "Mod updates, donors, PvP, parkour, votes",
           "buttons": [
+            {
+              "label": "&aData backups",
+              "type": "command",
+              "value": "datensicherung",
+              "icon": "minecraft:ender_chest",
+              "tooltip": "Copies of city data, accounts and settings"
+            },
+            {
+              "label": "&bGuide statistics",
+              "type": "command",
+              "value": "leitfaden auswertung",
+              "icon": "minecraft:spyglass",
+              "tooltip": "At which step do newcomers quit?"
+            },
             {
               "label": "&aTest checklist",
               "type": "command",

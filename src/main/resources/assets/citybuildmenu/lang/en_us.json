@@ -382,5 +382,10 @@
   "citybuildmenu.plotmap.outside": "Outside the world border",
   "citybuildmenu.plotmap.noland": "No claiming here",
   "citybuildmenu.plotmap.help": "Hover a square for owner and price. To claim: go there, press M and click the chunk.",
-  "citybuildmenu.hudset.g.quest": "Quest book"
+  "citybuildmenu.hudset.g.quest": "Quest book",
+  "citybuildmenu.cfg.changed": "Changed",
+  "citybuildmenu.cfg.changed.tip": "Shows only settings that differ from the default – from all sections.",
+  "citybuildmenu.cfg.changed.none": "Everything is at its default.",
+  "citybuildmenu.mod.chat": "Recent chat lines:",
+  "citybuildmenu.mod.nochat": "No chat lines in the 30 minutes before."
 }

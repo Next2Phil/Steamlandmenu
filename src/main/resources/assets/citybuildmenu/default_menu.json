@@ -1,5 +1,5 @@
 {
-  "configVersion": 41,
+  "configVersion": 42,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -244,7 +244,7 @@
             "&6&l1. Die Welten",
             "&fDu startest am &eSpawn&f – dort bist du sicher (keine Monster, kein Schaden, kein Item-Verlust).",
             "&fGebaut wird in der &aStadtwelt&f. Rohstoffe gibt es in der &aFarmwelt &fund im &cFarm-Nether&f – die werden regelmäßig erneuert, also dort nichts Dauerhaftes bauen!",
-            "&fIn der &bShopwelt &fstehen fertige &bLadenlokale &ffür deinen Laden. In der &4Arena &fkämpft ihr gemeinsam gegen Monsterwellen.",
+            "&fIn der &bShopwelt &fstehen fertige &bLadengebäude &ffür deinen Laden. In der &4Arena &fkämpft ihr gemeinsam gegen Monsterwellen.",
             "",
             "&6&l2. Dein Grundstück",
             "&fIn der Stadtwelt kannst du ohne Claim nur Bäume fällen und Setzlinge pflanzen. Zum Bauen brauchst du ein &eGrundstück&f:",
@@ -372,7 +372,7 @@
         "&aStadtwelt: &fnatürliche Landschaft zum Bauen. Ohne Claim nur Bäume fällen & Setzlinge pflanzen. &7Begrenzt durch eine Weltgrenze.",
         "&aFarmwelt: &fRohstoffe abbauen. &cWird regelmäßig erneuert!",
         "&cFarm-Nether: &fQuarz, Gold, antiker Schutt.",
-        "&bShopwelt: &fLadenlokale für Läden, kein Item-Verlust.",
+        "&bShopwelt: &fLadengebäude für Läden, kein Item-Verlust.",
         "&4Arena: &fWellenkampf, kein Item-Verlust, Beute nur bei Sieg.",
         "&7Jede Welt hat ihre eigene Weltgrenze."
       ],
@@ -410,7 +410,7 @@
           "type": "command",
           "value": "trigger cb_shop",
           "icon": "minecraft:emerald",
-          "tooltip": "Ladenlokale & Läden"
+          "tooltip": "Ladengebäude & Läden"
         },
         {
           "label": "Warps",
@@ -565,6 +565,13 @@
           "tooltip": "Nach Likes sortiert, Klick besucht"
         },
         {
+          "label": "&aNachbarschaft",
+          "type": "command",
+          "value": "nachbarn",
+          "icon": "minecraft:oak_fence",
+          "tooltip": "Wer wohnt nebenan? Nachricht an alle Nachbarn"
+        },
+        {
           "label": "&dGästebuch hier",
           "type": "command",
           "value": "gaestebuch",
@@ -584,7 +591,7 @@
       "text": [
         "&fClaimen: &eM &fdrücken, Chunks mit Linksklick wählen, Rechtsklick gibt frei – nur in der &aStadtwelt&f.",
         "&eKaufpreis: &fjeder Chunk kostet einmalig – je weiter vom Zentrum, desto teurer. Beim Freigeben gibt es einen Teil zurück (zuerst auf offene Gebühren).",
-        "&eGrundgebühr: &ftäglich – Grundbetrag plus ein kleiner Betrag je Chunk. Zusammen mit der Ladenlokal-Steuer und Miete in &6⌂ Finanzen&f.",
+        "&eGrundgebühr: &ftäglich – Grundbetrag plus ein kleiner Betrag je Chunk. Zusammen mit der Ladengebäude-Steuer und Miete in &6⌂ Finanzen&f.",
         "&6Grundstückskasse: &fvorauszahlen, das ganze Team kann einzahlen. &eAuto-Zahlung &fan/aus je Bereich, &bUrlaubsmodus &fwenn du weg bist.",
         "&cSchulden: &fHinweis → Mahnung (+Gebühr) → letzte Warnung (+Verwarnung) → nach 7 Tagen Einzug. Solange: keine neuen Claims, kein Auktionshaus-Verkauf. 7 Tage Rückkauf mit &e/gs zurueckkaufen&f.",
         "&eShift + Klick &fauf der Karte lädt einen Chunk dauerhaft (Create-Anlagen).",
@@ -689,7 +696,7 @@
       "type": "info",
       "title": "Kosten & Kasse",
       "text": [
-        "&6Grundstückskasse: &fGuthaben fürs Grundstück. Gebühren (Grundgebühr, Ladenlokal-Steuer, Miete) kommen zuerst aus der Kasse, dann vom Konto. &eAuto-Zahlung aus &f= du bekommst Rechnungen und bezahlst selbst. &bUrlaub: &fGebühr reduziert, kein Einzug."
+        "&6Grundstückskasse: &fGuthaben fürs Grundstück. Gebühren (Grundgebühr, Ladengebäude-Steuer, Miete) kommen zuerst aus der Kasse, dann vom Konto. &eAuto-Zahlung aus &f= du bekommst Rechnungen und bezahlst selbst. &bUrlaub: &fGebühr reduziert, kein Einzug."
       ],
       "buttons": [
         {
@@ -1179,11 +1186,11 @@
           "tooltip": "Alle Waren der Läden – suchen & vergleichen"
         },
         {
-          "label": "&bLäden",
+          "label": "&bLäden finden",
           "type": "command",
           "value": "laeden",
           "icon": "minecraft:barrel",
-          "tooltip": "Alle Läden & Ladenlokale – Suche, Likes"
+          "tooltip": "Bei anderen einkaufen: Verzeichnis mit Suche und Likes"
         },
         {
           "label": "&dWochenware",
@@ -1218,7 +1225,7 @@
           "type": "command",
           "value": "trigger cb_shop",
           "icon": "minecraft:emerald",
-          "tooltip": "Ladenlokale & Läden"
+          "tooltip": "Ladengebäude & Läden"
         }
       ],
       "section": "Handel",
@@ -1299,9 +1306,9 @@
       "type": "info",
       "title": "Mein Laden",
       "text": [
-        "&6Ladenlokal &f= der Raum: ein fertiger Laden der Stadt in der Shopwelt, mit täglicher Steuer.",
-        "&6Laden &f= dein Angebot: der Eintrag im Verzeichnis. Steht er in deinem Ladenlokal (oder auf deinem Grundstück), erscheinen deine Verkaufsautomaten automatisch im &b▤ Schaufenster&f.",
-        "&eSo geht's: &f1. Ladenlokal kaufen oder eigenes Gebäude nutzen  2. Numismatics-Verkaufsautomaten aufstellen  3. &eLaden eintragen &f(am Eingang stehen)."
+        "&6Ladengebäude &f= der Raum: ein fertiger Laden der Stadt in der Shopwelt, mit täglicher Steuer.",
+        "&6Laden &f= dein Angebot: der Eintrag im Verzeichnis. Steht er in deinem Ladengebäude (oder auf deinem Grundstück), erscheinen deine Verkaufsautomaten automatisch im &b▤ Schaufenster&f.",
+        "&eSo geht's: &f1. Ladengebäude kaufen oder eigenes Gebäude nutzen  2. Numismatics-Verkaufsautomaten aufstellen  3. &eLaden anmelden &f(am Eingang stehen)."
       ],
       "buttons": [
         {
@@ -1312,11 +1319,11 @@
           "tooltip": "Bearbeiten, Statistik, öffnen/schließen"
         },
         {
-          "label": "&aLaden eintragen",
+          "label": "&aEigenen Laden anmelden",
           "type": "command",
           "value": "laden neu",
           "icon": "minecraft:oak_sign",
-          "tooltip": "Am Eingang stehen, Icon-Item in der Hand"
+          "tooltip": "Kostet nichts. Am Eingang stehen, Icon-Item in der Hand"
         },
         {
           "label": "&aLäden öffnen",
@@ -1348,27 +1355,27 @@
         }
       ],
       "section": "Handel",
-      "desc": "Laden eintragen, öffnen, schließen, Statistik"
+      "desc": "Eigenen Laden anmelden, öffnen, schließen, Statistik"
     },
     {
-      "name": "Ladenlokal",
+      "name": "Ladengebäude kaufen",
       "icon": "citybuildmenu:icons/trade_lot",
       "item": "minecraft:oak_door",
       "type": "info",
-      "title": "Ladenlokal",
+      "title": "Ladengebäude kaufen",
       "text": [
-        "&6Ladenlokal &f= der Raum: ein fertiger Laden der Stadt in der Shopwelt, mit täglicher Steuer."
+        "&6Ladengebäude &f= der Raum: ein fertiger Laden der Stadt in der Shopwelt, mit täglicher Steuer."
       ],
       "buttons": [
         {
-          "label": "&bFreie Ladenlokale",
+          "label": "&bFreie Ladengebäude ansehen",
           "type": "command",
           "value": "ladenlokal",
           "icon": "minecraft:oak_door",
           "tooltip": "Fertige Läden in der Shopwelt – mit Laden-Eintrag"
         },
         {
-          "label": "Ladenlokal hier kaufen",
+          "label": "Ladengebäude hier kaufen",
           "type": "command",
           "value": "haus kaufen",
           "icon": "minecraft:emerald",
@@ -1376,14 +1383,14 @@
           "confirm": true
         },
         {
-          "label": "Zu meinem Ladenlokal",
+          "label": "Zu meinem Ladengebäude",
           "type": "command",
           "value": "haus home",
           "icon": "minecraft:red_bed",
           "tooltip": ""
         },
         {
-          "label": "&cLadenlokal zurückgeben",
+          "label": "&cLadengebäude zurückgeben",
           "type": "command",
           "value": "haus verkaufen",
           "icon": "minecraft:barrier",
@@ -1963,6 +1970,13 @@
           "value": "ignorieren %player%",
           "icon": "minecraft:barrier",
           "tooltip": ""
+        },
+        {
+          "label": "&cSpieler melden",
+          "type": "command",
+          "value": "melden %player%",
+          "icon": "minecraft:red_banner",
+          "tooltip": "Grund, Orte und letzte Chat-Zeilen gehen ans Team"
         },
         {
           "label": "Ins Team einladen",
@@ -2636,7 +2650,7 @@
         "&e/gs &f– zu deinem Grundstück  &e/gs setzen &f– Ankunftspunkt  &e/gs liste &f– alle Flächen",
         "&e/gs bezahlen &f– Schulden der Grundgebühr bezahlen",
         "&e/gs zurueckkaufen &f– verlorenes Land innerhalb von 7 Tagen zurückholen",
-        "&e/kosten &f– Übersicht: Grundgebühr, Ladenlokale, Schulden, Rückkauf",
+        "&e/kosten &f– Übersicht: Grundgebühr, Ladengebäude, Schulden, Rückkauf",
         "&eTaste M &f– Claim-Karte (Linksklick claimen, Rechtsklick freigeben, Shift = Chunk laden)",
         "",
         "&e&lGeld",
@@ -2651,8 +2665,8 @@
         "&e/shop &f– Admin-Shop  &e/wochenware &f– doppelter Ankauf diese Woche",
         "&e/restposten &f– Krimskrams gegen wenig Geld abgeben (Tageslimit)",
         "&e/ah &f– Auktionshaus  &e/ah verkaufen <Preis> &f– Item in der Hand anbieten  &e/ah abholen &f– Abholfach",
-        "&e/laeden &f– Läden  &e/laden setzen <Name> <Beschreibung> &f– eigenen Laden eintragen",
-        "&e/ladenlokal &f– Ladenlokale ansehen  &e/haus kaufen | home | info | verkaufen",
+        "&e/laeden &f– Läden  &e/laden setzen <Name> <Beschreibung> &f– eigenen Laden anmelden",
+        "&e/ladenlokal &f– Ladengebäude ansehen  &e/haus kaufen | home | info | verkaufen",
         "&e/auftrag &f– Auftragsbrett  &e/auftrag erstellen <Menge> <Belohnung> [Stunden]",
         "&e/vertraege &f– deine Verträge",
         "&e/vertrag anbieten <Spieler> <Betrag> <Stunden> <Strafe> <Aufgabe> &f– 0 Stunden = ohne Frist, Strafe = Vertragsstrafe bei Bruch (0 = keine). Der Auftragnehmer hinterlegt sie beim Annehmen und bekommt sie bei Erfüllung zurück.",
@@ -3811,7 +3825,7 @@
       "type": "info",
       "title": "Stadt",
       "text": [
-        "&7Alles rund um Spawn, Ladenlokale, Stadtkasse und Events."
+        "&7Alles rund um Spawn, Ladengebäude, Stadtkasse und Events."
       ],
       "buttons": [
         {
@@ -3922,7 +3936,7 @@
           "type": "group",
           "value": "",
           "icon": "minecraft:blaze_rod",
-          "tooltip": "Ladenlokale, PvP-Zonen, Schutzzonen",
+          "tooltip": "Ladengebäude, PvP-Zonen, Schutzzonen",
           "buttons": [
             {
               "label": "&6Bereiche verwalten",
@@ -3953,7 +3967,7 @@
               "tooltip": ""
             },
             {
-              "label": "&6Ladenlokale verwalten",
+              "label": "&6Ladengebäude verwalten",
               "type": "command",
               "value": "bereich ladenlokale",
               "icon": "minecraft:oak_sign",
@@ -3963,14 +3977,14 @@
           "text": []
         },
         {
-          "label": "&bLadenlokale",
+          "label": "&bLadengebäude",
           "type": "group",
           "value": "",
           "icon": "minecraft:oak_door",
           "tooltip": "",
           "buttons": [
             {
-              "label": "Ladenlokal erstellen…",
+              "label": "Ladengebäude erstellen…",
               "type": "form",
               "value": "haus admin erstellen {name} {preis}",
               "icon": "minecraft:oak_door",
@@ -3993,7 +4007,7 @@
               ]
             },
             {
-              "label": "Ladenlokal erweitern…",
+              "label": "Ladengebäude erweitern…",
               "type": "form",
               "value": "haus admin erweitern {name}",
               "icon": "minecraft:scaffolding",
@@ -4009,14 +4023,14 @@
               ]
             },
             {
-              "label": "Ladenlokal-Liste",
+              "label": "Ladengebäude-Liste",
               "type": "command",
               "value": "haus admin liste",
               "icon": "minecraft:book",
               "tooltip": ""
             },
             {
-              "label": "Ladenlokal zurücknehmen…",
+              "label": "Ladengebäude zurücknehmen…",
               "type": "form",
               "value": "haus admin zuruecknehmen {name}",
               "icon": "minecraft:barrier",
@@ -4365,7 +4379,7 @@
         }
       ],
       "section": "Admin",
-      "desc": "Spawn, Bereiche, Ladenlokale, Events",
+      "desc": "Spawn, Bereiche, Ladengebäude, Events",
       "adminOnly": true
     },
     {
@@ -4770,6 +4784,20 @@
           "icon": "minecraft:nether_star",
           "tooltip": "Mod-Updates, Spender, PvP, Parkour, Voten",
           "buttons": [
+            {
+              "label": "&aDatensicherung",
+              "type": "command",
+              "value": "datensicherung",
+              "icon": "minecraft:ender_chest",
+              "tooltip": "Kopien der Stadt-Daten, Konten und Einstellungen"
+            },
+            {
+              "label": "&bLeitfaden-Auswertung",
+              "type": "command",
+              "value": "leitfaden auswertung",
+              "icon": "minecraft:spyglass",
+              "tooltip": "Bei welchem Schritt hören Neulinge auf?"
+            },
             {
               "label": "&aTest-Checkliste",
               "type": "command",

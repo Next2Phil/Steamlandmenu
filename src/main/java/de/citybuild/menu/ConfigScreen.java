@@ -27,7 +27,7 @@ import java.util.Map;
  * Daten, Titel und Fußleiste kommen vom Steamland Core.
  */
 public class ConfigScreen extends Window {
-    private record Fld(String key, String label, String doc, String kind, String value, String def, boolean restart, List<String> options, String section) {
+    private record Fld(String key, String label, String doc, String kind, String value, String def, boolean restart, List<String> options, String section, boolean changed) {
     }
 
     private record Sec(String id, String name, String icon, String sub, List<Fld> fields) {
@@ -47,6 +47,7 @@ public class ConfigScreen extends Window {
     private String msg = "";
     private long msgAt;
     private int selected;
+    private boolean onlyChanged;
     private int secScroll;
     private int fieldScroll;
     private String search = "";
@@ -68,6 +69,7 @@ public class ConfigScreen extends Window {
         parse(json);
         if (!before.equals(mode)) {
             selected = 0;
+            onlyChanged = false;
             secScroll = 0;
             fieldScroll = 0;
             search = "";
@@ -95,7 +97,8 @@ public class ConfigScreen extends Window {
                         }
                     }
                     fl.add(new Fld(str(f, "key"), str(f, "label"), str(f, "doc"), str(f, "kind"), str(f, "value"), str(f, "def"),
-                            f.has("restart") && f.get("restart").getAsBoolean(), opts, str(so, "id")));
+                            f.has("restart") && f.get("restart").getAsBoolean(), opts, str(so, "id"),
+                            f.has("changed") ? f.get("changed").getAsBoolean() : !str(f, "kind").equals("complex") && !str(f, "value").equals(str(f, "def"))));
                 }
                 list.add(new Sec(str(so, "id"), str(so, "name"), str(so, "icon"), str(so, "sub"), fl));
             }
@@ -154,7 +157,23 @@ public class ConfigScreen extends Window {
             }
             return out;
         }
+        if (onlyChanged) {
+            return changedFields();
+        }
         return secs.isEmpty() ? List.of() : secs.get(selected).fields;
+    }
+
+    /** Alles, was vom Standard abweicht – aus allen Bereichen. */
+    private List<Fld> changedFields() {
+        List<Fld> out = new ArrayList<>();
+        for (Sec sec : secs) {
+            for (Fld f : sec.fields) {
+                if (f.changed) {
+                    out.add(f);
+                }
+            }
+        }
+        return out;
     }
 
     private int rowsVisible() {
@@ -162,7 +181,7 @@ public class ConfigScreen extends Window {
     }
 
     private int secVisible() {
-        return Math.max(1, (panelH - HEADER - FOOTER - 6) / 17);
+        return Math.max(1, (panelH - HEADER - FOOTER - 6) / 17 - 1);
     }
 
     @Override
@@ -212,6 +231,16 @@ public class ConfigScreen extends Window {
 
         // Bereiche
         int sy = top + HEADER + 3;
+        FlatButton ch = new FlatButton(left + 4, sy, SEC_W - 6, 16, Component.literal("§e" + Lang.tr("citybuildmenu.cfg.changed") + " §7(" + changedFields().size() + ")"),
+                new ItemStack(Items.SPYGLASS), FlatButton.Style.TAB, accent, () -> {
+            onlyChanged = true;
+            fieldScroll = 0;
+            search = "";
+            rebuildWidgets();
+        }).selected(search.isBlank() && onlyChanged);
+        ch.setTooltip(Tooltip.create(Component.literal(Lang.tr("citybuildmenu.cfg.changed.tip"))));
+        addRenderableWidget(ch);
+        sy += 17;
         int vis = secVisible();
         secScroll = Math.max(0, Math.min(secScroll, Math.max(0, secs.size() - vis)));
         for (int i = secScroll; i < secs.size() && i < secScroll + vis; i++) {
@@ -219,10 +248,11 @@ public class ConfigScreen extends Window {
             Sec s = secs.get(i);
             addRenderableWidget(new FlatButton(left + 4, sy, SEC_W - 6, 16, Component.literal(s.name), item(s.icon), FlatButton.Style.TAB, accent, () -> {
                 selected = idx;
+                onlyChanged = false;
                 fieldScroll = 0;
                 search = "";
                 rebuildWidgets();
-            }).selected(search.isBlank() && i == selected));
+            }).selected(search.isBlank() && !onlyChanged && i == selected));
             sy += 17;
         }
 
@@ -374,8 +404,7 @@ public class ConfigScreen extends Window {
             if (this.font.width(l) > r[2]) {
                 l = this.font.plainSubstrByWidth(l, r[2] - 6) + "…";
             }
-            boolean changed = !f.kind.equals("complex") && !f.value.equals(f.def);
-            g.drawString(this.font, Theme.adapt((changed ? "§e" : "§f") + l), r[0], r[1] + 6, t.text, false);
+            g.drawString(this.font, Theme.adapt((f.changed ? "§e" : "§f") + l), r[0], r[1] + 6, t.text, false);
             if (mouseX >= r[0] && mouseX < r[0] + r[2] && mouseY >= r[1] && mouseY < r[1] + r[3]) {
                 hover = f;
             }
@@ -395,7 +424,7 @@ public class ConfigScreen extends Window {
         }
         List<Fld> vf = visibleFields();
         if (vf.isEmpty()) {
-            g.drawString(this.font, Theme.adapt("§7" + Lang.tr("citybuildmenu.cfg.none")), left + SEC_W + 10, top + HEADER + 10, t.muted, false);
+            g.drawString(this.font, Theme.adapt("§7" + Lang.tr(onlyChanged && search.isBlank() ? "citybuildmenu.cfg.changed.none" : "citybuildmenu.cfg.none")), left + SEC_W + 10, top + HEADER + 10, t.muted, false);
         } else if (vf.size() > rowsVisible()) {
             g.drawString(this.font, (fieldScroll + 1) + "–" + Math.min(vf.size(), fieldScroll + rowsVisible()) + " / " + vf.size(),
                     left + SEC_W + 8, top + panelH - FOOTER - 10, t.muted, false);
@@ -407,6 +436,13 @@ public class ConfigScreen extends Window {
         }
         if (hover != null) {
             List<FormattedCharSequence> lines = new ArrayList<>(this.font.split(Component.literal("§6" + hover.label), 240));
+            if (onlyChanged || !search.isBlank()) {
+                for (Sec sec : secs) {
+                    if (sec.id.equals(hover.section)) {
+                        lines.addAll(this.font.split(Component.literal("§8" + sec.name), 240));
+                    }
+                }
+            }
             if (!hover.doc.isEmpty()) {
                 lines.addAll(this.font.split(Component.literal("§7" + hover.doc), 240));
             }

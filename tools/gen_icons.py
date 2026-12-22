@@ -18,7 +18,7 @@ SPEC = [
  ("travel","Reisen","#3B7DD8","✈"),("travel_places","Orte & Welten","#3B7DD8","♁"),("travel_homes","Zuhause","#3B7DD8","⌂"),("travel_tp","Teleport & Besuch","#3B7DD8","⇄"),
  ("plot","Grundstück","#4E9F3D","▦"),("plot_mine","Mein Grundstück","#4E9F3D","⚐"),("plot_costs","Kosten & Kasse","#4E9F3D","⚖"),("plot_market","Markt & Baupläne","#4E9F3D","✎"),("plot_team","Team & Vermieten","#4E9F3D","☗"),
  ("money","Geld & Beruf","#C08A22","⛃"),("money_account","Konto","#C08A22","◈"),("money_job","Beruf","#C08A22","⚒"),("money_city","Stadtkasse","#C08A22","♜"),
- ("trade","Handel","#D46F28","❖"),("trade_shop","Einkaufen","#D46F28","♦"),("trade_auction","Auktionshaus","#D46F28","☛"),("trade_myshop","Mein Laden","#D46F28","☖"),("trade_lot","Ladenlokal","#D46F28","▣"),("trade_jobs","Aufträge & Brett","#D46F28","✔"),("trade_company","Firma","#D46F28","♚"),
+ ("trade","Handel","#D46F28","❖"),("trade_shop","Einkaufen","#D46F28","♦"),("trade_auction","Auktionshaus","#D46F28","☛"),("trade_myshop","Mein Laden","#D46F28","☖"),("trade_lot","Ladengebäude","#D46F28","▣"),("trade_jobs","Aufträge & Brett","#D46F28","✔"),("trade_company","Firma","#D46F28","♚"),
  ("community","Gemeinschaft","#D24D67","♥"),("community_friends","Freunde","#D24D67","☺"),("community_mail","Post & Chat","#D24D67","✉"),("community_online","Spieler online","#D24D67","☻"),("community_police","Polizei & Recht","#D24D67","⚠"),
  ("events","Events","#9356C9","✸"),("events_tasks","Aufgaben & Kalender","#9356C9","☑"),("events_fests","Events & Feste","#9356C9","✿"),("events_luck","Glück & Belohnungen","#9356C9","♣"),("events_arena","Arena","#9356C9","⚔"),("events_vote","Wahl & Wettbewerb","#9356C9","♔"),
  ("profile","Mein Profil","#5466DB","♟"),("profile_me","Profil & Erfolge","#5466DB","✮"),("profile_rank","Aufstieg & Ranglisten","#5466DB","⬆"),
@@ -64,10 +64,16 @@ ACTIONS = [
  ("a_undo", "team", "↶"), ("a_redo", "team", "↷"), ("a_copy", "team", "❐"), ("a_history", "team", "◴"), ("a_inspect", "team", "⊙"),
  ("a_settings", "admin", "⚙"), ("a_ranks", "admin", "♛"), ("a_money", "admin", "⛃"), ("a_restart", "admin", "⟳"), ("a_lag", "admin", "⌁"),
  ("a_maintenance", "admin", "⚠"), ("a_reset", "admin", "☢"), ("a_reload", "admin", "⟲"), ("a_updates", "admin", "⬆"), ("a_function", "admin", "ƒ"),
+ ("a_rail", "travel", "☍"), ("a_freight", "money", "⇲"), ("a_tmap", "money", "✜"), ("a_loan", "money", "⟲"), ("a_mentor", "community", "☘"),
+ ("a_guestbook", "plot", "✍"), ("a_neighbors", "plot", "⌂"), ("a_paper", "help", "▤"), ("a_museum", "events", "♖"), ("a_festival", "events", "✺"),
+ ("a_firmorders", "trade", "⚒"), ("a_stats", "trade", "↗"), ("a_report", "community", "⚑"), ("a_checklist", "admin", "☑"),
+ ("a_backup", "admin", "⛁"), ("a_insight", "team", "◎"),
  ("a_stop", "admin", "✕"), ("a_add", "team", "✚"), ("a_info", "help", "ℹ"), ("a_list", "help", "☰"),
 ]
 # Zuordnung: erst zwei Wörter, dann Verb (zweites Wort), dann erstes Wort, dann Knopf-Typ.
 TWO = {
+ "schatzkarte arten": "a_tmap", "firma auftraege": "a_firmorders", "laden statistik": "a_stats", "lag verlauf": "a_history",
+ "leitfaden auswertung": "a_insight",
  "gs grenzen": "a_border", "gs rechte": "a_rights", "gs verkaufen": "a_sell", "gs liste": "a_list", "gs setzen": "a_add",
  "finanzen schuldner": "a_list", "finanzen einzahlen": "a_deposit", "finanzen urlaub": "a_calendar", "finanzen dauerauftrag": "a_pay",
  "job auftraege": "a_tasks", "laden meine": "a_myshop", "laden hilfe": "a_faq", "ah abholen": "a_withdraw", "ah verkaufen": "a_sell",
@@ -88,6 +94,9 @@ VERBS = {
            "teilnehmen", "beitreten", "ausschreiben", "erhoehen", "ziel", "ziehen", "biete", "suche"],
 }
 ONE = {
+ "bahnhof": "a_rail", "gueterbahnhof": "a_freight", "kredit": "a_loan", "pate": "a_mentor", "gaestebuch": "a_guestbook", "nachbarn": "a_neighbors",
+ "zeitung": "a_paper", "museum": "a_museum", "stadtfest": "a_festival", "melden": "a_report", "testliste": "a_checklist", "datensicherung": "a_backup",
+ "termine": "a_calendar", "kontoauszug": "a_stats", "zurueckgekehrt": "a_news",
  "spawn": "a_spawn", "home": "a_home", "sethome": "a_sethome", "listhomes": "a_list", "warps": "a_warp", "rtp": "a_rtp", "back": "a_back",
  "zurueck": "a_back", "tpa": "a_tp", "tpahere": "a_tp", "tp": "a_tp", "besuchen": "a_visit", "besucher": "a_visit", "farmwelt": "a_farm",
  "farmnether": "a_nether", "adresse": "a_address", "adressbuch": "a_address", "stadt": "a_cityfund", "woher": "a_travel",

@@ -20,6 +20,8 @@ public class ModCenterWindow extends Window {
     private static int tab;
     private static int scroll;
     private final JsonObject d;
+    /** Meldung unter der Maus: zeigt die letzten Chat-Zeilen. */
+    private JsonObject hover;
 
     private ModCenterWindow(Screen parent, JsonObject d) {
         super(parent, Component.literal(Lang.tr("citybuildmenu.mod.title")));
@@ -132,6 +134,7 @@ public class ModCenterWindow extends Window {
         List<JsonObject> rows = rows();
         int y = bodyTop() + 24, x = bodyLeft(), w = bodyWidth();
         int textW = tab <= 1 ? w - 170 : w;
+        hover = null;
         if (rows.isEmpty()) {
             g.drawCenteredString(this.font, Theme.adapt("§7" + Lang.tr("citybuildmenu.mod.empty." + TABS[tab])), x + w / 2, y + 20, t.muted);
         }
@@ -160,10 +163,30 @@ public class ModCenterWindow extends Window {
             }
             g.drawString(this.font, WinView.fit(this.font, Theme.adapt(l1), textW - 8), x + 5, y + 4, t.text, false);
             g.drawString(this.font, WinView.fit(this.font, Theme.adapt(l2), textW - 8), x + 5, y + 15, t.muted, false);
+            if (tab == 0 && r.has("chat") && mx >= x && mx < x + textW && my >= y && my < y + ROW - 3) {
+                hover = r;
+            }
             y += ROW;
         }
         if (rows.size() > visible()) {
             g.drawString(this.font, "§8" + (scroll + 1) + "–" + Math.min(rows.size(), scroll + visible()) + " / " + rows.size(), x, bodyBottom() - 8, t.muted, false);
         }
+    }
+
+    @Override
+    protected void renderOver(GuiGraphics g, int mx, int my, float pt) {
+        super.renderOver(g, mx, my, pt);
+        if (hover == null) {
+            return;
+        }
+        List<net.minecraft.util.FormattedCharSequence> lines = new ArrayList<>();
+        lines.addAll(this.font.split(Component.literal("§c" + s(hover, "about") + " §8· " + s(hover, "aboutWhere")), 280));
+        lines.addAll(this.font.split(Component.literal("§f" + s(hover, "text")), 280));
+        JsonArray chat = hover.getAsJsonArray("chat");
+        lines.addAll(this.font.split(Component.literal("§6" + Lang.tr(chat.isEmpty() ? "citybuildmenu.mod.nochat" : "citybuildmenu.mod.chat")), 280));
+        for (JsonElement e : chat) {
+            lines.addAll(this.font.split(Component.literal("§7" + e.getAsString()), 280));
+        }
+        Ui.tooltipLines(g, this.font, lines, mx, my, accent());
     }
 }
