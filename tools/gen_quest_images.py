@@ -2,13 +2,16 @@
 """Bilder fürs Steamland-Questbuch (ohne Text, damit sie in jeder Sprache passen).
 
 Ausgabe: src/main/resources/assets/citybuildmenu/textures/quests/*.png
-  portrait_ada/bruno/lotte.png  Medaillon mit Pixel-Porträt der Figur
+  portrait_<figur>.png          Medaillon mit Pixel-Porträt der Figur
   plaque.png                    Messing-Schild für Abschnitts-Überschriften (Item-Bild kommt darüber)
   wreath.png                    Zahnrad-Kranz hinter dem Kapitel-Abschluss
+  ribbon.png                    schmales Schild für beschriftete Zwischenüberschriften
+  banner_<szene>.png            Panorama über jedem Kapitel (siehe gen_quest_banners.py)
 """
 import math
 import os
 from PIL import Image, ImageDraw, ImageFilter
+import gen_quest_banners
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "src", "main", "resources", "assets", "citybuildmenu", "textures", "quests")
@@ -74,6 +77,78 @@ PORTRAITS = {
         ".kCCCCCCbCCCCCk.",
         ".kCCCCCCCCCCCCk.",
     ], {"P": (138, 79, 174), "F": (240, 230, 200), "H": (230, 195, 90), "C": (92, 47, 117), "bg": (70, 40, 84)}),
+    "kalle": ([
+        "....kkkkkkkk....",
+        "...kWWWWWWWWk...",
+        "...kWWWWWWWWk...",
+        "....kWWWWWWk....",
+        "....kwwwwwwk....",
+        "...kHssssssHk...",
+        "...kHskssksHk...",
+        "...ksPssssPsk...",
+        "...kssSSSSssk...",
+        "...ksHHmmHHsk...",
+        "....kssssssk....",
+        "...kkkSSSSkkk...",
+        "..kCCCRRRRCCCk..",
+        ".kCCCCCRRCCCCCk.",
+        ".kCCCWCCCCWCCCk.",
+        ".kCCCWCCCCWCCCk.",
+    ], {"W": (246, 242, 232), "H": (96, 62, 38), "P": (236, 150, 120), "C": (214, 208, 196), "R": (178, 52, 44), "bg": (96, 74, 40)}),
+    "nora": ([
+        "................",
+        ".....kkkkkk.....",
+        "...kkTTTTTTkk...",
+        "..kTTTTTTTTTTk..",
+        ".kkkkkkkkkkkkkk.",
+        "...kHssssssHk...",
+        "...kHskssksHk...",
+        "...kHssssssHk...",
+        "...kHssSSssHk...",
+        "...kHssmmssHkH..",
+        "....kssssssk.HH.",
+        "...kkkSSSSkkkH..",
+        "..kCCGGGGGGCCk..",
+        ".kCbCCGGGGCCCCk.",
+        ".kCCbCCCCCCCCCk.",
+        ".kCCCbCCCCCCCCk.",
+    ], {"T": (150, 108, 62), "H": (156, 62, 32), "C": (78, 104, 58), "G": (204, 170, 96), "bg": (40, 70, 44)}),
+    "gustav": ([
+        "................",
+        "....kkkkkkkk....",
+        "...kBBBbbBBBk...",
+        "...kBBBbbBBBk...",
+        "..kRRRRRRRRRRk..",
+        "..kkkkkkkkkkkk..",
+        "...kHskssksHk...",
+        "...kHssssssHk...",
+        "...kHssSSssHk...",
+        "...ksHHHHHHsk...",
+        "...kHHHmmHHHk...",
+        "...kkkSSSSkkk...",
+        "..kBBBwwwwBBBk..",
+        ".kBBBBBwwBBBBBk.",
+        ".kBBbBBBBBBbBBk.",
+        ".kBBbBBBBBBbBBk.",
+    ], {"B": (38, 48, 86), "R": (166, 44, 40), "H": (188, 186, 184), "bg": (58, 58, 72)}),
+    "kraehe": ([
+        "......kkkk......",
+        "....kkBBBBkk....",
+        "...kBBBBBBBBk...",
+        "...kBBhhhhBBk...",
+        "..kBBhhhhhhBBk..",
+        "..kBhsssssshBk..",
+        "..kBhsesseshBk..",
+        "..kBhsssssshBk..",
+        "..kBhrssssShBk..",
+        "..kBBhssmshBBk..",
+        "...kBBhsshBBk...",
+        "...kBBBSSBBBk...",
+        "..kBBBBbbBBBBk..",
+        ".kBvBBBBBBBBvBk.",
+        ".kBBvBBBBBBvBBk.",
+        ".kBBBvBBBBvBBBk.",
+    ], {"B": (44, 42, 56), "h": (24, 20, 28), "e": (92, 190, 170), "r": (96, 72, 62), "v": (78, 74, 104), "bg": (74, 80, 104)}),
 }
 COMMON = {"k": (29, 21, 18), "s": (232, 181, 143), "S": (201, 143, 107), "m": (165, 74, 60), "w": (238, 228, 208),
           "b": BRASS, "g": (111, 183, 201), "G": (216, 243, 247)}
@@ -170,12 +245,28 @@ def wreath():
     return gear_ring(128, 16, 63, 56, 44, BRASS, BRASS_LIGHT, BRASS_DARK)
 
 
+def ribbon():
+    """Schmales Messingschild 7:0,9 – die Beschriftung setzt FTB Quests darüber."""
+    w, h = 448, 58
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    for x0, x1, tip in ((0, 60, 16), (w - 1, w - 61, w - 17)):
+        d.polygon([(x0, 14), (x1, 14), (x1, h - 4), (x0, h - 4), (tip, 34)], fill=BRASS_DARK + (255,))
+    d.rounded_rectangle([34, 2, w - 35, h - 12], 8, fill=BRASS_DARK + (255,))
+    d.rounded_rectangle([36, 4, w - 37, h - 14], 7, fill=BRASS + (255,))
+    d.rounded_rectangle([40, 8, w - 41, h - 18], 5, fill=STEEL + (255,), outline=BRASS_LIGHT + (255,))
+    return img
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     for n in PORTRAITS:
         medallion(n).save(os.path.join(OUT, "portrait_%s.png" % n))
     plaque().save(os.path.join(OUT, "plaque.png"))
     wreath().save(os.path.join(OUT, "wreath.png"))
+    ribbon().save(os.path.join(OUT, "ribbon.png"))
+    for n, img in gen_quest_banners.scenes():
+        img.save(os.path.join(OUT, "banner_%s.png" % n))
     print("Bilder geschrieben nach", os.path.normpath(OUT))
 
 
