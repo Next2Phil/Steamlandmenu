@@ -959,6 +959,8 @@ def restructure(old_tabs, team):
                        "Nach Likes sortiert, Klick besucht", "Sorted by likes, click to visit"),
                      B("&aNachbarschaft", "&aNeighbourhood", "nachbarn", "minecraft:oak_fence",
                        "Wer wohnt nebenan? Nachricht an alle Nachbarn", "Who lives next door? Message all neighbours"),
+                     B("&dVerschönern", "&dBeautify", "verschoenern", "minecraft:glow_item_frame",
+                       "Straßenname, Leuchtschild, Denkmal, Feuerwerk", "Street name, neon sign, monument, fireworks"),
                      B("&dGästebuch hier", "&dGuest book here", "gaestebuch", "minecraft:writable_book",
                        "Gruß oder Like auf dem Grundstück, auf dem du stehst", "Leave a greeting or like on the plot you are standing on")],
                     [L("&fSpieler anklicken, dann &eTPA&f, &eZu mir holen &foder &eGrundstück besuchen&f. TPA muss der andere annehmen.",
@@ -1008,7 +1010,9 @@ def restructure(old_tabs, team):
                      B("&6⛃ Wirtschaftslage", "&6⛃ Economy status", "wirtschaft", "minecraft:gold_ingot",
                        "Wie gut gerade Löhne und Ankauf sind", "How good wages and buying prices are right now"),
                      B("&6Stadtkredit", "&6City loan", "kredit", "minecraft:gold_ingot",
-                       "Kleiner Kredit nach Rang, Rückzahlung in Tagesraten", "Small loan by rank, paid back in daily instalments")], text_of('Wirtschaft'), live="money"))
+                       "Kleiner Kredit nach Rang, Rückzahlung in Tagesraten", "Small loan by rank, paid back in daily instalments"),
+                     B("&6Festgeld", "&6Fixed deposit", "festgeld", "minecraft:gold_block",
+                       "Geld für 7 oder 30 Tage anlegen und Zinsen bekommen", "Put money aside for 7 or 30 days and earn interest")], text_of('Wirtschaft'), live="money"))
     tabs.append(sub(S, "Beruf", "Job", "minecraft:iron_pickaxe", "Beruf wählen, Job-Aufträge, Schatzkarte",
                     "Choose a job, job quests, treasure map",
                     [btn("job"), btn("job auftraege"),
@@ -1038,7 +1042,9 @@ def restructure(old_tabs, team):
                     [l for l in ein["text"] if "uktion" not in l], live="shops"))
     tabs.append(sub(S, "Auktionshaus", "Auction house", "minecraft:bell", "Kaufen, verkaufen, abholen, Merkliste",
                     "Buy, sell, collect, watchlist",
-                    [btn("ah"), btn("ah verkaufen {preis}"), grp("Abholfach & Merkliste", True)],
+                    [btn("ah"), btn("ah verkaufen {preis}"),
+                     B("&6Auktionen mit Geboten", "&6Auctions with bids", "auktion", "minecraft:bell",
+                       "Bieten und versteigern, Laufzeit 6, 24 oder 72 Stunden", "Bid and sell, running 6, 24 or 72 hours"), grp("Abholfach & Merkliste", True)],
                     [l for l in ein["text"] if "uktion" in l]))
     mg = pool_t["Mein Geschäft"]
     tabs.append(sub(S, "Mein Laden", "My shop", "minecraft:oak_sign", "Eigenen Laden anmelden, öffnen, schließen, Statistik",
@@ -1050,11 +1056,17 @@ def restructure(old_tabs, team):
                     "Ready-made city shops in the shop world", [grp("Ladengebäude", True)], [mg["text"][0]]))
     tabs.append(sub(S, "Aufträge & Brett", "Jobs & board", "minecraft:feather", "Auftragsbrett, Verträge, Schwarzes Brett, Handelschat",
                     "Job board, contracts, notice board, trade chat",
-                    [grp("Aufträge & Verträge", True), btn("brett"), grp("Aushang machen"), btn("handel {text}")], mg["text"][3:]))
+                    [grp("Aufträge & Verträge", True),
+                     B("&6Lieferverträge", "&6Supply contracts", "liefervertrag", "minecraft:barrel",
+                       "Jede Woche dieselbe Ware für denselben Preis", "The same goods for the same price every week"), btn("brett"), grp("Aushang machen"), btn("handel {text}")], mg["text"][3:]))
     tabs.append(sub(S, "Firma", "Company", "minecraft:gold_block", "Firma mit gemeinsamer Kasse", "Company with a shared account",
                     [grp("Firma", True),
                      B("&6Firmen-Aufträge", "&6Company orders", "firma auftraege", "minecraft:chest_minecart",
-                       "Jede Woche drei Großaufträge für die ganze Firma", "Three big orders for the whole company every week")],
+                       "Jede Woche drei Großaufträge für die ganze Firma", "Three big orders for the whole company every week"),
+                     B("&6Firmen-Büro", "&6Company office", "firma buero", "minecraft:lectern",
+                       "Rollen, Wochenlohn und Tageslimit", "Roles, weekly wage and daily limit"),
+                     B("&6Firmen-Kontoauszug", "&6Company statement", "firma auszug", "minecraft:paper",
+                       "Alle Buchungen vom Firmenkonto", "Every booking on the company account")],
                     [L("&6Firma: &fgemeinsame Kasse, eigener Chat (/fc) und ein Kürzel vor dem Namen.",
                        "&6Company: &fshared account, own chat (/fc) and a tag in front of your name.")]))
 
@@ -1378,6 +1390,8 @@ def team_tabs():
         B("&6⚙ Einstellungen", "&6⚙ Settings", "einstellungen", "minecraft:comparator"),
         B("&6⚙ Mod-Einstellungen", "&6⚙ Mod settings", "modeinstellungen", "minecraft:command_block",
           "Einstellungen aller Mods – mit Sicherung und Rückgängig", "Settings of all mods – with backup and undo"),
+        B("&6Verdienst-Rechner", "&6Earnings calculator", "verdienst", "minecraft:comparator",
+          "Was bringen Berufe und Belohnungen pro Stunde?", "What do jobs and rewards earn per hour?"),
         B("&6⛃ Wirtschafts-Zentrale", "&6⛃ Economy center", "wirtschaft", "minecraft:gold_block",
           "Lage, Stellknöpfe, Warnungen und Notbremse", "Status, knobs, warnings and emergency brake"),
         G("&eRänge & Geld", "&eRanks & money", "minecraft:golden_helmet", "Spieler-Rechte verwalten", "Manage player rights", [
@@ -1457,7 +1471,7 @@ if __name__ == '__main__':
         src = json.load(open(OUT_SRC[lang], encoding='utf-8'))
         cfg = {k: v for k, v in src.items() if k != 'tabs'}
         cfg = {k: v for k, v in cfg.items() if k != 'sections'}
-        cfg['configVersion'] = 42
+        cfg['configVersion'] = 43
         cfg['serverAddress'] = 'city.steamland-n2p.de'
         cfg['firstJoinTab'] = 'Start'
         cfg['sections'], cfg['tabs'] = build()

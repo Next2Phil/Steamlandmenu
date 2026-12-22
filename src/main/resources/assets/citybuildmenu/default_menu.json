@@ -1,5 +1,5 @@
 {
-  "configVersion": 42,
+  "configVersion": 43,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -572,6 +572,13 @@
           "tooltip": "Wer wohnt nebenan? Nachricht an alle Nachbarn"
         },
         {
+          "label": "&dVerschönern",
+          "type": "command",
+          "value": "verschoenern",
+          "icon": "minecraft:glow_item_frame",
+          "tooltip": "Straßenname, Leuchtschild, Denkmal, Feuerwerk"
+        },
+        {
           "label": "&dGästebuch hier",
           "type": "command",
           "value": "gaestebuch",
@@ -1054,6 +1061,13 @@
           "value": "kredit",
           "icon": "minecraft:gold_ingot",
           "tooltip": "Kleiner Kredit nach Rang, Rückzahlung in Tagesraten"
+        },
+        {
+          "label": "&6Festgeld",
+          "type": "command",
+          "value": "festgeld",
+          "icon": "minecraft:gold_block",
+          "tooltip": "Geld für 7 oder 30 Tage anlegen und Zinsen bekommen"
         }
       ],
       "section": "Geld & Beruf",
@@ -1264,6 +1278,13 @@
               "h": "Das Item in deiner Hand wird angeboten"
             }
           ]
+        },
+        {
+          "label": "&6Auktionen mit Geboten",
+          "type": "command",
+          "value": "auktion",
+          "icon": "minecraft:bell",
+          "tooltip": "Bieten und versteigern, Laufzeit 6, 24 oder 72 Stunden"
         },
         {
           "label": "Abholfach",
@@ -1502,6 +1523,13 @@
           ]
         },
         {
+          "label": "&6Lieferverträge",
+          "type": "command",
+          "value": "liefervertrag",
+          "icon": "minecraft:barrel",
+          "tooltip": "Jede Woche dieselbe Ware für denselben Preis"
+        },
+        {
           "label": "&6Schwarzes Brett",
           "type": "command",
           "value": "brett",
@@ -1654,6 +1682,20 @@
           "value": "firma auftraege",
           "icon": "minecraft:chest_minecart",
           "tooltip": "Jede Woche drei Großaufträge für die ganze Firma"
+        },
+        {
+          "label": "&6Firmen-Büro",
+          "type": "command",
+          "value": "firma buero",
+          "icon": "minecraft:lectern",
+          "tooltip": "Rollen, Wochenlohn und Tageslimit"
+        },
+        {
+          "label": "&6Firmen-Kontoauszug",
+          "type": "command",
+          "value": "firma auszug",
+          "icon": "minecraft:paper",
+          "tooltip": "Alle Buchungen vom Firmenkonto"
         }
       ],
       "section": "Handel",
@@ -4405,6 +4447,13 @@
           "value": "modeinstellungen",
           "icon": "minecraft:command_block",
           "tooltip": "Einstellungen aller Mods – mit Sicherung und Rückgängig"
+        },
+        {
+          "label": "&6Verdienst-Rechner",
+          "type": "command",
+          "value": "verdienst",
+          "icon": "minecraft:comparator",
+          "tooltip": "Was bringen Berufe und Belohnungen pro Stunde?"
         },
         {
           "label": "&6⛃ Wirtschafts-Zentrale",

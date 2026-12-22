@@ -1,5 +1,5 @@
 {
-  "configVersion": 42,
+  "configVersion": 43,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -574,6 +574,13 @@
           "tooltip": "Who lives next door? Message all neighbours"
         },
         {
+          "label": "&dBeautify",
+          "type": "command",
+          "value": "verschoenern",
+          "icon": "minecraft:glow_item_frame",
+          "tooltip": "Street name, neon sign, monument, fireworks"
+        },
+        {
           "label": "&dGuest book here",
           "type": "command",
           "value": "gaestebuch",
@@ -1056,6 +1063,13 @@
           "value": "kredit",
           "icon": "minecraft:gold_ingot",
           "tooltip": "Small loan by rank, paid back in daily instalments"
+        },
+        {
+          "label": "&6Fixed deposit",
+          "type": "command",
+          "value": "festgeld",
+          "icon": "minecraft:gold_block",
+          "tooltip": "Put money aside for 7 or 30 days and earn interest"
         }
       ],
       "section": "Money & job",
@@ -1265,6 +1279,13 @@
               "h": "The item in your hand is listed"
             }
           ]
+        },
+        {
+          "label": "&6Auctions with bids",
+          "type": "command",
+          "value": "auktion",
+          "icon": "minecraft:bell",
+          "tooltip": "Bid and sell, running 6, 24 or 72 hours"
         },
         {
           "label": "Pickup box",
@@ -1503,6 +1524,13 @@
           ]
         },
         {
+          "label": "&6Supply contracts",
+          "type": "command",
+          "value": "liefervertrag",
+          "icon": "minecraft:barrel",
+          "tooltip": "The same goods for the same price every week"
+        },
+        {
           "label": "&6Notice board",
           "type": "command",
           "value": "brett",
@@ -1655,6 +1683,20 @@
           "value": "firma auftraege",
           "icon": "minecraft:chest_minecart",
           "tooltip": "Three big orders for the whole company every week"
+        },
+        {
+          "label": "&6Company office",
+          "type": "command",
+          "value": "firma buero",
+          "icon": "minecraft:lectern",
+          "tooltip": "Roles, weekly wage and daily limit"
+        },
+        {
+          "label": "&6Company statement",
+          "type": "command",
+          "value": "firma auszug",
+          "icon": "minecraft:paper",
+          "tooltip": "Every booking on the company account"
         }
       ],
       "section": "Trade",
@@ -4407,6 +4449,13 @@
           "value": "modeinstellungen",
           "icon": "minecraft:command_block",
           "tooltip": "Settings of all mods – with backup and undo"
+        },
+        {
+          "label": "&6Earnings calculator",
+          "type": "command",
+          "value": "verdienst",
+          "icon": "minecraft:comparator",
+          "tooltip": "What do jobs and rewards earn per hour?"
         },
         {
           "label": "&6⛃ Economy center",
