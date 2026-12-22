@@ -50,7 +50,7 @@ ACTIONS = [
  ("a_police", "community", "⚠"), ("a_jail", "community", "▥"), ("a_wanted", "community", "◎"), ("a_bounty", "community", "✛"),
  ("a_appeal", "community", "⚖"),
  ("a_tasks", "events", "☑"), ("a_calendar", "events", "☼"), ("a_streak", "events", "ϟ"), ("a_season", "events", "❄"), ("a_crates", "events", "❒"),
- ("a_lotto", "events", "♣"), ("a_vote", "events", "✔"), ("a_election", "events", "♔"), ("a_contest", "events", "✿"), ("a_arena", "events", "⚔"),
+ ("a_lotto", "events", "♣"), ("a_vote", "events", "✔"), ("a_election", "events", "♔"), ("a_contest", "events", "✿"), ("a_arena", "events", "⚔"), ("a_dungeon", "events", "⚙"), ("a_emergency", "events", "⚠"), ("a_daily", "events", "➀"), ("a_cargo", "events", "⇶"), ("a_paths", "profile", "⇅"), ("a_review", "profile", "✦"),
  ("a_parkour", "events", "↟"), ("a_event", "events", "✸"), ("a_project", "events", "⚑"), ("a_gangwar", "events", "☠"), ("a_leaderboard", "events", "♕"),
  ("a_achievements", "profile", "✮"), ("a_titles", "profile", "❦"), ("a_rankup", "profile", "⬆"), ("a_playtime", "profile", "◷"), ("a_sit", "profile", "⚲"),
  ("a_mount", "profile", "♞"),
@@ -87,7 +87,7 @@ TWO = {
  "steamland farm": "a_farm", "steamland info": "a_info", "steamland reload": "a_reload", "steamland markt_reset": "a_reset",
  "steamland arena_reset": "a_reset", "steamland rezepte": "a_list", "steamland wochenware_neu": "a_weekly", "neustart status": "a_info",
  "wartung status": "a_info", "co inspect": "a_inspect", "co lookup": "a_history", "co rollback": "a_undo", "co restore": "a_redo",
- "firma buero": "a_office", "galerie platz": "a_gallery", "rundfahrt einrichten": "a_tour", "discord trennen": "a_stop", "firma auszug": "a_firmlog", "ftbranks reload": "a_reload", "geld geben": "a_money", "titel geben": "a_titles", "sonderangebote verwalten": "a_notes",
+ "firma buero": "a_office", "galerie platz": "a_gallery", "notfall ort": "a_emergency", "notfall weg": "a_emergency", "notfall start": "a_emergency", "zugladung start": "a_cargo", "dungeon stopp": "a_stop", "rundfahrt einrichten": "a_tour", "discord trennen": "a_stop", "firma auszug": "a_firmlog", "ftbranks reload": "a_reload", "geld geben": "a_money", "titel geben": "a_titles", "sonderangebote verwalten": "a_notes",
  "gefaengnis besuchen": "a_visit", "gefaengnis liste": "a_list", "gefaengnis frei": "a_stop", "einspruch liste": "a_list",
  "stadtkasse spenden": "a_donate", "stadtkasse auszahlen": "a_withdraw", "mietvertrag liste": "a_list", "freunde anfragen": "a_add",
  "discord verknuepfen": "a_discord", "vote test": "a_vote", "spender danke": "a_donate", "pvp anstellen": "a_add",
@@ -99,7 +99,7 @@ VERBS = {
            "teilnehmen", "beitreten", "ausschreiben", "erhoehen", "ziel", "ziehen", "biete", "suche"],
 }
 ONE = {
- "bahnhof": "a_rail", "bahntrasse": "a_corridor", "fahrkarte": "a_fare", "luftschiff": "a_ship", "viertel": "a_district", "maschinen": "a_machines", "galerie": "a_gallery", "gueterbahnhof": "a_freight", "kredit": "a_loan", "festgeld": "a_savings", "auktion": "a_bids", "liefervertrag": "a_supply", "verschoenern": "a_beautify", "verdienst": "a_earnings", "pate": "a_mentor", "gaestebuch": "a_guestbook", "nachbarn": "a_neighbors",
+ "dungeon": "a_dungeon", "notfall": "a_emergency", "tageswettbewerb": "a_daily", "zugladung": "a_cargo", "spezialisierung": "a_paths", "rueckblick": "a_review", "bahnhof": "a_rail", "bahntrasse": "a_corridor", "fahrkarte": "a_fare", "luftschiff": "a_ship", "viertel": "a_district", "maschinen": "a_machines", "galerie": "a_gallery", "gueterbahnhof": "a_freight", "kredit": "a_loan", "festgeld": "a_savings", "auktion": "a_bids", "liefervertrag": "a_supply", "verschoenern": "a_beautify", "verdienst": "a_earnings", "pate": "a_mentor", "gaestebuch": "a_guestbook", "nachbarn": "a_neighbors",
  "zeitung": "a_paper", "rundfahrt": "a_tour", "einrichtung": "a_setup", "museum": "a_museum", "stadtfest": "a_festival", "melden": "a_report", "testliste": "a_checklist", "datensicherung": "a_backup",
  "termine": "a_calendar", "kontoauszug": "a_stats", "zurueckgekehrt": "a_news",
  "spawn": "a_spawn", "home": "a_home", "sethome": "a_sethome", "listhomes": "a_list", "warps": "a_warp", "rtp": "a_rtp", "back": "a_back",

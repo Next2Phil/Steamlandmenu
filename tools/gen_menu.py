@@ -1036,7 +1036,12 @@ def restructure(old_tabs, team):
                        "Geld für 7 oder 30 Tage anlegen und Zinsen bekommen", "Put money aside for 7 or 30 days and earn interest")], text_of('Wirtschaft'), live="money"))
     tabs.append(sub(S, "Beruf", "Job", "minecraft:iron_pickaxe", "Beruf wählen, Job-Aufträge, Schatzkarte",
                     "Choose a job, job quests, treasure map",
-                    [btn("job"), btn("job auftraege"),
+                    [btn("job"),
+                     B("&6Spezialisierung", "&6Specialisation", "spezialisierung", "minecraft:compass",
+                       "Ab Level 25: einer von zwei Wegen, mehr Lohn", "From level 25: one of two paths, higher wages"),
+                     btn("job auftraege"),
+                     B("&6Große Zugladung", "&6Big train load", "zugladung", "minecraft:chest_minecart",
+                       "Einmal pro Woche liefern alle gemeinsam", "Once a week everyone delivers together"),
                      B("&6Güterbahnhof", "&6Freight yard", "gueterbahnhof", "minecraft:chest_minecart",
                        "Logistiker: Lieferungen hier abgeben", "Logisticians: hand in deliveries here"),
                      B("&eSchatzkarten-Sammlung", "&eTreasure map collection", "schatzkarte arten", "minecraft:brush",
@@ -1122,13 +1127,18 @@ def restructure(old_tabs, team):
     ev = pool_t["Events & Gewinne"]
     tabs.append(sub(S, "Aufgaben & Kalender", "Tasks & calendar", "minecraft:writable_book", "Tagesaufgaben, Monatskalender, Anmelde-Serie",
                     "Daily tasks, monthly calendar, login streak",
-                    [btn("aufgaben"), btn("kalender"), btn("serie")], ev["text"][:2], live="tasks"))
+                    [btn("aufgaben"),
+                     B("&6Tageswettbewerb", "&6Daily contest", "tageswettbewerb", "minecraft:fishing_rod",
+                       "Jeden Tag eine andere Aufgabe mit Preisen", "A different challenge with prizes every day"),
+                     btn("kalender"), btn("serie")], ev["text"][:2], live="tasks"))
     tabs.append(sub(S, "Events & Feste", "Events & festivals", "minecraft:firework_rocket", "Server-Event, Gemeinschaftsprojekt, Saison",
                     "Server event, community project, season",
                     [B("&d▦ Termine", "&d▦ Schedule", "termine", "minecraft:clock",
                        "Monatskalender mit Events, Lotto, Projekten und Neustarts – mit Erinnerung", "Monthly calendar with events, lottery, projects and restarts – with reminders"),
                      B("&dStadtfest", "&dCity festival", "stadtfest", "minecraft:firework_star",
                        "Einmal im Monat: Feuerwerk, mehr Lohn, Spiele", "Once a month: fireworks, higher wages, games"),
+                     B("&cNotfall", "&cEmergency", "notfall weg", "minecraft:bell",
+                       "Zeigt den Weg, wenn gerade etwas passiert ist", "Shows the way when something has just happened"),
                      btn("event"), btn("projekt"), btn("saison"),
                      B("&6Stadtmuseum", "&6City museum", "museum", "minecraft:brush",
                        "Seltene Funde spenden, Sammlungen füllen", "Donate rare finds, complete collections")], ev["text"][2:4]))
@@ -1137,9 +1147,11 @@ def restructure(old_tabs, team):
                     [L("&6Belohnungskiste: &fSchlüssel gibt es fürs Voten, Spielzeit, Erfolge und Parkour. &eLotto: &fsonntags wird gezogen.",
                        "&6Reward crate: &fkeys come from voting, playtime, achievements and parkour. &eLottery: &fdrawn on Sundays.")]))
     ar = pool_t["Arena"]
-    tabs.append(sub(S, "Arena", "Arena", "minecraft:iron_sword", "PvP-Arena, Wellen-Arena, Bandenkrieg",
-                    "PvP arena, wave arena, gang war",
-                    [grp("⚔ PvP-Arena"), btn("arena"), btn("arena beitreten"), btn("arena verlassen"), btn("bandenkrieg")],
+    tabs.append(sub(S, "Arena", "Arena", "minecraft:iron_sword", "Dungeon, PvP-Arena, Wellen-Arena, Bandenkrieg",
+                    "Dungeon, PvP arena, wave arena, gang war",
+                    [B("&6Dungeon", "&6Dungeon", "dungeon", "minecraft:blast_furnace",
+                       "Für 2 bis 5 Spieler: Rätsel, Boss und eigene Beute für jeden", "For 2 to 5 players: puzzles, a boss and loot for everyone"),
+                     grp("⚔ PvP-Arena"), btn("arena"), btn("arena beitreten"), btn("arena verlassen"), btn("bandenkrieg")],
                     grp_text("⚔ PvP-Arena") + [""] + ar["text"]))
     tabs.append(sub(S, "Wahl & Wettbewerb", "Election & contest", "minecraft:golden_helmet", "Bürgermeisterwahl und Bauwettbewerb",
                     "Mayor election and build contest", [grp("Wahl & Wettbewerb", True)], ev["text"][4:]))
@@ -1150,7 +1162,10 @@ def restructure(old_tabs, team):
     me = pool_t["Ich & Fortschritt"]
     tabs.append(sub(S, "Profil & Erfolge", "Profile & achievements", "minecraft:player_head", "Steckbrief, Erfolge, Titel",
                     "Profile, achievements, titles",
-                    [btn("profil"), btn("erfolge"), btn("titel"), btn("", "advancements"), btn("sit")], me["text"][:2]))
+                    [btn("profil"), btn("erfolge"), btn("titel"),
+                     B("&dJahresrückblick", "&dYear in review", "rueckblick", "minecraft:clock",
+                       "Dein Jahr auf Steamland in Zahlen", "Your year on Steamland in numbers"),
+                     btn("", "advancements"), btn("sit")], me["text"][:2]))
     tabs.append(sub(S, "Aufstieg & Ranglisten", "Rank-up & leaderboards", "minecraft:gold_block", "Rang aufsteigen, Spielzeit, Bestenlisten",
                     "Rank up, playtime, leaderboards",
                     [btn("aufstieg"), btn("rangliste"), btn("spielzeit")], me["text"][2:], live="stage"))
@@ -1398,6 +1413,13 @@ def team_tabs():
             B("Bauwettbewerb beenden", "End build contest", "wettbewerb ende", "minecraft:barrier"),
             B("&6Galerie-Platz hier", "&6Gallery place here", "galerie platz", "minecraft:item_frame",
               "Hier erscheint ein Siegerbau als kleines Modell", "A winning build appears here as a small model"),
+            B("&cNotfall-Ort hier", "&cEmergency place here", "notfall ort", "minecraft:compass",
+              "Ab 3 Orten passieren Notfälle nur noch dort", "With 3 or more places, emergencies only happen there"),
+            B("Stromausfall auslösen", "Trigger power cut", "notfall start strom", "minecraft:redstone_lamp", confirm=True),
+            B("Rohrbruch auslösen", "Trigger burst pipe", "notfall start rohr", "minecraft:copper_ingot", confirm=True),
+            B("Bankraub auslösen", "Trigger bank robbery", "notfall start bank", "minecraft:crossbow", confirm=True),
+            B("Zugladung starten", "Start train load", "zugladung start", "minecraft:chest_minecart", confirm=True),
+            B("Dungeon-Gruppen beenden", "End dungeon groups", "dungeon stopp", "minecraft:barrier", confirm=True),
         ]),
         G("&eGemeinschaftsprojekt", "&eCommunity project", "minecraft:beacon", "", "", [
             B("&aAus Vorlage starten", "&aStart from template", "projekt vorlage", "minecraft:book"),
@@ -1560,7 +1582,7 @@ if __name__ == '__main__':
         src = json.load(open(OUT_SRC[lang], encoding='utf-8'))
         cfg = {k: v for k, v in src.items() if k != 'tabs'}
         cfg = {k: v for k, v in cfg.items() if k not in ('sections', 'simpleTabs')}
-        cfg['configVersion'] = 45
+        cfg['configVersion'] = 46
         cfg['serverAddress'] = 'city.steamland-n2p.de'
         cfg['firstJoinTab'] = 'Start'
         cfg['sections'], cfg['tabs'] = build()

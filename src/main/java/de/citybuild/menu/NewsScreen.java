@@ -289,7 +289,8 @@ public class NewsScreen extends Window {
     private static final java.util.Set<String> SAFE = java.util.Set.of("warp", "warps", "spawn", "besuchen", "event", "news", "regeln",
             "hilfe", "faq", "shop", "ah", "laeden", "kalender", "aufgaben", "wahl", "wettbewerb", "arena", "projekt", "rangliste",
             "saison", "lotto", "kisten", "vote", "spenden", "leitfaden", "befehle", "discord", "farmwelt", "stadt", "wochenware",
-            "sonderangebote", "restposten", "schaufenster", "brett", "profil", "erfolge");
+            "sonderangebote", "restposten", "schaufenster", "brett", "profil", "erfolge", "dungeon", "notfall", "zugladung", "tageswettbewerb",
+            "spezialisierung", "rueckblick");
 
     static boolean safeCommand(String cmd) {
         String first = cmd.split("\\s+", 2)[0].toLowerCase(java.util.Locale.ROOT);

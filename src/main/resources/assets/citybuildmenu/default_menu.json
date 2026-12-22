@@ -1,5 +1,5 @@
 {
-  "configVersion": 45,
+  "configVersion": 46,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -1136,11 +1136,25 @@
           "tooltip": ""
         },
         {
+          "label": "&6Spezialisierung",
+          "type": "command",
+          "value": "spezialisierung",
+          "icon": "minecraft:compass",
+          "tooltip": "Ab Level 25: einer von zwei Wegen, mehr Lohn"
+        },
+        {
           "label": "&eJob-Aufträge",
           "type": "command",
           "value": "job auftraege",
           "icon": "minecraft:writable_book",
           "tooltip": "3 neue jeden Tag"
+        },
+        {
+          "label": "&6Große Zugladung",
+          "type": "command",
+          "value": "zugladung",
+          "icon": "minecraft:chest_minecart",
+          "tooltip": "Einmal pro Woche liefern alle gemeinsam"
         },
         {
           "label": "&6Güterbahnhof",
@@ -2263,6 +2277,13 @@
           "tooltip": ""
         },
         {
+          "label": "&6Tageswettbewerb",
+          "type": "command",
+          "value": "tageswettbewerb",
+          "icon": "minecraft:fishing_rod",
+          "tooltip": "Jeden Tag eine andere Aufgabe mit Preisen"
+        },
+        {
           "label": "&dMonatskalender",
           "type": "command",
           "value": "kalender",
@@ -2305,6 +2326,13 @@
           "value": "stadtfest",
           "icon": "minecraft:firework_star",
           "tooltip": "Einmal im Monat: Feuerwerk, mehr Lohn, Spiele"
+        },
+        {
+          "label": "&cNotfall",
+          "type": "command",
+          "value": "notfall weg",
+          "icon": "minecraft:bell",
+          "tooltip": "Zeigt den Weg, wenn gerade etwas passiert ist"
         },
         {
           "label": "&aServer-Event",
@@ -2399,6 +2427,13 @@
       ],
       "buttons": [
         {
+          "label": "&6Dungeon",
+          "type": "command",
+          "value": "dungeon",
+          "icon": "minecraft:blast_furnace",
+          "tooltip": "Für 2 bis 5 Spieler: Rätsel, Boss und eigene Beute für jeden"
+        },
+        {
           "label": "&6PvP-Arena",
           "type": "group",
           "value": "",
@@ -2489,7 +2524,7 @@
         }
       ],
       "section": "Events",
-      "desc": "PvP-Arena, Wellen-Arena, Bandenkrieg"
+      "desc": "Dungeon, PvP-Arena, Wellen-Arena, Bandenkrieg"
     },
     {
       "name": "Wahl & Wettbewerb",
@@ -2597,6 +2632,13 @@
           "value": "titel",
           "icon": "minecraft:name_tag",
           "tooltip": ""
+        },
+        {
+          "label": "&dJahresrückblick",
+          "type": "command",
+          "value": "rueckblick",
+          "icon": "minecraft:clock",
+          "tooltip": "Dein Jahr auf Steamland in Zahlen"
         },
         {
           "label": "Fortschritte (Minecraft)",
@@ -4381,6 +4423,53 @@
               "value": "galerie platz",
               "icon": "minecraft:item_frame",
               "tooltip": "Hier erscheint ein Siegerbau als kleines Modell"
+            },
+            {
+              "label": "&cNotfall-Ort hier",
+              "type": "command",
+              "value": "notfall ort",
+              "icon": "minecraft:compass",
+              "tooltip": "Ab 3 Orten passieren Notfälle nur noch dort"
+            },
+            {
+              "label": "Stromausfall auslösen",
+              "type": "command",
+              "value": "notfall start strom",
+              "icon": "minecraft:redstone_lamp",
+              "tooltip": "",
+              "confirm": true
+            },
+            {
+              "label": "Rohrbruch auslösen",
+              "type": "command",
+              "value": "notfall start rohr",
+              "icon": "minecraft:copper_ingot",
+              "tooltip": "",
+              "confirm": true
+            },
+            {
+              "label": "Bankraub auslösen",
+              "type": "command",
+              "value": "notfall start bank",
+              "icon": "minecraft:crossbow",
+              "tooltip": "",
+              "confirm": true
+            },
+            {
+              "label": "Zugladung starten",
+              "type": "command",
+              "value": "zugladung start",
+              "icon": "minecraft:chest_minecart",
+              "tooltip": "",
+              "confirm": true
+            },
+            {
+              "label": "Dungeon-Gruppen beenden",
+              "type": "command",
+              "value": "dungeon stopp",
+              "icon": "minecraft:barrier",
+              "tooltip": "",
+              "confirm": true
             }
           ],
           "text": []

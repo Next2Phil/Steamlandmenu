@@ -1,5 +1,5 @@
 {
-  "configVersion": 45,
+  "configVersion": 46,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -1138,11 +1138,25 @@
           "tooltip": ""
         },
         {
+          "label": "&6Specialisation",
+          "type": "command",
+          "value": "spezialisierung",
+          "icon": "minecraft:compass",
+          "tooltip": "From level 25: one of two paths, higher wages"
+        },
+        {
           "label": "&eJob quests",
           "type": "command",
           "value": "job auftraege",
           "icon": "minecraft:writable_book",
           "tooltip": "3 new ones every day"
+        },
+        {
+          "label": "&6Big train load",
+          "type": "command",
+          "value": "zugladung",
+          "icon": "minecraft:chest_minecart",
+          "tooltip": "Once a week everyone delivers together"
         },
         {
           "label": "&6Freight yard",
@@ -2264,6 +2278,13 @@
           "tooltip": ""
         },
         {
+          "label": "&6Daily contest",
+          "type": "command",
+          "value": "tageswettbewerb",
+          "icon": "minecraft:fishing_rod",
+          "tooltip": "A different challenge with prizes every day"
+        },
+        {
           "label": "&dMonthly calendar",
           "type": "command",
           "value": "kalender",
@@ -2306,6 +2327,13 @@
           "value": "stadtfest",
           "icon": "minecraft:firework_star",
           "tooltip": "Once a month: fireworks, higher wages, games"
+        },
+        {
+          "label": "&cEmergency",
+          "type": "command",
+          "value": "notfall weg",
+          "icon": "minecraft:bell",
+          "tooltip": "Shows the way when something has just happened"
         },
         {
           "label": "&aServer event",
@@ -2400,6 +2428,13 @@
       ],
       "buttons": [
         {
+          "label": "&6Dungeon",
+          "type": "command",
+          "value": "dungeon",
+          "icon": "minecraft:blast_furnace",
+          "tooltip": "For 2 to 5 players: puzzles, a boss and loot for everyone"
+        },
+        {
           "label": "&6PvP arena",
           "type": "group",
           "value": "",
@@ -2490,7 +2525,7 @@
         }
       ],
       "section": "Events",
-      "desc": "PvP arena, wave arena, gang war"
+      "desc": "Dungeon, PvP arena, wave arena, gang war"
     },
     {
       "name": "Election & contest",
@@ -2598,6 +2633,13 @@
           "value": "titel",
           "icon": "minecraft:name_tag",
           "tooltip": ""
+        },
+        {
+          "label": "&dYear in review",
+          "type": "command",
+          "value": "rueckblick",
+          "icon": "minecraft:clock",
+          "tooltip": "Your year on Steamland in numbers"
         },
         {
           "label": "Advancements (Minecraft)",
@@ -4383,6 +4425,53 @@
               "value": "galerie platz",
               "icon": "minecraft:item_frame",
               "tooltip": "A winning build appears here as a small model"
+            },
+            {
+              "label": "&cEmergency place here",
+              "type": "command",
+              "value": "notfall ort",
+              "icon": "minecraft:compass",
+              "tooltip": "With 3 or more places, emergencies only happen there"
+            },
+            {
+              "label": "Trigger power cut",
+              "type": "command",
+              "value": "notfall start strom",
+              "icon": "minecraft:redstone_lamp",
+              "tooltip": "",
+              "confirm": true
+            },
+            {
+              "label": "Trigger burst pipe",
+              "type": "command",
+              "value": "notfall start rohr",
+              "icon": "minecraft:copper_ingot",
+              "tooltip": "",
+              "confirm": true
+            },
+            {
+              "label": "Trigger bank robbery",
+              "type": "command",
+              "value": "notfall start bank",
+              "icon": "minecraft:crossbow",
+              "tooltip": "",
+              "confirm": true
+            },
+            {
+              "label": "Start train load",
+              "type": "command",
+              "value": "zugladung start",
+              "icon": "minecraft:chest_minecart",
+              "tooltip": "",
+              "confirm": true
+            },
+            {
+              "label": "End dungeon groups",
+              "type": "command",
+              "value": "dungeon stopp",
+              "icon": "minecraft:barrier",
+              "tooltip": "",
+              "confirm": true
             }
           ],
           "text": []
