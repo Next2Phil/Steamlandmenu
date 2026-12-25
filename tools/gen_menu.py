@@ -771,6 +771,7 @@ ICONS = {
     "Grundstück": "plot",
     "Mein Grundstück": "plot_mine",
     "Kosten & Kasse": "plot_costs",
+    "Bauen & Nachbarn": "plot_build",
     "Markt & Baupläne": "plot_market",
     "Team & Vermieten": "plot_team",
     "Geld & Beruf": "money",
@@ -1030,6 +1031,20 @@ def restructure(old_tabs, team):
                        "Grüße und Likes deiner Besucher", "Greetings and likes from your visitors")],
                     text_of('Grundstück kurz'), live="plot"))
     tabs[-1]["buttons"][0]["label"] = L("&aZu meinem Grundstück", "&aTo my plot")
+    tabs.append(sub(S, "Bauen & Nachbarn", "Building & neighbours", "minecraft:bricks", "Straßen, Bautagebuch, Farbberater, Gemeinschaftsgarten",
+                    "Roads, building diary, colour adviser, community garden",
+                    [B("&bBautagebuch", "&bBuilding diary", "bautagebuch", "minecraft:spyglass",
+                       "Bilder deines Grundstücks, vorher und nachher im Vergleich", "Pictures of your plot, before and after side by side"),
+                     B("&dFarbberater", "&dColour adviser", "farben", "minecraft:brush",
+                       "Findet passende Blöcke zum Block in deiner Hand", "Finds blocks that match the block in your hand"),
+                     B("&6Straßen der Stadt", "&6City roads", "strassen", "minecraft:lantern",
+                       "Geplante und fertige Straßen mit Verlauf", "Planned and finished roads with their route"),
+                     B("&aViertel-Garten", "&aCommunity garden", "garten", "minecraft:wheat",
+                       "Gemeinsam pflanzen und ernten, hilft deinem Viertel", "Plant and harvest together, helps your district")],
+                    [L("&6Straßen: &fsobald genug Nachbarn nah beieinander wohnen, baut die Stadt von selbst eine Straße. 24 Stunden vorher wird sie angekündigt.",
+                       "&6Roads: &fas soon as enough neighbours live close together, the city builds a road on its own. It is announced 24 hours ahead."),
+                     L("&bBautagebuch: &fmach das zweite Bild mit „Gleicher Blick“, dann passt der Vergleich genau.",
+                       "&bBuilding diary: &ftake the second picture with “Same view” so the comparison lines up exactly.")]))
     tabs.append(sub(S, "Kosten & Kasse", "Costs & fund", "minecraft:gold_block", "Gebühren, Rechnungen, Kasse, Urlaub",
                     "Fees, bills, fund, vacation",
                     [btn("finanzen"), btn("finanzen bezahlen"), grp("Kasse & Urlaub", True)], grp_text("Kasse & Urlaub"), live="bills"))
@@ -1649,7 +1664,7 @@ if __name__ == '__main__':
         src = json.load(open(OUT_SRC[lang], encoding='utf-8'))
         cfg = {k: v for k, v in src.items() if k != 'tabs'}
         cfg = {k: v for k, v in cfg.items() if k not in ('sections', 'simpleTabs')}
-        cfg['configVersion'] = 49
+        cfg['configVersion'] = 50
         cfg['serverAddress'] = 'city.steamland-n2p.de'
         cfg['firstJoinTab'] = 'Start'
         cfg['sections'], cfg['tabs'] = build()

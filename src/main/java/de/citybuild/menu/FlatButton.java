@@ -254,7 +254,7 @@ public class FlatButton extends AbstractButton {
                 int maxW = right - textX;
                 // passt es auch klein nicht, fallen ganze Wörter hinten weg (die Seite selbst nennt den vollen Namen)
                 for (int cut = label.lastIndexOf(' '); cut > 0 && font.width(label) * 0.8f > maxW; cut = label.lastIndexOf(' ')) {
-                    label = label.substring(0, cut);
+                    label = label.substring(0, cut).replaceAll("[ &–-]+$", "");
                 }
                 if (font.width(label) > maxW && font.width(label) * 0.8f <= maxW) {
                     g.pose().pushPose();

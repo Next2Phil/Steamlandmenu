@@ -1,5 +1,5 @@
 {
-  "configVersion": 49,
+  "configVersion": 50,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -787,6 +787,49 @@
       "section": "Plot",
       "desc": "Go there, borders, permissions, visitors",
       "live": "plot"
+    },
+    {
+      "name": "Building & neighbours",
+      "icon": "citybuildmenu:icons/plot_build",
+      "item": "minecraft:bricks",
+      "type": "info",
+      "title": "Building & neighbours",
+      "text": [
+        "&6Roads: &fas soon as enough neighbours live close together, the city builds a road on its own. It is announced 24 hours ahead.",
+        "&bBuilding diary: &ftake the second picture with “Same view” so the comparison lines up exactly."
+      ],
+      "buttons": [
+        {
+          "label": "&bBuilding diary",
+          "type": "command",
+          "value": "bautagebuch",
+          "icon": "minecraft:spyglass",
+          "tooltip": "Pictures of your plot, before and after side by side"
+        },
+        {
+          "label": "&dColour adviser",
+          "type": "command",
+          "value": "farben",
+          "icon": "minecraft:brush",
+          "tooltip": "Finds blocks that match the block in your hand"
+        },
+        {
+          "label": "&6City roads",
+          "type": "command",
+          "value": "strassen",
+          "icon": "minecraft:lantern",
+          "tooltip": "Planned and finished roads with their route"
+        },
+        {
+          "label": "&aCommunity garden",
+          "type": "command",
+          "value": "garten",
+          "icon": "minecraft:wheat",
+          "tooltip": "Plant and harvest together, helps your district"
+        }
+      ],
+      "section": "Plot",
+      "desc": "Roads, building diary, colour adviser, community garden"
     },
     {
       "name": "Costs & fund",

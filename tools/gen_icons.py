@@ -16,7 +16,7 @@ SPEC = [
  # id, name, color, glyph
  ("start","Start","#2FA39A","★"),("start_steps","Erste Schritte","#2FA39A","⚑"),("start_quests","Questbuch","#2FA39A","BUCH"),("start_news","Neuigkeiten","#2FA39A","✶"),("start_now","Jetzt","#2FA39A","➤"),
  ("travel","Reisen","#3B7DD8","✈"),("travel_places","Orte & Welten","#3B7DD8","♁"),("travel_homes","Zuhause","#3B7DD8","⌂"),("travel_tp","Teleport & Besuch","#3B7DD8","⇄"),
- ("plot","Grundstück","#4E9F3D","▦"),("plot_mine","Mein Grundstück","#4E9F3D","⚐"),("plot_costs","Kosten & Kasse","#4E9F3D","⚖"),("plot_market","Markt & Baupläne","#4E9F3D","✎"),("plot_team","Team & Vermieten","#4E9F3D","☗"),
+ ("plot","Grundstück","#4E9F3D","▦"),("plot_mine","Mein Grundstück","#4E9F3D","⚐"),("plot_costs","Kosten & Kasse","#4E9F3D","⚖"),("plot_build","Bauen & Nachbarn","#4E9F3D","◨"),("plot_market","Markt & Baupläne","#4E9F3D","✎"),("plot_team","Team & Vermieten","#4E9F3D","☗"),
  ("money","Geld & Beruf","#C08A22","⛃"),("money_account","Konto","#C08A22","◈"),("money_job","Beruf","#C08A22","⚒"),("money_city","Stadtkasse","#C08A22","♜"),
  ("trade","Handel","#D46F28","❖"),("trade_shop","Einkaufen","#D46F28","♦"),("trade_market","Markt & Aktionen","#D46F28","☂"),("trade_auction","Auktionshaus","#D46F28","☛"),("trade_myshop","Mein Laden","#D46F28","☖"),("trade_lot","Ladengebäude","#D46F28","▣"),("trade_jobs","Aufträge & Brett","#D46F28","✔"),("trade_company","Firma","#D46F28","♚"),
  ("community","Gemeinschaft","#D24D67","♥"),("community_friends","Freunde","#D24D67","☺"),("community_mail","Post & Chat","#D24D67","✉"),("community_online","Spieler online","#D24D67","☻"),("community_police","Polizei & Recht","#D24D67","⚠"),
@@ -78,6 +78,7 @@ ACTIONS = [
  ("a_wheel", "settings", "✾"), ("a_sound", "settings", "♫"), ("a_compact", "settings", "◱"),
  ("a_receipt", "money", "≡"), ("a_market", "trade", "☂"), ("a_plans", "trade", "✎"), ("a_shoplist", "trade", "☑"), ("a_stamp", "trade", "✪"),
  ("a_wish", "trade", "♡"), ("a_fund", "community", "⚒"),
+ ("a_road", "plot", "⇶"), ("a_garden", "plot", "❀"), ("a_diary", "plot", "◨"), ("a_colors", "plot", "◐"),
  ("a_stop", "admin", "✕"), ("a_add", "team", "✚"), ("a_info", "help", "ℹ"), ("a_list", "help", "☰"),
 ]
 # Zuordnung: erst zwei Wörter, dann Verb (zweites Wort), dann erstes Wort, dann Knopf-Typ.
@@ -105,6 +106,7 @@ VERBS = {
 }
 ONE = {
  "kassenbons": "a_receipt", "wochenmarkt": "a_market", "bauplanboerse": "a_plans", "einkaufsliste": "a_shoplist", "stempeljagd": "a_stamp",
+ "strassen": "a_road", "garten": "a_garden", "bautagebuch": "a_diary", "farben": "a_colors",
  "wuensche": "a_wish", "sammelkasse": "a_fund",
  "abholen": "a_collect", "lohnt": "a_now", "wegweiser": "a_waypoint", "questwoche": "a_questweek", "chronik": "a_chronicle", "danke": "a_thanks",
  "ruhe": "a_quiet", "fehler": "a_bug", "notfallkarte": "a_alarm", "uebergabe": "a_handover", "quests": "a_guide",

@@ -70,9 +70,15 @@ public class CityBuildMenu {
             HudOverlay.render(g, delta);
             if (Minecraft.getInstance().screen == null) {
                 BugWindow.renderCountdown(g);
+                Camera.render(g);
             }
         }));
         NeoForge.EVENT_BUS.addListener(this::onClientTick);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RenderLevelStageEvent e) -> {
+            if (e.getStage() == net.neoforged.neoforge.client.event.RenderLevelStageEvent.Stage.AFTER_LEVEL) {
+                Camera.world(Minecraft.getInstance());
+            }
+        });
         NeoForge.EVENT_BUS.addListener(this::onScreenInit);
         NeoForge.EVENT_BUS.addListener(CityBuildMenu::onScreenPre);
         NeoForge.EVENT_BUS.addListener(this::onLogin);
@@ -114,6 +120,7 @@ public class CityBuildMenu {
             TabOverlay.clear();
             Live.clear();
             BugWindow.clear();
+            Camera.clear();
         });
     }
 
@@ -186,6 +193,9 @@ public class CityBuildMenu {
                 case "chronicle" -> ChronicleWindow.show(o);
                 case "plans" -> PlanWindow.show(o);
                 case "bug" -> BugWindow.start();
+                case "camera" -> Camera.start();
+                case "diary" -> DiaryWindow.show(o);
+                case "palette" -> ColorWindow.show();
                 case "sound" -> Sounds.play(o.has("id") ? o.get("id").getAsString() : "");
                 case "uploaded" -> UploadScreen.uploaded(o.has("ref") ? o.get("ref").getAsString() : "", o.has("msg") ? o.get("msg").getAsString() : "");
                 default -> {
@@ -310,6 +320,7 @@ public class CityBuildMenu {
         }
         syncKey(mc);
         BugWindow.tick(mc);
+        Camera.tick(mc);
         while (WHEEL_KEY.consumeClick()) {
             if (mc.screen == null) {
                 mc.setScreen(new WheelScreen());

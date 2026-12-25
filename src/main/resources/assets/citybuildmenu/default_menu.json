@@ -1,5 +1,5 @@
 {
-  "configVersion": 49,
+  "configVersion": 50,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -785,6 +785,49 @@
       "section": "Grundstück",
       "desc": "Hinreisen, Grenzen, Rechte, Besucher",
       "live": "plot"
+    },
+    {
+      "name": "Bauen & Nachbarn",
+      "icon": "citybuildmenu:icons/plot_build",
+      "item": "minecraft:bricks",
+      "type": "info",
+      "title": "Bauen & Nachbarn",
+      "text": [
+        "&6Straßen: &fsobald genug Nachbarn nah beieinander wohnen, baut die Stadt von selbst eine Straße. 24 Stunden vorher wird sie angekündigt.",
+        "&bBautagebuch: &fmach das zweite Bild mit „Gleicher Blick“, dann passt der Vergleich genau."
+      ],
+      "buttons": [
+        {
+          "label": "&bBautagebuch",
+          "type": "command",
+          "value": "bautagebuch",
+          "icon": "minecraft:spyglass",
+          "tooltip": "Bilder deines Grundstücks, vorher und nachher im Vergleich"
+        },
+        {
+          "label": "&dFarbberater",
+          "type": "command",
+          "value": "farben",
+          "icon": "minecraft:brush",
+          "tooltip": "Findet passende Blöcke zum Block in deiner Hand"
+        },
+        {
+          "label": "&6Straßen der Stadt",
+          "type": "command",
+          "value": "strassen",
+          "icon": "minecraft:lantern",
+          "tooltip": "Geplante und fertige Straßen mit Verlauf"
+        },
+        {
+          "label": "&aViertel-Garten",
+          "type": "command",
+          "value": "garten",
+          "icon": "minecraft:wheat",
+          "tooltip": "Gemeinsam pflanzen und ernten, hilft deinem Viertel"
+        }
+      ],
+      "section": "Grundstück",
+      "desc": "Straßen, Bautagebuch, Farbberater, Gemeinschaftsgarten"
     },
     {
       "name": "Kosten & Kasse",
