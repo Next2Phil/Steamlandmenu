@@ -65,8 +65,8 @@ public class PerfWindow extends Window {
     protected void renderBody(GuiGraphics g, int mx, int my, float pt) {
         int fps = Minecraft.getInstance().getFps();
         String color = fps >= 50 ? "§a" : fps >= 30 ? "§e" : "§c";
-        g.drawString(this.font, Theme.adapt(Lang.tr("citybuildmenu.perf.fps", color + fps)), bodyLeft(), bodyTop() + 2, Theme.c().text, false);
-        g.drawString(this.font, WinView.fit(this.font, Theme.adapt("§7" + Lang.tr("citybuildmenu.perf.note")), bodyWidth()), bodyLeft(), bodyBottom() - 12, Theme.c().muted, false);
+        Ui.draw(g, this.font, Theme.adapt(Lang.tr("citybuildmenu.perf.fps", color + fps)), bodyLeft(), bodyTop() + 2, Theme.c().text, false);
+        Ui.draw(g, this.font, WinView.fit(this.font, Theme.adapt("§7" + Lang.tr("citybuildmenu.perf.note")), bodyWidth()), bodyLeft(), bodyBottom() - 12, Theme.c().muted, false);
     }
 
     @Override

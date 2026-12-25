@@ -133,7 +133,7 @@ public class PaletteWindow extends Window {
         Theme t = Theme.c();
         int y = bodyTop() + 22, x = bodyLeft(), w = bodyWidth();
         if (hits.isEmpty()) {
-            g.drawString(this.font, Theme.adapt("§7" + Lang.tr("citybuildmenu.palette.none")), x + 4, y + 6, t.muted, false);
+            Ui.draw(g, this.font, Theme.adapt("§7" + Lang.tr("citybuildmenu.palette.none")), x + 4, y + 6, t.muted, false);
             return;
         }
         int f = first();
@@ -147,13 +147,13 @@ public class PaletteWindow extends Window {
                 g.renderItem(st, x + 2, y + 1);
             }
             String name = WinView.fit(this.font, (String) e[0], w / 2);
-            g.drawString(this.font, Theme.adapt("§f" + name), x + 22, y + 5, t.btnText, false);
+            Ui.draw(g, this.font, Theme.adapt("§f" + name), x + 22, y + 5, t.btnText, false);
             String sub = WinView.fit(this.font, (String) e[1], w - 30 - this.font.width(name) - 10);
-            g.drawString(this.font, Theme.adapt("§8" + sub), x + w - 4 - this.font.width(sub), y + 5, t.muted, false);
+            Ui.draw(g, this.font, Theme.adapt("§8" + sub), x + w - 4 - this.font.width(sub), y + 5, t.muted, false);
             y += ROW;
         }
         if (hits.size() > ROWS) {
-            g.drawString(this.font, "§8" + (sel + 1) + "/" + hits.size(), left + panelW - PAD - 30, top + 8, t.muted, false);
+            Ui.draw(g, this.font, "§8" + (sel + 1) + "/" + hits.size(), left + panelW - PAD - 30, top + 8, t.muted, false);
         }
     }
 }

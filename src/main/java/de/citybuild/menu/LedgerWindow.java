@@ -59,12 +59,16 @@ public class LedgerWindow extends Window {
 
     static String money(long spurs) {
         if (spurs >= 64) {
-            return String.format(java.util.Locale.GERMANY, "%,d", spurs / 64) + " Cogs";
+            long cogs = spurs / 64, rest = spurs % 64;
+            return String.format(java.util.Locale.GERMANY, "%,d", cogs) + (cogs == 1 ? " Cog" : " Cogs") + (rest > 0 && cogs < 100 ? " " + rest + " Sp" : "");
         }
         return spurs + " Sp";
     }
 
     private static int col(int i) {
+        if (Theme.c().light && COLORS[i] == 0xE0E0E0) {
+            return 0xFF2F3A52; // Weiß wäre auf hellem Grund unsichtbar
+        }
         return 0xFF000000 | (Theme.safe(0xFF000000 | COLORS[i]) & 0xFFFFFF);
     }
 
@@ -81,7 +85,7 @@ public class LedgerWindow extends Window {
             peak = Math.max(peak, Math.max(a, b));
         }
         int x0 = bodyLeft(), w = bodyWidth(), y0 = bodyTop();
-        g.drawString(this.font, Theme.adapt("§7" + Lang.tr("citybuildmenu.ledger.sum") + " §a+" + money(totalIn) + " §7/ §c−" + money(totalOut)
+        Ui.draw(g, this.font, Theme.adapt("§7" + Lang.tr("citybuildmenu.ledger.sum") + " §a+" + money(totalIn) + " §7/ §c−" + money(totalOut)
                 + " §8· §7" + Lang.tr("citybuildmenu.ledger.balance") + " §6" + money(d.get("balance").getAsLong())), x0, y0, t.text, false);
         // Diagramm
         int top = y0 + 16, bottom = bodyBottom() - 30, mid = (top + bottom) / 2, half = (bottom - top) / 2 - 10;
@@ -116,20 +120,24 @@ public class LedgerWindow extends Window {
                 }
             }
             String label = Lang.tr("citybuildmenu.ledger.wd" + day.get("w").getAsInt()) + " " + day.get("d").getAsString();
-            g.drawCenteredString(this.font, Theme.adapt("§7" + label), cx + bw / 2, bottom + 2, t.muted);
+            Ui.center(g, this.font, Theme.adapt("§7" + label), cx + bw / 2, bottom + 2, t.muted);
         }
-        g.drawString(this.font, Theme.adapt("§a▲ " + Lang.tr("citybuildmenu.ledger.in")), x0, top, t.muted, false);
-        g.drawString(this.font, Theme.adapt("§c▼ " + Lang.tr("citybuildmenu.ledger.out")), x0, bottom - 9, t.muted, false);
+        Ui.draw(g, this.font, Theme.adapt("§a▲ " + Lang.tr("citybuildmenu.ledger.in")), x0, top, t.muted, false);
+        Ui.draw(g, this.font, Theme.adapt("§c▼ " + Lang.tr("citybuildmenu.ledger.out")), x0, bottom - 9, t.muted, false);
         // Legende
-        int lx = x0, ly = bodyBottom() - 12;
+        int lx = x0, ly = bodyBottom() - 12, names = 0;
+        for (String kind : KINDS) {
+            names += 10 + this.font.width(Lang.tr("citybuildmenu.ledger.k." + kind));
+        }
+        int gap = Math.max(3, Math.min(10, (w - names) / Math.max(1, KINDS.length - 1))); // damit auch die letzte Art ins Fenster passt
         for (int k = 0; k < KINDS.length; k++) {
             String l = Lang.tr("citybuildmenu.ledger.k." + KINDS[k]);
             g.fill(lx, ly + 1, lx + 7, ly + 8, col(k));
-            g.drawString(this.font, l, lx + 10, ly, t.text, false);
-            lx += 10 + this.font.width(l) + 10;
+            Ui.draw(g, this.font, l, lx + 10, ly, t.text, false);
+            lx += 10 + this.font.width(l) + gap;
         }
         if (totalIn == 0 && totalOut == 0) {
-            g.drawCenteredString(this.font, Theme.adapt("§7" + Lang.tr("citybuildmenu.ledger.empty")), x0 + w / 2, mid - 14, t.muted);
+            Ui.center(g, this.font, Theme.adapt("§7" + Lang.tr("citybuildmenu.ledger.empty")), x0 + w / 2, mid - 14, t.muted);
         }
         if (hover != null) {
             Ui.tooltip(g, this.font, java.util.List.of(Component.literal(hover)), mx, my, accent());

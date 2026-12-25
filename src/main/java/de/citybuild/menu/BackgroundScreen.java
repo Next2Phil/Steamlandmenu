@@ -80,9 +80,9 @@ public class BackgroundScreen extends Window {
     @Override
     protected void renderBody(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         Theme t = Theme.c();
-        g.drawString(this.font, Theme.adapt(Lang.tr("citybuildmenu.bg.hint", Theme.settings().bgDim)), bodyLeft(), bodyTop() + 1, t.muted, false);
+        Ui.draw(g, this.font, Theme.adapt(Lang.tr("citybuildmenu.bg.hint", Theme.settings().bgDim)), bodyLeft(), bodyTop() + 1, t.muted, false);
         if (files.isEmpty()) {
-            g.drawCenteredString(this.font, Theme.adapt(Lang.tr("citybuildmenu.bg.empty")), left + panelW / 2, top + panelH / 2 - 10, t.muted);
+            Ui.center(g, this.font, Theme.adapt(Lang.tr("citybuildmenu.bg.empty")), left + panelW / 2, top + panelH / 2 - 10, t.muted);
         }
         int maxY = bodyBottom();
         for (int i = 0; i < files.size(); i++) {
@@ -97,7 +97,7 @@ public class BackgroundScreen extends Window {
             if (tex != null) {
                 BgImage.cover(g, tex, r[0], r[1], r[2], r[3]);
             }
-            g.drawString(this.font, WinView.fit(this.font, files.get(i), r[2]), r[0], r[1] + r[3] + 3, sel ? t.tabSelected : t.text, false);
+            Ui.draw(g, this.font, WinView.fit(this.font, files.get(i), r[2]), r[0], r[1] + r[3] + 3, sel ? t.tabSelected : t.text, false);
         }
     }
 }

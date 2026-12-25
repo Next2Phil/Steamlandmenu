@@ -49,7 +49,7 @@
    "&fGeld sind &6Zahnräder &f(Numismatics): Spur = 1, &6Cog = 64&f, Crown = 512, Sun = 4096. Am besten liegt es auf dem &eBankkonto &f(&e/bank&f, &e/einzahlen&f).",
    "&f• &aJob&f: Lohn für Abbauen, Ernten, Fischen, Herstellen … kommt automatisch aufs Konto, mit Level mehr.",
    "&f• &eTagesaufgaben &f(3 pro Tag) und &eWochenaufgaben &fgeben Geld und Kalender-Punkte.",
-   "&f• &6Admin-Shop &fkauft viele Waren an, &bAuktionshaus &fund eigene Läden verkaufen an Spieler.",
+   "&f• &6Stadtladen &fkauft viele Waren an, &bAuktionshaus &fund eigene Läden verkaufen an Spieler.",
    "&f• &dAufträge &fund &dVerträge&f: Arbeit für andere Spieler gegen Bezahlung.",
    "&f• &7Restposten&f: Krimskrams, den sonst keiner will, für ein paar Spurs loswerden.",
    "&f• Wer aktiv spielt (nicht AFK), bekommt regelmäßig einen kleinen Bonus aufs Konto.",
@@ -87,7 +87,7 @@
    "&fMoney is &6gears &f(Numismatics): spur = 1, &6cog = 64&f, crown = 512, sun = 4096. Keep it in your &ebank account &f(&e/bank&f, &e/einzahlen&f).",
    "&f• &aJob&f: wages for mining, harvesting, fishing, crafting … paid to your account automatically, more with higher levels.",
    "&f• &eDaily tasks &f(3 per day) and &eweekly tasks &fgive money and calendar points.",
-   "&f• The &6admin shop &fbuys many goods, the &bauction house &fand player shops sell to players.",
+   "&f• The &6city shop &fbuys many goods, the &bauction house &fand player shops sell to players.",
    "&f• &dOrders &fand &dcontracts&f: work for other players for payment.",
    "&f• &7Leftovers&f: get rid of junk nobody else wants for a few spurs.",
    "&f• Active players (not AFK) regularly get a small bonus to their account.",
@@ -164,7 +164,7 @@
    "&eBank: &f/einzahlen legt alle Münzen aufs Konto, /abheben <Spurs> gibt sie zurück.",
    "&aJobs: &f16 Berufe – Lohn kommt automatisch aufs Konto, mit Level mehr. Jeden Tag gibt es &e3 Job-Aufträge &ffür deinen Beruf (Geld + XP, Bonus für alle 3).",
    "&6Saison: &fJede Jahreszeit hat ein Fest mit Lohn-Bonus für passende Berufe und eigenen Shop-Preisen (&e/saison&f).",
-   "&6Admin-Shop: &fkauft & verkauft zu Tagespreisen (Preise reagieren auf Angebot).",
+   "&6Stadtladen: &fkauft & verkauft zu Tagespreisen (Preise reagieren auf Angebot).",
    "&7Restposten: &fWas der Shop nicht nimmt, gibt es hier für sehr wenig Geld weg (Tageslimit)."
   ],
   "en": [
@@ -172,7 +172,7 @@
    "&eBank: &f/einzahlen puts all coins into your account, /abheben <spurs> gives them back.",
    "&aJobs: &f16 jobs – wages go straight to your account, more with level. Every day there are &e3 job orders &ffor your job (money + XP, bonus for all 3).",
    "&6Season: &fevery season has a festival with a wage bonus for matching jobs and its own shop prices (&e/saison&f).",
-   "&6Admin shop: &fbuys & sells at daily prices (prices react to supply).",
+   "&6City shop: &fbuys & sells at daily prices (prices react to supply).",
    "&7Leftovers: &fwhat the shop won't take can be sold here for very little money (daily limit)."
   ],
   "en_name": "Economy",
@@ -242,24 +242,12 @@
   "de": [
    "&fWer Regeln bricht, bekommt &cVerwarnungen &f– vom Team oder automatisch (Beleidigungen im Chat, Spieler ohne Grund töten). Ungerecht? &e/einspruch&f.",
    "&e• &fAb &c3 Verwarnungen &fwirst du &c&lgesucht&f: Kopfgeldjäger dürfen dich jagen, Teleportieren ist gesperrt. &e/stellen &fbeendet die Jagd.",
-   "&e• &fIm &4Gefängnis &fbekommst du ein eigenes Inventar mit Essen, die Strafe läuft in Echtzeit &e(auch offline)&f. Dein Inventar kommt bei der Entlassung zurück. Früher raus: &e/kaution&f.",
-   "",
-   "&6&lBeruf Kopfgeldjäger &7(/job)&f: Aufträge vom Polizeibrett.",
-   "&e• &fNPC-Verbrecher in der &2Farmwelt &faufspüren, &ctöten &foder mit &6Handschellen &ffesseln und abgeben (mehr Geld). Nah dran leuchten sie.",
-   "&e• &4Banden: &fAnführer + 3–5 Mitglieder in einem Versteck – alle erledigen, Anführer am besten lebend.",
-   "&e• &4Bandenkrieg: &fab und zu überfällt eine große Bande die Farmwelt – alle Kopfgeldjäger kassieren pro Gegner.",
-   "&e• &fGesuchte Spieler &ctöten &f(Kopfgeld) oder unter 35 % Leben &6fesseln &fund mit &e/kopfgeld abgeben <Name> &fins Gefängnis bringen (×1,5)."
+   "&e• &fIm &4Gefängnis &fbekommst du ein eigenes Inventar mit Essen, die Strafe läuft in Echtzeit &e(auch offline)&f. Dein Inventar kommt bei der Entlassung zurück. Früher raus: &e/kaution&f."
   ],
   "en": [
    "&fBreaking rules earns you &cwarnings &f– from staff or automatically (insults in chat, killing players without reason). Unfair? &e/einspruch&f.",
    "&e• &fFrom &c3 warnings &fyou are &c&lwanted&f: bounty hunters may hunt you and teleporting is blocked. &e/stellen &fends the hunt.",
-   "&e• &fIn &4jail &fyou get your own inventory with food, the sentence runs in real time &e(also offline)&f. Your inventory is returned on release. Get out early: &e/kaution&f.",
-   "",
-   "&6&lBounty Hunter job &7(/job)&f: contracts from the police board.",
-   "&e• &fTrack NPC criminals in the &2Farm World&f, &ckill &fthem or cuff them with &6handcuffs &fand hand them over (more money). Up close they glow.",
-   "&e• &4Gangs: &fa leader + 3–5 members in a hideout – take them all down, the leader preferably alive.",
-   "&e• &4Gang war: &fnow and then a big gang raids the farm world – all bounty hunters get paid per enemy.",
-   "&e• &fWanted players: &ckill &fthem (bounty) or &6cuff &fthem below 35 % health and bring them to jail with &e/kopfgeld abgeben <name> &f(×1.5)."
+   "&e• &fIn &4jail &fyou get your own inventory with food, the sentence runs in real time &e(also offline)&f. Your inventory is returned on release. Get out early: &e/kaution&f."
   ],
   "en_name": "&9Police",
   "title_de": "Polizei, Kopfgeld & Gefängnis",
@@ -314,7 +302,7 @@
    "&e/job &f– Beruf wählen, Level & Vorteile  &e/job verlassen &f– Beruf aufgeben",
    "",
    "&e&lHandel",
-   "&e/shop &f– Admin-Shop  &e/wochenware &f– doppelter Ankauf diese Woche",
+   "&e/shop &f– Stadtladen  &e/wochenware &f– doppelter Ankauf diese Woche",
    "&e/restposten &f– Krimskrams gegen wenig Geld abgeben (Tageslimit)",
    "&e/ah &f– Auktionshaus  &e/ah verkaufen <Preis> &f– Item in der Hand anbieten  &e/ah abholen &f– Abholfach",
    "&e/laeden &f– Spielerläden  &e/laden setzen <Name> <Beschreibung> &f– eigenen Laden anmelden",
@@ -374,7 +362,7 @@
    "&e/job &f– choose a profession, level & perks  &e/job verlassen &f– give up your job",
    "",
    "&e&lTrade",
-   "&e/shop &f– admin shop  &e/wochenware &7(/weekly) &f– double buy price this week",
+   "&e/shop &f– city shop  &e/wochenware &7(/weekly) &f– double buy price this week",
    "&e/restposten &7(/leftovers) &f– hand in junk for a little money (daily limit)",
    "&e/ah &f– auction house  &e/ah verkaufen <price> &f– sell item in hand  &e/ah abholen &f– pickup box",
    "&e/laeden &7(/shops) &f– player shops  &e/laden setzen <name> <description> &f– list your shop",
@@ -507,5 +495,69 @@
   "en_name": "&cAdmin: Server",
   "title_de": "Admin – Server & Einstellungen",
   "title_en": "Admin – Server & Settings"
+ },
+ "Kopfgeldjäger": {
+  "de": [
+   "&6&lBeruf Kopfgeldjäger &7(/job)&f: Aufträge vom Polizeibrett.",
+   "&e• &fNPC-Verbrecher in der &2Farmwelt &faufspüren, &ctöten &foder mit &6Handschellen &ffesseln und abgeben (mehr Geld). Nah dran leuchten sie.",
+   "&e• &4Banden: &fAnführer + 3–5 Mitglieder in einem Versteck – alle erledigen, Anführer am besten lebend.",
+   "&e• &4Bandenkrieg: &fab und zu überfällt eine große Bande die Farmwelt – alle Kopfgeldjäger kassieren pro Gegner.",
+   "&e• &fGesuchte Spieler &ctöten &f(Kopfgeld) oder unter 35 % Leben &6fesseln &fund mit &e/kopfgeld abgeben <Name> &fins Gefängnis bringen (×1,5)."
+  ],
+  "en": [
+   "&6&lBounty Hunter job &7(/job)&f: contracts from the police board.",
+   "&e• &fTrack NPC criminals in the &2Farm World&f, &ckill &fthem or cuff them with &6handcuffs &fand hand them over (more money). Up close they glow.",
+   "&e• &4Gangs: &fa leader + 3–5 members in a hideout – take them all down, the leader preferably alive.",
+   "&e• &4Gang war: &fnow and then a big gang raids the farm world – all bounty hunters get paid per enemy.",
+   "&e• &fWanted players: &ckill &fthem (bounty) or &6cuff &fthem below 35 % health and bring them to jail with &e/kopfgeld abgeben <name> &f(×1.5)."
+  ]
+ },
+ "Hilfe": {
+  "de": [
+   "&bHäufige Fragen: &fkurze Antworten auf das, was alle fragen.",
+   "&dSupport-Ticket: &fbeschreibe dein Problem, das Team bekommt es mit deinem Standort. Mit &e/support &fsiehst du, wie weit es ist.",
+   "&eAlle Befehle &ffindest du auf der Seite &eBefehle&f, mit Suche und Kurzform.",
+   "&7Gut zu wissen: Items verlierst du beim Tod nur in Stadtwelt und Farmwelten. Farmwelten werden erneuert, dort nichts Dauerhaftes bauen."
+  ],
+  "en": [
+   "&bFAQ: &fshort answers to what everyone asks.",
+   "&dSupport ticket: &fdescribe your problem, the team receives it with your location. Use &e/support &fto see its progress.",
+   "&eAll commands &fare on the &eCommands &fpage, with search and short forms.",
+   "&7Good to know: you only lose items on death in the city world and the farm worlds. Farm worlds are renewed, don't build anything permanent there."
+  ]
+ },
+ "Konto": {
+  "de": [
+   "&fGeld sind &6Zahnräder&f: &7Spur = 1 | Bevel = 8 | Sprocket = 16 | &6Cog = 64 &7| Crown = 512 | Sun = 4096",
+   "&7Auf dem Konto ist dein Geld sicher. Lohn und Belohnungen kommen automatisch dorthin."
+  ],
+  "en": [
+   "&fMoney is &6cogs&f: &7Spur = 1 | Bevel = 8 | Sprocket = 16 | &6Cog = 64 &7| Crown = 512 | Sun = 4096",
+   "&7Your money is safe in the account. Wages and rewards arrive there automatically."
+  ]
+ },
+ "Grundstück kurz": {
+  "de": [
+   "&fClaimen: &eM &fdrücken, Chunks mit Linksklick wählen, Rechtsklick gibt frei. Nur in der &aStadtwelt&f, 2 Chunks Abstand zu anderen.",
+   "&eKosten: &feinmalig je Chunk, dazu täglich eine kleine Grundgebühr. Zahlst du 7 Tage nicht, geht das Land an die Stadt.",
+   "&eShift + Klick &flädt einen Chunk dauerhaft. &eMit Freunden &fim Team teilt ihr Land und Kasse."
+  ],
+  "en": [
+   "&fClaiming: press &eM&f, select chunks with left-click, right-click releases them. Only in the &acity world&f, 2 chunks away from others.",
+   "&eCosts: &fonce per chunk, plus a small daily land fee. If you don't pay for 7 days, the land goes to the city.",
+   "&eShift + click &fkeeps a chunk loaded. &eWith friends &fin a team you share land and fund."
+  ]
+ },
+ "Arena kurz": {
+  "de": [
+   "&4Wellen-Arena: &fgemeinsam gegen Monsterwellen und einen Endboss. Kein Item-Verlust, Beute nur beim Sieg.",
+   "&6PvP-Arena: &fihr kämpft mit eigener Ausrüstung. &cWer fällt, lässt seine Items fallen&f.",
+   "&6Dungeon: &f2 bis 5 Spieler, Rätsel, Boss und eigene Beute für jeden."
+  ],
+  "en": [
+   "&4Wave arena: &ftogether against waves of monsters and a final boss. No item loss, loot only when you win.",
+   "&6PvP arena: &fyou fight with your own gear. &cWhoever falls drops their items&f.",
+   "&6Dungeon: &f2 to 5 players, puzzles, a boss and loot for everyone."
+  ]
  }
 }

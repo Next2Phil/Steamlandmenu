@@ -371,12 +371,12 @@ public class VoiceSettingsScreen extends Window {
             List<net.minecraft.util.FormattedCharSequence> l = this.font.split(Component.literal(Lang.tr("citybuildmenu.voice.missing")), bodyWidth());
             int yy = bodyTop() + 2;
             for (var line : l) {
-                g.drawString(this.font, line, bodyLeft(), yy, t.text, false);
+                Ui.draw(g, this.font, line, bodyLeft(), yy, t.text, false);
                 yy += 10;
             }
         }
         if (!msg.isEmpty() && System.currentTimeMillis() - msgAt < 4000) {
-            g.drawString(this.font, Theme.adapt(msg), left + 8, top + panelH + 4, t.text, false);
+            Ui.outside(g, this.font, msg, left + 8, top + panelH + 4);
         }
     }
 }

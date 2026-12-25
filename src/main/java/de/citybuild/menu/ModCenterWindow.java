@@ -136,7 +136,7 @@ public class ModCenterWindow extends Window {
         int textW = tab <= 1 ? w - 170 : w;
         hover = null;
         if (rows.isEmpty()) {
-            g.drawCenteredString(this.font, Theme.adapt("§7" + Lang.tr("citybuildmenu.mod.empty." + TABS[tab])), x + w / 2, y + 20, t.muted);
+            Ui.center(g, this.font, Theme.adapt("§7" + Lang.tr("citybuildmenu.mod.empty." + TABS[tab])), x + w / 2, y + 20, t.muted);
         }
         for (int i = scroll; i < rows.size() && i < scroll + visible(); i++) {
             JsonObject r = rows.get(i);
@@ -161,15 +161,15 @@ public class ModCenterWindow extends Window {
                     l2 = "§7" + s(r, "what");
                 }
             }
-            g.drawString(this.font, WinView.fit(this.font, Theme.adapt(l1), textW - 8), x + 5, y + 4, t.text, false);
-            g.drawString(this.font, WinView.fit(this.font, Theme.adapt(l2), textW - 8), x + 5, y + 15, t.muted, false);
+            Ui.draw(g, this.font, WinView.fit(this.font, Theme.adapt(l1), textW - 8), x + 5, y + 4, t.text, false);
+            Ui.draw(g, this.font, WinView.fit(this.font, Theme.adapt(l2), textW - 8), x + 5, y + 15, t.muted, false);
             if (tab == 0 && r.has("chat") && mx >= x && mx < x + textW && my >= y && my < y + ROW - 3) {
                 hover = r;
             }
             y += ROW;
         }
         if (rows.size() > visible()) {
-            g.drawString(this.font, "§8" + (scroll + 1) + "–" + Math.min(rows.size(), scroll + visible()) + " / " + rows.size(), x, bodyBottom() - 8, t.muted, false);
+            Ui.draw(g, this.font, "§8" + (scroll + 1) + "–" + Math.min(rows.size(), scroll + visible()) + " / " + rows.size(), x, bodyBottom() - 8, t.muted, false);
         }
     }
 

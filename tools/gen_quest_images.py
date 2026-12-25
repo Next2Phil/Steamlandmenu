@@ -7,6 +7,8 @@ Ausgabe: src/main/resources/assets/citybuildmenu/textures/quests/*.png
   wreath.png                    Zahnrad-Kranz hinter dem Kapitel-Abschluss
   ribbon.png                    schmales Schild für beschriftete Zwischenüberschriften
   banner_<szene>.png            Panorama über jedem Kapitel (siehe gen_quest_banners.py)
+  card_<figur>.png              breite Karte über dem Text: Figur vor ihrem Arbeitsplatz
+  book_bg.png, page_bg.png      Hintergrund-Kacheln für Buch und Quest-Fenster (ftb_quests_theme.txt)
 """
 import math
 import os
@@ -258,8 +260,60 @@ def ribbon():
     return img
 
 
+# Arbeitsplatz jeder Figur: Szene aus gen_quest_banners und Bildausschnitt (linker Rand)
+PLACES = {"ada": ("stadt", 0), "bruno": ("werkstatt", 0), "lotte": ("markt", 0), "kalle": ("felder", 0),
+          "nora": ("wildnis", 0), "gustav": ("bahnhof", 0), "kraehe": ("nacht", 0)}
+CARD_W, CARD_H = 600, 96  # wird halb so groß angezeigt (300×48)
+
+
+def card(name, scenes):
+    """Figur vor ihrem Arbeitsplatz, nach links abgedunkelt, im schmalen Messingrahmen."""
+    scene, _ = PLACES[name]
+    src = scenes[scene].convert("RGB")
+    # Rahmen der Szene abschneiden, unteren Teil nehmen
+    w, h = src.size
+    src = src.crop((16, 16, w - 16, h - 16))
+    k = CARD_W / src.size[0]
+    src = src.resize((CARD_W, round(src.size[1] * k)), Image.NEAREST)
+    top = src.size[1] - CARD_H
+    img = src.crop((0, top, CARD_W, top + CARD_H)).convert("RGBA")
+    shade = Image.new("RGBA", (CARD_W, CARD_H), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(shade)
+    for x in range(CARD_W):
+        a = int(215 * max(0.0, 1 - x / 330)) + 40
+        sd.line([(x, 0), (x, CARD_H)], fill=(24, 14, 30, min(255, a)))
+    img = Image.alpha_composite(img, shade)
+    mask = Image.new("L", (CARD_W, CARD_H), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, CARD_W - 1, CARD_H - 1], 8, fill=255)
+    img.putalpha(mask)
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([0, 0, CARD_W - 1, CARD_H - 1], 8, outline=BRASS_DARK + (255,), width=2)
+    d.rounded_rectangle([2, 2, CARD_W - 3, CARD_H - 3], 6, outline=BRASS + (255,), width=2)
+    med = medallion(name).resize((84, 84), Image.LANCZOS)
+    img.alpha_composite(med, (10, 6))
+    return img
+
+
+def tile(base, line, dot, size=64, step=16):
+    """Ruhige Kachel wie Konstruktionspapier: feine Linien, kleine Punkte an den Kreuzungen."""
+    img = Image.new("RGB", (size, size), base)
+    d = ImageDraw.Draw(img)
+    for i in range(0, size, step):
+        d.line([(i, 0), (i, size)], fill=line)
+        d.line([(0, i), (size, i)], fill=line)
+    for x in range(0, size, size // 2):
+        for y in range(0, size, size // 2):
+            d.point([(x, y), ((x + 1) % size, y), (x, (y + 1) % size), ((x - 1) % size, y), (x, (y - 1) % size)], fill=dot)
+    return img
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
+    scenes = dict(gen_quest_banners.scenes())
+    for n in PORTRAITS:
+        card(n, scenes).save(os.path.join(OUT, "card_%s.png" % n))
+    tile((33, 22, 42), (39, 27, 49), (74, 54, 58)).save(os.path.join(OUT, "book_bg.png"))
+    tile((26, 17, 33), (29, 20, 37), (36, 25, 44)).save(os.path.join(OUT, "page_bg.png"))
     for n in PORTRAITS:
         medallion(n).save(os.path.join(OUT, "portrait_%s.png" % n))
     plaque().save(os.path.join(OUT, "plaque.png"))

@@ -118,7 +118,10 @@ public final class TabOverlay {
         int perCol = (rows.size() + cols - 1) / cols;
         int w = cols * COL_W + (cols - 1) * 8 + 16;
         int sw = g.guiWidth();
+        String head = "§6⚙ §lSteamland §7– §fCommunity Edition", on = Lang.tr("citybuildmenu.tab.online", total, max > 0 ? max : total);
+        w = Math.max(w, font.width(head) + font.width(on) + 36); // bei wenigen Spielern sonst zu schmal für die Kopfzeile
         w = Math.min(w, sw - 10);
+        int colW = (w - 16 - (cols - 1) * 8) / cols;
         int headH = 30;
         List<String> foot = new ArrayList<>();
         if (!event.isEmpty()) {
@@ -133,21 +136,20 @@ public final class TabOverlay {
         g.pose().pushPose();
         g.pose().translate(0, (1 - in) * -10, 500);
         Ui.panel(g, x, y, w, h, 22, 0, t, accent);
-        g.drawString(font, "§6⚙ §lSteamland §7– §fCommunity Edition", x + 8, y + 7, t.tabSelected, !t.light);
-        String on = Lang.tr("citybuildmenu.tab.online", total, max > 0 ? max : total);
+        Ui.draw(g, font, head, x + 8, y + 7, t.tabSelected, !t.light);
         Ui.pill(g, x + w - font.width(on) - 18, y + 4, font.width(on) + 10, 14, t.highlight);
-        g.drawString(font, "§a● §f" + on.substring(Math.min(2, on.length())), x + w - font.width(on) - 13, y + 7, t.btnText, false);
+        Ui.draw(g, font, "§a● §f" + on.substring(Math.min(2, on.length())), x + w - font.width(on) - 13, y + 7, t.btnText, false);
         int cy = y + headH;
         for (int i = 0; i < rows.size(); i++) {
             int col = i / perCol, r = i % perCol;
-            int rx = x + 8 + col * (COL_W + 8), ry = cy + r * ROW;
+            int rx = x + 8 + col * (colW + 8), ry = cy + r * ROW;
             Object o = rows.get(i);
             if (o instanceof String s) {
                 String[] p = s.split(":");
                 String label = Lang.tr("citybuildmenu.tab.g." + p[0]) + " §8(" + p[1] + ")";
                 int gc = p[0].equals("team") ? 0xFFFF5555 : p[0].equals("supporter") ? 0xFF5599FF : 0xFFFFFF55;
-                g.fill(rx, ry + 9, rx + COL_W, ry + 10, Ui.fade(gc, 0.5f));
-                g.drawString(font, Theme.adapt("§l" + label), rx, ry + 1, gc, false);
+                g.fill(rx, ry + 9, rx + colW, ry + 10, Ui.fade(gc, 0.5f));
+                Ui.draw(g, font, Theme.adapt("§l" + label), rx, ry + 1, Ui.ink(gc), false);
                 continue;
             }
             Entry e = (Entry) o;
@@ -156,26 +158,26 @@ public final class TabOverlay {
             if (!e.rank.isEmpty()) {
                 String tag = e.rank.substring(0, 1).toUpperCase();
                 Ui.pill(g, nx, ry + 1, 9, 9, e.color);
-                g.drawString(font, tag, nx + 2, ry + 2, 0xFF000000, false);
+                Ui.draw(g, font, tag, nx + 2, ry + 2, 0xFF000000, false);
                 nx += 12;
             }
             String nm = e.name + (e.afk ? " §7[AFK]" : "");
-            g.drawString(font, nm, nx, ry + 2, e.afk ? 0xFF999999 : e.color, false);
+            Ui.draw(g, font, nm, nx, ry + 2, Ui.ink(e.afk ? 0xFF999999 : e.color), false);
             nx += font.width(nm) + 4;
-            if (!e.job.isEmpty() && nx < rx + COL_W - 40) {
+            if (!e.job.isEmpty() && nx < rx + colW - 40) {
                 g.pose().pushPose();
                 g.pose().translate(nx, ry + 1, 0);
                 g.pose().scale(0.6f, 0.6f, 1f);
                 g.renderItem(HudOverlay.icon(e.job), 0, 0);
                 g.pose().popPose();
             }
-            pingBars(g, rx + COL_W - 12, ry + 2, e.info.getLatency());
+            pingBars(g, rx + colW - 12, ry + 2, e.info.getLatency());
         }
         int fy = cy + perCol * ROW + 6;
         if (!foot.isEmpty()) {
             g.fill(x + 6, fy - 2, x + w - 6, fy - 1, Ui.fade(t.border, 0.5f));
             for (String f : foot) {
-                g.drawString(font, Theme.adapt(f), x + 8, fy + 3, t.text, false);
+                Ui.draw(g, font, Theme.adapt(f), x + 8, fy + 3, t.text, false);
                 fy += 10;
             }
         }

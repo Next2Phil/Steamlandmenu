@@ -43,7 +43,7 @@ public class RestartScreen extends Screen {
         int x = (this.width - w) / 2, y = (this.height - h) / 2;
         Ui.panel(g, x, y, w, h, 24, 0, t, 0xE0A54A);
         Ui.outline(g, x, y, w, h, 3, 0xFFE0A54A);
-        g.drawCenteredString(this.font, "§e§l⟳ " + Lang.tr("citybuildmenu.restart.title"), x + w / 2, y + 8, 0xFFFFFFFF);
+        Ui.center(g, this.font, "§e§l⟳ " + Lang.tr("citybuildmenu.restart.title"), x + w / 2, y + 8, t.btnText);
 
         // große Zahl, pulsiert jede Sekunde
         float pulse = 1f + 0.15f * (1f - (left % 1000) / 1000f);
@@ -52,10 +52,10 @@ public class RestartScreen extends Screen {
         g.pose().scale(3f * pulse, 3f * pulse, 1f);
         String num = String.valueOf(secs);
         int color = secs <= 5 ? 0xFFFF5555 : secs <= 10 ? 0xFFFFAA00 : 0xFFFFFFFF;
-        g.drawString(this.font, num, -this.font.width(num) / 2, -4, color, true);
+        Ui.draw(g, this.font, num, -this.font.width(num) / 2, -4, Ui.ink(color), !t.light);
         g.pose().popPose();
 
-        g.drawCenteredString(this.font, Theme.adapt("§7" + Lang.tr("citybuildmenu.restart.text")), x + w / 2, y + 78, t.text);
+        Ui.center(g, this.font, Theme.adapt("§7" + Lang.tr("citybuildmenu.restart.text")), x + w / 2, y + 78, t.text);
         // Fortschrittsbalken
         int bx = x + 16, bw = w - 32, by = y + h - 20;
         float f = Mth.clamp(left / (float) total, 0f, 1f);

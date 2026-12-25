@@ -106,7 +106,7 @@ public class ReplyView {
         for (int i = 0; i < wrapped.size(); i++) {
             if (ly + LINE >= y && ly <= y + h) {
                 float in = Ui.since(added.get(owner.get(i))[0], 220);
-                g.drawString(font, wrapped.get(i), x + 10 + Math.round((1 - in) * 6), ly, Ui.textAlpha(t.text, in), false);
+                Ui.draw(g, font, wrapped.get(i), x + 10 + Math.round((1 - in) * 6), ly, Ui.textAlpha(t.text, in), false);
             }
             ly += LINE;
         }
@@ -119,7 +119,7 @@ public class ReplyView {
         }
         if (wrapped.isEmpty()) {
             float pulse = 0.4f + 0.3f * (float) Math.sin(now / 200.0);
-            g.drawCenteredString(font, "…", x + w / 2, y + h / 2 - 4, Ui.textAlpha(t.muted, pulse));
+            Ui.center(g, font, "…", x + w / 2, y + h / 2 - 4, Ui.textAlpha(t.muted, pulse));
         }
     }
 }

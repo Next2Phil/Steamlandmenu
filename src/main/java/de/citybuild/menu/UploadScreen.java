@@ -133,7 +133,7 @@ public class UploadScreen extends Window {
         Theme t = Theme.c();
         int y = bodyTop();
         for (var l : this.font.split(Component.literal(Lang.tr("citybuildmenu.upload.hint")), bodyWidth())) {
-            g.drawString(this.font, l, bodyLeft(), y, t.muted, false);
+            Ui.draw(g, this.font, l, bodyLeft(), y, t.muted, false);
             y += 10;
         }
         int rows = Math.max(1, (bodyBottom() - bodyTop() - 26) / (TH + 18));
@@ -146,14 +146,14 @@ public class UploadScreen extends Window {
             }
         }
         if (files.isEmpty()) {
-            g.drawCenteredString(this.font, Lang.tr("citybuildmenu.upload.empty"), left + panelW / 2, top + panelH / 2 - 4, t.muted);
+            Ui.center(g, this.font, Lang.tr("citybuildmenu.upload.empty"), left + panelW / 2, top + panelH / 2 - 4, t.muted);
         }
     }
 
     @Override
     protected void renderOver(GuiGraphics g, int mx, int my, float pt) {
         if (!status.isEmpty()) {
-            g.drawString(this.font, Theme.adapt(status), left + 8, top + panelH + 4, Theme.c().text, true);
+            Ui.outside(g, this.font, status, left + 8, top + panelH + 4);
         }
     }
 }

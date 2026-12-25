@@ -88,7 +88,7 @@ public class AccessWindow extends Window {
 
     @Override
     protected void renderBody(GuiGraphics g, int mx, int my, float pt) {
-        g.drawString(this.font, Theme.adapt("§7" + Lang.tr("citybuildmenu.access.note")), bodyLeft(), bodyBottom() - 10, Theme.c().muted, false);
+        Ui.draw(g, this.font, Theme.adapt("§7" + Lang.tr("citybuildmenu.access.note")), bodyLeft(), bodyBottom() - 10, Theme.c().muted, false);
     }
 
     @Override

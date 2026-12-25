@@ -94,7 +94,7 @@ public class TrophyWindow extends Window {
         Theme t = Theme.c();
         int x0 = bodyLeft(), w = bodyWidth();
         long done = adv.stream().filter(a -> a.get("done").getAsBoolean()).count();
-        g.drawString(this.font, Theme.adapt("§f§l" + done + "§7/" + adv.size() + " " + Lang.tr("citybuildmenu.trophy.reached")
+        Ui.draw(g, this.font, Theme.adapt("§f§l" + done + "§7/" + adv.size() + " " + Lang.tr("citybuildmenu.trophy.reached")
                 + (active.isEmpty() ? "" : " §8· §7" + Lang.tr("citybuildmenu.trophy.active") + " §d«" + active + "»")), x0, bodyTop(), t.text, false);
         // nächster Erfolg
         JsonObject n = next();
@@ -102,7 +102,7 @@ public class TrophyWindow extends Window {
             int y = bodyTop() + 12;
             Ui.round(g, x0, y, w, 24, 3, Ui.fade(0xFF000000 | accent(), 0.25f));
             g.renderItem(HudOverlay.icon(n.get("i").getAsString()), x0 + 4, y + 4);
-            g.drawString(this.font, Theme.adapt("§e" + Lang.tr("citybuildmenu.trophy.next") + " §f§l" + n.get("n").getAsString() + " §7– " + n.get("d").getAsString()),
+            Ui.draw(g, this.font, Theme.adapt("§e" + Lang.tr("citybuildmenu.trophy.next") + " §f§l" + n.get("n").getAsString() + " §7– " + n.get("d").getAsString()),
                     x0 + 24, y + 4, t.text, false);
             bar(g, x0 + 24, y + 15, w - 30, n.get("p").getAsDouble());
         }
@@ -120,9 +120,9 @@ public class TrophyWindow extends Window {
             }
             ItemStack icon = ok ? HudOverlay.icon(a.get("i").getAsString()) : new ItemStack(Items.GRAY_DYE);
             g.renderItem(icon, x + 4, y + 4);
-            g.drawString(this.font, WinView.fit(this.font, Theme.adapt((ok ? "§6" : "§7") + a.get("n").getAsString()), cw - 26), x + 23, y + 5, t.text, false);
+            Ui.draw(g, this.font, WinView.fit(this.font, Theme.adapt((ok ? "§6" : "§7") + a.get("n").getAsString()), cw - 26), x + 23, y + 5, t.text, false);
             if (ok) {
-                g.drawString(this.font, Theme.adapt("§a✔"), x + cw - 10, y + 5, t.text, false);
+                Ui.draw(g, this.font, Theme.adapt("§a✔"), x + cw - 10, y + 5, t.text, false);
             }
             bar(g, x + 23, y + 17, cw - 28, a.get("p").getAsDouble());
             if (mx >= x && mx < x + cw && my >= y && my < y + TILE_H - 4) {
@@ -132,7 +132,7 @@ public class TrophyWindow extends Window {
         }
         int rows = (adv.size() + COLS - 1) / COLS;
         if (rows > rowsVisible()) {
-            g.drawString(this.font, "§8" + Lang.tr("citybuildmenu.trophy.scroll"), x0, bodyBottom() - 9, t.muted, false);
+            Ui.draw(g, this.font, "§8" + Lang.tr("citybuildmenu.trophy.scroll"), x0, bodyBottom() - 9, t.muted, false);
         }
         if (hover != null) {
             List<Component> lines = new ArrayList<>();

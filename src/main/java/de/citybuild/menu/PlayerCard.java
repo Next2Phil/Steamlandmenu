@@ -136,16 +136,16 @@ public class PlayerCard extends Window {
             // Standard
         }
         int tx = x + 40;
-        g.drawString(this.font, "§l" + name, tx, y + 2, color, true);
+        Ui.draw(g, this.font, "§l" + name, tx, y + 2, Ui.ink(color), !t.light);
         String state = b("online") ? (b("afk") ? "§7● AFK" : "§a● " + Lang.tr("citybuildmenu.card.online"))
                 : "§8● " + Lang.tr("citybuildmenu.card.seen", s("seen"));
-        g.drawString(this.font, Theme.adapt(state), tx, y + 13, t.muted, false);
+        Ui.draw(g, this.font, Theme.adapt(state), tx, y + 13, t.muted, false);
         String rt = (s("rank").isEmpty() ? Lang.tr("citybuildmenu.tab.g.player") : s("rank")) + (s("title").isEmpty() ? "" : " §8· §7«" + s("title") + "»");
         Ui.pill(g, tx - 2, y + 23, Math.min(bodyWidth() - 40, this.font.width(Theme.adapt(rt)) + 8), 11, Ui.fade(color, 0.35f));
-        g.drawString(this.font, Theme.adapt("§f" + rt), tx + 2, y + 25, t.text, false);
+        Ui.draw(g, this.font, Theme.adapt("§f" + rt), tx + 2, y + 25, t.text, false);
         int ly = y + 42;
         for (String l : lines()) {
-            g.drawString(this.font, Theme.adapt(l), x, ly, t.text, false);
+            Ui.draw(g, this.font, Theme.adapt(l), x, ly, t.text, false);
             ly += 12;
         }
         if (!s("jobIcon").isEmpty()) {

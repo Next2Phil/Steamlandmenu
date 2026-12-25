@@ -177,16 +177,16 @@ public class PlotMapWindow extends Window {
         }
         // Seitenleiste: Legende, Werte, Hover
         int sx = gx + cell * size + 12, sy = bodyTop();
-        g.drawString(this.font, Theme.adapt("§7" + Lang.tr("citybuildmenu.plotmap.chunk") + " §f" + cx + " / " + cz), sx, sy, t.text, false);
+        Ui.draw(g, this.font, Theme.adapt("§7" + Lang.tr("citybuildmenu.plotmap.chunk") + " §f" + cx + " / " + cz), sx, sy, t.text, false);
         sy += 12;
         int free = d.get("free").getAsInt();
-        g.drawString(this.font, Theme.adapt("§7" + Lang.tr("citybuildmenu.plotmap.mine") + " §f" + d.get("mine").getAsInt()), sx, sy, t.text, false);
+        Ui.draw(g, this.font, Theme.adapt("§7" + Lang.tr("citybuildmenu.plotmap.mine") + " §f" + d.get("mine").getAsInt()), sx, sy, t.text, false);
         sy += 10;
         if (free > 0) {
-            g.drawString(this.font, Theme.adapt("§a" + Lang.tr("citybuildmenu.plotmap.freeleft", free)), sx, sy, t.text, false);
+            Ui.draw(g, this.font, Theme.adapt("§a" + Lang.tr("citybuildmenu.plotmap.freeleft", free)), sx, sy, t.text, false);
             sy += 10;
         } else if (d.get("fee").getAsLong() > 0) {
-            g.drawString(this.font, Theme.adapt("§7" + Lang.tr("citybuildmenu.plotmap.fee") + " §6+" + LedgerWindow.money(d.get("fee").getAsLong())), sx, sy, t.text, false);
+            Ui.draw(g, this.font, Theme.adapt("§7" + Lang.tr("citybuildmenu.plotmap.fee") + " §6+" + LedgerWindow.money(d.get("fee").getAsLong())), sx, sy, t.text, false);
             sy += 10;
         }
         sy += 6;
@@ -194,13 +194,13 @@ public class PlotMapWindow extends Window {
         String[] names = {"own", "ally", "foreign", "city", "lotfree", "lot", "sale", "corridor", "wild"};
         for (int i = 0; i < legend.length; i++) {
             g.fill(sx, sy + 1, sx + 8, sy + 9, color(legend[i][0]));
-            g.drawString(this.font, Theme.adapt("§7" + Lang.tr("citybuildmenu.plotmap." + names[i])), sx + 12, sy + 1, t.muted, false);
+            Ui.draw(g, this.font, Theme.adapt("§7" + Lang.tr("citybuildmenu.plotmap." + names[i])), sx + 12, sy + 1, t.muted, false);
             sy += 11;
         }
         sy += 8;
         List<net.minecraft.util.FormattedCharSequence> help = this.font.split(Component.literal(Theme.adapt("§8" + Lang.tr("citybuildmenu.plotmap.help"))), SIDE_W - 6);
         for (var l : help) {
-            g.drawString(this.font, l, sx, sy, t.muted, false);
+            Ui.draw(g, this.font, l, sx, sy, t.muted, false);
             sy += 9;
         }
     }

@@ -142,11 +142,11 @@ public class VersionScreen extends Window {
         g.fill(left + 1, top + HEADER, left + 4, top + panelH - 1, Ui.rgba(acc, pulse));
         int y = bodyTop() + 2;
         for (FormattedCharSequence l : body) {
-            g.drawString(this.font, l, bodyLeft(), y, t.text, false);
+            Ui.draw(g, this.font, l, bodyLeft(), y, t.text, false);
             y += 10;
         }
         String v = "§8Menü " + mine + (core.isEmpty() ? "" : " · Core " + core);
-        g.drawString(this.font, v, left + panelW - PAD - this.font.width(v), bodyBottom() - 10, t.muted, false);
+        Ui.draw(g, this.font, v, left + panelW - PAD - this.font.width(v), bodyBottom() - 10, t.muted, false);
     }
 
     static void show(JsonObject o) {

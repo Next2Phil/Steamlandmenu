@@ -73,6 +73,23 @@ public class CityBuildMenu {
                 e.setCanceled(true);
             }
         });
+        // Anklickbare Befehle im Questbuch: laufen über das Menü, dort erscheint auch die Antwort
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RegisterClientCommandsEvent e) -> e.getDispatcher().register(
+                net.minecraft.commands.Commands.literal("smenu").then(net.minecraft.commands.Commands.argument("befehl",
+                        com.mojang.brigadier.arguments.StringArgumentType.greedyString()).executes(c -> {
+                    String cmd = com.mojang.brigadier.arguments.StringArgumentType.getString(c, "befehl");
+                    Minecraft mc = Minecraft.getInstance();
+                    net.minecraft.client.gui.screens.Screen from = mc.screen;
+                    // /smenu seite <Name> öffnet eine Menü-Seite, alles andere ist ein Server-Befehl
+                    mc.execute(() -> {
+                        if (cmd.startsWith("seite ")) {
+                            openMenu(cmd.substring(6).trim());
+                        } else {
+                            MenuScreen.openWith(cmd, from);
+                        }
+                    });
+                    return 1;
+                }))));
         NeoForge.EVENT_BUS.addListener(PriceTooltip::onTooltip);
         NeoForge.EVENT_BUS.addListener(TabOverlay::onLayer);
         NeoForge.EVENT_BUS.addListener((ScreenEvent.Render.Post e) -> {

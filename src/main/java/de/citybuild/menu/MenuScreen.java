@@ -34,9 +34,11 @@ import java.util.Locale;
  */
 public class MenuScreen extends Screen {
     private static final int HEADER_H = 30;
-    private static final int SIDEBAR_W = 126;
+    private static final int SIDEBAR_W = 134;
     private static final int BTN_H = 20;
     private static final int BTN_GAP = 4;
+    /** Karten und Knöpfe mit Erklärung: mindestens und höchstens so hoch. */
+    private static final int CARD_H = 30, CARD_MAX = 46, CARD_MIN = 24;
 
 
     private static int lastTab = 0;
@@ -237,7 +239,7 @@ public class MenuScreen extends Screen {
         return new String[]{y + "-herbst", "glut", "✹"};
     }
 
-    /** Einmal pro Jahreszeit ein kleiner Tipp oben im Fenster – nur, wenn das Design freigeschaltet ist. */
+    /** Einmal pro Jahreszeit ein kleiner Tipp rechts unter dem Fenster – nur, wenn das Design freigeschaltet ist. */
     private void seasonHint() {
         String[] sn = season();
         Theme.Settings st = Theme.settings();
@@ -247,8 +249,8 @@ public class MenuScreen extends Screen {
         String name = Lang.tr("citybuildmenu.theme." + sn[1]);
         String label = sn[2] + " " + name + "?";
         int w = this.font.width(label) + 12;
-        int x = left + panelW - 28 - w - 14;
-        FlatButton tryIt = new FlatButton(x, top + 7, w, 16, Component.literal("§e" + label), ItemStack.EMPTY,
+        int x = left + panelW - w - 14, y = top + panelH + 2; // oben ist kein Platz: dort stehen Suche, Glocke und Online-Zahl
+        FlatButton tryIt = new FlatButton(x, y, w, 13, Component.literal("§e" + label), ItemStack.EMPTY,
                 FlatButton.Style.ACTION, accent, () -> {
             st.seasonHint = sn[0];
             Theme.set(sn[1]);
@@ -256,7 +258,7 @@ public class MenuScreen extends Screen {
         });
         tryIt.tip(Lang.tr("citybuildmenu.season.tip", name));
         addRenderableWidget(tryIt);
-        FlatButton no = new FlatButton(x + w + 1, top + 7, 12, 16, Component.literal("§8×"), ItemStack.EMPTY,
+        FlatButton no = new FlatButton(x + w + 1, y, 12, 13, Component.literal("§7×"), ItemStack.EMPTY,
                 FlatButton.Style.ICON, accent, () -> {
             st.seasonHint = sn[0];
             Theme.save();
@@ -274,7 +276,7 @@ public class MenuScreen extends Screen {
             win = null; // Server hat es inzwischen vergessen (z. B. nach einem Eingabefenster)
         }
         boolean big = win != null || reply != null;
-        panelW = Math.min(big ? 600 : 520, this.width - 20);
+        panelW = Math.min(big ? 608 : 528, this.width - 20);
         panelH = Math.min(big ? 330 : 300, this.height - 24);
         left = (this.width - panelW) / 2;
         top = (this.height - panelH) / 2 - 4;
@@ -282,7 +284,7 @@ public class MenuScreen extends Screen {
         // Seitenleiste
         if (firstInit) {
             Live.request();
-            if (!Theme.settings().tourDone && win == null && reply == null && tourStep < 0) {
+            if (!Theme.settings().tourDone && win == null && reply == null && tourStep == -1) {
                 tourStep = 0; // Einführungs-Tour beim allerersten Öffnen
             }
         }
@@ -387,9 +389,35 @@ public class MenuScreen extends Screen {
             initOverview(tab);
             return;
         }
+        // Text zuerst: Die Knöpfe folgen direkt darunter
+        List<String> textSrc = tab.text;
+        if (searching) {
+            textSrc = List.of(Lang.tr("citybuildmenu.search.hits", list.size(), searchQuery));
+        } else if (openGroup != null) {
+            textSrc = new ArrayList<>();
+            textSrc.add("&6&l" + openGroup.label.replaceAll("&[0-9a-fk-or]", ""));
+            if (!openGroup.text.isEmpty()) {
+                textSrc.addAll(openGroup.text);
+            } else if (!openGroup.tooltip.isBlank()) {
+                textSrc.add(openGroup.tooltip);
+            }
+        }
+        textY = top + HEADER_H + 30;
+        lines = splitText(textSrc);
+        boolean playerTab = "players".equalsIgnoreCase(tab.type);
+        int bottom = top + panelH - 10;
+        int afterText = textY + lines.size() * (this.font.lineHeight + 2) + 8;
+        int room = playerTab ? 0 : bottom - afterText;
         int cols = contentW >= 280 ? 3 : 2;
+        int btnH = BTN_H;
+        long explained = list.stream().filter(b -> !b.tooltip.isBlank()).count();
+        int wideRows = (list.size() + 1) / 2;
+        if (contentW >= 280 && !list.isEmpty() && explained * 2 >= list.size() && wideRows * (CARD_MIN + BTN_GAP) - BTN_GAP <= room) {
+            cols = 2; // genug Platz: breite Knöpfe mit Erklärung
+            btnH = Math.min(CARD_MAX - 6, room / wideRows - BTN_GAP);
+        }
         int bw = (contentW - (cols - 1) * BTN_GAP) / cols;
-        int perPage = cols * 4;
+        int perPage = cols * Math.max(4, (room + BTN_GAP) / (btnH + BTN_GAP));
         boolean paged = list.size() > perPage;
         int onPage = paged ? perPage - 1 : perPage;
         int pages = paged ? (list.size() + onPage - 1) / onPage : 1;
@@ -400,11 +428,14 @@ public class MenuScreen extends Screen {
         int count = Math.min(list.size() - first, onPage);
         int slots = paged ? perPage : count;
         int rows = (slots + cols - 1) / cols;
-        int buttonsTop = top + panelH - 10 - rows * (BTN_H + BTN_GAP) + BTN_GAP;
+        int buttonsTop = bottom - rows * (btnH + BTN_GAP) + BTN_GAP;
+        if (!playerTab) {
+            buttonsTop = Math.min(buttonsTop, afterText);
+        }
         if (paged) {
             int x = contentX + ((perPage - 1) % cols) * (bw + BTN_GAP);
-            int y = buttonsTop + ((perPage - 1) / cols) * (BTN_H + BTN_GAP);
-            FlatButton more = new FlatButton(x, y, bw, BTN_H, Component.literal(Lang.tr("citybuildmenu.more", buttonPage + 1, pages)),
+            int y = buttonsTop + ((perPage - 1) / cols) * (btnH + BTN_GAP);
+            FlatButton more = new FlatButton(x, y, bw, btnH, Component.literal(Lang.tr("citybuildmenu.more", buttonPage + 1, pages)),
                     new ItemStack(net.minecraft.world.item.Items.ARROW), FlatButton.Style.ACTION, accent, () -> {
                         buttonPage = (buttonPage + 1) % pages;
                         rebuildWidgets();
@@ -420,20 +451,20 @@ public class MenuScreen extends Screen {
         for (int i = 0; i < count; i++) {
             MenuConfig.Btn btn = list.get(first + i);
             int x = contentX + (i % cols) * (bw + BTN_GAP);
-            int y = buttonsTop + (i / cols) * (BTN_H + BTN_GAP);
+            int y = buttonsTop + (i / cols) * (btnH + BTN_GAP);
             boolean group = "group".equalsIgnoreCase(btn.type);
-            FlatButton fb = new FlatButton(x, y, bw, BTN_H, Component.literal((isFavorite(btn) ? "§e★ §r" : "") + color(btn.label)), itemOf(btn.icon),
+            FlatButton fb = new FlatButton(x, y, bw, btnH, Component.literal((isFavorite(btn) ? "§e★ §r" : "") + color(btn.label)), itemOf(btn.icon),
                     FlatButton.Style.ACTION, accent, () -> runAction(btn)).folder(group).tint(searching ? 0 : sectionColor(currentTab))
                     .texture(Icons.action(btn));
             if (!group) {
                 btnOf.put(fb, btn);
             }
+            fb.sub(btn.tooltip.isBlank() && isCommand(btn) ? "/" + fill(stripSlash(btn.value)) : colorRaw(btn.tooltip).replace('\n', ' '));
             if (animateContent) {
                 fb.appear((firstInit ? 120 : 0) + i * 22);
             }
             if (group) {
-                String tip = colorRaw(btn.tooltip);
-                fb.tip((tip.isBlank() ? "" : tip + "\n") + "§8" + Lang.tr("citybuildmenu.group", btn.buttons.size()));
+                fb.tip(colorRaw(btn.tooltip), "§8" + Lang.tr("citybuildmenu.group", btn.buttons.size()));
                 addRenderableWidget(fb);
                 continue;
             }
@@ -452,44 +483,17 @@ public class MenuScreen extends Screen {
                 fb.active = false;
                 fb.tip(problem);
             } else {
-                String tip = colorRaw(btn.tooltip);
-                if (isCommand(btn)) {
-                    tip = (tip.isBlank() ? "" : tip + "\n") + "§8/" + fill(stripSlash(btn.value));
-                }
-                tip = (tip.isBlank() ? "" : tip + "\n") + "§8" + Lang.tr(isFavorite(btn) ? "citybuildmenu.fav.unpin" : "citybuildmenu.fav.pin");
-                fb.tip(tip);
+                fb.tip(colorRaw(btn.tooltip), (isCommand(btn) ? "§8/" + fill(stripSlash(btn.value)) + "\n" : "")
+                        + "§8" + Lang.tr(isFavorite(btn) ? "citybuildmenu.fav.unpin" : "citybuildmenu.fav.pin"));
             }
             addRenderableWidget(fb);
         }
 
-        // Textbereich
-        textY = top + HEADER_H + 30;
         winSearch = null;
         int contentBottom = (count > 0 ? buttonsTop : top + panelH - 8) - 8;
-        lines = new ArrayList<>();
-        List<String> textSrc = tab.text;
-        if (searching) {
-            textSrc = List.of(Lang.tr("citybuildmenu.search.hits", list.size(), searchQuery));
-        } else if (openGroup != null) {
-            textSrc = new ArrayList<>();
-            textSrc.add("&6&l" + openGroup.label.replaceAll("&[0-9a-fk-or]", ""));
-            if (!openGroup.text.isEmpty()) {
-                textSrc.addAll(openGroup.text);
-            } else if (!openGroup.tooltip.isBlank()) {
-                textSrc.add(openGroup.tooltip);
-            }
-        }
-        for (String raw : textSrc) {
-            if (raw == null || raw.isEmpty()) {
-                lines.add(FormattedCharSequence.EMPTY);
-            } else {
-                lines.addAll(this.font.split(Component.literal(color(raw)), contentW - 6));
-            }
-        }
-
-        if ("players".equalsIgnoreCase(tab.type)) {
+        if (playerTab) {
             int lineH = this.font.lineHeight + 2;
-            int textLines = Math.min(lines.size(), 3);
+            int textLines = Math.min(lines.size(), Math.max(3, (contentBottom - textY - 3 * BTN_H) / lineH)); // Platz für drei Reihen Spieler lassen
             textH = textLines * lineH;
             listY = textY + textH + (textLines > 0 ? 6 : 0);
             listH = Math.max(BTN_H, contentBottom - listY);
@@ -503,6 +507,18 @@ public class MenuScreen extends Screen {
         }
         firstInit = false;
         animateContent = true;
+    }
+
+    private List<FormattedCharSequence> splitText(List<String> src) {
+        List<FormattedCharSequence> out = new ArrayList<>();
+        for (String raw : src) {
+            if (raw == null || raw.isEmpty()) {
+                out.add(FormattedCharSequence.EMPTY);
+            } else {
+                out.addAll(this.font.split(Component.literal(color(raw)), contentW - 6));
+            }
+        }
+        return out;
     }
 
     /** Übersicht eines Hauptpunkts: kurzer Text, darunter je Unterseite eine Karte mit Erklärung oder Live-Wert. */
@@ -534,18 +550,24 @@ public class MenuScreen extends Screen {
             addRenderableWidget(arr);
         }
         int cols = contentW >= 300 ? 2 : 1;
-        int cardH = 30;
         int cw = (contentW - (cols - 1) * BTN_GAP) / cols;
-        int rows = (children.size() + cols - 1) / cols;
-        int cardsTop = top + panelH - 10 - rows * (cardH + BTN_GAP) + BTN_GAP;
+        int rows = Math.max(1, (children.size() + cols - 1) / cols);
+        textY = top + HEADER_H + 30;
+        lines = splitText(overview.text);
+        List<MenuConfig.Btn> favs = isStart ? favorites() : List.of();
+        int fc = contentW >= 280 ? 3 : 2;
+        int frows = (favs.size() + fc - 1) / fc;
+        int favSpace = favs.isEmpty() ? 0 : 6 + frows * (BTN_H + BTN_GAP) + 13;
+        int bottom = top + panelH - 10;
+        int afterText = textY + lines.size() * (this.font.lineHeight + 2) + 8 + favSpace;
+        // Karten direkt unter dem Text und so hoch, dass auch die Erklärung hineinpasst
+        int cardH = Math.max(CARD_H, Math.min(CARD_MAX, (bottom - afterText + BTN_GAP) / rows - BTN_GAP));
+        int cardsTop = Math.min(afterText, bottom - rows * (cardH + BTN_GAP) + BTN_GAP);
         // Favoriten oben auf der Start-Seite
         favLabelY = -1;
         int textBottom = cardsTop;
-        List<MenuConfig.Btn> favs = section == tabSection.get(0) ? favorites() : List.of();
         if (!favs.isEmpty()) {
-            int fc = contentW >= 280 ? 3 : 2;
             int fw = (contentW - (fc - 1) * BTN_GAP) / fc;
-            int frows = (favs.size() + fc - 1) / fc;
             int favTop = cardsTop - 6 - frows * (BTN_H + BTN_GAP);
             favLabelY = favTop - 11;
             textBottom = favLabelY - 2;
@@ -571,7 +593,7 @@ public class MenuScreen extends Screen {
             int cardW = isStart && arranging ? cw - 54 : cw;
             FlatButton card = new FlatButton(x, y, cardW, cardH, Component.literal((hidden ? "§8" : "") + color(child.name)), tabIcons.get(index),
                     FlatButton.Style.ACTION, accent, () -> selectTab(index)).folder(true)
-                    .sub(live.isBlank() ? colorRaw(child.desc) : live).texture(tabTex.get(index)).tint(sectionColor(currentTab));
+                    .sub(live.isBlank() ? colorRaw(child.desc) : live).detail(live.isBlank() ? "" : colorRaw(child.desc)).texture(tabTex.get(index)).tint(sectionColor(currentTab));
             if (isStart && arranging) {
                 final int pos = n;
                 final List<Integer> all = children;
@@ -591,23 +613,14 @@ public class MenuScreen extends Screen {
                 }).tip(Lang.tr(hidden ? "citybuildmenu.start.show" : "citybuildmenu.start.hide")));
             }
             if (!child.desc.isBlank()) {
-                card.tip(colorRaw(child.desc));
+                card.tip(colorRaw(child.desc), "");
             }
             if (animateContent) {
                 card.appear((firstInit ? 120 : 0) + n * 30);
             }
             addRenderableWidget(card);
         }
-        textY = top + HEADER_H + 30;
         winSearch = null;
-        lines = new ArrayList<>();
-        for (String raw : overview.text) {
-            if (raw == null || raw.isEmpty()) {
-                lines.add(FormattedCharSequence.EMPTY);
-            } else {
-                lines.addAll(this.font.split(Component.literal(color(raw)), contentW - 6));
-            }
-        }
         textH = Math.max(10, textBottom - 8 - textY);
         clampScroll();
         if (animateContent) {
@@ -923,6 +936,33 @@ public class MenuScreen extends Screen {
         return lastClosedTab;
     }
 
+    /** Hierhin zurück, wenn das Menü zugeht (z. B. ins Questbuch). */
+    private Screen returnTo;
+
+    /** Befehl aus einem anderen Fenster (Questbuch): im Menü ausführen und die Antwort hier zeigen. */
+    static void openWith(String command, Screen from) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null) {
+            return;
+        }
+        MenuScreen ms = new MenuScreen(CityBuildMenu.config(), null);
+        ms.returnTo = from instanceof MenuScreen || from instanceof ChatScreen ? null : from;
+        ms.tourStep = -2;
+        mc.setScreen(ms);
+        ms.runCaptured(command);
+    }
+
+    @Override
+    public void onClose() {
+        Screen back = returnTo;
+        returnTo = null;
+        if (back != null) {
+            Minecraft.getInstance().setScreen(back);
+        } else {
+            super.onClose();
+        }
+    }
+
     /** Ohne Öffnen-Animation – wenn das Menü für ein Fenster sofort wieder aufgeht. */
     MenuScreen instant() {
         openedAt = 0;
@@ -938,6 +978,7 @@ public class MenuScreen extends Screen {
         if (captureUntil > System.currentTimeMillis() && mcT.player != null && capturePos != null
                 && (mcT.player.level().dimension() != captureDim || mcT.player.position().distanceToSqr(capturePos) > 36)) {
             captureUntil = 0;
+            returnTo = null; // nach einem Teleport direkt ins Spiel
             onClose();
             return;
         }
@@ -1042,6 +1083,11 @@ public class MenuScreen extends Screen {
         String wanted = strip(name).toLowerCase(Locale.ROOT);
         for (int i = 0; i < tabs.size(); i++) {
             if (strip(tabs.get(i).name).toLowerCase(Locale.ROOT).equals(wanted)) {
+                return i;
+            }
+        }
+        for (int i = 0; i < tabs.size(); i++) { // Anfang des Namens genügt
+            if (strip(tabs.get(i).name).toLowerCase(Locale.ROOT).startsWith(wanted)) {
                 return i;
             }
         }
@@ -1302,11 +1348,11 @@ public class MenuScreen extends Screen {
         g.pose().pushPose();
         g.pose().translate(left + 10, top + 9, 0);
         g.pose().scale(1.4f, 1.4f, 1f);
-        g.drawString(this.font, this.title, 0, 0, t.btnText, !t.light);
+        Ui.draw(g, this.font, this.title, 0, 0, t.btnText, !t.light);
         g.pose().popPose();
         int titleW = (int) (this.font.width(this.title) * 1.4f);
         if (!config.subtitle.isBlank()) {
-            g.drawString(this.font, color(config.subtitle), left + 18 + titleW, top + 12, t.muted, false);
+            Ui.draw(g, this.font, color(config.subtitle), left + 18 + titleW, top + 12, t.muted, false);
         }
         if (mc.getConnection() != null) {
             String online = "● " + Lang.tr("citybuildmenu.online", mc.getConnection().getOnlinePlayers().size());
@@ -1314,8 +1360,8 @@ public class MenuScreen extends Screen {
             int px = left + panelW - 34 - w;
             Ui.pill(g, px - 6, top + 8, w + 12, 14, t.highlight);
             float pulse = Ui.animated() ? 0.55f + 0.45f * (float) Math.sin(now / 420.0) : 1f;
-            g.drawString(this.font, "●", px, top + 11, Ui.textAlpha(0xFF55FF55, pulse), false);
-            g.drawString(this.font, Theme.adapt("§f" + online.substring(1)), px + this.font.width("●"), top + 11, t.btnText, false);
+            Ui.draw(g, this.font, "●", px, top + 11, Ui.textAlpha(t.light ? 0xFF1C9A3A : 0xFF55FF55, pulse), false);
+            Ui.draw(g, this.font, Theme.adapt("§f" + online.substring(1)), px + this.font.width("●"), top + 11, t.btnText, false);
             // Glocke: Zahl = alles, was auf dich wartet – Klick klappt die Liste auf
             badgeW = 0;
             if (win == null) {
@@ -1333,7 +1379,7 @@ public class MenuScreen extends Screen {
                 g.renderItem(new ItemStack(Items.BELL), 0, 0);
                 g.pose().popPose();
                 if (n > 0) {
-                    g.drawString(this.font, bt, badgeX + 17, top + 11, 0xFFFFFFFF, false);
+                    Ui.draw(g, this.font, bt, badgeX + 17, top + 11, 0xFFFFFFFF, false);
                 }
                 if (hov) {
                     badgeHover = true;
@@ -1372,7 +1418,7 @@ public class MenuScreen extends Screen {
         g.pose().pushPose();
         g.pose().translate(contentX + (hasBack ? 18 : 0) + (1 - tin) * 10f, top + HEADER_H + 10, 0);
         g.pose().scale(1.2f, 1.2f, 1f);
-        g.drawString(this.font, WinView.fit(this.font, heading, (int) ((contentW - 10 - (hasBack ? 18 : 0)) / 1.2f)), 0, 0, Ui.textAlpha(t.btnText, tin), false);
+        Ui.draw(g, this.font, WinView.fit(this.font, heading, (int) ((contentW - 10 - (hasBack ? 18 : 0)) / 1.2f)), 0, 0, Ui.textAlpha(t.btnText, tin), false);
         g.pose().popPose();
         g.fill(contentX, top + HEADER_H + 23, contentX + (int) (28 * tin), top + HEADER_H + 25, 0xFF000000 | accent);
 
@@ -1384,7 +1430,7 @@ public class MenuScreen extends Screen {
         int offset = Math.round((scrollAnim - firstLine) * lineH);
         g.enableScissor(contentX - 2, textY - 1, contentX + contentW, textY + visible * lineH);
         for (int i = 0; i <= visible && i + firstLine < lines.size(); i++) {
-            g.drawString(this.font, lines.get(i + firstLine), contentX, textY + i * lineH - offset, Ui.textAlpha(t.text, tin), false);
+            Ui.draw(g, this.font, lines.get(i + firstLine), contentX, textY + i * lineH - offset, Ui.textAlpha(t.text, tin), false);
         }
         g.disableScissor();
         // Scrollbalken
@@ -1401,20 +1447,20 @@ public class MenuScreen extends Screen {
         // Spieler-Tab: Hinweise
         if ("players".equalsIgnoreCase(tab.type)) {
             if (players.isEmpty()) {
-                g.drawString(this.font, Theme.adapt(Lang.tr("citybuildmenu.nobody")), contentX, listY + 4, t.muted, false);
+                Ui.draw(g, this.font, Theme.adapt(Lang.tr("citybuildmenu.nobody")), contentX, listY + 4, t.muted, false);
             } else if (selectedPlayer != null) {
                 String sel = Theme.adapt(Lang.tr("citybuildmenu.selected", selectedPlayer));
-                g.drawString(this.font, sel, contentX + contentW - this.font.width(sel), top + HEADER_H + 12, t.btnText, false);
+                Ui.draw(g, this.font, sel, contentX + contentW - this.font.width(sel), top + HEADER_H + 12, t.btnText, false);
             }
         }
 
         // Fußzeile
         if (!config.footer.isBlank()) {
             String footer = colorRaw(config.footer).replace("%key%", CityBuildMenu.keyName());
-            g.drawCenteredString(this.font, footer, this.width / 2, top + panelH + 6, Theme.c().muted);
+            Ui.outside(g, this.font, footer, (this.width - this.font.width(footer)) / 2, top + panelH + 6);
         }
         if (favLabelY > 0 && win == null && reply == null) {
-            g.drawString(this.font, Theme.adapt("§e★ §l" + Lang.tr("citybuildmenu.fav.title")), contentX, favLabelY, t.tabSelected, false);
+            Ui.draw(g, this.font, Theme.adapt("§e★ §l" + Lang.tr("citybuildmenu.fav.title")), contentX, favLabelY, t.tabSelected, false);
         }
         Ui.end(g);
         buttonTooltip(g, mouseX, mouseY);
@@ -1438,7 +1484,7 @@ public class MenuScreen extends Screen {
         Ui.round(g, x, y, BELL_W, h, 3, Ui.mix(t.panel, 0xFF000000, 0.1f) | 0xFF000000);
         Ui.outline(g, x, y, BELL_W, h, 3, t.border);
         if (e.isEmpty()) {
-            g.drawString(this.font, Theme.adapt("§7" + Lang.tr("citybuildmenu.bell.empty")), x + 8, y + 10, t.muted, false);
+            Ui.draw(g, this.font, Theme.adapt("§7" + Lang.tr("citybuildmenu.bell.empty")), x + 8, y + 10, t.muted, false);
         }
         int yy = y + 5;
         for (Object[] it : e) {
@@ -1447,11 +1493,11 @@ public class MenuScreen extends Screen {
                 Ui.round(g, x + 2, yy, BELL_W - 4, BELL_ROW, 2, t.btnHover);
             }
             g.renderItem(itemOf((String) it[3]), x + 5, yy + 1);
-            g.drawString(this.font, Theme.adapt(Lang.tr((String) it[0])), x + 25, yy + 5, t.btnText, false);
+            Ui.draw(g, this.font, Theme.adapt(Lang.tr((String) it[0])), x + 25, yy + 5, t.btnText, false);
             String n = String.valueOf(it[1]);
             int nw = this.font.width(n) + 8;
             Ui.pill(g, x + BELL_W - 8 - nw, yy + 3, nw, 12, 0xFFE0453A);
-            g.drawString(this.font, n, x + BELL_W - 4 - nw, yy + 5, 0xFFFFFFFF, false);
+            Ui.draw(g, this.font, n, x + BELL_W - 4 - nw, yy + 5, 0xFFFFFFFF, false);
             yy += BELL_ROW;
         }
         g.pose().popPose();
@@ -1486,6 +1532,11 @@ public class MenuScreen extends Screen {
             case "content" -> new int[]{contentX - 4, top + HEADER_H, contentW + 8, panelH - HEADER_H - 4};
             default -> null;
         };
+    }
+
+    /** Die Tour wartet, solange ein Server-Fenster (z. B. die Regeln) oder eine Antwort offen ist. */
+    private boolean tourActive() {
+        return tourStep >= 0 && win == null && reply == null;
     }
 
     private void tourAdvance(int dir) {
@@ -1551,11 +1602,11 @@ public class MenuScreen extends Screen {
         Ui.outline(g, bx, by, bw, bh, 4, accent | 0xFF000000);
         String head = Lang.tr("citybuildmenu.tour." + step + ".title");
         String count = (tourStep + 1) + "/" + TOUR.length;
-        g.drawString(this.font, Theme.adapt("§l" + head), bx + 8, by + 7, t.tabSelected, false);
-        g.drawString(this.font, count, bx + bw - 8 - this.font.width(count), by + 7, t.muted, false);
+        Ui.draw(g, this.font, Theme.adapt("§l" + head), bx + 8, by + 7, t.tabSelected, false);
+        Ui.draw(g, this.font, count, bx + bw - 8 - this.font.width(count), by + 7, t.muted, false);
         int ly = by + 21;
         for (var l : lines) {
-            g.drawString(this.font, l, bx + 8, ly, t.btnText, false);
+            Ui.draw(g, this.font, l, bx + 8, ly, t.btnText, false);
             ly += 10;
         }
         // Knöpfe: Überspringen links, Weiter/Fertig rechts
@@ -1568,10 +1619,10 @@ public class MenuScreen extends Screen {
         boolean hn = mouseX >= tourNextX && mouseX < tourNextX + nw && mouseY >= tourBtnY && mouseY < tourBtnY + 16;
         boolean hs = mouseX >= tourSkipX && mouseX < tourSkipX + sw && mouseY >= tourBtnY && mouseY < tourBtnY + 16;
         Ui.round(g, tourNextX, tourBtnY, nw, 16, 3, Theme.safe(hn ? 0xFF3FAE4F : 0xFF2E8B3E));
-        g.drawCenteredString(this.font, next, tourNextX + nw / 2, tourBtnY + 4, 0xFFFFFFFF);
+        Ui.center(g, this.font, next, tourNextX + nw / 2, tourBtnY + 4, 0xFFFFFFFF);
         if (tourStep < TOUR.length - 1) {
             Ui.round(g, tourSkipX, tourBtnY, sw, 16, 3, hs ? t.btnHover : t.highlight);
-            g.drawCenteredString(this.font, skip, tourSkipX + sw / 2, tourBtnY + 4, t.muted);
+            Ui.center(g, this.font, skip, tourSkipX + sw / 2, tourBtnY + 4, t.muted);
         }
         g.pose().popPose();
     }
@@ -1593,7 +1644,7 @@ public class MenuScreen extends Screen {
 
     /** Eigene Tooltips im Menü-Design statt der Minecraft-Kästen. */
     private void buttonTooltip(GuiGraphics g, int mouseX, int mouseY) {
-        if (tourStep >= 0) {
+        if (tourActive()) {
             renderTour(g, mouseX, mouseY);
             return;
         }
@@ -1625,7 +1676,7 @@ public class MenuScreen extends Screen {
         g.pose().translate(contentX + 18 + (1 - tin) * 10f, top + HEADER_H + 10, 0);
         g.pose().scale(1.2f, 1.2f, 1f);
         String ti = "§7▶ §f/" + reply.cmd;
-        g.drawString(this.font, WinView.fit(this.font, ti, (int) ((contentW - 100) / 1.2f)), 0, 0, Ui.textAlpha(t.btnText, tin), false);
+        Ui.draw(g, this.font, WinView.fit(this.font, ti, (int) ((contentW - 100) / 1.2f)), 0, 0, Ui.textAlpha(t.btnText, tin), false);
         g.pose().popPose();
         g.fill(contentX, top + HEADER_H + 23, contentX + (int) (28 * tin), top + HEADER_H + 25, 0xFF000000 | accent);
         reply.render(g, t, accent, dt);
@@ -1644,7 +1695,7 @@ public class MenuScreen extends Screen {
         g.pose().pushPose();
         g.pose().translate(contentX + 18 + (1 - tin) * 10f, top + HEADER_H + 10, 0);
         g.pose().scale(1.2f, 1.2f, 1f);
-        g.drawString(this.font, WinView.fit(this.font, ti, (int) ((contentW - 28) / 1.2f)), 0, 0, Ui.textAlpha(t.btnText, tin), false);
+        Ui.draw(g, this.font, WinView.fit(this.font, ti, (int) ((contentW - 28) / 1.2f)), 0, 0, Ui.textAlpha(t.btnText, tin), false);
         g.pose().popPose();
         g.fill(contentX, top + HEADER_H + 23, contentX + (int) (28 * tin), top + HEADER_H + 25, 0xFF000000 | accent);
         ItemStack hoverStack = win.render(g, this.font, mouseX, mouseY, dt);
@@ -1655,13 +1706,13 @@ public class MenuScreen extends Screen {
             int iy = top + 7;
             infoHover = mouseX >= ix && mouseX < ix + 16 && mouseY >= iy && mouseY < iy + 16;
             Ui.round(g, ix, iy, 16, 16, 3, infoHover ? t.btnHover : t.highlight);
-            g.drawCenteredString(this.font, "i", ix + 8, iy + 4, 0xFF000000 | accent);
+            Ui.center(g, this.font, "i", ix + 8, iy + 4, 0xFF000000 | accent);
         }
         Ui.end(g);
         if (infoHover) {
-            Ui.tooltip(g, this.font, Screen.getTooltipFromItem(Minecraft.getInstance(), win.info), mouseX, mouseY, accent);
+            Ui.tooltip(g, this.font, WinView.tooltip(win.info), mouseX, mouseY, accent);
         } else if (!hoverStack.isEmpty()) {
-            Ui.tooltip(g, this.font, Screen.getTooltipFromItem(Minecraft.getInstance(), hoverStack), mouseX, mouseY, accent);
+            Ui.tooltip(g, this.font, WinView.tooltip(hoverStack), mouseX, mouseY, accent);
         } else {
             buttonTooltip(g, mouseX, mouseY);
         }
@@ -1698,7 +1749,7 @@ public class MenuScreen extends Screen {
 
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
-        if (tourStep >= 0 && win == null && reply == null) {
+        if (tourActive()) {
             return tourClick(mx, my);
         }
         if (button == 1 && win == null) {
@@ -1730,7 +1781,7 @@ public class MenuScreen extends Screen {
 
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
-        if (tourStep >= 0 && win == null && reply == null) {
+        if (tourActive()) {
             switch (keyCode) {
                 case InputConstants.KEY_RETURN, InputConstants.KEY_NUMPADENTER, InputConstants.KEY_RIGHT, InputConstants.KEY_SPACE -> tourAdvance(1);
                 case InputConstants.KEY_LEFT, InputConstants.KEY_BACKSPACE -> tourAdvance(-1);

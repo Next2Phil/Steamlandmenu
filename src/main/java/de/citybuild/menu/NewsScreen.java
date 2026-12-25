@@ -395,7 +395,7 @@ public class NewsScreen extends Window {
                 i++;
             }
             if (cards.isEmpty()) {
-                g.drawCenteredString(this.font, Theme.adapt("§7" + Lang.tr("updates".equals(tab) ? "citybuildmenu.news.empty" : "citybuildmenu.news.emptylog")),
+                Ui.center(g, this.font, Theme.adapt("§7" + Lang.tr("updates".equals(tab) ? "citybuildmenu.news.empty" : "citybuildmenu.news.emptylog")),
                         left + panelW / 2, (listTop + listBottom) / 2 - 4, t.muted);
             }
         }
@@ -421,7 +421,7 @@ public class NewsScreen extends Window {
             String n = kindName(KINDS[i]);
             int w = this.font.width(n);
             x -= w;
-            g.drawString(this.font, n, x, y, t.muted, false);
+            Ui.draw(g, this.font, n, x, y, t.muted, false);
             x -= 8;
             Ui.round(g, x, y + 1, 6, 6, 3, 0xFF000000 | kindColor(KINDS[i]));
             x -= 8;
@@ -448,34 +448,34 @@ public class NewsScreen extends Window {
         g.fill(x + 4, y, x + w - 3, y + 1, Ui.rgba(0xFFFFFF, (t.light ? 0.5f : 0.05f) * in));
         int tx = x + 12;
         String title = (c.pinned() ? "&6⚑ &r" : "") + "&l" + c.title();
-        g.drawString(this.font, MenuScreen.color(title), tx, y + 6, Ui.textAlpha(t.btnText, in), false);
+        Ui.draw(g, this.font, MenuScreen.color(title), tx, y + 6, Ui.textAlpha(t.btnText, in), false);
         int after = tx + this.font.width(MenuScreen.color(title)) + 6;
         if (c.planned()) {
             String pl = Lang.tr("citybuildmenu.news.planned");
             int pw = this.font.width(pl) + 6;
             Ui.pill(g, after, y + 5, pw, 10, Ui.rgba(0x6A7280, in));
-            g.drawString(this.font, pl, after + 3, y + 6, Ui.textAlpha(0xFFFFFFFF, in), false);
+            Ui.draw(g, this.font, pl, after + 3, y + 6, Ui.textAlpha(0xFFFFFFFF, in), false);
             after += pw + 4;
         } else if (c.fresh()) {
             float pulse = Ui.animated() ? 0.7f + 0.3f * (float) Math.sin(System.currentTimeMillis() / 300.0) : 1f;
             String nw = Lang.tr("citybuildmenu.news.new");
             int nwW = this.font.width(nw) + 6;
             Ui.pill(g, after, y + 5, nwW, 10, Ui.rgba(0xE0453A, pulse * in));
-            g.drawString(this.font, nw, after + 3, y + 6, Ui.textAlpha(0xFFFFFFFF, in), false);
+            Ui.draw(g, this.font, nw, after + 3, y + 6, Ui.textAlpha(0xFFFFFFFF, in), false);
         }
         int metaW = this.font.width(c.meta());
-        g.drawString(this.font, c.meta(), x + w - 6 - metaW, y + 6, Ui.textAlpha(t.muted, in), false);
+        Ui.draw(g, this.font, c.meta(), x + w - 6 - metaW, y + 6, Ui.textAlpha(t.muted, in), false);
         int ly = y + 20;
         for (FormattedCharSequence line : c.lines()) {
-            g.drawString(this.font, line, tx, ly, Ui.textAlpha(t.text, in), false);
+            Ui.draw(g, this.font, line, tx, ly, Ui.textAlpha(t.text, in), false);
             ly += LINE;
         }
         if (!c.foot().isEmpty()) {
-            g.drawString(this.font, Theme.adapt(c.foot()), tx, ly + 2, Ui.textAlpha(t.muted, in), false);
+            Ui.draw(g, this.font, Theme.adapt(c.foot()), tx, ly + 2, Ui.textAlpha(t.muted, in), false);
         }
         if (clickable) {
             if (hover) {
-                g.drawString(this.font, "»", x + w - 12, y + h - 13, Ui.textAlpha(0xFF000000 | accent(), in), false);
+                Ui.draw(g, this.font, "»", x + w - 12, y + h - 13, Ui.textAlpha(0xFF000000 | accent(), in), false);
             }
             long id = c.id();
             hits.add(new Hit(x, y, w, h, () -> openDetail(id)));
@@ -498,24 +498,24 @@ public class NewsScreen extends Window {
                 BgImage.cover(g, tex, x + 1, y + 1, w - 2, headH - 2);
                 g.fillGradient(x + 1, y + headH / 3, x + w - 1, y + headH - 1, Ui.rgba(t.panel & 0xFFFFFF, 0f), Ui.rgba(t.panel & 0xFFFFFF, 0.92f * in));
             } else if (!RemoteImage.failed(banner)) {
-                g.drawCenteredString(this.font, "…", x + w / 2, y + headH / 2 - 4, t.muted);
+                Ui.center(g, this.font, "…", x + w / 2, y + headH / 2 - 4, t.muted);
             }
         } else {
             Ui.round(g, x, y, w, headH, 3, Ui.fade(t.btn, in));
         }
         Ui.round(g, x, y + 2, 3, headH - 4, 1, Ui.rgba(col, in));
         String title = (bool(o, "pinned") ? "&6⚑ &r" : "") + "&l" + str(o, "title");
-        g.drawString(this.font, MenuScreen.color(title), x + 12, y + headH - 24, Ui.textAlpha(t.btnText, in), true);
+        Ui.draw(g, this.font, MenuScreen.color(title), x + 12, y + headH - 24, Ui.textAlpha(t.btnText, in), true);
         String kn = kindName(kind);
         int kw = this.font.width(kn) + 8;
         Ui.pill(g, x + 12, y + headH - 13, kw, 10, Ui.rgba(col, 0.85f * in));
-        g.drawString(this.font, kn, x + 16, y + headH - 12, Ui.textAlpha(0xFF111111, in), false);
+        Ui.draw(g, this.font, kn, x + 16, y + headH - 12, Ui.textAlpha(0xFF111111, in), false);
         String meta = (bool(o, "planned") ? "⏲ " : "") + str(o, "date") + (str(o, "author").isEmpty() ? "" : " · " + str(o, "author"));
-        g.drawString(this.font, meta, x + 12 + kw + 6, y + headH - 12, Ui.textAlpha(t.muted, in), false);
+        Ui.draw(g, this.font, meta, x + 12 + kw + 6, y + headH - 12, Ui.textAlpha(t.muted, in), false);
         y += headH + 8;
 
         for (FormattedCharSequence line : wrap(str(o, "text"), w - 12)) {
-            g.drawString(this.font, line, x + 6, y, Ui.textAlpha(t.text, in), false);
+            Ui.draw(g, this.font, line, x + 6, y, Ui.textAlpha(t.text, in), false);
             y += LINE;
         }
 
@@ -527,7 +527,7 @@ public class NewsScreen extends Window {
                 BgImage.Tex tex = RemoteImage.get(url);
                 if (tex == null) {
                     Ui.round(g, x + 6, y, w - 12, 40, 3, Ui.fade(t.btn, in));
-                    g.drawCenteredString(this.font, RemoteImage.failed(url) ? "§7" + Lang.tr("citybuildmenu.news.imgfail") : "§7…",
+                    Ui.center(g, this.font, RemoteImage.failed(url) ? "§7" + Lang.tr("citybuildmenu.news.imgfail") : "§7…",
                             x + w / 2, y + 16, t.muted);
                     y += 40;
                     continue;
@@ -553,7 +553,7 @@ public class NewsScreen extends Window {
             }
             int mine = o.has("myVote") ? o.get("myVote").getAsInt() : -1;
             boolean planned = bool(o, "planned");
-            g.drawString(this.font, Theme.adapt("§a▤ §f" + Lang.tr("citybuildmenu.news.poll") + " §8· " + Lang.tr("citybuildmenu.news.votes", total)),
+            Ui.draw(g, this.font, Theme.adapt("§a▤ §f" + Lang.tr("citybuildmenu.news.poll") + " §8· " + Lang.tr("citybuildmenu.news.votes", total)),
                     x + 6, y, t.text, false);
             y += 13;
             long id = o.get("id").getAsLong();
@@ -566,9 +566,9 @@ public class NewsScreen extends Window {
                 if (bw > 2) {
                     Ui.round(g, x + 7, y + 1, bw, 16, 2, Ui.rgba(i == mine ? accent() : col, (i == mine ? 0.55f : 0.3f) * in));
                 }
-                g.drawString(this.font, (i == mine ? "§a✔ §f" : "§f") + opts.get(i).getAsString(), x + 12, y + 5, Ui.textAlpha(t.btnText, in), false);
+                Ui.draw(g, this.font, (i == mine ? "§a✔ §f" : "§f") + opts.get(i).getAsString(), x + 12, y + 5, Ui.textAlpha(t.btnText, in), false);
                 String pct = Math.round(share * 100) + " % §8(" + n + ")";
-                g.drawString(this.font, pct, x + w - 12 - this.font.width(pct), y + 5, Ui.textAlpha(t.muted, in), false);
+                Ui.draw(g, this.font, pct, x + w - 12 - this.font.width(pct), y + 5, Ui.textAlpha(t.muted, in), false);
                 if (!planned) {
                     int nr = i + 1;
                     hits.add(new Hit(x + 6, y, w - 12, 18, () -> {
@@ -579,7 +579,7 @@ public class NewsScreen extends Window {
                 y += 21;
             }
             if (mine < 0 && !planned) {
-                g.drawString(this.font, Theme.adapt("§8" + Lang.tr("citybuildmenu.news.vote.hint")), x + 6, y + 1, t.muted, false);
+                Ui.draw(g, this.font, Theme.adapt("§8" + Lang.tr("citybuildmenu.news.vote.hint")), x + 6, y + 1, t.muted, false);
                 y += 12;
             }
         }

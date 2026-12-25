@@ -151,10 +151,10 @@ public class CalendarWindow extends Window {
         Theme t = Theme.c();
         LocalDate first = LocalDate.of(year, month, 1);
         String head = Lang.tr("citybuildmenu.cal.m" + month) + " " + year;
-        g.drawCenteredString(this.font, "§l" + head, gridX() + 7 * CELL_W / 2, bodyTop() + 3, t.tabSelected);
+        Ui.center(g, this.font, "§l" + head, gridX() + 7 * CELL_W / 2, bodyTop() + 3, t.tabSelected);
         int gx = gridX(), gy = gridY();
         for (int i = 0; i < 7; i++) {
-            g.drawCenteredString(this.font, Theme.adapt("§7" + Lang.tr("citybuildmenu.ledger.wd" + (i + 1))), gx + i * CELL_W + CELL_W / 2, gy - 11, t.muted);
+            Ui.center(g, this.font, Theme.adapt("§7" + Lang.tr("citybuildmenu.ledger.wd" + (i + 1))), gx + i * CELL_W + CELL_W / 2, gy - 11, t.muted);
         }
         int offset = first.getDayOfWeek().getValue() - 1;
         LocalDate today = LocalDate.now(ZONE);
@@ -168,7 +168,7 @@ public class CalendarWindow extends Window {
             if (isToday) {
                 Ui.outline(g, x + 1, y + 1, CELL_W - 2, CELL_H - 2, 2, 0xFF000000 | accent());
             }
-            g.drawString(this.font, String.valueOf(day), x + 4, y + 4, isToday ? 0xFF000000 | accent() : t.btnText, false);
+            Ui.draw(g, this.font, String.valueOf(day), x + 4, y + 4, isToday ? 0xFF000000 | accent() : t.btnText, false);
             int dx = x + 4;
             for (JsonObject i : on(day)) {
                 g.fill(dx, y + CELL_H - 7, dx + 4, y + CELL_H - 3, Theme.safe(kindColor(i.get("k").getAsString())));
@@ -177,19 +177,19 @@ public class CalendarWindow extends Window {
         }
         // Liste rechts
         int lx = gx + 7 * CELL_W + 12, lw = left + panelW - PAD - lx, ly = gy - 11;
-        g.drawString(this.font, Theme.adapt("§f§l" + selDay + ". " + Lang.tr("citybuildmenu.cal.m" + month)), lx, ly, t.tabSelected, false);
+        Ui.draw(g, this.font, Theme.adapt("§f§l" + selDay + ". " + Lang.tr("citybuildmenu.cal.m" + month)), lx, ly, t.tabSelected, false);
         ly += 14;
         List<JsonObject> list = on(selDay);
         if (list.isEmpty()) {
-            g.drawString(this.font, Theme.adapt("§7" + Lang.tr("citybuildmenu.cal.none")), lx, ly + 2, t.muted, false);
+            Ui.draw(g, this.font, Theme.adapt("§7" + Lang.tr("citybuildmenu.cal.none")), lx, ly + 2, t.muted, false);
         }
         for (JsonObject i : list) {
             ZonedDateTime z = Instant.ofEpochMilli(i.get("t").getAsLong()).atZone(ZONE);
             g.fill(lx, ly + 2, lx + 3, ly + 20, Theme.safe(kindColor(i.get("k").getAsString())));
-            g.drawString(this.font, WinView.fit(this.font, Theme.adapt("§f" + i.get("n").getAsString()), lw - 26), lx + 7, ly + 2, t.text, false);
-            g.drawString(this.font, Theme.adapt(String.format("§7%02d:%02d " + Lang.tr("citybuildmenu.cal.clock"), z.getHour(), z.getMinute())), lx + 7, ly + 12, t.muted, false);
+            Ui.draw(g, this.font, WinView.fit(this.font, Theme.adapt("§f" + i.get("n").getAsString()), lw - 26), lx + 7, ly + 2, t.text, false);
+            Ui.draw(g, this.font, Theme.adapt(String.format("§7%02d:%02d " + Lang.tr("citybuildmenu.cal.clock"), z.getHour(), z.getMinute())), lx + 7, ly + 12, t.muted, false);
             ly += 24;
         }
-        g.drawString(this.font, Theme.adapt("§8" + Lang.tr("citybuildmenu.cal.hint")), lx, gy + 6 * CELL_H - 9, t.muted, false);
+        Ui.draw(g, this.font, Theme.adapt("§8" + Lang.tr("citybuildmenu.cal.hint")), lx, gy + 6 * CELL_H - 9, t.muted, false);
     }
 }

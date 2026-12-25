@@ -80,7 +80,7 @@ public class ConfirmWindow extends Window {
         Theme t = Theme.c();
         int y = bodyTop() + 4;
         for (FormattedCharSequence l : lines) {
-            g.drawString(this.font, l, bodyLeft(), y, t.text, false);
+            Ui.draw(g, this.font, l, bodyLeft(), y, t.text, false);
             y += 11;
         }
     }

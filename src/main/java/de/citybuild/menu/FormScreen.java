@@ -366,7 +366,7 @@ public class FormScreen extends Window {
         Theme t = Theme.c();
         int ey = top + HEADER + 6;
         for (var line : errLines) {
-            g.drawString(this.font, line, bodyLeft(), ey, 0xFFFF6B6B, false);
+            Ui.draw(g, this.font, line, bodyLeft(), ey, Ui.ink(0xFFFF6B6B), false);
             ey += 10;
         }
         // Beschriftung immer über dem Feld
@@ -378,7 +378,7 @@ public class FormScreen extends Window {
             if (this.font.width(shown) > max) {
                 shown = this.font.plainSubstrByWidth(shown, max - this.font.width("…")) + "…";
             }
-            g.drawString(this.font, shown, labels.get(i)[0], labels.get(i)[1], t.text, false);
+            Ui.draw(g, this.font, shown, labels.get(i)[0], labels.get(i)[1], t.text, false);
         }
     }
 }

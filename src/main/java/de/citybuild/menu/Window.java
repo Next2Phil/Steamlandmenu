@@ -277,12 +277,12 @@ public abstract class Window extends Screen {
             int hw = this.font.width(head);
             String crumb = WinView.fit(this.font, p + " ›", Math.max(0, maxW - hw - 6));
             if (!crumb.isEmpty() && hw + 30 < maxW) {
-                g.drawString(this.font, Theme.adapt("§7" + crumb), x, top + 8, t.muted, false);
+                Ui.draw(g, this.font, Theme.adapt("§7" + crumb), x, top + 8, t.muted, false);
                 x += this.font.width(crumb) + 4;
                 maxW -= this.font.width(crumb) + 4;
             }
         }
-        g.drawString(this.font, WinView.fit(this.font, Theme.adapt(head), maxW), x, top + 8, t.tabSelected, !t.light);
+        Ui.draw(g, this.font, WinView.fit(this.font, Theme.adapt(head), maxW), x, top + 8, t.tabSelected, !t.light);
     }
 
     private void renderTips(GuiGraphics g, int mx, int my) {

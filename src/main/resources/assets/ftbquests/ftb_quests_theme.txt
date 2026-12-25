@@ -1,0 +1,24 @@
+// Steamland-Aussehen fürs Questbuch. Überschreibt nur die Werte, die hier stehen (Rest: FTB Quests).
+[*]
+background:               citybuildmenu:textures/quests/book_bg.png; color=#FFFFFFFF; tile_size=64
+chapter_panel_background: hollow_rectangle:{{widget_border}}; round_edges + citybuildmenu:textures/quests/page_bg.png; tile_size=64; padding=1
+key_reference_background: citybuildmenu:textures/quests/page_bg.png; color=#FFFFFFFF; tile_size=64
+selected_chapter_highlight_1: #80C8973A
+selected_chapter_highlight_2: #40C8973A
+hover_text_color:         #F0CB70
+disabled_text_color:      #A898A8
+widget_border:            #7A541E
+widget_background:        #50000000
+context_menu:             hollow_rectangle:{{widget_border}}; round_edges + citybuildmenu:textures/quests/page_bg.png; tile_size=64; padding=1
+tasks_text_color:         #8FC7FF
+rewards_text_color:       #F0B43C
+quest_view_background:    hollow_rectangle:#C8973A; round_edges + citybuildmenu:textures/quests/page_bg.png; tile_size=64; padding=1
+quest_view_border:        #7A541E
+quest_view_title:         #F0CB70
+quest_completed_color:    #E05FD068
+quest_started_color:      #E0F0B43C
+quest_not_started_color:  #C8F4E6C8
+quest_locked_color:       #FF8C7F90
+dependency_line_completed_color:   #5FD068
+dependency_line_uncompleted_color: #C8C8973A
+dependency_line_unavailable_color: #785F5068

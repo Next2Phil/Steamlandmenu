@@ -30,10 +30,18 @@ import java.util.regex.Pattern;
  * </ul>
  */
 public class WinView {
-    record Tile(int slot, ItemStack stack, boolean click, String name, String sub, boolean glow, boolean on) {
+    /** text = Beschreibung, ein Eintrag pro Absatz (vom Server umbrochene Sätze sind wieder zusammengesetzt). */
+    record Tile(int slot, ItemStack stack, boolean click, String name, List<String> text, boolean glow, boolean on) {
+    }
+
+    /** Sichtbare Zeilen einer Beschreibung; cut = Text mittendrin abgeschnitten, hidden = Absätze, die ganz fehlen. */
+    private record Lines(List<String> lines, boolean cut, int hidden) {
     }
 
     private static final Pattern NAV = Pattern.compile("(?i)zurück|schließen|seite|weiter|vorherige|nächste|abbrechen|back|close|page|next|previous|cancel|[◀▶«»←→]");
+    private static final Pattern DECIDE = Pattern.compile("(?i)akzeptieren|annehmen|ablehnen|bestätigen|einverstanden|^\\P{L}*(ja|nein|yes|no)\\b|accept|decline|confirm|reject");
+    static final int LINE_H = 10;
+    private static final float SMALL = 0.8f;
     static final int TILE_H = 30, GAP = 4, FOOT_H = 18, CHIP_H = 14, SECTION_H = 14;
 
     int id = -1;
@@ -52,6 +60,9 @@ public class WinView {
     String searchHint = "";
 
     private int x, y, w, h, cols, tileW;
+    /** So viele Beschreibungszeilen darf eine Kachel zeigen (richtet sich nach dem Platz). */
+    private int depth = 1;
+    private String layoutKey = "";
     /** Lage jeder Kachel relativ zum Raster-Anfang: x, y, Breite, Höhe. */
     private final List<int[]> places = new ArrayList<>();
     private final List<int[]> chipPlaces = new ArrayList<>();
@@ -80,6 +91,7 @@ public class WinView {
         id = p.id();
         title = p.title();
         int rows = Math.max(1, p.rows());
+        layoutKey = "";
         tiles.clear();
         footer.clear();
         filters.clear();
@@ -124,27 +136,16 @@ public class WinView {
             }
             boolean click = (p.clickable() & (1L << s)) != 0;
             if (ui != null && "filter".equals(ui.getString("steamland_ui"))) {
-                filters.add(new Tile(s, st, click, n, "", false, ui.getBoolean("steamland_on")));
+                filters.add(new Tile(s, st, click, n, List.of(), false, ui.getBoolean("steamland_on")));
                 continue;
             }
             if (ui != null && "section".equals(ui.getString("steamland_ui"))) {
                 sections.add(s);
-                tiles.add(new Tile(s, st, false, n, "", false, false));
+                tiles.add(new Tile(s, st, false, n, List.of(), false, false));
                 continue;
             }
-            String sub = "";
-            ItemLore lore = st.get(DataComponents.LORE);
-            if (lore != null) {
-                for (Component l : lore.lines()) {
-                    String ls = l.getString();
-                    if (!ls.replaceAll("§.", "").isBlank()) {
-                        sub = ls;
-                        break;
-                    }
-                }
-            }
             boolean glow = Boolean.TRUE.equals(st.get(DataComponents.ENCHANTMENT_GLINT_OVERRIDE));
-            Tile t = new Tile(s, st, click, n, sub, glow, false);
+            Tile t = new Tile(s, st, click, readable(n), paragraphs(st.get(DataComponents.LORE)), glow, false);
             String plain = n.replaceAll("§.", "");
             if (PAGER.matcher(plain).find() || (footerRow && s / 9 == last && NAV.matcher(plain).find())) {
                 footer.add(t); // Blättern, Zurück, Schließen: kleine Knöpfe in der Leiste unten
@@ -155,9 +156,10 @@ public class WinView {
             }
         }
         if (!tools.isEmpty()) {
+            boolean decide = tools.stream().allMatch(t -> DECIDE.matcher(t.name().replaceAll("§.", "")).find());
             if (!tiles.isEmpty()) {
                 sections.add(TOOLS_SLOT);
-                tiles.add(new Tile(TOOLS_SLOT, ItemStack.EMPTY, false, "§f" + Lang.tr("citybuildmenu.win.tools"), "", false, false));
+                tiles.add(new Tile(TOOLS_SLOT, ItemStack.EMPTY, false, "§f" + Lang.tr(decide ? "citybuildmenu.win.decide" : "citybuildmenu.win.tools"), List.of(), false, false));
             }
             tiles.addAll(tools);
             tools.clear();
@@ -190,13 +192,16 @@ public class WinView {
 
     /** Bereich festlegen, in dem gezeichnet wird. */
     void layout(int x, int y, int w, int h, int minTile) {
+        String key = x + "/" + y + "/" + w + "/" + h + "/" + minTile + "/" + Theme.c().hashCode();
+        if (key.equals(layoutKey)) {
+            scroll = Math.max(0, Math.min(scroll, maxScroll()));
+            return; // nichts verändert
+        }
+        layoutKey = key;
         this.x = x;
         this.y = y;
         this.w = w;
         this.h = h;
-        cols = Math.max(1, (w + GAP) / (minTile + GAP));
-        tileW = (w - (cols - 1) * GAP) / cols;
-
         // Filterleiste: Schalter nebeneinander, bei Bedarf in einer zweiten Reihe
         chipPlaces.clear();
         Font font = Minecraft.getInstance().font;
@@ -212,27 +217,235 @@ public class WinView {
         }
         gridY = filters.isEmpty() ? 0 : cy + CHIP_H + 8;
 
-        // Kacheln; eine Überschrift beginnt immer eine neue Zeile und geht über die ganze Breite
+        chooseColumns(font, Math.max(1, (w + GAP) / (minTile + GAP)));
+        scroll = Math.max(0, Math.min(scroll, maxScroll()));
+    }
+
+    /**
+     * Sucht die Aufteilung, bei der am meisten Text lesbar ist und trotzdem alles ohne Scrollen passt. Geht das
+     * nicht, werden die Kacheln breiter, solange das Fenster dadurch bei langen Texten nur wenig länger wird.
+     */
+    private void chooseColumns(Font font, int most) {
+        int room = gridBottom() - gridTop();
+        int texts = 0;
+        for (Tile t : tiles) {
+            texts += sections.contains(t.slot()) ? 0 : 1;
+        }
+        int max = Math.min(most, Math.max(1, texts));
+        int bestC = 0, bestD = 1, best = Integer.MAX_VALUE;
+        for (int c = max; c >= 1; c--) {
+            for (int d = 1; d <= 4; d++) {
+                int bad = place(font, c, d);
+                if (contentH > room) {
+                    break;
+                }
+                if (bad < best) {
+                    best = bad;
+                    bestC = c;
+                    bestD = d;
+                }
+            }
+        }
+        if (bestC > 0) {
+            place(font, bestC, bestD);
+            return;
+        }
+        for (int c = max; c >= 1; c--) {
+            int bad = place(font, c, 2);
+            if (best != Integer.MAX_VALUE && (c < 2 || best <= texts || texts > 24)) {
+                break;
+            }
+            if (bad < best) {
+                best = bad;
+                bestC = c;
+            }
+        }
+        place(font, bestC, 2);
+    }
+
+    /** Kacheln in c Spalten mit höchstens d Beschreibungszeilen anordnen; liefert, wie viel dabei unlesbar bleibt. */
+    private int place(Font font, int c, int d) {
+        cols = c;
+        tileW = (w - (cols - 1) * GAP) / cols;
+        depth = d;
         places.clear();
-        int col = 0, ry = 0;
+        int col = 0, ry = 0, rowH = TILE_H, rowStart = 0, bad = 0;
         for (Tile t : tiles) {
             if (sections.contains(t.slot())) {
                 if (col > 0) {
-                    ry += TILE_H + GAP;
+                    ry += rowH + GAP;
                     col = 0;
+                    rowH = TILE_H;
                 }
                 places.add(new int[]{0, ry, w, SECTION_H});
                 ry += SECTION_H + GAP;
+                rowStart = places.size();
                 continue;
             }
-            places.add(new int[]{col * (tileW + GAP), ry, tileW, TILE_H});
+            int maxW = tileW - 28;
+            Lines l = describe(font, t, maxW);
+            bad += (font.width(Theme.adapt(t.name())) > maxW ? 4 : 0) + (l.cut() ? 4 : 0) + Math.min(2, l.hidden());
+            int need = TILE_H + LINE_H * Math.max(0, l.lines().size() - 1);
+            if (need > rowH) {
+                rowH = need;
+                for (int i = rowStart; i < places.size(); i++) {
+                    places.get(i)[3] = rowH; // alle Kacheln einer Reihe gleich hoch
+                }
+            }
+            places.add(new int[]{col * (tileW + GAP), ry, tileW, rowH});
             if (++col == cols) {
                 col = 0;
-                ry += TILE_H + GAP;
+                ry += rowH + GAP;
+                rowH = TILE_H;
+                rowStart = places.size();
             }
         }
-        contentH = Math.max(0, (col > 0 ? ry + TILE_H : ry - GAP));
-        scroll = Math.max(0, Math.min(scroll, maxScroll()));
+        contentH = Math.max(0, (col > 0 ? ry + rowH : ry - GAP));
+        return bad;
+    }
+
+    /** Beschreibung unter dem Namen, umbrochen auf die Kachelbreite und höchstens {@link #depth} Zeilen lang. */
+    private Lines describe(Font font, Tile t, int maxW) {
+        return describe(font, t, maxW, depth);
+    }
+
+    /** Passt der Text nicht ganz auf die Kachel: gleiche Höhe, etwas kleinere Schrift, dafür mehr Zeilen. */
+    private Lines small(Font font, Tile t, int maxW, int height) {
+        return describe(font, t, (int) (maxW / SMALL), Math.max(1, (height - 14) / 8));
+    }
+
+    private static Lines describe(Font font, Tile t, int maxW, int depth) {
+        List<String> out = new ArrayList<>(4);
+        int used = 0;
+        for (String raw : t.text()) {
+            if (out.size() >= depth) {
+                break;
+            }
+            used++;
+            List<String> part = wrap(font, Theme.adapt(raw), maxW, depth - out.size());
+            out.addAll(part);
+            if (part.get(part.size() - 1).endsWith("§r…")) {
+                return new Lines(out, true, t.text().size() - used);
+            }
+        }
+        return new Lines(out, false, t.text().size() - used);
+    }
+
+    /** Text auf die Breite umbrechen (Farben laufen weiter); passt er nicht in {@code max} Zeilen, endet er mit „…“. */
+    static List<String> wrap(Font font, String text, int maxW, int max) {
+        List<String> out = new ArrayList<>(2);
+        String rest = text;
+        while (font.width(rest) > maxW) {
+            if (out.size() >= max - 1) {
+                out.add(fit(font, rest, maxW));
+                return out;
+            }
+            String first = font.getSplitter().splitLines(rest, maxW, net.minecraft.network.chat.Style.EMPTY).get(0).getString().stripTrailing();
+            int at = Math.min(rest.length(), first.length());
+            if (at <= 0) {
+                break;
+            }
+            out.add(rest.substring(0, at));
+            rest = lastCode(rest.substring(0, at)) + rest.substring(at).strip();
+        }
+        out.add(rest);
+        return out;
+    }
+
+    private static final Pattern DARK = Pattern.compile("§[08](?=[\\p{L}\\p{N}\\p{P}\\s§])");
+
+    /** Dunkle Schriftfarben sind auf den Kacheln kaum zu lesen: etwas aufhellen (leere Balken bleiben dunkel). */
+    private static String readable(String s) {
+        return DARK.matcher(s).replaceAll("§7").replace("§4", "§c").replace("§1", "§9");
+    }
+
+    /** Beschreibung in Absätze zerlegen: Sätze, die der Server auf mehrere Zeilen verteilt hat, gehören zusammen. */
+    private static List<String> paragraphs(ItemLore lore) {
+        List<String> out = new ArrayList<>();
+        if (lore == null) {
+            return out;
+        }
+        boolean open = false;
+        for (Component l : lore.lines()) {
+            String line = readable(l.getString()).strip(), plain = line.replaceAll("§.", "").strip();
+            if (plain.isEmpty()) {
+                open = false;
+                continue;
+            }
+            if (plain.startsWith("Klicken zum") || plain.equals("Klicken") || plain.startsWith("Click to open") || plain.equals("Click")) {
+                continue; // dass man klicken kann, zeigt die Kachel selbst
+            }
+            if (open && continues(out.get(out.size() - 1), plain)) {
+                out.set(out.size() - 1, out.get(out.size() - 1) + " " + line);
+            } else {
+                out.add(line);
+            }
+            open = true;
+        }
+        return out;
+    }
+
+    /** Geht der Satz der ersten Zeile in der zweiten weiter (vom Server umbrochen), oder ist es eine neue Angabe? */
+    private static boolean continues(String first, String second) {
+        String a = first.replaceAll("§.", "").strip();
+        char start = second.charAt(0), end = a.charAt(a.length() - 1);
+        if ("•-/+»➤✔✖".indexOf(start) >= 0 || ".!?:".indexOf(end) >= 0 || second.startsWith("z. B.") || second.startsWith("e.g.")) {
+            return false;
+        }
+        if (",–-&".indexOf(end) >= 0 || (Character.isLowerCase(start) && !second.matches("(noch|alle|nur|in|ab|bis) .*: .*"))) {
+            return true;
+        }
+        return a.length() >= 28 && !a.contains(": ") && !second.contains(":") && Character.isLetter(start);
+    }
+
+    /** Steht schon alles auf der Kachel? Dann würde ein Tooltip nur die Nachbarn verdecken. */
+    private boolean complete(Font font, Tile t, int maxW, int height) {
+        if (!plainIcon(t.stack()) || font.width(Theme.adapt(t.name())) > maxW) {
+            return false;
+        }
+        Lines l = describe(font, t, maxW);
+        if (l.cut() || l.hidden() > 0) {
+            l = small(font, t, maxW, height);
+        }
+        return !l.cut() && l.hidden() == 0;
+    }
+
+    /** Reines Symbol mit eigenem Namen, also keine echte Ware mit Verzauberung, Trank oder Inhalt. */
+    private static boolean plainIcon(ItemStack st) {
+        return st.has(DataComponents.CUSTOM_NAME)
+                && st.getOrDefault(DataComponents.ENCHANTMENTS, net.minecraft.world.item.enchantment.ItemEnchantments.EMPTY).isEmpty()
+                && st.getOrDefault(DataComponents.STORED_ENCHANTMENTS, net.minecraft.world.item.enchantment.ItemEnchantments.EMPTY).isEmpty()
+                && !st.has(DataComponents.POTION_CONTENTS)
+                && st.getOrDefault(DataComponents.CONTAINER, net.minecraft.world.item.component.ItemContainerContents.EMPTY).nonEmptyStream().findAny().isEmpty();
+    }
+
+    /**
+     * Tooltip für ein Item im Fenster. Bei Symbolen nur Name und Beschreibung: Zusätze anderer Mods (Mod-Name,
+     * „Halte W“, Preise des Symbol-Items) wären dort irreführend. Echte Waren zeigen alles.
+     */
+    static List<Component> tooltip(ItemStack st) {
+        if (!plainIcon(st)) {
+            return Screen.getTooltipFromItem(Minecraft.getInstance(), st);
+        }
+        List<Component> out = new ArrayList<>();
+        out.add(st.getHoverName());
+        ItemLore lore = st.get(DataComponents.LORE);
+        if (lore != null) {
+            out.addAll(lore.lines());
+        }
+        return out;
+    }
+
+    /** Farbe, die am Ende eines Textes gilt (damit die nächste Zeile gleich weitergeht). */
+    private static String lastCode(String s) {
+        String code = "";
+        for (int i = 0; i + 1 < s.length(); i++) {
+            if (s.charAt(i) == '§') {
+                char c = Character.toLowerCase(s.charAt(i + 1));
+                code = "0123456789abcdefr".indexOf(c) >= 0 ? "§" + c : code + "§" + c;
+            }
+        }
+        return code;
     }
 
     private int maxScroll() {
@@ -281,7 +494,7 @@ public class WinView {
         int[] widths = new int[footer.size()];
         int total = 0;
         for (int i = 0; i < footer.size(); i++) {
-            widths[i] = Math.min(140, 28 + font.width(Theme.adapt(footer.get(i).name())));
+            widths[i] = Math.min(200, 28 + font.width(Theme.adapt(footer.get(i).name())));
             total += widths[i] + GAP;
         }
         if (total - GAP > w) { // zu eng: gleichmäßig verteilen
@@ -400,7 +613,7 @@ public class WinView {
             }
             boolean hv = mouseY >= gridTop() && mouseY < gridBottom() && in(r, mouseX, mouseY);
             drawTile(g, font, tile, r, hv && tile.click(), false, t, appear, dt);
-            if (hv) {
+            if (hv && !complete(font, tile, r[2] - 28, r[3])) {
                 hoverStack = tile.stack();
             }
         }
@@ -424,8 +637,8 @@ public class WinView {
             Ui.round(g, x + w + 2, gridTop(), 2, trackH, 1, t.hoverBg);
             Ui.round(g, x + w + 2, barY, 2, barH, 1, 0xFF000000 | accent());
         }
-        if (tiles.isEmpty() && footer.isEmpty() && filters.isEmpty()) {
-            g.drawCenteredString(font, Theme.adapt("§7…"), x + w / 2, y + h / 2, t.muted);
+        if (tiles.isEmpty()) {
+            Ui.center(g, font, Lang.tr("citybuildmenu.win.empty"), x + w / 2, gridTop() + (gridBottom() - gridTop()) / 2 - 4, Ui.textAlpha(t.muted, Ui.since(openedAt, 220)));
         }
         return hoverStack;
     }
@@ -447,14 +660,14 @@ public class WinView {
         g.pose().popPose();
         String name = fit(font, chip.name().replaceAll("§[0-9a-fk-or]", ""), r[2] - 24);
         int color = chip.on() ? 0xFF1B1B1B : (chip.click() ? t.btnText : t.muted);
-        g.drawString(font, name, r[0] + 19, r[1] + (r[3] - 8) / 2 + 1, Ui.textAlpha(color, appear), false);
+        Ui.draw(g, font, name, r[0] + 19, r[1] + (r[3] - 8) / 2 + 1, Ui.textAlpha(color, appear), false);
     }
 
     /** Überschrift im Raster: Text links, Linie bis zum Rand. */
     private void drawSection(GuiGraphics g, Font font, Tile sec, int[] r, Theme t, float appear) {
         String text = Theme.adapt(sec.name());
         int ty = r[1] + (r[3] - 8) / 2 + 1;
-        g.drawString(font, text, r[0] + 1, ty, Ui.textAlpha(t.text, appear), false);
+        Ui.draw(g, font, text, r[0] + 1, ty, Ui.textAlpha(t.text, appear), false);
         int lx = r[0] + font.width(text) + 6;
         if (lx < r[0] + r[2]) {
             g.fill(lx, ty + 4, r[0] + r[2], ty + 5, Ui.fade(t.border, appear));
@@ -503,11 +716,27 @@ public class WinView {
         int tx = tx0 + 24 + Math.round(ht * 2), maxW = tw - 28;
         String name = fit(font, tile.name(), maxW);
         int nameColor = Ui.textAlpha(tile.click() ? t.btnText : t.text, appear);
-        if (compact || tile.sub().isEmpty()) {
-            g.drawString(font, Theme.adapt(name), tx, ty + (th - 8) / 2, nameColor, false);
+        if (compact || tile.text().isEmpty()) {
+            Ui.draw(g, font, Theme.adapt(name), tx, ty + (th - 8) / 2, nameColor, false);
         } else {
-            g.drawString(font, Theme.adapt(name), tx, ty + 5, nameColor, false);
-            g.drawString(font, Theme.adapt(fit(font, tile.sub(), maxW)), tx, ty + 16, Ui.textAlpha(t.muted, appear), false);
+            Lines text = describe(font, tile, tw - 28);
+            int muted = Ui.textAlpha(t.muted, appear);
+            if (!text.cut() && text.hidden() == 0) {
+                Ui.draw(g, font, Theme.adapt(name), tx, ty + 5, nameColor, false);
+                for (int i = 0; i < text.lines().size(); i++) {
+                    Ui.draw(g, font, text.lines().get(i), tx, ty + 16 + i * LINE_H, muted, false);
+                }
+            } else {
+                Ui.draw(g, font, Theme.adapt(name), tx, ty + 4, nameColor, false);
+                List<String> lines = small(font, tile, tw - 28, th).lines();
+                g.pose().pushPose();
+                g.pose().translate(tx, ty + 14, 0);
+                g.pose().scale(SMALL, SMALL, 1f);
+                for (int i = 0; i < lines.size(); i++) {
+                    Ui.draw(g, font, lines.get(i), 0, i * 9, muted, false);
+                }
+                g.pose().popPose();
+            }
         }
     }
 

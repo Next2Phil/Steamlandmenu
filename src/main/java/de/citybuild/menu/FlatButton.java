@@ -28,6 +28,7 @@ public class FlatButton extends AbstractButton {
     private boolean folder;
     /** Zweite Zeile (Aktions-Knopf): kleiner, gedämpft – z. B. Erklärung oder Live-Wert. */
     private String sub = "";
+    private String detail = "";
     /** Seitenleiste: kleine Markierung rechts (Zahl oder "!"). */
     private String badge = "";
     /** Seitenleiste: Pfeil rechts (0 = keiner, 1 = zu, 2 = offen). */
@@ -62,6 +63,12 @@ public class FlatButton extends AbstractButton {
 
     public FlatButton sub(String text) {
         this.sub = text == null ? "" : text;
+        return this;
+    }
+
+    /** Zweite, kleinere Angabe unter {@link #sub} (nur, wenn der Knopf hoch genug ist). */
+    public FlatButton detail(String text) {
+        this.detail = text == null ? "" : text;
         return this;
     }
 
@@ -107,7 +114,8 @@ public class FlatButton extends AbstractButton {
         return this;
     }
 
-    private String tipText;
+    private String tipText, tipRest;
+    private boolean subComplete;
 
     /** Tooltip-Text (wird vom Menü im eigenen Design gezeichnet). */
     public FlatButton tip(String text) {
@@ -115,8 +123,15 @@ public class FlatButton extends AbstractButton {
         return this;
     }
 
+    /** Hinweis mit Beschreibung: Steht die schon vollständig auf dem Knopf, wird sie nicht wiederholt. */
+    public FlatButton tip(String description, String rest) {
+        this.tipText = description.isBlank() ? rest : rest.isBlank() ? description : description + "\n" + rest;
+        this.tipRest = rest;
+        return this;
+    }
+
     public String tipText() {
-        return tipText;
+        return subComplete && tipRest != null ? tipRest : tipText;
     }
 
     public FlatButton externalBar() {
@@ -217,16 +232,23 @@ public class FlatButton extends AbstractButton {
                 String label = getMessage().getString();
                 int right = x + w - 4;
                 if (chevron > 0) {
-                    String arrow = chevron == 2 ? "▾" : "▸";
-                    right -= font.width(arrow);
-                    g.drawString(font, arrow, right, y + (h - 8) / 2, Ui.textAlpha(chevron == 2 ? (0xFF000000 | accent) : t.muted, in), false);
+                    right -= 7;
+                    int ac = Ui.fade(chevron == 2 ? (0xFF000000 | accent) : Ui.mix(t.muted | 0xFF000000, t.btnText | 0xFF000000, hoverT), in);
+                    int cy = y + h / 2;
+                    for (int i = 0; i < 4; i++) { // eigener Pfeil: das Zeichen aus der Schrift ist winzig
+                        if (chevron == 2) {
+                            g.fill(right + i, cy - 2 + i, right + 7 - i, cy - 1 + i, ac);
+                        } else {
+                            g.fill(right + 2 + i, cy - 3 + i, right + 3 + i, cy + 4 - i, ac);
+                        }
+                    }
                     right -= 3;
                 }
                 if (!badge.isEmpty()) {
                     int bw = Math.max(9, font.width(badge) + 6);
                     right -= bw;
                     Ui.pill(g, right, y + (h - 10) / 2, bw, 10, Ui.rgba(0xE0453A, in));
-                    g.drawString(font, badge, right + (bw - font.width(badge)) / 2, y + (h - 8) / 2 + 1, 0xFFFFFFFF, false);
+                    Ui.draw(g, font, badge, right + (bw - font.width(badge)) / 2, y + (h - 8) / 2 + 1, 0xFFFFFFFF, false);
                     right -= 3;
                 }
                 int maxW = right - textX;
@@ -234,7 +256,7 @@ public class FlatButton extends AbstractButton {
                     g.pose().pushPose();
                     g.pose().translate(textX, y + (h - 7) / 2f, 0);
                     g.pose().scale(0.8f, 0.8f, 1f);
-                    g.drawString(font, label, 0, 0, color, false);
+                    Ui.draw(g, font, label, 0, 0, color, false);
                     g.pose().popPose();
                 } else {
                     drawFitted(g, font, label, textX, y + (h - 8) / 2, maxW, color);
@@ -283,15 +305,34 @@ public class FlatButton extends AbstractButton {
                 int right = x + w - 5;
                 if (folder) {
                     // Ordner-Pfeil rechts
-                    g.drawString(font, "»", right - font.width("»") + (int) (ht * 2), y + (h - 9) / 2, Ui.mix(t.muted, 0xFF000000 | accent, ht), false);
+                    Ui.draw(g, font, "»", right - font.width("»") + (int) (ht * 2), y + (h - 9) / 2, Ui.mix(t.muted, 0xFF000000 | accent, ht), false);
                     right -= font.width("»") + 3;
                 }
                 if (!sub.isEmpty() && h >= 24) {
-                    drawFitted(g, font, msg, textX, y + h / 2 - 9, right - textX, color);
+                    // Name, darunter klein die Beschreibung: je höher der Knopf, desto mehr Zeilen
+                    int rows = Math.max(1, (h - 14) / 9), subW = (int) ((right - textX) / 0.8f);
+                    java.util.List<String> small = new java.util.ArrayList<>(WinView.wrap(font, Theme.adapt(sub), subW, detail.isEmpty() ? rows : 1));
+                    if (!detail.isEmpty() && small.size() < rows) {
+                        small.addAll(WinView.wrap(font, Theme.adapt(detail), subW, rows - small.size()));
+                    }
+                    subComplete = !small.isEmpty() && !small.get(small.size() - 1).endsWith("…");
+                    int ty = y + (h - 11 - small.size() * 9) / 2;
+                    int nameW = font.width(msg), roomW = right - textX;
+                    if (nameW > roomW && nameW * 0.8f <= roomW) {
+                        g.pose().pushPose();
+                        g.pose().translate(textX, ty + 1, 0);
+                        g.pose().scale(0.8f, 0.8f, 1f);
+                        Ui.draw(g, font, msg, 0, 0, color, false);
+                        g.pose().popPose();
+                    } else {
+                        drawFitted(g, font, msg, textX, ty, roomW, color);
+                    }
                     g.pose().pushPose();
-                    g.pose().translate(textX, y + h / 2 + 2, 0);
+                    g.pose().translate(textX, ty + 11, 0);
                     g.pose().scale(0.8f, 0.8f, 1f);
-                    drawFitted(g, font, Theme.adapt(sub), 0, 0, (int) ((right - textX) / 0.8f), Ui.textAlpha(t.muted, in));
+                    for (int i = 0; i < small.size(); i++) {
+                        Ui.draw(g, font, small.get(i), 0, Math.round(i * 9 / 0.8f), Ui.textAlpha(t.muted, in), false);
+                    }
                     g.pose().popPose();
                 } else {
                     drawLabel(g, font, msg, textX, y, h, right - textX, color);
@@ -301,7 +342,7 @@ public class FlatButton extends AbstractButton {
                 if (ht > 0.01f) {
                     Ui.round(g, x, y, w, h, 3, Ui.rgba(0xFF5555, 0.35f * ht));
                 }
-                g.drawCenteredString(font, getMessage(), x + w / 2, y + (h - 8) / 2, Ui.mix(Theme.c().tabText, 0xFFFFFFFF, ht));
+                Ui.center(g, font, getMessage(), x + w / 2, y + (h - 8) / 2, Ui.mix(Theme.c().tabText, 0xFFFFFFFF, ht));
             }
         }
     }
@@ -313,7 +354,7 @@ public class FlatButton extends AbstractButton {
     private static void drawLabel(GuiGraphics g, Font font, String text, int x, int y, int h, int maxWidth, int color) {
         int full = font.width(text);
         if (full <= maxWidth) {
-            g.drawString(font, text, x, y + (h - 9) / 2, color, false);
+            Ui.draw(g, font, text, x, y + (h - 9) / 2, color, false);
             return;
         }
         float scale = 0.8f;
@@ -321,7 +362,7 @@ public class FlatButton extends AbstractButton {
             g.pose().pushPose();
             g.pose().translate(x, y + (h - 9 * scale) / 2f, 0);
             g.pose().scale(scale, scale, 1f);
-            g.drawString(font, text, 0, 0, color, false);
+            Ui.draw(g, font, text, 0, 0, color, false);
             g.pose().popPose();
             return;
         }
@@ -354,8 +395,8 @@ public class FlatButton extends AbstractButton {
         g.pose().pushPose();
         g.pose().translate(x, top, 0);
         g.pose().scale(scale, scale, 1f);
-        g.drawString(font, first, 0, 0, color, false);
-        g.drawString(font, second, 0, 10, color, false);
+        Ui.draw(g, font, first, 0, 0, color, false);
+        Ui.draw(g, font, second, 0, 10, color, false);
         g.pose().popPose();
     }
 
@@ -376,7 +417,7 @@ public class FlatButton extends AbstractButton {
         if (font.width(text) > maxWidth) {
             text = font.plainSubstrByWidth(text, Math.max(0, maxWidth - font.width("…"))) + "…";
         }
-        g.drawString(font, text, x, y, color, false);
+        Ui.draw(g, font, text, x, y, color, false);
     }
 
     @Override

@@ -352,7 +352,7 @@ public final class HudOverlay {
             String ch = String.valueOf(title.charAt(i));
             double dist = Math.abs(i - shine);
             int col = dist < 1 ? 0xFFFFFF : dist < 2 ? mix(base, 0xFFFFFF, 0.5) : base;
-            g.drawString(font, ch, tx, 4, 0xFF000000 | col, !t.light);
+            Ui.draw(g, font, ch, tx, 4, 0xFF000000 | col, !t.light);
             tx += font.width(ch);
         }
         float angle = anim ? (now % 3600) / 10f : 0;
@@ -393,7 +393,7 @@ public final class HudOverlay {
                     drawRow(g, font, r, a, y, inner, now);
                 }
                 case "row" -> drawRow(g, font, r, a, y, inner, now);
-                case "sub" -> g.drawString(font, Theme.adapt(cut(font, r.label, inner - ICON - 4)), PAD + ICON + 4, y + 1, t.muted, false);
+                case "sub" -> Ui.draw(g, font, Theme.adapt(cut(font, r.label, inner - ICON - 4)), PAD + ICON + 4, y + 1, t.muted, false);
                 case "bar" -> drawBar(g, font, r, a, y, inner, now, anim ? dt : 10, t, anim);
                 case "sep" -> {
                     for (int sx2 = PAD; sx2 < w - PAD; sx2 += 3) {
@@ -402,7 +402,7 @@ public final class HudOverlay {
                 }
                 case "chips" -> {
                     String s = cut(font, r.label, inner);
-                    g.drawString(font, Theme.adapt(s), (w - font.width(s)) / 2, y + 2, t.text, false);
+                    Ui.draw(g, font, Theme.adapt(s), (w - font.width(s)) / 2, y + 2, t.text, false);
                 }
                 default -> {
                 }
@@ -415,7 +415,7 @@ public final class HudOverlay {
             rowIndex++;
         }
         if (!foot.isEmpty()) {
-            g.drawString(font, Theme.adapt(foot), (w - font.width(foot)) / 2, y + 1, t.muted, false);
+            Ui.draw(g, font, Theme.adapt(foot), (w - font.width(foot)) / 2, y + 1, t.muted, false);
         }
         g.disableScissor();
         for (int[] fr : anim ? floatRows : List.<int[]>of()) {
@@ -429,7 +429,7 @@ public final class HudOverlay {
         g.pose().translate(cx, cy, 0);
         g.pose().mulPose(Axis.ZP.rotationDegrees(angle));
         String s = "⚙";
-        g.drawString(font, s, -font.width(s) / 2f, -4f, 0xFF000000 | color, false);
+        Ui.draw(g, font, s, -font.width(s) / 2f, -4f, 0xFF000000 | color, false);
         g.pose().popPose();
     }
 
@@ -447,8 +447,8 @@ public final class HudOverlay {
         g.pose().popPose();
         int vw = font.width(r.value);
         String label = cut(font, r.label, inner - ICON - 4 - vw - 6);
-        g.drawString(font, Theme.adapt(label), PAD + ICON + 4, y + 3, t.text, !t.light);
-        g.drawString(font, Theme.adapt(r.value), PAD + inner - vw, y + 3, t.text, !t.light);
+        Ui.draw(g, font, Theme.adapt(label), PAD + ICON + 4, y + 3, t.text, !t.light);
+        Ui.draw(g, font, Theme.adapt(r.value), PAD + inner - vw, y + 3, t.text, !t.light);
     }
 
     private static void drawBar(GuiGraphics g, Font font, Row r, Anim a, int y, int inner, long now, double dt, Theme t, boolean anim) {
@@ -481,7 +481,7 @@ public final class HudOverlay {
             }
         }
         if (!r.value.isEmpty()) {
-            g.drawString(font, Theme.adapt(r.value), PAD + inner - font.width(r.value), y + 1, t.text, false);
+            Ui.draw(g, font, Theme.adapt(r.value), PAD + inner - font.width(r.value), y + 1, t.text, false);
         }
     }
 
@@ -505,7 +505,7 @@ public final class HudOverlay {
                 if (a > 8) {
                     g.pose().pushPose();
                     g.pose().translate(0, 0, 200);
-                    g.drawString(font, f.text, fx, fy, alpha(f.color, a), true);
+                    Ui.draw(g, font, f.text, fx, fy, alpha(f.color, a), true);
                     g.pose().popPose();
                 }
             }

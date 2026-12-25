@@ -404,7 +404,7 @@ public class ConfigScreen extends Window {
             if (this.font.width(l) > r[2]) {
                 l = this.font.plainSubstrByWidth(l, r[2] - 6) + "…";
             }
-            g.drawString(this.font, Theme.adapt((f.changed ? "§e" : "§f") + l), r[0], r[1] + 6, t.text, false);
+            Ui.draw(g, this.font, Theme.adapt((f.changed ? "§e" : "§f") + l), r[0], r[1] + 6, t.text, false);
             if (mouseX >= r[0] && mouseX < r[0] + r[2] && mouseY >= r[1] && mouseY < r[1] + r[3]) {
                 hover = f;
             }
@@ -417,22 +417,22 @@ public class ConfigScreen extends Window {
             if (this.font.width(v) > r[2]) {
                 v = this.font.plainSubstrByWidth(v, r[2] - 6) + "…";
             }
-            g.drawString(this.font, Theme.adapt(v), r[0] + r[2] - this.font.width(v), r[1] + 6, t.text, false);
+            Ui.draw(g, this.font, Theme.adapt(v), r[0] + r[2] - this.font.width(v), r[1] + 6, t.text, false);
         }
         if (!note.isEmpty()) {
-            g.drawString(this.font, Theme.adapt(note), left + 6, top + panelH - FOOTER + 9, t.muted, false);
+            Ui.draw(g, this.font, Theme.adapt(note), left + 6, top + panelH - FOOTER + 9, t.muted, false);
         }
         List<Fld> vf = visibleFields();
         if (vf.isEmpty()) {
-            g.drawString(this.font, Theme.adapt("§7" + Lang.tr(onlyChanged && search.isBlank() ? "citybuildmenu.cfg.changed.none" : "citybuildmenu.cfg.none")), left + SEC_W + 10, top + HEADER + 10, t.muted, false);
+            Ui.draw(g, this.font, Theme.adapt("§7" + Lang.tr(onlyChanged && search.isBlank() ? "citybuildmenu.cfg.changed.none" : "citybuildmenu.cfg.none")), left + SEC_W + 10, top + HEADER + 10, t.muted, false);
         } else if (vf.size() > rowsVisible()) {
-            g.drawString(this.font, (fieldScroll + 1) + "–" + Math.min(vf.size(), fieldScroll + rowsVisible()) + " / " + vf.size(),
+            Ui.draw(g, this.font, (fieldScroll + 1) + "–" + Math.min(vf.size(), fieldScroll + rowsVisible()) + " / " + vf.size(),
                     left + SEC_W + 8, top + panelH - FOOTER - 10, t.muted, false);
         }
         // Rückmeldung
         if (!msg.isEmpty() && System.currentTimeMillis() - msgAt < 5000) {
             int mw = this.font.width(msg);
-            g.drawString(this.font, Theme.adapt(msg), left + panelW - 156 - mw, top + 8, t.text, false);
+            Ui.draw(g, this.font, Theme.adapt(msg), left + panelW - 156 - mw, top + 8, t.text, false);
         }
         if (hover != null) {
             List<FormattedCharSequence> lines = new ArrayList<>(this.font.split(Component.literal("§6" + hover.label), 240));

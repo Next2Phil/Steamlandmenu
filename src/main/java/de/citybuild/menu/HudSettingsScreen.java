@@ -146,7 +146,7 @@ public class HudSettingsScreen extends Window {
     protected void renderBody(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         Theme t = Theme.c();
         int gy = bodyTop() + 5 * (16 + 3) + 1;
-        g.drawString(this.font, Theme.adapt("§7" + Lang.tr("citybuildmenu.hudset.rows")), bodyLeft(), gy, t.muted, false);
+        Ui.draw(g, this.font, Theme.adapt("§7" + Lang.tr("citybuildmenu.hudset.rows")), bodyLeft(), gy, t.muted, false);
     }
 
     @Override
@@ -155,7 +155,7 @@ public class HudSettingsScreen extends Window {
             List<net.minecraft.util.FormattedCharSequence> l = this.font.split(Component.literal(Lang.tr("citybuildmenu.hudset.nodata")), panelW - 16);
             int yy = top + panelH + 6;
             for (var line : l) {
-                g.drawString(this.font, line, left + 8, yy, 0xFFFFC65A, true);
+                Ui.draw(g, this.font, line, left + 8, yy, 0xFFFFC65A, true);
                 yy += 10;
             }
         }

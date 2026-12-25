@@ -14,7 +14,7 @@ F = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 FR = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
 SPEC = [
  # id, name, color, glyph
- ("start","Start","#2FA39A","★"),("start_steps","Erste Schritte","#2FA39A","⚑"),("start_news","Neuigkeiten","#2FA39A","✶"),
+ ("start","Start","#2FA39A","★"),("start_steps","Erste Schritte","#2FA39A","⚑"),("start_quests","Questbuch","#2FA39A","BUCH"),("start_news","Neuigkeiten","#2FA39A","✶"),
  ("travel","Reisen","#3B7DD8","✈"),("travel_places","Orte & Welten","#3B7DD8","♁"),("travel_homes","Zuhause","#3B7DD8","⌂"),("travel_tp","Teleport & Besuch","#3B7DD8","⇄"),
  ("plot","Grundstück","#4E9F3D","▦"),("plot_mine","Mein Grundstück","#4E9F3D","⚐"),("plot_costs","Kosten & Kasse","#4E9F3D","⚖"),("plot_market","Markt & Baupläne","#4E9F3D","✎"),("plot_team","Team & Vermieten","#4E9F3D","☗"),
  ("money","Geld & Beruf","#C08A22","⛃"),("money_account","Konto","#C08A22","◈"),("money_job","Beruf","#C08A22","⚒"),("money_city","Stadtkasse","#C08A22","♜"),
@@ -24,7 +24,7 @@ SPEC = [
  ("profile","Mein Profil","#5466DB","♟"),("profile_me","Profil & Erfolge","#5466DB","✮"),("profile_rank","Aufstieg & Ranglisten","#5466DB","⬆"),
  ("donate","Spenden","#D9A520","❤"),("donate_support","Unterstützen","#D9A520","♡"),("donate_cosmetics","Kosmetik & Extras","#D9A520","❀"),
  ("help","Hilfe","#3E98BF","?"),("help_faq","Fragen & Support","#3E98BF","☎"),("help_commands","Befehle","#3E98BF","⌘"),("help_rules","Regeln","#3E98BF","☰"),
- ("settings","Einstellungen","#6F7C84","⚙"),("settings_look","Aussehen","#6F7C84","◐"),("settings_display","Anzeige & Hinweise","#6F7C84","▤"),("settings_voice","Sprachchat","#6F7C84","♪"),
+ ("settings","Einstellungen","#6F7C84","⚙"),("settings_look","Aussehen","#6F7C84","◐"),("settings_display","Anzeige & Hinweise","#6F7C84","▤"),("settings_voice","Sprachchat","#6F7C84","♪"),("settings_access","Barrierefreiheit","#6F7C84","♿"),
  ("team","Team","#2B8A5A","✜"),("team_players","Spieler","#2B8A5A","☻"),("team_tools","Werkzeuge","#2B8A5A","⚒"),
  ("admin","Admin","#B83A2E","♛"),("admin_city","Stadt","#B83A2E","⬢"),("admin_server","Server","#B83A2E","☷"),
 ]
@@ -148,7 +148,27 @@ def grad(top, bot):
         gd.line([(0, y), (R, y)], fill=mix(top, bot, y / R) + (255,))
     return g
 
+def book(size, fill):
+    """Aufgeschlagenes Buch mit Lesezeichen (gibt es in keiner Schrift einfarbig)."""
+    img = Image.new('RGBA', (R, R), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    w, h, c = size * 0.56, size * 0.40, R / 2
+    lift = size * 0.10
+    clear = (0, 0, 0, 0)
+    for side in (-1, 1):
+        page = [(c, c - h + lift), (c + side * w * 0.45, c - h - lift * 0.35), (c + side * w, c - h + lift * 0.4),
+                (c + side * w, c + h - lift * 0.6), (c + side * w * 0.45, c + h - lift * 1.3), (c, c + h)]
+        d.polygon(page, fill=fill)
+        for n in range(3):  # Textzeilen
+            y = c - h * 0.42 + n * h * 0.44
+            a, b = c + side * w * 0.24, c + side * w * 0.80
+            d.line([(a, y - lift * 0.15), (b, y - lift * 0.1)], fill=clear, width=max(1, int(size * 0.055)))
+    d.line([(c, c - h + lift * 0.6), (c, c + h)], fill=clear, width=max(1, int(size * 0.07)))
+    return img
+
 def glyph_layer(glyph, size, fill, bold=False, max_frac=0.62):
+    if glyph == "BUCH":
+        return book(size, fill)
     img = Image.new('RGBA', (R, R), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     font = ImageFont.truetype(F if (bold or glyph == "?") else FR, size)
