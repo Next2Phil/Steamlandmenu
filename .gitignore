@@ -40,3 +40,4 @@ repo/
 !**/src/**/repo/
 preview.png
 preview-*.png
+__pycache__/
