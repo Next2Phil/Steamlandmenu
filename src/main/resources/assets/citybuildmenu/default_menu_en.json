@@ -1,5 +1,5 @@
 {
-  "configVersion": 47,
+  "configVersion": 48,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -20,7 +20,7 @@
       "title": "Welcome to Steamland!",
       "text": [
         "See at a glance how you're doing. Click a card to open it.",
-        "&7Open this menu with the &e%key% &7key. Use the search at the top right to search the whole menu.",
+        "&7Open this menu with the &e%key% &7key. Use the search at the top, or simply ask a question.",
         "&7Commands on this server are in German – the menu buttons run them for you."
       ],
       "color": "#2FA39A"
@@ -151,6 +151,50 @@
     }
   ],
   "tabs": [
+    {
+      "name": "Right now",
+      "icon": "citybuildmenu:icons/start_now",
+      "item": "minecraft:clock",
+      "type": "info",
+      "title": "Right now",
+      "text": [
+        "&aIs something waiting for you? &fCollect it here with one click.",
+        "&bWaypoint: &fthe arrow in the info panel turns with you and shows the distance."
+      ],
+      "buttons": [
+        {
+          "label": "&aCollect everything",
+          "type": "command",
+          "value": "abholen",
+          "icon": "minecraft:chest",
+          "tooltip": "Parcels, tasks, streak and sales at once"
+        },
+        {
+          "label": "&6What pays off now?",
+          "type": "command",
+          "value": "lohnt",
+          "icon": "minecraft:clock",
+          "tooltip": "Three suggestions that fit you and the time of day"
+        },
+        {
+          "label": "&bWaypoint",
+          "type": "command",
+          "value": "wegweiser",
+          "icon": "minecraft:compass",
+          "tooltip": "Arrow to a place or to the next quest"
+        },
+        {
+          "label": "&dQuest of the week",
+          "type": "command",
+          "value": "questwoche",
+          "icon": "minecraft:nether_star",
+          "tooltip": "One task for everyone, new every week"
+        }
+      ],
+      "section": "Start",
+      "desc": "Collect rewards, suggestions, waypoint",
+      "live": "collect"
+    },
     {
       "name": "First steps",
       "icon": "citybuildmenu:icons/start_steps",
@@ -329,6 +373,13 @@
           "value": "leitfaden",
           "icon": "minecraft:compass",
           "tooltip": "First steps with rewards"
+        },
+        {
+          "label": "&eChronicle",
+          "type": "command",
+          "value": "chronik",
+          "icon": "minecraft:written_book",
+          "tooltip": "Read the story so far again"
         }
       ],
       "section": "Start",
@@ -1797,6 +1848,13 @@
           "value": "pate",
           "icon": "minecraft:poppy",
           "tooltip": "Experienced players help newcomers"
+        },
+        {
+          "label": "&cSay thanks",
+          "type": "command",
+          "value": "danke",
+          "icon": "minecraft:poppy",
+          "tooltip": "Once a day, shown on the player's card"
         }
       ],
       "section": "Community",
@@ -1913,6 +1971,13 @@
               "h": "Name (▼ = online players)"
             }
           ]
+        },
+        {
+          "label": "&bQuiet mode",
+          "type": "command",
+          "value": "ruhe",
+          "icon": "minecraft:white_wool",
+          "tooltip": "No invites, tips or messages, you get them later"
         }
       ],
       "section": "Community",
@@ -2814,6 +2879,13 @@
           ]
         },
         {
+          "label": "&cReport a bug",
+          "type": "command",
+          "value": "fehler",
+          "icon": "minecraft:redstone_torch",
+          "tooltip": "With a picture and mod list, straight to the team"
+        },
+        {
           "label": "&9Join Discord",
           "type": "url",
           "value": "https://discord.gg/ct5fDkJ5hU",
@@ -3164,6 +3236,13 @@
           "value": "uianim",
           "icon": "minecraft:feather",
           "tooltip": "Transitions, hover effects, theme animations"
+        },
+        {
+          "label": "Compact view on/off",
+          "type": "theme",
+          "value": "compact",
+          "icon": "minecraft:item_frame",
+          "tooltip": "A smaller menu without explanations"
         }
       ],
       "section": "Settings",
@@ -3186,6 +3265,20 @@
           "value": "hudsettings",
           "icon": "minecraft:spyglass",
           "tooltip": "Everything about the info display"
+        },
+        {
+          "label": "&bQuick wheel",
+          "type": "wheel",
+          "value": "wheel",
+          "icon": "minecraft:compass",
+          "tooltip": "Hold the key, point, let go: eight functions of your choice"
+        },
+        {
+          "label": "&dSounds",
+          "type": "sounds",
+          "value": "sounds",
+          "icon": "minecraft:note_block",
+          "tooltip": "Money, level, quest, mail, arrival: set each one"
         },
         {
           "label": "&ePrices in tooltip on/off",
@@ -3574,6 +3667,20 @@
           "value": "tickets",
           "icon": "minecraft:name_tag",
           "tooltip": "Questions and problems from players"
+        },
+        {
+          "label": "&cEmergency card",
+          "type": "command",
+          "value": "notfallkarte",
+          "icon": "minecraft:redstone_torch",
+          "tooltip": "Pause trading, slow the chat, hold new players"
+        },
+        {
+          "label": "&aHandover notes",
+          "type": "command",
+          "value": "uebergabe",
+          "icon": "minecraft:writable_book",
+          "tooltip": "What the next person on the team needs to know"
         },
         {
           "label": "&bAll airships",
@@ -5170,6 +5277,13 @@
           "tooltip": "Main story with Ada, Bruno and Lotte"
         },
         {
+          "label": "&bWaypoint",
+          "type": "command",
+          "value": "wegweiser",
+          "icon": "minecraft:compass",
+          "tooltip": "Arrow to a place or to the next quest"
+        },
+        {
           "label": "&eDaily tasks",
           "type": "command",
           "value": "aufgaben",
@@ -5332,11 +5446,11 @@
           "tooltip": "Balance, deposit, withdraw"
         },
         {
-          "label": "&bAuction house",
+          "label": "&aCollect everything",
           "type": "command",
-          "value": "ah",
-          "icon": "minecraft:bell",
-          "tooltip": "Buy goods from others or offer your own"
+          "value": "abholen",
+          "icon": "minecraft:chest",
+          "tooltip": "Parcels, tasks, streak and sales at once"
         }
       ],
       "section": "",

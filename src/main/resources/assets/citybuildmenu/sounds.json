@@ -1,0 +1,37 @@
+{
+  "money": {
+    "category": "master",
+    "subtitle": "citybuildmenu.sound.money",
+    "sounds": [
+      "citybuildmenu:money"
+    ]
+  },
+  "level": {
+    "category": "master",
+    "subtitle": "citybuildmenu.sound.level",
+    "sounds": [
+      "citybuildmenu:level"
+    ]
+  },
+  "quest": {
+    "category": "master",
+    "subtitle": "citybuildmenu.sound.quest",
+    "sounds": [
+      "citybuildmenu:quest"
+    ]
+  },
+  "post": {
+    "category": "master",
+    "subtitle": "citybuildmenu.sound.post",
+    "sounds": [
+      "citybuildmenu:post"
+    ]
+  },
+  "arrive": {
+    "category": "master",
+    "subtitle": "citybuildmenu.sound.arrive",
+    "sounds": [
+      "citybuildmenu:arrive"
+    ]
+  }
+}

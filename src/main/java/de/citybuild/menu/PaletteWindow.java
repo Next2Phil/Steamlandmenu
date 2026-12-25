@@ -14,6 +14,8 @@ import java.util.Locale;
 public class PaletteWindow extends Window {
     private static final int ROW = 20, ROWS = 9;
     private final MenuScreen menu;
+    /** Auswahl-Modus (Schnellrad): statt auszuführen wird der gewählte Knopf übergeben. */
+    private final java.util.function.Consumer<MenuConfig.Btn> pick;
     private final List<Object[]> all;
     private List<Object[]> hits = new ArrayList<>();
     private EditBox box;
@@ -21,9 +23,17 @@ public class PaletteWindow extends Window {
     private int sel;
 
     public PaletteWindow(MenuScreen menu) {
-        super(menu, Component.literal(Lang.tr("citybuildmenu.palette.title")));
+        this(menu, menu, null);
+    }
+
+    PaletteWindow(net.minecraft.client.gui.screens.Screen parent, MenuScreen menu, java.util.function.Consumer<MenuConfig.Btn> pick) {
+        super(parent, Component.literal(Lang.tr(pick == null ? "citybuildmenu.palette.title" : "citybuildmenu.palette.pick")));
         this.menu = menu;
+        this.pick = pick;
         this.all = menu.paletteEntries();
+        if (pick != null) {
+            all.removeIf(e -> e[4] == null);
+        }
         filter();
     }
 
@@ -60,6 +70,11 @@ public class PaletteWindow extends Window {
             }
         }
         starts.addAll(contains);
+        if (pick == null && !q.isEmpty()) {
+            // ganze Fragen: passende Antworten zuerst, wenn es sonst wenig gibt
+            List<Object[]> answers = menu.faqEntries(q, starts.isEmpty() ? 6 : 3);
+            starts.addAll(starts.size() > 4 ? Math.min(4, starts.size()) : starts.isEmpty() ? 0 : starts.size(), answers);
+        }
         hits = starts;
         sel = Math.max(0, Math.min(sel, hits.size() - 1));
     }
@@ -80,6 +95,10 @@ public class PaletteWindow extends Window {
 
     private void run(int i) {
         if (i < 0 || i >= hits.size()) {
+            return;
+        }
+        if (pick != null) {
+            pick.accept((MenuConfig.Btn) hits.get(i)[4]);
             return;
         }
         Runnable r = (Runnable) hits.get(i)[3];
@@ -146,8 +165,13 @@ public class PaletteWindow extends Window {
             if (e[2] instanceof ItemStack st && !st.isEmpty()) {
                 g.renderItem(st, x + 2, y + 1);
             }
-            String name = WinView.fit(this.font, (String) e[0], w / 2);
+            boolean answer = e[4] == null && e.length > 5;
+            String name = WinView.fit(this.font, (String) e[0], answer ? w - 30 : w / 2);
             Ui.draw(g, this.font, Theme.adapt("§f" + name), x + 22, y + 5, t.btnText, false);
+            if (answer) {
+                y += ROW;
+                continue;
+            }
             String sub = WinView.fit(this.font, (String) e[1], w - 30 - this.font.width(name) - 10);
             Ui.draw(g, this.font, Theme.adapt("§8" + sub), x + w - 4 - this.font.width(sub), y + 5, t.muted, false);
             y += ROW;

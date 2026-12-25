@@ -76,6 +76,9 @@ public class PlayerCard extends Window {
         l.add("§b⌂ " + (s("address").isEmpty() ? "§8" + Lang.tr("citybuildmenu.card.noplot") : "§f" + s("address")));
         l.add("§e⌚ §f" + Lang.tr("citybuildmenu.card.hours", s("hours")) + "  §6✦ §f" + Lang.tr("citybuildmenu.card.streak", s("streak")));
         l.add("§d★ §f" + Lang.tr("citybuildmenu.card.titles", s("titles")));
+        if (d.has("thanks")) {
+            l.add("§c❤ §f" + Lang.tr("citybuildmenu.card.thanks", s("thanks")));
+        }
         return l;
     }
 
@@ -89,24 +92,29 @@ public class PlayerCard extends Window {
         add(x + (bw + GAP), y, bw, "TPA", Items.ENDER_PEARL, !self && online, "tpa " + name);
         add(x + 2 * (bw + GAP), y, bw, Lang.tr("citybuildmenu.card.friend"), Items.POPPY, !self && !b("friend"), "freund " + name);
         add(x + 3 * (bw + GAP), y, bw, Lang.tr("citybuildmenu.card.profile"), Items.BOOK, true, "profil " + name);
+        if (b("canThank")) {
+            footButton("§c❤ §f" + Lang.tr("citybuildmenu.card.thank"), ItemStack.EMPTY, () -> run("danke " + name)).tip(Lang.tr("citybuildmenu.card.thank.tip"));
+        }
         footMain(Lang.tr("citybuildmenu.version.ok"), this::onClose);
+    }
+
+    /** Zurück ins Menü (dort erscheint die Antwort), ohne Menü direkt ins Spiel. */
+    private void run(String cmd) {
+        Minecraft mc = Minecraft.getInstance();
+        if (parent instanceof MenuScreen ms) {
+            mc.setScreen(ms);
+            ms.runCaptured(cmd);
+        } else {
+            mc.setScreen(null);
+            command(cmd);
+        }
     }
 
     private void add(int x, int y, int w, String label, net.minecraft.world.item.Item icon, boolean active, String cmd) {
         FlatButton btn = addRenderableWidget(new FlatButton(x, y, w, BTN_H, Component.literal(active ? label : "§8" + label), new ItemStack(icon),
                 FlatButton.Style.ACTION, accent(), () -> {
-            if (!active) {
-                return;
-            }
-            Minecraft mc = Minecraft.getInstance();
-            if (parent instanceof MenuScreen ms) {
-                mc.setScreen(ms);
-                ms.runCaptured(cmd);
-            } else {
-                mc.setScreen(null);
-                if (mc.player != null) {
-                    mc.player.connection.sendCommand(cmd);
-                }
+            if (active) {
+                run(cmd);
             }
         }));
         btn.active = active;

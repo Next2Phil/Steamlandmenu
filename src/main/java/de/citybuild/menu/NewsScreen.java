@@ -25,7 +25,8 @@ import java.util.List;
  */
 public class NewsScreen extends Window {
     private record Card(JsonObject src, long id, String title, String meta, String kind, int color, boolean fresh,
-                        boolean pinned, boolean planned, String banner, List<FormattedCharSequence> lines, boolean more, String foot) {
+                        boolean pinned, boolean planned, String banner, List<FormattedCharSequence> lines, boolean more, String foot,
+                        java.util.Map<Integer, String> show) {
     }
 
     /** Klickfläche, die beim Zeichnen gemerkt wird (Karten, Umfrage-Antworten …). */
@@ -152,10 +153,17 @@ public class NewsScreen extends Window {
             for (JsonElement el : arr) {
                 JsonObject o = el.getAsJsonObject();
                 List<FormattedCharSequence> lines = new ArrayList<>();
-                for (JsonElement l : o.getAsJsonArray("lines")) {
-                    lines.addAll(this.font.split(Component.literal(MenuScreen.color("&8• &r" + l.getAsString())), textW));
+                java.util.Map<Integer, String> show = new java.util.HashMap<>();
+                JsonArray texts = o.getAsJsonArray("lines"), cmds = o.has("cmds") ? o.getAsJsonArray("cmds") : new JsonArray();
+                int pillW = this.font.width(Lang.tr("citybuildmenu.news.show")) + 16;
+                for (int i = 0; i < texts.size(); i++) {
+                    String cmd = i < cmds.size() ? cmds.get(i).getAsString() : "";
+                    if (!cmd.isBlank()) {
+                        show.put(lines.size(), cmd);
+                    }
+                    lines.addAll(this.font.split(Component.literal(MenuScreen.color("&8• &r" + texts.get(i).getAsString())), cmd.isBlank() ? textW : textW - pillW));
                 }
-                cards.add(new Card(o, 0, str(o, "version"), str(o, "date"), "", accent(), bool(o, "new"), false, false, "", lines, false, ""));
+                cards.add(new Card(o, 0, str(o, "version"), str(o, "date"), "", accent(), bool(o, "new"), false, false, "", lines, false, "", show));
             }
         } else {
             JsonArray arr = data.has("updates") ? data.getAsJsonArray("updates") : new JsonArray();
@@ -178,7 +186,7 @@ public class NewsScreen extends Window {
                     foot = "§8" + Lang.tr("citybuildmenu.news.more");
                 }
                 cards.add(new Card(o, o.get("id").getAsLong(), str(o, "title"), meta, kind, kindColor(kind), bool(o, "new"),
-                        bool(o, "pinned"), bool(o, "planned"), str(o, "banner"), lines, more, foot));
+                        bool(o, "pinned"), bool(o, "planned"), str(o, "banner"), lines, more, foot, java.util.Map.of()));
             }
         }
         contentH = 0;
@@ -263,6 +271,16 @@ public class NewsScreen extends Window {
         rebuildWidgets();
     }
 
+    private void showMe(String link) {
+        click();
+        String cmd = link.startsWith("/") ? link.substring(1) : link;
+        if (safeCommand(cmd)) {
+            MenuScreen.openWith(cmd, this);
+        } else {
+            action("/" + cmd);
+        }
+    }
+
     private void action(String link) {
         if (link.startsWith("/")) {
             String cmd = link.substring(1).trim();
@@ -290,7 +308,8 @@ public class NewsScreen extends Window {
             "hilfe", "faq", "shop", "ah", "laeden", "kalender", "aufgaben", "wahl", "wettbewerb", "arena", "projekt", "rangliste",
             "saison", "lotto", "kisten", "vote", "spenden", "leitfaden", "befehle", "discord", "farmwelt", "stadt", "wochenware",
             "sonderangebote", "restposten", "schaufenster", "brett", "profil", "erfolge", "dungeon", "notfall", "zugladung", "tageswettbewerb",
-            "spezialisierung", "rueckblick");
+            "spezialisierung", "rueckblick", "abholen", "lohnt", "wegweiser", "questwoche", "chronik", "danke", "ruhe", "fehler", "quests", "job", "bank",
+            "auktion", "laden", "firma", "kosten", "finanzen", "titel", "aufstieg", "galerie", "bahnhof", "rundfahrt", "termine", "museum");
 
     static boolean safeCommand(String cmd) {
         String first = cmd.split("\\s+", 2)[0].toLowerCase(java.util.Locale.ROOT);
@@ -466,8 +485,19 @@ public class NewsScreen extends Window {
         int metaW = this.font.width(c.meta());
         Ui.draw(g, this.font, c.meta(), x + w - 6 - metaW, y + 6, Ui.textAlpha(t.muted, in), false);
         int ly = y + 20;
+        int nr = 0;
         for (FormattedCharSequence line : c.lines()) {
             Ui.draw(g, this.font, line, tx, ly, Ui.textAlpha(t.text, in), false);
+            String cmd = c.show().get(nr++);
+            if (cmd != null) {
+                // „Zeig es mir“: springt direkt zur neuen Funktion
+                String label = Lang.tr("citybuildmenu.news.show");
+                int pw = this.font.width(label) + 10, px = x + w - 6 - pw, py = ly - 1;
+                boolean over = mx >= px && mx < px + pw && my >= Math.max(py, listTop) && my < Math.min(py + 11, listBottom);
+                Ui.pill(g, px, py, pw, 11, Ui.rgba(accent(), (over ? 1f : 0.75f) * in));
+                Ui.draw(g, this.font, label, px + 5, py + 2, Ui.textAlpha(0xFF111111, in), false);
+                hits.add(new Hit(px, py, pw, 11, () -> showMe(cmd)));
+            }
             ly += LINE;
         }
         if (!c.foot().isEmpty()) {

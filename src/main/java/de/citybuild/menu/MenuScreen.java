@@ -34,7 +34,7 @@ import java.util.Locale;
  */
 public class MenuScreen extends Screen {
     private static final int HEADER_H = 30;
-    private static final int SIDEBAR_W = 134;
+    private static final int SIDEBAR_FULL = 134, SIDEBAR_COMPACT = 112;
     private static final int BTN_H = 20;
     private static final int BTN_GAP = 4;
     /** Karten und Knöpfe mit Erklärung: mindestens und höchstens so hoch. */
@@ -97,6 +97,8 @@ public class MenuScreen extends Screen {
     private net.minecraft.world.phys.Vec3 capturePos;
     private net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> captureDim;
     private EditBox winSearch;
+    /** Linker Rand des Jahreszeiten-Hinweises unter dem Fenster, damit die Fußzeile ihm ausweicht. */
+    private int hintX = Integer.MAX_VALUE;
     private long closeAt;
     private static long lastClosedAt;
     private static String lastClosedTab = "";
@@ -105,6 +107,8 @@ public class MenuScreen extends Screen {
         super(Component.literal(color(config.title)));
         this.config = config;
         this.accent = Theme.accent(config.accent());
+        searchQuery = ""; // eine alte Suche soll beim nächsten Öffnen nicht mehr dastehen
+        barY = -1; // die Markierung steht sofort an der richtigen Stelle und gleitet nur beim Wechseln
         Minecraft mc = Minecraft.getInstance();
         boolean admin = isAdmin();
         boolean team = admin || isTeam();
@@ -171,6 +175,15 @@ public class MenuScreen extends Screen {
 
     /** Zeigt dieser Bildschirm das einfache Menü? */
     private final boolean simple;
+
+    /** Kompaktansicht: kleineres Fenster, niedrige Knöpfe, Erklärungen nur beim Drüberfahren. */
+    private static boolean compact() {
+        return Theme.settings().compactMenu;
+    }
+
+    private static int sideW() {
+        return compact() ? SIDEBAR_COMPACT : SIDEBAR_FULL;
+    }
 
     /** Einfaches Menü: selbst gewählt oder (auto) vom Server für neue Spieler vorgeschlagen. */
     static boolean simpleActive() {
@@ -241,6 +254,7 @@ public class MenuScreen extends Screen {
 
     /** Einmal pro Jahreszeit ein kleiner Tipp rechts unter dem Fenster – nur, wenn das Design freigeschaltet ist. */
     private void seasonHint() {
+        hintX = Integer.MAX_VALUE;
         String[] sn = season();
         Theme.Settings st = Theme.settings();
         if (sn[0].equals(st.seasonHint) || sn[1].equals(st.theme) || !Theme.unlocked(sn[1])) {
@@ -250,6 +264,7 @@ public class MenuScreen extends Screen {
         String label = sn[2] + " " + name + "?";
         int w = this.font.width(label) + 12;
         int x = left + panelW - w - 14, y = top + panelH + 2; // oben ist kein Platz: dort stehen Suche, Glocke und Online-Zahl
+        hintX = x;
         FlatButton tryIt = new FlatButton(x, y, w, 13, Component.literal("§e" + label), ItemStack.EMPTY,
                 FlatButton.Style.ACTION, accent, () -> {
             st.seasonHint = sn[0];
@@ -276,8 +291,9 @@ public class MenuScreen extends Screen {
             win = null; // Server hat es inzwischen vergessen (z. B. nach einem Eingabefenster)
         }
         boolean big = win != null || reply != null;
-        panelW = Math.min(big ? 608 : 528, this.width - 20);
-        panelH = Math.min(big ? 330 : 300, this.height - 24);
+        boolean compact = compact();
+        panelW = Math.min(big ? compact ? 540 : 608 : compact ? 430 : 528, this.width - 20);
+        panelH = Math.min(big ? compact ? 300 : 330 : compact ? 252 : 300, this.height - 24);
         left = (this.width - panelW) / 2;
         top = (this.height - panelH) / 2 - 4;
 
@@ -301,7 +317,7 @@ public class MenuScreen extends Screen {
             int y = tabTop + row * tabH;
             rowY.put(index, y);
             int indent = child ? 12 : 0;
-            FlatButton tabButton = new FlatButton(left + 4 + indent, y, SIDEBAR_W - 8 - indent, tabH - 1,
+            FlatButton tabButton = new FlatButton(left + 4 + indent, y, sideW() - 8 - indent, tabH - 1,
                     Component.literal(color(tabs.get(index).name)), child && !Icons.items() ? ItemStack.EMPTY : tabIcons.get(index), FlatButton.Style.TAB, accent,
                     () -> selectTab(index)).selected(index == currentTab).externalBar().texture(tabTex.get(index));
             int sec = tabSection.get(index);
@@ -326,7 +342,6 @@ public class MenuScreen extends Screen {
         if (sectionMode && win == null && reply == null) {
             int sw = Math.min(110, panelW / 5);
             String keep = menuSearch != null ? menuSearch.getValue() : searchQuery;
-            boolean focused = menuSearch != null && menuSearch.isFocused();
             menuSearch = new EditBox(this.font, left + panelW - 34 - sw - 150, top + 8, sw, 14, Component.literal(Lang.tr("citybuildmenu.search")));
             Ui.hint(menuSearch, "§7", "⌕ " + Lang.tr("citybuildmenu.search.menu"));
             menuSearch.setMaxLength(40);
@@ -340,16 +355,12 @@ public class MenuScreen extends Screen {
                 }
             });
             addRenderableWidget(menuSearch);
-            if (focused) {
-                setFocused(menuSearch);
-                menuSearch.setFocused(true);
-            }
         } else {
             menuSearch = null;
         }
 
-        contentX = left + SIDEBAR_W + 12;
-        contentW = panelW - SIDEBAR_W - 24;
+        contentX = left + sideW() + 12;
+        contentW = panelW - sideW() - 24;
         if (win == null) {
             seasonHint();
         }
@@ -379,8 +390,8 @@ public class MenuScreen extends Screen {
         } else {
             list.addAll(tab.buttons);
         }
-        contentX = left + SIDEBAR_W + 12;
-        contentW = panelW - SIDEBAR_W - 24;
+        contentX = left + sideW() + 12;
+        contentW = panelW - sideW() - 24;
         backButton = null;
         if (!searching && (openGroup != null || overviewOf(currentTab) != currentTab && overviewOf(currentTab) >= 0)) {
             addRenderableWidget(sharedBack(this::goBack));
@@ -412,7 +423,7 @@ public class MenuScreen extends Screen {
         int btnH = BTN_H;
         long explained = list.stream().filter(b -> !b.tooltip.isBlank()).count();
         int wideRows = (list.size() + 1) / 2;
-        if (contentW >= 280 && !list.isEmpty() && explained * 2 >= list.size() && wideRows * (CARD_MIN + BTN_GAP) - BTN_GAP <= room) {
+        if ((!compact() || searching) && contentW >= 280 && !list.isEmpty() && explained * 2 >= list.size() && wideRows * (CARD_MIN + BTN_GAP) - BTN_GAP <= room) {
             cols = 2; // genug Platz: breite Knöpfe mit Erklärung
             btnH = Math.min(CARD_MAX - 6, room / wideRows - BTN_GAP);
         }
@@ -553,7 +564,7 @@ public class MenuScreen extends Screen {
         int cw = (contentW - (cols - 1) * BTN_GAP) / cols;
         int rows = Math.max(1, (children.size() + cols - 1) / cols);
         textY = top + HEADER_H + 30;
-        lines = splitText(overview.text);
+        lines = splitText(compact() && overview.text.size() > 1 ? overview.text.subList(0, 1) : overview.text);
         List<MenuConfig.Btn> favs = isStart ? favorites() : List.of();
         int fc = contentW >= 280 ? 3 : 2;
         int frows = (favs.size() + fc - 1) / fc;
@@ -561,7 +572,7 @@ public class MenuScreen extends Screen {
         int bottom = top + panelH - 10;
         int afterText = textY + lines.size() * (this.font.lineHeight + 2) + 8 + favSpace;
         // Karten direkt unter dem Text und so hoch, dass auch die Erklärung hineinpasst
-        int cardH = Math.max(CARD_H, Math.min(CARD_MAX, (bottom - afterText + BTN_GAP) / rows - BTN_GAP));
+        int cardH = compact() ? CARD_MIN : Math.max(CARD_H, Math.min(CARD_MAX, (bottom - afterText + BTN_GAP) / rows - BTN_GAP));
         int cardsTop = Math.min(afterText, bottom - rows * (cardH + BTN_GAP) + BTN_GAP);
         // Favoriten oben auf der Start-Seite
         favLabelY = -1;
@@ -630,6 +641,21 @@ public class MenuScreen extends Screen {
         animateContent = true;
     }
 
+    /** Beim Neuaufbau nimmt Minecraft jedem Feld den Fokus. Wer gerade in eine Suche tippt, soll einfach weitertippen können. */
+    @Override
+    protected void rebuildWidgets() {
+        boolean menu = menuSearch != null && menuSearch.isFocused();
+        boolean window = winSearch != null && winSearch.isFocused();
+        int cursor = menu ? menuSearch.getCursorPosition() : window ? winSearch.getCursorPosition() : 0;
+        super.rebuildWidgets();
+        EditBox box = menu ? menuSearch : window ? winSearch : null;
+        if (box != null) {
+            setFocused(box);
+            box.setCursorPosition(cursor);
+            box.setHighlightPos(cursor);
+        }
+    }
+
     /** Nach Design-/Barrierefreiheits-Änderung alles neu aufbauen. */
     void rebuildAll() {
         animateContent = false;
@@ -641,23 +667,51 @@ public class MenuScreen extends Screen {
         List<Object[]> out = new ArrayList<>();
         for (int i = 0; i < tabs.size(); i++) {
             int idx = i;
-            out.add(new Object[]{strip(tabs.get(i).name), Lang.tr("citybuildmenu.palette.page"), tabIcons.get(i), (Runnable) () -> selectTab(idx)});
+            out.add(new Object[]{strip(tabs.get(i).name), Lang.tr("citybuildmenu.palette.page"), tabIcons.get(i), (Runnable) () -> selectTab(idx), null});
         }
-        List<MenuConfig.Btn> all = new ArrayList<>();
-        java.util.Set<String> seen = new java.util.HashSet<>();
-        for (MenuConfig.Tab t : tabs) {
-            if (!"players".equalsIgnoreCase(t.type)) {
-                collect(t.buttons, "", all, seen);
-            }
-        }
-        for (MenuConfig.Btn b : all) {
+        for (MenuConfig.Btn b : allButtons()) {
             String sub = colorRaw(b.tooltip).replaceAll("§.", "");
             if (isCommand(b)) {
                 sub = "/" + fill(stripSlash(b.value));
             }
-            out.add(new Object[]{strip(b.label), sub, itemOf(b.icon), (Runnable) () -> runAction(b)});
+            out.add(new Object[]{strip(b.label), sub, itemOf(b.icon), (Runnable) () -> runAction(b), b});
         }
         return out;
+    }
+
+    /** Alle Knöpfe dieses Menüs, auch aus Ordnern (ohne die Seite „Spieler online“, die braucht einen Spieler). */
+    List<MenuConfig.Btn> allButtons() {
+        List<MenuConfig.Btn> all = new ArrayList<>();
+        java.util.Set<String> seen = new java.util.HashSet<>();
+        boolean admin = isAdmin(), team = admin || isTeam();
+        // das einfache Menü zeigt nur wenige Knöpfe, finden und aufs Schnellrad legen kann man trotzdem alle
+        for (MenuConfig.Tab t : simple ? config.tabs : tabs) {
+            if (!"players".equalsIgnoreCase(t.type) && (!t.adminOnly || admin) && (!t.teamOnly || team)) {
+                collect(t.buttons, "", all, seen);
+            }
+        }
+        return all;
+    }
+
+    /** Antworten auf eine Frage für die Schnellsuche, im selben Aufbau wie {@link #paletteEntries()}. */
+    List<Object[]> faqEntries(String query, int max) {
+        List<Object[]> out = new ArrayList<>();
+        List<MenuConfig.Btn> known = allButtons();
+        for (Faq.Entry e : Faq.find(query, max)) {
+            MenuConfig.Btn b = Faq.button(e, known);
+            out.add(new Object[]{"? " + e.question(), e.answer(), itemOf(b.icon), (Runnable) () -> runAction(b), null, true});
+        }
+        return out;
+    }
+
+    /** Vom Schnellrad: Knopf ausführen, als wäre er hier angeklickt worden. */
+    void quick(MenuConfig.Btn b) {
+        tourStep = -2;
+        runAction(b);
+    }
+
+    static String plain(String label) {
+        return strip(label).trim();
     }
 
     private static boolean arranging;
@@ -708,13 +762,7 @@ public class MenuScreen extends Screen {
 
     /** Angepinnte Knöpfe in gespeicherter Reihenfolge (nur, was es im Menü noch gibt). */
     private List<MenuConfig.Btn> favorites() {
-        List<MenuConfig.Btn> all = new ArrayList<>();
-        java.util.Set<String> seen = new java.util.HashSet<>();
-        for (MenuConfig.Tab t : tabs) {
-            if (!"players".equalsIgnoreCase(t.type)) {
-                collect(t.buttons, "", all, seen);
-            }
-        }
+        List<MenuConfig.Btn> all = allButtons();
         List<MenuConfig.Btn> out = new ArrayList<>();
         for (String k : Theme.settings().favorites) {
             for (MenuConfig.Btn b : all) {
@@ -738,6 +786,19 @@ public class MenuScreen extends Screen {
             }
             collect(t.buttons, q, out, seen);
         }
+        // Antworten auf ganze Fragen stehen vorn, danach Knöpfe, die zu den einzelnen Wörtern passen
+        List<MenuConfig.Btn> known = allButtons();
+        List<MenuConfig.Btn> answers = new ArrayList<>();
+        for (Faq.Entry e : Faq.find(query, out.isEmpty() ? 6 : 4)) {
+            answers.add(Faq.button(e, known));
+        }
+        java.util.Set<String> words = Faq.words(query);
+        if (out.isEmpty() && !words.isEmpty()) {
+            known.stream().map(b -> java.util.Map.entry(b, Faq.score(words, Faq.words(strip(b.label) + " " + colorRaw(b.tooltip).replaceAll("§.", "")))))
+                    .filter(e -> e.getValue() >= Math.max(2, words.size() * 2 - 1))
+                    .sorted((a, b) -> b.getValue() - a.getValue()).limit(8).forEach(e -> out.add(e.getKey()));
+        }
+        out.addAll(0, answers);
         return out.size() > 36 ? out.subList(0, 36) : out;
     }
 
@@ -1222,6 +1283,18 @@ public class MenuScreen extends Screen {
                 mc.player.displayClientMessage(Component.literal(Lang.tr(on ? "citybuildmenu.simple.on" : "citybuildmenu.simple.off")), true);
             }
             case "palette" -> mc.setScreen(new PaletteWindow(this));
+            case "sounds" -> mc.setScreen(new SoundWindow(this));
+            case "wheel" -> mc.setScreen(new WheelWindow(this));
+            case "players" -> {
+                for (int i = 0; i < tabs.size(); i++) {
+                    if ("players".equalsIgnoreCase(tabs.get(i).type)) {
+                        searchQuery = "";
+                        menuSearch = null;
+                        selectTab(i);
+                        break;
+                    }
+                }
+            }
             case "tour" -> {
                 tourStep = 0;
                 bellOpen = false;
@@ -1265,6 +1338,15 @@ public class MenuScreen extends Screen {
                         return;
                     }
                     mc.setScreen(new BackgroundScreen(this));
+                    return;
+                }
+                if (value.equalsIgnoreCase("compact")) {
+                    Theme.settings().compactMenu = !Theme.settings().compactMenu;
+                    Theme.save();
+                    animateContent = false;
+                    rebuildWidgets();
+                    mc.player.displayClientMessage(Component.literal(Lang.tr(Theme.settings().compactMenu
+                            ? "citybuildmenu.compact.on" : "citybuildmenu.compact.off")), true);
                     return;
                 }
                 if (value.equalsIgnoreCase("uianim")) {
@@ -1322,13 +1404,13 @@ public class MenuScreen extends Screen {
 
     private void drawPanel(GuiGraphics g, float dt) {
         Theme t = Theme.c();
-        Ui.panel(g, left, top, panelW, panelH, HEADER_H, SIDEBAR_W, t, accent);
+        Ui.panel(g, left, top, panelW, panelH, HEADER_H, sideW(), t, accent);
         // gleitender Auswahl-Balken in der Seitenleiste
         float target = rowY.getOrDefault(currentTab, tabTop);
         barY = barY < 0 || !Ui.animated() ? target : Ui.approach(barY, target, 16f, dt);
         int by = Math.round(barY);
         int indent = tabTopLevel.get(currentTab) ? 0 : 12;
-        Ui.round(g, left + 4 + indent, by, SIDEBAR_W - 8 - indent, tabStep - 1, 2, t.highlight);
+        Ui.round(g, left + 4 + indent, by, sideW() - 8 - indent, tabStep - 1, 2, t.highlight);
         Ui.round(g, left + 4 + indent, by + 1, 3, tabStep - 3, 1, 0xFF000000 | accent);
     }
 
@@ -1351,7 +1433,8 @@ public class MenuScreen extends Screen {
         Ui.draw(g, this.font, this.title, 0, 0, t.btnText, !t.light);
         g.pose().popPose();
         int titleW = (int) (this.font.width(this.title) * 1.4f);
-        if (!config.subtitle.isBlank()) {
+        EditBox field = menuSearch != null ? menuSearch : winSearch;
+        if (!config.subtitle.isBlank() && (field == null || left + 18 + titleW + this.font.width(color(config.subtitle)) < field.getX() - 4)) {
             Ui.draw(g, this.font, color(config.subtitle), left + 18 + titleW, top + 12, t.muted, false);
         }
         if (mc.getConnection() != null) {
@@ -1457,7 +1540,8 @@ public class MenuScreen extends Screen {
         // Fußzeile
         if (!config.footer.isBlank()) {
             String footer = colorRaw(config.footer).replace("%key%", CityBuildMenu.keyName());
-            Ui.outside(g, this.font, footer, (this.width - this.font.width(footer)) / 2, top + panelH + 6);
+            int fx = (this.width - this.font.width(footer)) / 2;
+            Ui.outside(g, this.font, footer, Math.max(4, Math.min(fx, hintX - 6 - this.font.width(footer))), top + panelH + 6);
         }
         if (favLabelY > 0 && win == null && reply == null) {
             Ui.draw(g, this.font, Theme.adapt("§e★ §l" + Lang.tr("citybuildmenu.fav.title")), contentX, favLabelY, t.tabSelected, false);
@@ -1526,7 +1610,7 @@ public class MenuScreen extends Screen {
     /** Bereich, den der aktuelle Schritt hervorhebt: {x, y, w, h}, oder null = ganze Mitte. */
     private int[] tourRect(String step) {
         return switch (step) {
-            case "sidebar", "end" -> new int[]{left + 2, tabTop - 3, SIDEBAR_W - 2, sideRows.size() * tabStep + 6};
+            case "sidebar", "end" -> new int[]{left + 2, tabTop - 3, sideW() - 2, sideRows.size() * tabStep + 6};
             case "search" -> menuSearch != null ? new int[]{menuSearch.getX() - 3, menuSearch.getY() - 3, menuSearch.getWidth() + 6, menuSearch.getHeight() + 6} : null;
             case "bell" -> badgeW > 0 ? new int[]{badgeX - 3, top + 5, badgeW + 6, 20} : null;
             case "content" -> new int[]{contentX - 4, top + HEADER_H, contentW + 8, panelH - HEADER_H - 4};
@@ -1740,7 +1824,7 @@ public class MenuScreen extends Screen {
             clampScroll();
             return true;
         }
-        if (mouseX >= left && mouseX <= left + SIDEBAR_W) {
+        if (mouseX >= left && mouseX <= left + sideW()) {
             stepInSection(-(int) Math.signum(scrollY));
             return true;
         }
@@ -1804,6 +1888,9 @@ public class MenuScreen extends Screen {
                 return super.keyPressed(keyCode, scanCode, modifiers);
             }
         }
+        if (menuSearch != null && menuSearch.isFocused() && keyCode != InputConstants.KEY_ESCAPE) {
+            return super.keyPressed(keyCode, scanCode, modifiers);
+        }
         if (win != null && keyCode == InputConstants.KEY_BACKSPACE) {
             closeWindow();
             return true;
@@ -1817,9 +1904,6 @@ public class MenuScreen extends Screen {
             return true;
         }
         if (win != null && keyCode >= InputConstants.KEY_1 && keyCode <= InputConstants.KEY_9) {
-            return super.keyPressed(keyCode, scanCode, modifiers);
-        }
-        if (menuSearch != null && menuSearch.isFocused() && keyCode != InputConstants.KEY_ESCAPE) {
             return super.keyPressed(keyCode, scanCode, modifiers);
         }
         if (keyCode == InputConstants.KEY_BACKSPACE && (menuSearch == null || !menuSearch.isFocused()) && goBack()) {

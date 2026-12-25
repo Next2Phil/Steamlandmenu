@@ -14,7 +14,7 @@ F = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 FR = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
 SPEC = [
  # id, name, color, glyph
- ("start","Start","#2FA39A","★"),("start_steps","Erste Schritte","#2FA39A","⚑"),("start_quests","Questbuch","#2FA39A","BUCH"),("start_news","Neuigkeiten","#2FA39A","✶"),
+ ("start","Start","#2FA39A","★"),("start_steps","Erste Schritte","#2FA39A","⚑"),("start_quests","Questbuch","#2FA39A","BUCH"),("start_news","Neuigkeiten","#2FA39A","✶"),("start_now","Jetzt","#2FA39A","➤"),
  ("travel","Reisen","#3B7DD8","✈"),("travel_places","Orte & Welten","#3B7DD8","♁"),("travel_homes","Zuhause","#3B7DD8","⌂"),("travel_tp","Teleport & Besuch","#3B7DD8","⇄"),
  ("plot","Grundstück","#4E9F3D","▦"),("plot_mine","Mein Grundstück","#4E9F3D","⚐"),("plot_costs","Kosten & Kasse","#4E9F3D","⚖"),("plot_market","Markt & Baupläne","#4E9F3D","✎"),("plot_team","Team & Vermieten","#4E9F3D","☗"),
  ("money","Geld & Beruf","#C08A22","⛃"),("money_account","Konto","#C08A22","◈"),("money_job","Beruf","#C08A22","⚒"),("money_city","Stadtkasse","#C08A22","♜"),
@@ -30,7 +30,7 @@ SPEC = [
 ]
 
 # Hauptpunkt-Farben für die Knopf-Symbole
-C = {"travel": "#3B7DD8", "plot": "#4E9F3D", "money": "#C08A22", "trade": "#D46F28", "community": "#D24D67", "events": "#9356C9",
+C = {"start": "#2FA39A", "travel": "#3B7DD8", "plot": "#4E9F3D", "money": "#C08A22", "trade": "#D46F28", "community": "#D24D67", "events": "#9356C9",
      "profile": "#5466DB", "donate": "#D9A520", "help": "#3E98BF", "settings": "#6F7C84", "team": "#2B8A5A", "admin": "#B83A2E"}
 # Knopf-Symbole: id, Farbe, Zeichen
 ACTIONS = [
@@ -73,6 +73,9 @@ ACTIONS = [
  ("a_corridor", "travel", "⇹"), ("a_fare", "travel", "✂"), ("a_ship", "travel", "✈"), ("a_district", "plot", "♜"), ("a_machines", "plot", "⚙"),
  ("a_gallery", "events", "❖"),
  ("a_backup", "admin", "⛁"), ("a_insight", "team", "◎"),
+ ("a_collect", "start", "⇩"), ("a_now", "start", "✧"), ("a_waypoint", "start", "➤"), ("a_questweek", "events", "★"), ("a_chronicle", "profile", "❧"),
+ ("a_thanks", "community", "♥"), ("a_quiet", "community", "☾"), ("a_bug", "help", "✱"), ("a_alarm", "team", "☎"), ("a_handover", "team", "⇆"),
+ ("a_wheel", "settings", "✾"), ("a_sound", "settings", "♫"), ("a_compact", "settings", "◱"),
  ("a_stop", "admin", "✕"), ("a_add", "team", "✚"), ("a_info", "help", "ℹ"), ("a_list", "help", "☰"),
 ]
 # Zuordnung: erst zwei Wörter, dann Verb (zweites Wort), dann erstes Wort, dann Knopf-Typ.
@@ -99,6 +102,8 @@ VERBS = {
            "teilnehmen", "beitreten", "ausschreiben", "erhoehen", "ziel", "ziehen", "biete", "suche"],
 }
 ONE = {
+ "abholen": "a_collect", "lohnt": "a_now", "wegweiser": "a_waypoint", "questwoche": "a_questweek", "chronik": "a_chronicle", "danke": "a_thanks",
+ "ruhe": "a_quiet", "fehler": "a_bug", "notfallkarte": "a_alarm", "uebergabe": "a_handover", "quests": "a_guide",
  "dungeon": "a_dungeon", "notfall": "a_emergency", "tageswettbewerb": "a_daily", "zugladung": "a_cargo", "spezialisierung": "a_paths", "rueckblick": "a_review", "bahnhof": "a_rail", "bahntrasse": "a_corridor", "fahrkarte": "a_fare", "luftschiff": "a_ship", "viertel": "a_district", "maschinen": "a_machines", "galerie": "a_gallery", "gueterbahnhof": "a_freight", "kredit": "a_loan", "festgeld": "a_savings", "auktion": "a_bids", "liefervertrag": "a_supply", "verschoenern": "a_beautify", "verdienst": "a_earnings", "pate": "a_mentor", "gaestebuch": "a_guestbook", "nachbarn": "a_neighbors",
  "zeitung": "a_paper", "rundfahrt": "a_tour", "einrichtung": "a_setup", "museum": "a_museum", "stadtfest": "a_festival", "melden": "a_report", "testliste": "a_checklist", "datensicherung": "a_backup",
  "termine": "a_calendar", "kontoauszug": "a_stats", "zurueckgekehrt": "a_news",
@@ -131,7 +136,7 @@ ONE = {
  "einstellungen": "a_settings", "modeinstellungen": "a_settings", "ftbranks": "a_ranks", "geld": "a_money", "neustart": "a_restart",
  "lag": "a_lag", "wartung": "a_maintenance", "modupdates": "a_updates", "steamland": "a_settings", "function": "a_function",
 }
-TYPES = {"perf": "a_perf", "simplemenu": "a_simple", "theme:#": "a_color", "theme:bgpick": "a_image", "theme:uianim": "a_anim", "theme:pricetip": "a_price", "theme:reset": "a_color",
+TYPES = {"wheel": "a_wheel", "sounds": "a_sound", "theme:compact": "a_compact", "perf": "a_perf", "simplemenu": "a_simple", "theme:#": "a_color", "theme:bgpick": "a_image", "theme:uianim": "a_anim", "theme:pricetip": "a_price", "theme:reset": "a_color",
          "theme": "a_theme", "hudsettings": "a_hud", "voicesettings": "a_voice", "url": "a_link", "advancements": "a_achievements",
          "chat": "a_chat", "close": "a_stop"}
 

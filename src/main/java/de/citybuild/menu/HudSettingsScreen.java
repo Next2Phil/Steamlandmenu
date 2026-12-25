@@ -26,8 +26,21 @@ public class HudSettingsScreen extends Window {
             {"event", "citybuildmenu.hudset.g.event", "minecraft:firework_rocket"},
             {"season", "citybuildmenu.hudset.g.season", "minecraft:sunflower"},
             {"bills", "citybuildmenu.hudset.g.bills", "minecraft:paper"},
+            {"nav", "citybuildmenu.hudset.g.nav", "minecraft:compass"},
             {"info", "citybuildmenu.hudset.g.info", "minecraft:name_tag"},
             {"foot", "citybuildmenu.hudset.g.foot", "minecraft:paper"}};
+
+    static boolean isGroup(String id) {
+        for (String[] g : GROUPS) {
+            if (g[0].equals(id)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Rückmeldung zum Code (kopiert, übernommen, ungültig) unter dem Fenster. */
+    private String codeMsg = "";
 
     public HudSettingsScreen(Screen parent) {
         super(parent, Component.literal(Lang.tr("citybuildmenu.hudset.title")));
@@ -40,7 +53,12 @@ public class HudSettingsScreen extends Window {
 
     @Override
     protected int wantHeight() {
-        return HEADER + 6 + 5 * 19 + 12 + ((GROUPS.length + 1) / 2) * 19 + 4 + FOOTER;
+        return HEADER + 6 + 5 * 19 + 12 + ((GROUPS.length + cols() - 1) / cols()) * 19 + 4 + 23 + FOOTER;
+    }
+
+    /** Auf niedrigen Bildschirmen drei schmale Spalten statt zwei, damit alles hineinpasst. */
+    private int cols() {
+        return this.height < 346 ? 3 : 2;
     }
 
     @Override
@@ -106,9 +124,10 @@ public class HudSettingsScreen extends Window {
         for (int i = 0; i < GROUPS.length; i++) {
             String[] gr = GROUPS[i];
             boolean shown = !st.hudHidden.contains(gr[0]);
-            int gx = x + (i % 2) * (half + 4);
-            int gy = y + (i / 2) * (bh + gap);
-            add(gx, gy, half, bh, (shown ? "§a✔ §f" : "§8✘ §7") + Lang.tr(gr[1]), item(gr[2]), accent, () -> {
+            int cw = (bw - (cols() - 1) * 4) / cols();
+            int gx = x + (i % cols()) * (cw + 4);
+            int gy = y + (i / cols()) * (bh + gap);
+            add(gx, gy, cw, bh, (shown ? "§a✔ §f" : "§8✘ §7") + Lang.tr(gr[1]), item(gr[2]), accent, () -> {
                 if (st.hudHidden.contains(gr[0])) {
                     st.hudHidden.remove(gr[0]);
                 } else {
@@ -116,7 +135,24 @@ public class HudSettingsScreen extends Window {
                 }
             });
         }
-        y += ((GROUPS.length + 1) / 2) * (bh + gap) + 4;
+        y += ((GROUPS.length + cols() - 1) / cols()) * (bh + gap) + 4;
+
+        // Einstellungen als Code weitergeben und übernehmen
+        var clip = net.minecraft.client.Minecraft.getInstance().keyboardHandler;
+        addRenderableWidget(new FlatButton(x, y + 2, half, bh, Component.literal(Lang.tr("citybuildmenu.hudset.code.copy")), new ItemStack(Items.WRITABLE_BOOK),
+                FlatButton.Style.ACTION, accent, () -> {
+            clip.setClipboard(HudCode.write(st));
+            codeMsg = "§a" + Lang.tr("citybuildmenu.hudset.code.copied");
+        }).tip(Lang.tr("citybuildmenu.hudset.code.copy.tip")));
+        addRenderableWidget(new FlatButton(x + half + 4, y + 2, half, bh, Component.literal(Lang.tr("citybuildmenu.hudset.code.paste")), new ItemStack(Items.PAPER),
+                FlatButton.Style.ACTION, accent, () -> {
+            boolean ok = HudCode.read(clip.getClipboard(), st);
+            codeMsg = ok ? "§a" + Lang.tr("citybuildmenu.hudset.code.done") : "§c" + Lang.tr("citybuildmenu.hudset.code.bad");
+            if (ok) {
+                Theme.save();
+                rebuildWidgets();
+            }
+        }).tip(Lang.tr("citybuildmenu.hudset.code.paste.tip")));
 
         FlatButton reset = footButton(Lang.tr("citybuildmenu.hudset.reset"), new ItemStack(Items.BARRIER), () -> {
             st.hud = true;
@@ -125,6 +161,7 @@ public class HudSettingsScreen extends Window {
             st.hudScale = 1f;
             st.hudOpacity = 100;
             st.hudAnim = true;
+            st.hudCompact = false;
             st.hudHidden.clear();
             Theme.save();
             rebuildWidgets();
@@ -151,6 +188,10 @@ public class HudSettingsScreen extends Window {
 
     @Override
     protected void renderOver(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+        if (!codeMsg.isEmpty()) {
+            Ui.outside(g, this.font, codeMsg, left + 8, top + panelH + 4);
+            return;
+        }
         if (!HudOverlay.hasData()) {
             List<net.minecraft.util.FormattedCharSequence> l = this.font.split(Component.literal(Lang.tr("citybuildmenu.hudset.nodata")), panelW - 16);
             int yy = top + panelH + 6;

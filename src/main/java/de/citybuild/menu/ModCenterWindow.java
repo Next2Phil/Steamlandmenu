@@ -92,9 +92,9 @@ public class ModCenterWindow extends Window {
             JsonObject r = rows.get(i);
             if (tab == 0) {
                 long id = r.get("id").getAsLong();
-                act(bx - 3 * 52 - 8, y + 6, 50, "§a✔ " + Lang.tr("citybuildmenu.mod.done"), "ticketaktion " + id + " done");
-                act(bx - 2 * 52 - 4, y + 6, 50, Lang.tr("citybuildmenu.mod.take"), "ticketaktion " + id + " take");
-                act(bx - 52, y + 6, 50, Lang.tr("citybuildmenu.mod.tp"), "ticketaktion " + id + " tp");
+                act(bx - 40 - 2 * 74, y + 6, 70, "§a✔ " + Lang.tr("citybuildmenu.mod.done"), "ticketaktion " + id + " done");
+                act(bx - 40 - 74, y + 6, 70, Lang.tr("citybuildmenu.mod.take"), "ticketaktion " + id + " take");
+                act(bx - 40, y + 6, 40, Lang.tr("citybuildmenu.mod.tp"), "ticketaktion " + id + " tp");
             } else if (tab == 1) {
                 long id = r.get("id").getAsLong();
                 act(bx - 2 * 62 - 4, y + 6, 60, "§a" + Lang.tr("citybuildmenu.mod.accept"), "einspruch entscheiden " + id + " annehmen");
@@ -161,9 +161,19 @@ public class ModCenterWindow extends Window {
                     l2 = "§7" + s(r, "what");
                 }
             }
-            Ui.draw(g, this.font, WinView.fit(this.font, Theme.adapt(l1), textW - 8), x + 5, y + 4, t.text, false);
-            Ui.draw(g, this.font, WinView.fit(this.font, Theme.adapt(l2), textW - 8), x + 5, y + 15, t.muted, false);
-            if (tab == 0 && r.has("chat") && mx >= x && mx < x + textW && my >= y && my < y + ROW - 3) {
+            String img = tab == 0 ? s(r, "image") : "";
+            int tx = x + 5;
+            if (!img.isEmpty()) {
+                // Fehler-Meldung mit Bild: kleine Vorschau, beim Drüberfahren groß
+                BgImage.Tex tex = RemoteImage.get(img);
+                if (tex != null) {
+                    BgImage.cover(g, tex, x + 4, y + 3, 34, ROW - 9);
+                }
+                tx += 38;
+            }
+            Ui.draw(g, this.font, WinView.fit(this.font, Theme.adapt(l1), textW - 3 - (tx - x)), tx, y + 4, t.text, false);
+            Ui.draw(g, this.font, WinView.fit(this.font, Theme.adapt(l2), textW - 3 - (tx - x)), tx, y + 15, t.muted, false);
+            if (tab == 0 && (r.has("chat") || r.has("info") || !img.isEmpty()) && mx >= x && mx < x + textW && my >= y && my < y + ROW - 3) {
                 hover = r;
             }
             y += ROW;
@@ -180,6 +190,31 @@ public class ModCenterWindow extends Window {
             return;
         }
         List<net.minecraft.util.FormattedCharSequence> lines = new ArrayList<>();
+        if (!hover.has("chat")) {
+            BgImage.Tex tex = s(hover, "image").isEmpty() ? null : RemoteImage.get(s(hover, "image"));
+            if (tex != null) {
+                // großes Bild oben im Fenster, solange die Maus auf der Meldung liegt
+                int iw = Math.min(this.width - 40, 420), ih = iw * tex.h() / Math.max(1, tex.w());
+                if (ih > this.height / 2) {
+                    ih = this.height / 2;
+                    iw = ih * tex.w() / Math.max(1, tex.h());
+                }
+                int ix = (this.width - iw) / 2, iy = my > this.height / 2 ? 6 : this.height - ih - 6;
+                g.pose().pushPose();
+                g.pose().translate(0, 0, 350);
+                Ui.round(g, ix - 3, iy - 3, iw + 6, ih + 6, 3, 0xFF000000 | accent());
+                g.blit(tex.id(), ix, iy, iw, ih, 0, 0, tex.w(), tex.h(), tex.w(), tex.h());
+                g.pose().popPose();
+            }
+            lines.addAll(this.font.split(Component.literal("§f" + s(hover, "text")), 280));
+            if (hover.has("info")) {
+                for (JsonElement e : hover.getAsJsonArray("info")) {
+                    lines.addAll(this.font.split(Component.literal("§7" + e.getAsString()), 280));
+                }
+            }
+            Ui.tooltipLines(g, this.font, lines, mx, my, accent());
+            return;
+        }
         lines.addAll(this.font.split(Component.literal("§c" + s(hover, "about") + " §8· " + s(hover, "aboutWhere")), 280));
         lines.addAll(this.font.split(Component.literal("§f" + s(hover, "text")), 280));
         JsonArray chat = hover.getAsJsonArray("chat");

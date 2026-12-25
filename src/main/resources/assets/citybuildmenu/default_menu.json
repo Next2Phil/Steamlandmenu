@@ -1,5 +1,5 @@
 {
-  "configVersion": 47,
+  "configVersion": 48,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -20,7 +20,7 @@
       "title": "Willkommen auf Steamland!",
       "text": [
         "Hier siehst du auf einen Blick, wie es dir geht. Klicke eine Karte an, um hinzukommen.",
-        "&7Das Menü öffnest du mit der Taste &e%key%&7. Oben rechts kannst du das ganze Menü durchsuchen."
+        "&7Das Menü öffnest du mit der Taste &e%key%&7. Oben kannst du suchen oder einfach eine Frage stellen."
       ],
       "color": "#2FA39A"
     },
@@ -150,6 +150,50 @@
     }
   ],
   "tabs": [
+    {
+      "name": "Jetzt",
+      "icon": "citybuildmenu:icons/start_now",
+      "item": "minecraft:clock",
+      "type": "info",
+      "title": "Jetzt",
+      "text": [
+        "&aWartet etwas auf dich? &fHier holst du es mit einem Klick ab.",
+        "&bWegweiser: &fDer Pfeil in der Info-Leiste dreht sich mit und zeigt die Entfernung."
+      ],
+      "buttons": [
+        {
+          "label": "&aAlles abholen",
+          "type": "command",
+          "value": "abholen",
+          "icon": "minecraft:chest",
+          "tooltip": "Pakete, Aufgaben, Serie und Verkäufe auf einmal"
+        },
+        {
+          "label": "&6Was lohnt sich jetzt?",
+          "type": "command",
+          "value": "lohnt",
+          "icon": "minecraft:clock",
+          "tooltip": "Drei Vorschläge, passend zu dir und zur Uhrzeit"
+        },
+        {
+          "label": "&bWegweiser",
+          "type": "command",
+          "value": "wegweiser",
+          "icon": "minecraft:compass",
+          "tooltip": "Pfeil zu einem Ort oder zur nächsten Quest"
+        },
+        {
+          "label": "&dQuest der Woche",
+          "type": "command",
+          "value": "questwoche",
+          "icon": "minecraft:nether_star",
+          "tooltip": "Eine Aufgabe für alle, jede Woche neu"
+        }
+      ],
+      "section": "Start",
+      "desc": "Belohnungen abholen, Vorschläge, Wegweiser",
+      "live": "collect"
+    },
     {
       "name": "Erste Schritte",
       "icon": "citybuildmenu:icons/start_steps",
@@ -327,6 +371,13 @@
           "value": "leitfaden",
           "icon": "minecraft:compass",
           "tooltip": "Erste Schritte mit Belohnung"
+        },
+        {
+          "label": "&eChronik",
+          "type": "command",
+          "value": "chronik",
+          "icon": "minecraft:written_book",
+          "tooltip": "Die Geschichte bisher zum Nachlesen"
         }
       ],
       "section": "Start",
@@ -1796,6 +1847,13 @@
           "value": "pate",
           "icon": "minecraft:poppy",
           "tooltip": "Erfahrene Spieler helfen Neulingen"
+        },
+        {
+          "label": "&cDanke sagen",
+          "type": "command",
+          "value": "danke",
+          "icon": "minecraft:poppy",
+          "tooltip": "Einmal am Tag, sichtbar auf der Karte des Spielers"
         }
       ],
       "section": "Gemeinschaft",
@@ -1912,6 +1970,13 @@
               "h": "Name (▼ = Spieler online)"
             }
           ]
+        },
+        {
+          "label": "&bRuhe-Modus",
+          "type": "command",
+          "value": "ruhe",
+          "icon": "minecraft:white_wool",
+          "tooltip": "Keine Einladungen, Tipps und Nachrichten, alles kommt später"
         }
       ],
       "section": "Gemeinschaft",
@@ -2813,6 +2878,13 @@
           ]
         },
         {
+          "label": "&cFehler melden",
+          "type": "command",
+          "value": "fehler",
+          "icon": "minecraft:redstone_torch",
+          "tooltip": "Mit Bild und Mod-Liste direkt ans Team"
+        },
+        {
           "label": "&9Discord beitreten",
           "type": "url",
           "value": "https://discord.gg/ct5fDkJ5hU",
@@ -3163,6 +3235,13 @@
           "value": "uianim",
           "icon": "minecraft:feather",
           "tooltip": "Übergänge, Hover-Effekte, Design-Animationen"
+        },
+        {
+          "label": "Kompaktansicht an/aus",
+          "type": "theme",
+          "value": "compact",
+          "icon": "minecraft:item_frame",
+          "tooltip": "Kleineres Menü ohne Erklärtexte"
         }
       ],
       "section": "Einstellungen",
@@ -3185,6 +3264,20 @@
           "value": "hudsettings",
           "icon": "minecraft:spyglass",
           "tooltip": "Alles rund um die Info-Anzeige"
+        },
+        {
+          "label": "&bSchnellrad",
+          "type": "wheel",
+          "value": "wheel",
+          "icon": "minecraft:compass",
+          "tooltip": "Taste halten, zeigen, loslassen: acht Funktionen nach Wahl"
+        },
+        {
+          "label": "&dKlänge",
+          "type": "sounds",
+          "value": "sounds",
+          "icon": "minecraft:note_block",
+          "tooltip": "Geld, Aufstieg, Quest, Post, Ankunft einzeln einstellen"
         },
         {
           "label": "&ePreise im Tooltip an/aus",
@@ -3573,6 +3666,20 @@
           "value": "tickets",
           "icon": "minecraft:name_tag",
           "tooltip": "Fragen und Probleme von Spielern"
+        },
+        {
+          "label": "&cNotfallkarte",
+          "type": "command",
+          "value": "notfallkarte",
+          "icon": "minecraft:redstone_torch",
+          "tooltip": "Handel anhalten, Chat verlangsamen, Neue warten lassen"
+        },
+        {
+          "label": "&aÜbergabe-Notizen",
+          "type": "command",
+          "value": "uebergabe",
+          "icon": "minecraft:writable_book",
+          "tooltip": "Was der Nächste im Team wissen muss"
         },
         {
           "label": "&bAlle Luftschiffe",
@@ -5169,6 +5276,13 @@
           "tooltip": "Hauptgeschichte mit Ada, Bruno und Lotte"
         },
         {
+          "label": "&bWegweiser",
+          "type": "command",
+          "value": "wegweiser",
+          "icon": "minecraft:compass",
+          "tooltip": "Pfeil zu einem Ort oder zur nächsten Quest"
+        },
+        {
           "label": "&eTagesaufgaben",
           "type": "command",
           "value": "aufgaben",
@@ -5331,11 +5445,11 @@
           "tooltip": "Kontostand, einzahlen, abheben"
         },
         {
-          "label": "&bAuktionshaus",
+          "label": "&aAlles abholen",
           "type": "command",
-          "value": "ah",
-          "icon": "minecraft:bell",
-          "tooltip": "Waren anderer Spieler kaufen oder eigene anbieten"
+          "value": "abholen",
+          "icon": "minecraft:chest",
+          "tooltip": "Pakete, Aufgaben, Serie und Verkäufe auf einmal"
         }
       ],
       "section": "",

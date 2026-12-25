@@ -112,6 +112,17 @@
   ]
  },
  "one": {
+  "abholen": "a_collect",
+  "lohnt": "a_now",
+  "wegweiser": "a_waypoint",
+  "questwoche": "a_questweek",
+  "chronik": "a_chronicle",
+  "danke": "a_thanks",
+  "ruhe": "a_quiet",
+  "fehler": "a_bug",
+  "notfallkarte": "a_alarm",
+  "uebergabe": "a_handover",
+  "quests": "a_guide",
   "dungeon": "a_dungeon",
   "notfall": "a_emergency",
   "tageswettbewerb": "a_daily",
@@ -297,6 +308,9 @@
   "function": "a_function"
  },
  "types": {
+  "wheel": "a_wheel",
+  "sounds": "a_sound",
+  "theme:compact": "a_compact",
   "perf": "a_perf",
   "simplemenu": "a_simple",
   "theme:#": "a_color",

@@ -42,7 +42,11 @@ public class CityBuildMenu {
     /** Schnelltasten (standardmäßig nicht belegt – unter Steuerung einstellbar). */
     private static final String[][] QUICK = {
             {"shop", "shop"}, {"sellall", "verkaufen"}, {"auction", "ah"}, {"job", "job"},
-            {"plot", "gs"}, {"mail", "post"}, {"notes", "nachrichten"}};
+            {"plot", "gs"}, {"mail", "post"}, {"notes", "nachrichten"}, {"collect", "abholen"}, {"bug", "fehler"}};
+    /** Schnellrad: die Taste „<“ links neben Y ist im Modpack frei und gut zu halten. */
+    static final KeyMapping WHEEL_KEY = new KeyMapping(
+            "key.citybuildmenu.wheel", InputConstants.Type.KEYSYM, net.minecraft.Util.getPlatform() == net.minecraft.Util.OS.WINDOWS
+                    ? org.lwjgl.glfw.GLFW.GLFW_KEY_WORLD_2 : org.lwjgl.glfw.GLFW.GLFW_KEY_WORLD_1, "key.categories.citybuildmenu");
     private static final KeyMapping[] QUICK_KEYS = new KeyMapping[QUICK.length];
 
     static {
@@ -62,7 +66,12 @@ public class CityBuildMenu {
         modBus.addListener(this::onRegisterPayloads);
         modBus.addListener((net.neoforged.neoforge.client.event.RegisterGuiLayersEvent e) -> e.registerAbove(
                 net.neoforged.neoforge.client.gui.VanillaGuiLayers.SCOREBOARD_SIDEBAR,
-                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(MODID, "hud"), HudOverlay::render));
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(MODID, "hud"), (g, delta) -> {
+            HudOverlay.render(g, delta);
+            if (Minecraft.getInstance().screen == null) {
+                BugWindow.renderCountdown(g);
+            }
+        }));
         NeoForge.EVENT_BUS.addListener(this::onClientTick);
         NeoForge.EVENT_BUS.addListener(this::onScreenInit);
         NeoForge.EVENT_BUS.addListener(CityBuildMenu::onScreenPre);
@@ -93,6 +102,7 @@ public class CityBuildMenu {
         NeoForge.EVENT_BUS.addListener(PriceTooltip::onTooltip);
         NeoForge.EVENT_BUS.addListener(TabOverlay::onLayer);
         NeoForge.EVENT_BUS.addListener((ScreenEvent.Render.Post e) -> {
+            BugWindow.renderCountdown(e.getGuiGraphics());
             if (e.getScreen() instanceof InventoryScreen && config().inventoryButton && Badges.total() > 0) {
                 drawBadge(e.getGuiGraphics(), 4 + 64 - 4, 4 - 3, Badges.total());
             }
@@ -103,6 +113,7 @@ public class CityBuildMenu {
             Badges.clear();
             TabOverlay.clear();
             Live.clear();
+            BugWindow.clear();
         });
     }
 
@@ -133,6 +144,7 @@ public class CityBuildMenu {
 
     private void onRegisterKeys(RegisterKeyMappingsEvent event) {
         event.register(OPEN_KEY);
+        event.register(WHEEL_KEY);
         for (KeyMapping k : QUICK_KEYS) {
             event.register(k);
         }
@@ -143,6 +155,8 @@ public class CityBuildMenu {
         event.registrar("1").optional().playToServer(HelloPayload.TYPE, HelloPayload.CODEC, (payload, ctx) -> {
         });
         event.registrar("1").optional().playToServer(ImgUpPayload.TYPE, ImgUpPayload.CODEC, (payload, ctx) -> {
+        });
+        event.registrar("1").optional().playToServer(BugPayload.TYPE, BugPayload.CODEC, (payload, ctx) -> {
         });
         event.registrar("1").optional().playToServer(ImgReqPayload.TYPE, ImgReqPayload.CODEC, (payload, ctx) -> {
         });
@@ -169,6 +183,9 @@ public class CityBuildMenu {
                 case "modcenter" -> ModCenterWindow.show(o);
                 case "trophies" -> TrophyWindow.show(o);
                 case "dash" -> Live.read(o);
+                case "chronicle" -> ChronicleWindow.show(o);
+                case "bug" -> BugWindow.start();
+                case "sound" -> Sounds.play(o.has("id") ? o.get("id").getAsString() : "");
                 case "uploaded" -> UploadScreen.uploaded(o.has("ref") ? o.get("ref").getAsString() : "", o.has("msg") ? o.get("msg").getAsString() : "");
                 default -> {
                 }
@@ -246,8 +263,11 @@ public class CityBuildMenu {
 
     /** Eigene Mod-Version aus der mods.toml (über Reflection, die Versionsklasse liegt nicht im Compile-Pfad). */
     static String version() {
+        return net.neoforged.fml.ModList.get().getModContainerById(MODID).map(c -> versionOf(c.getModInfo())).orElse("?");
+    }
+
+    static String versionOf(net.neoforged.neoforgespi.language.IModInfo info) {
         try {
-            Object info = net.neoforged.fml.ModList.get().getModContainerById(MODID).orElseThrow().getModInfo();
             return String.valueOf(net.neoforged.neoforgespi.language.IModInfo.class.getMethod("getVersion").invoke(info));
         } catch (Exception e) {
             return "?";
@@ -288,6 +308,12 @@ public class CityBuildMenu {
             return;
         }
         syncKey(mc);
+        BugWindow.tick(mc);
+        while (WHEEL_KEY.consumeClick()) {
+            if (mc.screen == null) {
+                mc.setScreen(new WheelScreen());
+            }
+        }
         if (mc.player.tickCount % 20 == 0) {
             Perf.second(mc);
         }

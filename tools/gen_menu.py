@@ -762,6 +762,7 @@ ICONS = {
     "Erste Schritte": "start_steps",
     "Questbuch": "start_quests",
     "Neuigkeiten": "start_news",
+    "Jetzt": "start_now",
     "Barrierefreiheit": "settings_access",
     "Reisen": "travel",
     "Orte & Welten": "travel_places",
@@ -921,11 +922,24 @@ def restructure(old_tabs, team):
     # 1 ------------------------------------------------------------ Start
     S = section("Start", "Start", "minecraft:compass", "Willkommen auf Steamland!", "Welcome to Steamland!",
                 ["Hier siehst du auf einen Blick, wie es dir geht. Klicke eine Karte an, um hinzukommen.",
-                 "&7Das Menü öffnest du mit der Taste &e%key%&7. Oben rechts kannst du das ganze Menü durchsuchen."],
+                 "&7Das Menü öffnest du mit der Taste &e%key%&7. Oben kannst du suchen oder einfach eine Frage stellen."],
                 ["See at a glance how you're doing. Click a card to open it.",
-                 "&7Open this menu with the &e%key% &7key. Use the search at the top right to search the whole menu.",
+                 "&7Open this menu with the &e%key% &7key. Use the search at the top, or simply ask a question.",
                  "&7Commands on this server are in German – the menu buttons run them for you."])
     start = pool_t["Start"]
+    tabs.append(sub(S, "Jetzt", "Right now", "minecraft:clock", "Belohnungen abholen, Vorschläge, Wegweiser",
+                    "Collect rewards, suggestions, waypoint",
+                    [B("&aAlles abholen", "&aCollect everything", "abholen", "minecraft:chest",
+                       "Pakete, Aufgaben, Serie und Verkäufe auf einmal", "Parcels, tasks, streak and sales at once"),
+                     B("&6Was lohnt sich jetzt?", "&6What pays off now?", "lohnt", "minecraft:clock",
+                       "Drei Vorschläge, passend zu dir und zur Uhrzeit", "Three suggestions that fit you and the time of day"),
+                     B("&bWegweiser", "&bWaypoint", "wegweiser", "minecraft:compass",
+                       "Pfeil zu einem Ort oder zur nächsten Quest", "Arrow to a place or to the next quest"),
+                     B("&dQuest der Woche", "&dQuest of the week", "questwoche", "minecraft:nether_star",
+                       "Eine Aufgabe für alle, jede Woche neu", "One task for everyone, new every week")],
+                    [L("&aWartet etwas auf dich? &fHier holst du es mit einem Klick ab.", "&aIs something waiting for you? &fCollect it here with one click."),
+                     L("&bWegweiser: &fDer Pfeil in der Info-Leiste dreht sich mit und zeigt die Entfernung.",
+                       "&bWaypoint: &fthe arrow in the info panel turns with you and shows the distance.")], live="collect"))
     tabs.append(sub(S, "Erste Schritte", "First steps", "minecraft:compass", "Die ersten fünf Schritte und die Starthilfe",
                     "The first five steps and the beginner's guide",
                     [btn("trigger cb_land"), btn("gs"), btn("job"), btn("leitfaden"),
@@ -935,7 +949,9 @@ def restructure(old_tabs, team):
                     start["text"], live="plot", title_de="Willkommen auf Steamland!", title_en="Welcome to Steamland!"))
     tabs.append(sub(S, "Questbuch", "Quest book", "ftbquests:book", "Die Geschichte von Steamland, Schritt für Schritt",
                     "The story of Steamland, step by step",
-                    [btn("quests"), btn("leitfaden")],
+                    [btn("quests"), btn("leitfaden"),
+                     B("&eChronik", "&eChronicle", "chronik", "minecraft:written_book",
+                       "Die Geschichte bisher zum Nachlesen", "Read the story so far again")],
                     [L("&6Hauptgeschichte: &fBürgermeisterin &6Ada&f, Ingenieur &bBruno&f und Händlerin &dLotte&f führen dich durch Steamland.",
                        "&6Main story: &fmayor &6Ada&f, engineer &bBruno&f and merchant &dLotte&f guide you through Steamland."),
                      L("&dDein erster Fall: &fDie Turmuhr steht still. Du sammelst Spuren, verhörst Zeugen und triffst eigene Entscheidungen.",
@@ -1113,10 +1129,14 @@ def restructure(old_tabs, team):
                     "Add friends, requests, visit",
                     [btn("freunde"), btn("freund {spieler}"), btn("freunde anfragen"),
                      B("&dPaten", "&dMentors", "pate", "minecraft:poppy",
-                       "Erfahrene Spieler helfen Neulingen", "Experienced players help newcomers")], fp["text"][:1], live="friends"))
+                       "Erfahrene Spieler helfen Neulingen", "Experienced players help newcomers"),
+                     B("&cDanke sagen", "&cSay thanks", "danke", "minecraft:poppy",
+                       "Einmal am Tag, sichtbar auf der Karte des Spielers", "Once a day, shown on the player's card")], fp["text"][:1], live="friends"))
     tabs.append(sub(S, "Post & Chat", "Mail & chat", "minecraft:chest", "Briefkasten, Pakete, Chat-Kanäle, Werben",
                     "Mailbox, parcels, chat channels, referrals",
-                    [btn("post"), btn("post senden {spieler} {betrag} {nachricht}"), grp("Chat & Kontakte", True)], fp["text"][1:], live="mail"))
+                    [btn("post"), btn("post senden {spieler} {betrag} {nachricht}"), grp("Chat & Kontakte", True),
+                     B("&bRuhe-Modus", "&bQuiet mode", "ruhe", "minecraft:white_wool",
+                       "Keine Einladungen, Tipps und Nachrichten, alles kommt später", "No invites, tips or messages, you get them later")], fp["text"][1:], live="mail"))
     sp = pool_t["Spieler"]
     tabs.append(sub(S, "Spieler online", "Players online", "minecraft:player_head", "Spieler anklicken: Profil, TPA, Geld, Freund",
                     "Click a player: profile, TPA, money, friend", [copy.deepcopy(sp["buttons"])], sp["text"], live="online",
@@ -1199,7 +1219,10 @@ def restructure(old_tabs, team):
                 ["Answers, commands, rules and a direct line to the team."])
     tabs.append(sub(S, "Fragen & Support", "Questions & support", "minecraft:name_tag", "Häufige Fragen, Support-Ticket, Discord",
                     "FAQ, support ticket, Discord",
-                    [btn("faq"), btn("support {text}"), btn("https://discord.gg/ct5fDkJ5hU")], text_of('Hilfe')))
+                    [btn("faq"), btn("support {text}"),
+                     B("&cFehler melden", "&cReport a bug", "fehler", "minecraft:redstone_torch",
+                       "Mit Bild und Mod-Liste direkt ans Team", "With a picture and mod list, straight to the team"),
+                     btn("https://discord.gg/ct5fDkJ5hU")], text_of('Hilfe')))
     tabs.append(sub(S, "Befehle", "Commands", "minecraft:knowledge_book", "Alle Befehle mit Kurzform – Klick führt aus",
                     "All commands with short form – click to run", [btn("befehle"), btn("hilfe")],
                     [L("&e/befehle &f– alle Befehle nach Themen, mit Kurzform. Teambefehle sieht nur das Team.",
@@ -1215,11 +1238,18 @@ def restructure(old_tabs, team):
     es = pool_t["Einstellungen"]
     tabs.append(sub(S, "Aussehen", "Appearance", "minecraft:painting", "Designs, Akzentfarbe, eigener Hintergrund, Animationen",
                     "Themes, accent colour, custom background, animations",
-                    [grp("Designs"), grp("✦ Animierte Designs"), grp("Icon-Stil"), btn("bgpick"), grp("Akzentfarbe"), btn("uianim")],
+                    [grp("Designs"), grp("✦ Animierte Designs"), grp("Icon-Stil"), btn("bgpick"), grp("Akzentfarbe"), btn("uianim"),
+                     B("Kompaktansicht an/aus", "Compact view on/off", "compact", "minecraft:item_frame",
+                       "Kleineres Menü ohne Erklärtexte", "A smaller menu without explanations", type="theme")],
                     es["text"][3:6]))
     tabs.append(sub(S, "Anzeige & Hinweise", "Display & notices", "minecraft:spyglass", "HUD, Preise im Tooltip, Neuigkeiten, Tipps",
                     "HUD, prices in tooltips, news, tips",
-                    [btn("hudsettings", "hudsettings"), btn("pricetip"), btn("sidebar"), btn("news umschalten"), btn("tipps"),
+                    [btn("hudsettings", "hudsettings"),
+                     B("&bSchnellrad", "&bQuick wheel", "wheel", "minecraft:compass",
+                       "Taste halten, zeigen, loslassen: acht Funktionen nach Wahl", "Hold the key, point, let go: eight functions of your choice", type="wheel"),
+                     B("&dKlänge", "&dSounds", "sounds", "minecraft:note_block",
+                       "Geld, Aufstieg, Quest, Post, Ankunft einzeln einstellen", "Money, level, quest, mail, arrival: set each one", type="sounds"),
+                     btn("pricetip"), btn("sidebar"), btn("news umschalten"), btn("tipps"),
                      B("&aLeistung", "&aPerformance", "perf", "minecraft:redstone",
                        "Grafik mit einem Klick passend zu deinem PC", "Graphics to match your PC with one click", type="perf"),
                      B("Einfaches Menü an/aus", "Simple menu on/off", "umschalten", "minecraft:oak_sign",
@@ -1326,6 +1356,10 @@ def team_tabs():
         B("&d☰ Moderations-Zentrale", "&d☰ Moderation center", "modzentrale", "minecraft:lectern",
           "Tickets, Einsprüche, Verwarnungen und Admin-Protokoll in einem Fenster", "Tickets, appeals, warnings and admin log in one window"),
         B("&dSupport-Tickets", "&dSupport tickets", "tickets", "minecraft:name_tag"),
+        B("&cNotfallkarte", "&cEmergency card", "notfallkarte", "minecraft:redstone_torch",
+          "Handel anhalten, Chat verlangsamen, Neue warten lassen", "Pause trading, slow the chat, hold new players"),
+        B("&aÜbergabe-Notizen", "&aHandover notes", "uebergabe", "minecraft:writable_book",
+          "Was der Nächste im Team wissen muss", "What the next person on the team needs to know"),
         B("&bAlle Luftschiffe", "&bAll airships", "luftschiff alle", "minecraft:elytra",
           "Besitzer, Ort, einlagern und hinteleportieren", "Owner, location, store and teleport there"),
         B("&eMaschinenlast", "&eMachine load", "maschinen alle", "create:cogwheel",
@@ -1556,7 +1590,7 @@ def simple(tabs):
              ["&fGreat to have you here! This is the &6simple menu &fwith the most important buttons.",
               "&7Best in this order: watch the city tour, open the guide, choose a job, pick some land.",
               "&7Want more? &aShow everything &7unlocks the full menu. After a few hours of play this happens by itself."],
-             ["rundfahrt", "leitfaden", "quests", "aufgaben", "spawn"]),
+             ["rundfahrt", "leitfaden", "quests", "wegweiser", "aufgaben", "spawn"]),
         page("Unterwegs", "Getting around", "minecraft:ender_pearl", ICONS["Reisen"],
              ["&aFarmwelt: &fhier baust du Rohstoffe ab. Sie wird regelmäßig erneuert.", "&bShopwelt: &fhier haben Spieler ihre Läden."],
              ["&aFarm world: &fgather resources here. It is renewed regularly.", "&bShop world: &fplayers have their shops here."],
@@ -1568,7 +1602,7 @@ def simple(tabs):
         page("Geld verdienen", "Earn money", "minecraft:gold_ingot", ICONS["Geld & Beruf"],
              ["&fEin Beruf bezahlt dich fürs Spielen. Was du übrig hast, verkaufst du im Stadtladen."],
              ["&fA job pays you for playing. Sell what you don't need in the city shop."],
-             ["job", "job auftraege", "shop", "verkaufen", "bank", "ah"]),
+             ["job", "job auftraege", "shop", "verkaufen", "bank", "abholen"]),
         page("Leute & Hilfe", "People & help", "minecraft:bell", ICONS["Gemeinschaft"],
              ["&fFragen? Schau zuerst in die häufigen Fragen. Das Team hilft dir über ein Support-Ticket."],
              ["&fQuestions? Check the FAQ first. The team helps you through a support ticket."],
@@ -1592,7 +1626,7 @@ if __name__ == '__main__':
         src = json.load(open(OUT_SRC[lang], encoding='utf-8'))
         cfg = {k: v for k, v in src.items() if k != 'tabs'}
         cfg = {k: v for k, v in cfg.items() if k not in ('sections', 'simpleTabs')}
-        cfg['configVersion'] = 47
+        cfg['configVersion'] = 48
         cfg['serverAddress'] = 'city.steamland-n2p.de'
         cfg['firstJoinTab'] = 'Start'
         cfg['sections'], cfg['tabs'] = build()

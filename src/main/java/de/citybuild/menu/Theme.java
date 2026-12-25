@@ -84,6 +84,13 @@ public final class Theme {
         public String perfProfile = "";
         public java.util.Map<String, String> perfBackup = new java.util.LinkedHashMap<>();
         public boolean perfHint = false;
+        /** Kompaktansicht: kleineres Menü ohne Erklärtexte. */
+        public boolean compactMenu = false;
+        /** Ausgeschaltete Klänge (money, level, quest, post, arrive) und ihre Lautstärke in Prozent. */
+        public java.util.List<String> soundsOff = new java.util.ArrayList<>();
+        public int soundVolume = 60;
+        /** Schnellrad: acht Felder als "Knopf-Typ|Befehl" (leer = Feld ist frei). */
+        public java.util.List<String> wheel = new java.util.ArrayList<>(java.util.List.of(WheelScreen.DEFAULT));
         /** Vom Server freigeschaltete Vorteile (supporter, team) – zuletzt bekannter Stand. */
         public String perks = "";
     }
