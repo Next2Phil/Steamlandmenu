@@ -1,5 +1,5 @@
 {
-  "configVersion": 48,
+  "configVersion": 49,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -1070,6 +1070,13 @@
           "tooltip": "Income and spending, 7 days"
         },
         {
+          "label": "&6Receipts",
+          "type": "command",
+          "value": "kassenbons",
+          "icon": "minecraft:paper",
+          "tooltip": "Every purchase with shop, goods and price"
+        },
+        {
           "label": "&aDeposit all coins",
           "type": "command",
           "value": "einzahlen",
@@ -1350,6 +1357,64 @@
       "live": "shops"
     },
     {
+      "name": "Market & specials",
+      "icon": "citybuildmenu:icons/trade_market",
+      "item": "minecraft:red_wool",
+      "type": "info",
+      "title": "Market & specials",
+      "text": [
+        "&6Weekly market: &fapply in advance, the draw is one day before the market. The window shows the date.",
+        "&bBlueprint market: &fthe buyer gets a schematic and brings the materials.",
+        "&6Crowd fund: &fif the goal isn't reached in time, everyone gets their money back."
+      ],
+      "buttons": [
+        {
+          "label": "&6Weekly market",
+          "type": "command",
+          "value": "wochenmarkt",
+          "icon": "minecraft:red_wool",
+          "tooltip": "Once a week: shop around or get a free stall"
+        },
+        {
+          "label": "&bBlueprint market",
+          "type": "command",
+          "value": "bauplanboerse",
+          "icon": "minecraft:writable_book",
+          "tooltip": "Buy other players' Create blueprints or sell your own"
+        },
+        {
+          "label": "&aShopping list",
+          "type": "command",
+          "value": "einkaufsliste",
+          "icon": "minecraft:paper",
+          "tooltip": "Hold a blueprint: shows missing materials and the cheapest source"
+        },
+        {
+          "label": "&eStamp hunt",
+          "type": "command",
+          "value": "stempeljagd",
+          "icon": "minecraft:honeycomb",
+          "tooltip": "Find hidden stamps in the shops and win the draw"
+        },
+        {
+          "label": "&eRequests to shops",
+          "type": "command",
+          "value": "wuensche",
+          "icon": "minecraft:feather",
+          "tooltip": "Tell a shop what you would buy there"
+        },
+        {
+          "label": "&6Crowd fund",
+          "type": "command",
+          "value": "sammelkasse",
+          "icon": "minecraft:bricks",
+          "tooltip": "Collect money together for a building project"
+        }
+      ],
+      "section": "Trade",
+      "desc": "Weekly market, blueprint market, shopping list, stamp hunt"
+    },
+    {
       "name": "Auction house",
       "icon": "citybuildmenu:icons/trade_auction",
       "item": "minecraft:bell",
@@ -1395,7 +1460,7 @@
           "tooltip": "Expired and withdrawn items"
         },
         {
-          "label": "&eWatchlist",
+          "label": "&eWatchlist & price alerts",
           "type": "command",
           "value": "merkliste",
           "icon": "minecraft:spyglass",

@@ -371,7 +371,7 @@ public final class Ui {
         int max = box.getInnerWidth() - 2;
         String shown = text;
         if (font.width(text) > max) {
-            shown = font.plainSubstrByWidth(text, Math.max(0, max - font.width("…"))).stripTrailing() + "…";
+            shown = font.plainSubstrByWidth(text, Math.max(0, max - font.width("…"))).replaceAll("[ .…]+$", "") + "…";
             box.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(text)));
         }
         box.setHint(Component.literal(color + shown));

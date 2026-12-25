@@ -112,6 +112,13 @@
   ]
  },
  "one": {
+  "kassenbons": "a_receipt",
+  "wochenmarkt": "a_market",
+  "bauplanboerse": "a_plans",
+  "einkaufsliste": "a_shoplist",
+  "stempeljagd": "a_stamp",
+  "wuensche": "a_wish",
+  "sammelkasse": "a_fund",
   "abholen": "a_collect",
   "lohnt": "a_now",
   "wegweiser": "a_waypoint",

@@ -252,6 +252,10 @@ public class FlatButton extends AbstractButton {
                     right -= 3;
                 }
                 int maxW = right - textX;
+                // passt es auch klein nicht, fallen ganze Wörter hinten weg (die Seite selbst nennt den vollen Namen)
+                for (int cut = label.lastIndexOf(' '); cut > 0 && font.width(label) * 0.8f > maxW; cut = label.lastIndexOf(' ')) {
+                    label = label.substring(0, cut);
+                }
                 if (font.width(label) > maxW && font.width(label) * 0.8f <= maxW) {
                     g.pose().pushPose();
                     g.pose().translate(textX, y + (h - 7) / 2f, 0);

@@ -283,6 +283,20 @@ public class MenuScreen extends Screen {
         addRenderableWidget(no);
     }
 
+    /** Zeilen der Seitenleiste, wenn der größte Hauptpunkt offen ist. So springt die Fenstergröße nicht beim Wechseln. */
+    private int maxSideRows() {
+        int heads = 0;
+        java.util.Map<Integer, Integer> children = new java.util.HashMap<>();
+        for (int i = 0; i < tabs.size(); i++) {
+            if (tabTopLevel.get(i)) {
+                heads++;
+            } else {
+                children.merge(tabSection.get(i), 1, Integer::sum);
+            }
+        }
+        return heads + children.values().stream().mapToInt(n -> n).max().orElse(0);
+    }
+
     // Aufbau
     @Override
     protected void init() {
@@ -294,6 +308,7 @@ public class MenuScreen extends Screen {
         boolean compact = compact();
         panelW = Math.min(big ? compact ? 540 : 608 : compact ? 430 : 528, this.width - 20);
         panelH = Math.min(big ? compact ? 300 : 330 : compact ? 252 : 300, this.height - 24);
+        panelH = Math.min(Math.max(panelH, HEADER_H + 14 + maxSideRows() * 12), this.height - 24); // alle Punkte der Leiste müssen hineinpassen
         left = (this.width - panelW) / 2;
         top = (this.height - panelH) / 2 - 4;
 

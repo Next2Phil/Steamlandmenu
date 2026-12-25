@@ -46,6 +46,8 @@ public class LedgerWindow extends Window {
 
     @Override
     protected void build() {
+        footButton(Lang.tr("citybuildmenu.ledger.receipts"), new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.PAPER), () -> command("kassenbons"))
+                .tip(Lang.tr("citybuildmenu.ledger.receipts.tip"));
         footMain(Lang.tr("citybuildmenu.version.ok"), this::onClose);
     }
 

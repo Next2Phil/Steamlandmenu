@@ -21,7 +21,7 @@ final class SchemFiles {
 
     static void receive(String n, int part, int total, byte[] data) {
         // nur unsere eigenen Dateinamen – nichts anderes darf geschrieben werden
-        if (n == null || !n.matches("steamland_bauplan_[0-9]{1,12}\\.nbt") || total <= 0 || total > 80 || data == null) {
+        if (n == null || !n.matches("steamland_(bauplan|boerse)_[0-9]{1,12}\\.nbt") || total <= 0 || total > 80 || data == null) {
             return;
         }
         if (part == 0) {

@@ -405,7 +405,7 @@ def build():
         B("&bShopwelt", "&bShop World", "trigger cb_shop", "minecraft:emerald_block", "Hin zu den Ladengebäuden", "Go to the storefronts"),
         G("&bAbholfach & Merkliste", "&bPickup & watchlist", "minecraft:barrel", "Auktionshaus: abholen, beobachten", "Auction house: collect, watch", [
             B("Abholfach", "Pickup box", "ah abholen", "minecraft:barrel", "Abgelaufene und zurückgezogene Items", "Expired and withdrawn items"),
-            B("&eMerkliste", "&eWatchlist", "merkliste", "minecraft:spyglass"),
+            B("&eMerkliste & Preisalarm", "&eWatchlist & price alerts", "merkliste", "minecraft:spyglass"),
             C("Item merken...", "Watch item...", "/merkliste ", "minecraft:spyglass", "Item in die Hand, Höchstpreis", "Hold the item, max price"),
         ]),
     ]))
@@ -779,6 +779,7 @@ ICONS = {
     "Stadtkasse": "money_city",
     "Handel": "trade",
     "Einkaufen": "trade_shop",
+    "Markt & Aktionen": "trade_market",
     "Auktionshaus": "trade_auction",
     "Mein Laden": "trade_myshop",
     "Ladengebäude kaufen": "trade_lot",
@@ -1051,6 +1052,8 @@ def restructure(old_tabs, team):
                     "Bank, deposit, withdraw, send money, sell",
                     [btn("bank"), B("&6▤ Kontoauszug", "&6▤ Account statement", "kontoauszug", "minecraft:book",
                                     "Einnahmen und Ausgaben der letzten 7 Tage als Diagramm", "Income and spending of the last 7 days as a chart"),
+                     B("&6Kassenbons", "&6Receipts", "kassenbons", "minecraft:paper",
+                       "Jeder Einkauf mit Laden, Ware und Preis", "Every purchase with shop, goods and price"),
                      grp("Bank & Geld", True), btn("verkaufen"),
                      B("&6⛃ Wirtschaftslage", "&6⛃ Economy status", "wirtschaft", "minecraft:gold_ingot",
                        "Wie gut gerade Löhne und Ankauf sind", "How good wages and buying prices are right now"),
@@ -1090,6 +1093,26 @@ def restructure(old_tabs, team):
                     [btn("shop"), btn("schaufenster"), btn("laeden"), btn("wochenware"), btn("restposten"), btn("woher"), btn("koepfe"),
                      btn("trigger cb_shop")],
                     [l for l in ein["text"] if "uktion" not in l], live="shops"))
+    tabs.append(sub(S, "Markt & Aktionen", "Market & specials", "minecraft:red_wool", "Wochenmarkt, Bauplan-Börse, Einkaufsliste, Stempeljagd",
+                    "Weekly market, blueprint market, shopping list, stamp hunt",
+                    [B("&6Wochenmarkt", "&6Weekly market", "wochenmarkt", "minecraft:red_wool",
+                       "Einmal pro Woche kaufen oder kostenlos einen Stand bekommen", "Once a week: shop around or get a free stall"),
+                     B("&bBauplan-Börse", "&bBlueprint market", "bauplanboerse", "minecraft:writable_book",
+                       "Create-Baupläne anderer Spieler kaufen oder eigene verkaufen", "Buy other players' Create blueprints or sell your own"),
+                     B("&aEinkaufsliste", "&aShopping list", "einkaufsliste", "minecraft:paper",
+                       "Bauplan in die Hand: zeigt fehlendes Material und die günstigste Quelle", "Hold a blueprint: shows missing materials and the cheapest source"),
+                     B("&eStempeljagd", "&eStamp hunt", "stempeljagd", "minecraft:honeycomb",
+                       "Versteckte Stempel in den Läden suchen und beim Verlosen gewinnen", "Find hidden stamps in the shops and win the draw"),
+                     B("&eWünsche an Läden", "&eRequests to shops", "wuensche", "minecraft:feather",
+                       "Sag einem Laden, was du dort kaufen würdest", "Tell a shop what you would buy there"),
+                     B("&6Sammelkasse", "&6Crowd fund", "sammelkasse", "minecraft:bricks",
+                       "Gemeinsam Geld für ein Bauvorhaben sammeln", "Collect money together for a building project")],
+                    [L("&6Wochenmarkt: &fbewirb dich vorher, verlost wird einen Tag vor dem Markt. Den Termin zeigt das Fenster.",
+                       "&6Weekly market: &fapply in advance, the draw is one day before the market. The window shows the date."),
+                     L("&bBauplan-Börse: &fder Käufer bekommt eine Schablone. Das Material bringt er selbst mit.",
+                       "&bBlueprint market: &fthe buyer gets a schematic and brings the materials."),
+                     L("&6Sammelkasse: &fklappt es nicht bis zum Ende der Laufzeit, bekommen alle ihr Geld zurück.",
+                       "&6Crowd fund: &fif the goal isn't reached in time, everyone gets their money back.")]))
     tabs.append(sub(S, "Auktionshaus", "Auction house", "minecraft:bell", "Kaufen, verkaufen, abholen, Merkliste",
                     "Buy, sell, collect, watchlist",
                     [btn("ah"), btn("ah verkaufen {preis}"),
@@ -1626,7 +1649,7 @@ if __name__ == '__main__':
         src = json.load(open(OUT_SRC[lang], encoding='utf-8'))
         cfg = {k: v for k, v in src.items() if k != 'tabs'}
         cfg = {k: v for k, v in cfg.items() if k not in ('sections', 'simpleTabs')}
-        cfg['configVersion'] = 48
+        cfg['configVersion'] = 49
         cfg['serverAddress'] = 'city.steamland-n2p.de'
         cfg['firstJoinTab'] = 'Start'
         cfg['sections'], cfg['tabs'] = build()

@@ -184,6 +184,7 @@ public class CityBuildMenu {
                 case "trophies" -> TrophyWindow.show(o);
                 case "dash" -> Live.read(o);
                 case "chronicle" -> ChronicleWindow.show(o);
+                case "plans" -> PlanWindow.show(o);
                 case "bug" -> BugWindow.start();
                 case "sound" -> Sounds.play(o.has("id") ? o.get("id").getAsString() : "");
                 case "uploaded" -> UploadScreen.uploaded(o.has("ref") ? o.get("ref").getAsString() : "", o.has("msg") ? o.get("msg").getAsString() : "");

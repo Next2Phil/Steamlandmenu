@@ -1,5 +1,5 @@
 {
-  "configVersion": 48,
+  "configVersion": 49,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -1068,6 +1068,13 @@
           "tooltip": "Einnahmen und Ausgaben, 7 Tage"
         },
         {
+          "label": "&6Kassenbons",
+          "type": "command",
+          "value": "kassenbons",
+          "icon": "minecraft:paper",
+          "tooltip": "Jeder Einkauf mit Laden, Ware und Preis"
+        },
+        {
           "label": "&aAlle Münzen einzahlen",
           "type": "command",
           "value": "einzahlen",
@@ -1347,6 +1354,64 @@
       "live": "shops"
     },
     {
+      "name": "Markt & Aktionen",
+      "icon": "citybuildmenu:icons/trade_market",
+      "item": "minecraft:red_wool",
+      "type": "info",
+      "title": "Markt & Aktionen",
+      "text": [
+        "&6Wochenmarkt: &fbewirb dich vorher, verlost wird einen Tag vor dem Markt. Den Termin zeigt das Fenster.",
+        "&bBauplan-Börse: &fder Käufer bekommt eine Schablone. Das Material bringt er selbst mit.",
+        "&6Sammelkasse: &fklappt es nicht bis zum Ende der Laufzeit, bekommen alle ihr Geld zurück."
+      ],
+      "buttons": [
+        {
+          "label": "&6Wochenmarkt",
+          "type": "command",
+          "value": "wochenmarkt",
+          "icon": "minecraft:red_wool",
+          "tooltip": "Einmal pro Woche kaufen oder kostenlos einen Stand bekommen"
+        },
+        {
+          "label": "&bBauplan-Börse",
+          "type": "command",
+          "value": "bauplanboerse",
+          "icon": "minecraft:writable_book",
+          "tooltip": "Create-Baupläne anderer Spieler kaufen oder eigene verkaufen"
+        },
+        {
+          "label": "&aEinkaufsliste",
+          "type": "command",
+          "value": "einkaufsliste",
+          "icon": "minecraft:paper",
+          "tooltip": "Bauplan in die Hand: zeigt fehlendes Material und die günstigste Quelle"
+        },
+        {
+          "label": "&eStempeljagd",
+          "type": "command",
+          "value": "stempeljagd",
+          "icon": "minecraft:honeycomb",
+          "tooltip": "Versteckte Stempel in den Läden suchen und beim Verlosen gewinnen"
+        },
+        {
+          "label": "&eWünsche an Läden",
+          "type": "command",
+          "value": "wuensche",
+          "icon": "minecraft:feather",
+          "tooltip": "Sag einem Laden, was du dort kaufen würdest"
+        },
+        {
+          "label": "&6Sammelkasse",
+          "type": "command",
+          "value": "sammelkasse",
+          "icon": "minecraft:bricks",
+          "tooltip": "Gemeinsam Geld für ein Bauvorhaben sammeln"
+        }
+      ],
+      "section": "Handel",
+      "desc": "Wochenmarkt, Bauplan-Börse, Einkaufsliste, Stempeljagd"
+    },
+    {
       "name": "Auktionshaus",
       "icon": "citybuildmenu:icons/trade_auction",
       "item": "minecraft:bell",
@@ -1394,7 +1459,7 @@
           "tooltip": "Abgelaufene und zurückgezogene Items"
         },
         {
-          "label": "&eMerkliste",
+          "label": "&eMerkliste & Preisalarm",
           "type": "command",
           "value": "merkliste",
           "icon": "minecraft:spyglass",
