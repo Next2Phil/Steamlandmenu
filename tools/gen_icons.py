@@ -19,7 +19,7 @@ SPEC = [
  ("plot","Grundstück","#4E9F3D","▦"),("plot_mine","Mein Grundstück","#4E9F3D","⚐"),("plot_costs","Kosten & Kasse","#4E9F3D","⚖"),("plot_build","Bauen & Nachbarn","#4E9F3D","◨"),("plot_market","Markt & Baupläne","#4E9F3D","✎"),("plot_team","Team & Vermieten","#4E9F3D","☗"),
  ("money","Geld & Beruf","#C08A22","⛃"),("money_account","Konto","#C08A22","◈"),("money_job","Beruf","#C08A22","⚒"),("money_city","Stadtkasse","#C08A22","♜"),
  ("trade","Handel","#D46F28","❖"),("trade_shop","Einkaufen","#D46F28","♦"),("trade_market","Markt & Aktionen","#D46F28","☂"),("trade_auction","Auktionshaus","#D46F28","☛"),("trade_myshop","Mein Laden","#D46F28","☖"),("trade_lot","Ladengebäude","#D46F28","▣"),("trade_jobs","Aufträge & Brett","#D46F28","✔"),("trade_company","Firma","#D46F28","♚"),
- ("community","Gemeinschaft","#D24D67","♥"),("community_friends","Freunde","#D24D67","☺"),("community_mail","Post & Chat","#D24D67","✉"),("community_online","Spieler online","#D24D67","☻"),("community_police","Polizei & Recht","#D24D67","⚠"),
+ ("community","Gemeinschaft","#D24D67","♥"),("community_friends","Freunde","#D24D67","☺"),("community_mail","Post & Chat","#D24D67","✉"),("community_online","Spieler online","#D24D67","☻"),("community_clubs","Vereine & Kultur","#D24D67","⚑"),("community_police","Polizei & Recht","#D24D67","⚠"),
  ("events","Events","#9356C9","✸"),("events_tasks","Aufgaben & Kalender","#9356C9","☑"),("events_fests","Events & Feste","#9356C9","✿"),("events_luck","Glück & Belohnungen","#9356C9","♣"),("events_arena","Arena","#9356C9","⚔"),("events_adventure","Abenteuer","#9356C9","☠"),("events_vote","Wahl & Wettbewerb","#9356C9","♔"),
  ("profile","Mein Profil","#5466DB","♟"),("profile_me","Profil & Erfolge","#5466DB","✮"),("profile_rank","Aufstieg & Ranglisten","#5466DB","⬆"),
  ("donate","Spenden","#D9A520","❤"),("donate_support","Unterstützen","#D9A520","♡"),("donate_cosmetics","Kosmetik & Extras","#D9A520","❀"),
@@ -78,6 +78,7 @@ ACTIONS = [
  ("a_wheel", "settings", "✾"), ("a_sound", "settings", "♫"), ("a_compact", "settings", "◱"),
  ("a_receipt", "money", "≡"), ("a_market", "trade", "☂"), ("a_plans", "trade", "✎"), ("a_shoplist", "trade", "☑"), ("a_stamp", "trade", "✪"),
  ("a_wish", "trade", "♡"), ("a_fund", "community", "⚒"),
+ ("a_line", "events", "♒"), ("a_club", "community", "⚑"), ("a_playerquest", "community", "✎"), ("a_library", "community", "BUCH"), ("a_radio", "community", "♫"), ("a_handbook", "help", "BUCH"), ("a_figures", "team", "♟"),
  ("a_road", "plot", "⇶"), ("a_garden", "plot", "❀"), ("a_diary", "plot", "◨"), ("a_colors", "plot", "◐"), ("a_power", "plot", "⚡"), ("a_factory", "plot", "⚙"), ("a_kit", "travel", "⌂"), ("a_fault", "travel", "⚠"), ("a_airfreight", "money", "✈"), ("a_load", "team", "◷"),
  ("a_stop", "admin", "✕"), ("a_add", "team", "✚"), ("a_info", "help", "ℹ"), ("a_list", "help", "☰"),
 ]
@@ -107,6 +108,7 @@ VERBS = {
 ONE = {
  "kassenbons": "a_receipt", "wochenmarkt": "a_market", "bauplanboerse": "a_plans", "einkaufsliste": "a_shoplist", "stempeljagd": "a_stamp",
  "monatsboss": "a_monthboss", "monatsboss start": "a_monthboss", "monatsboss stopp": "a_monthboss", "karawane": "a_caravan", "karawane stopp": "a_caravan", "nachtzug": "a_nighttrain", "nachtzug stopp": "a_nighttrain", "meisterpruefung": "a_exam", "partnerauftrag": "a_partner",
+ "linie": "a_line", "vereine": "a_club", "spielerquest": "a_playerquest", "bibliothek": "a_library", "stadtradio": "a_radio", "handbuch": "a_handbook", "figuren": "a_figures",
  "strassen": "a_road", "garten": "a_garden", "bautagebuch": "a_diary", "farben": "a_colors", "strom": "a_power", "fuehrung": "a_factory", "bahnhof baukasten": "a_kit", "stoerungen": "a_fault", "luftfracht": "a_airfreight", "leistungsbericht": "a_load",
  "wuensche": "a_wish", "sammelkasse": "a_fund",
  "abholen": "a_collect", "lohnt": "a_now", "wegweiser": "a_waypoint", "questwoche": "a_questweek", "chronik": "a_chronicle", "danke": "a_thanks",

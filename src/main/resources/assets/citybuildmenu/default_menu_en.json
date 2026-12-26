@@ -1,5 +1,5 @@
 {
-  "configVersion": 51,
+  "configVersion": 52,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -2142,6 +2142,49 @@
       "live": "mail"
     },
     {
+      "name": "Clubs & culture",
+      "icon": "citybuildmenu:icons/community_clubs",
+      "item": "minecraft:white_banner",
+      "type": "info",
+      "title": "Clubs & culture",
+      "text": [
+        "&dClubs: &fthe board sets the meeting place and dates. New dates show up in the members' calendars on their own.",
+        "&6Player quests: &fthe pay is set aside when the quest is posted. Whoever solves it is sure to get it."
+      ],
+      "buttons": [
+        {
+          "label": "&dClubs",
+          "type": "command",
+          "value": "vereine",
+          "icon": "minecraft:white_banner",
+          "tooltip": "Crest, fund, notice board and dates with like-minded players"
+        },
+        {
+          "label": "&6Player quests",
+          "type": "command",
+          "value": "spielerquest",
+          "icon": "minecraft:writable_book",
+          "tooltip": "Take on tasks from other players or post your own"
+        },
+        {
+          "label": "&eCity library",
+          "type": "command",
+          "value": "bibliothek",
+          "icon": "minecraft:bookshelf",
+          "tooltip": "Borrow books by players and submit your own"
+        },
+        {
+          "label": "&bCity radio",
+          "type": "command",
+          "value": "stadtradio",
+          "icon": "minecraft:jukebox",
+          "tooltip": "Record note block songs and request them"
+        }
+      ],
+      "section": "Community",
+      "desc": "Clubs, player quests, library, city radio"
+    },
+    {
       "name": "Players online",
       "icon": "citybuildmenu:icons/community_online",
       "item": "minecraft:player_head",
@@ -2642,6 +2685,13 @@
           "tooltip": "For 2 to 5 players: new rooms every week, a boss and your own loot"
         },
         {
+          "label": "&bThe sunken line",
+          "type": "command",
+          "value": "linie",
+          "icon": "minecraft:powered_rail",
+          "tooltip": "Riddles for 2 to 4 players: everyone sees something different, so talk"
+        },
+        {
           "label": "&6Monthly boss",
           "type": "command",
           "value": "monatsboss",
@@ -2664,7 +2714,7 @@
         }
       ],
       "section": "Events",
-      "desc": "Dungeon, monthly boss, caravan, night train mystery"
+      "desc": "Dungeon, sunken line, monthly boss, caravan, mystery"
     },
     {
       "name": "Arena",
@@ -3069,6 +3119,13 @@
               "h": "Your location is sent along"
             }
           ]
+        },
+        {
+          "label": "&eHandbook",
+          "type": "command",
+          "value": "handbuch",
+          "icon": "minecraft:knowledge_book",
+          "tooltip": "Getting started, commands, jobs and rules to read in your browser"
         },
         {
           "label": "&cReport a bug",
@@ -4917,6 +4974,13 @@
           "value": "einrichtung",
           "icon": "minecraft:redstone_lamp",
           "tooltip": "What is done, what is still missing?"
+        },
+        {
+          "label": "&dCity characters",
+          "type": "command",
+          "value": "figuren",
+          "icon": "minecraft:armor_stand",
+          "tooltip": "Place or move Ada, Bruno and Lotte"
         },
         {
           "label": "&6Settings",

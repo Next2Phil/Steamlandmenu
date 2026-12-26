@@ -790,6 +790,7 @@ ICONS = {
     "Freunde": "community_friends",
     "Post & Chat": "community_mail",
     "Spieler online": "community_online",
+    "Vereine & Kultur": "community_clubs",
     "Polizei & Recht": "community_police",
     "Events": "events",
     "Aufgaben & Kalender": "events_tasks",
@@ -1190,6 +1191,20 @@ def restructure(old_tabs, team):
                     [btn("post"), btn("post senden {spieler} {betrag} {nachricht}"), grp("Chat & Kontakte", True),
                      B("&bRuhe-Modus", "&bQuiet mode", "ruhe", "minecraft:white_wool",
                        "Keine Einladungen, Tipps und Nachrichten, alles kommt später", "No invites, tips or messages, you get them later")], fp["text"][1:], live="mail"))
+    tabs.append(sub(S, "Vereine & Kultur", "Clubs & culture", "minecraft:white_banner", "Vereine, Quests von Spielern, Bibliothek, Stadtradio",
+                    "Clubs, player quests, library, city radio",
+                    [B("&dVereine", "&dClubs", "vereine", "minecraft:white_banner",
+                       "Wappen, Kasse, Brett und Termine mit Gleichgesinnten", "Crest, fund, notice board and dates with like-minded players"),
+                     B("&6Quests von Spielern", "&6Player quests", "spielerquest", "minecraft:writable_book",
+                       "Aufgaben anderer Spieler annehmen oder selbst eine ausschreiben", "Take on tasks from other players or post your own"),
+                     B("&eStadtbibliothek", "&eCity library", "bibliothek", "minecraft:bookshelf",
+                       "Bücher von Spielern ausleihen und eigene einreichen", "Borrow books by players and submit your own"),
+                     B("&bStadtradio", "&bCity radio", "stadtradio", "minecraft:jukebox",
+                       "Lieder aus Notenblöcken aufnehmen und wünschen", "Record note block songs and request them")],
+                    [L("&dVereine: &fder Vorstand setzt Treffpunkt und Termine. Neue Termine stehen automatisch im Kalender der Mitglieder.",
+                       "&dClubs: &fthe board sets the meeting place and dates. New dates show up in the members' calendars on their own."),
+                     L("&6Quests von Spielern: &fder Lohn wird beim Ausschreiben hinterlegt. Wer die Aufgabe löst, bekommt ihn sicher.",
+                       "&6Player quests: &fthe pay is set aside when the quest is posted. Whoever solves it is sure to get it.")]))
     sp = pool_t["Spieler"]
     tabs.append(sub(S, "Spieler online", "Players online", "minecraft:player_head", "Spieler anklicken: Profil, TPA, Geld, Freund",
                     "Click a player: profile, TPA, money, friend", [copy.deepcopy(sp["buttons"])], sp["text"], live="online",
@@ -1230,10 +1245,12 @@ def restructure(old_tabs, team):
                     [L("&6Belohnungskiste: &fSchlüssel gibt es fürs Voten, Spielzeit, Erfolge und Parkour. &eLotto: &fsonntags wird gezogen.",
                        "&6Reward crate: &fkeys come from voting, playtime, achievements and parkour. &eLottery: &fdrawn on Sundays.")]))
     ar = pool_t["Arena"]
-    tabs.append(sub(S, "Abenteuer", "Adventures", "minecraft:lead", "Dungeon, Monatsboss, Karawane, Nachtzug-Krimi",
-                    "Dungeon, monthly boss, caravan, night train mystery",
+    tabs.append(sub(S, "Abenteuer", "Adventures", "minecraft:lead", "Dungeon, versunkene Linie, Monatsboss, Karawane, Krimi",
+                    "Dungeon, sunken line, monthly boss, caravan, mystery",
                     [B("&6Dungeon", "&6Dungeon", "dungeon", "minecraft:blast_furnace",
                        "Für 2 bis 5 Spieler: jede Woche andere Räume, ein Boss und eigene Beute", "For 2 to 5 players: new rooms every week, a boss and your own loot"),
+                     B("&bDie versunkene Linie", "&bThe sunken line", "linie", "minecraft:powered_rail",
+                       "Rätsel für 2 bis 4 Spieler: Jeder sieht etwas anderes, redet miteinander", "Riddles for 2 to 4 players: everyone sees something different, so talk"),
                      B("&6Monatsboss", "&6Monthly boss", "monatsboss", "minecraft:iron_block",
                        "Am letzten Samstag im Monat kämpfen alle zusammen in der Farmwelt", "On the last Saturday of the month everyone fights together in the farm world"),
                      B("&eKarawane", "&eCaravan", "karawane", "minecraft:lead",
@@ -1283,6 +1300,8 @@ def restructure(old_tabs, team):
     tabs.append(sub(S, "Fragen & Support", "Questions & support", "minecraft:name_tag", "Häufige Fragen, Support-Ticket, Discord",
                     "FAQ, support ticket, Discord",
                     [btn("faq"), btn("support {text}"),
+                     B("&eHandbuch", "&eHandbook", "handbuch", "minecraft:knowledge_book",
+                       "Einstieg, Befehle, Berufe und Regeln zum Nachlesen im Browser", "Getting started, commands, jobs and rules to read in your browser"),
                      B("&cFehler melden", "&cReport a bug", "fehler", "minecraft:redstone_torch",
                        "Mit Bild und Mod-Liste direkt ans Team", "With a picture and mod list, straight to the team"),
                      btn("https://discord.gg/ct5fDkJ5hU")], text_of('Hilfe')))
@@ -1557,6 +1576,8 @@ def team_tabs():
                   "&7Restarts, maintenance, worlds and ranks. &8There is deliberately no /reload – restart instead.")], [
         B("&a☑ Einrichtung", "&a☑ Setup check", "einrichtung", "minecraft:redstone_lamp",
           "Ampel: Was ist fertig, was fehlt noch? Mit Knöpfen zum Beheben", "Traffic light: what is done, what is missing? With buttons to fix it"),
+        B("&dFiguren der Stadt", "&dCity characters", "figuren", "minecraft:armor_stand",
+          "Ada, Bruno und Lotte aufstellen oder umsetzen", "Place or move Ada, Bruno and Lotte"),
         B("&6⚙ Einstellungen", "&6⚙ Settings", "einstellungen", "minecraft:comparator"),
         B("&6⚙ Mod-Einstellungen", "&6⚙ Mod settings", "modeinstellungen", "minecraft:command_block",
           "Einstellungen aller Mods – mit Sicherung und Rückgängig", "Settings of all mods – with backup and undo"),
@@ -1695,7 +1716,7 @@ if __name__ == '__main__':
         src = json.load(open(OUT_SRC[lang], encoding='utf-8'))
         cfg = {k: v for k, v in src.items() if k != 'tabs'}
         cfg = {k: v for k, v in cfg.items() if k not in ('sections', 'simpleTabs')}
-        cfg['configVersion'] = 51
+        cfg['configVersion'] = 52
         cfg['serverAddress'] = 'city.steamland-n2p.de'
         cfg['firstJoinTab'] = 'Start'
         cfg['sections'], cfg['tabs'] = build()

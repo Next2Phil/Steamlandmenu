@@ -17,7 +17,8 @@ final class Sounds {
 
     /** Alle Klänge mit dem Symbol für das Einstellungs-Fenster. */
     static final List<String[]> ALL = List.of(new String[]{"money", "numismatics:cog"}, new String[]{"level", "minecraft:experience_bottle"},
-            new String[]{"quest", "ftbquests:book"}, new String[]{"post", "minecraft:chest"}, new String[]{"arrive", "minecraft:compass"});
+            new String[]{"quest", "ftbquests:book"}, new String[]{"post", "minecraft:chest"}, new String[]{"arrive", "minecraft:compass"},
+            new String[]{"voice", "minecraft:villager_spawn_egg"});
 
     private static final Map<String, Long> LAST = new HashMap<>();
 
@@ -27,7 +28,8 @@ final class Sounds {
 
     /** Vom Spiel ausgelöst: beachtet die Schalter und spielt denselben Klang nicht mehrmals kurz hintereinander. */
     static void play(String id) {
-        if (!on(id) || ALL.stream().noneMatch(s -> s[0].equals(id))) {
+        String group = id.startsWith("voice_") ? "voice" : id; // alle Figuren teilen sich einen Schalter
+        if (!on(group) || ALL.stream().noneMatch(s -> s[0].equals(group))) {
             return;
         }
         long now = System.currentTimeMillis();
@@ -39,7 +41,8 @@ final class Sounds {
     }
 
     /** Anhören im Einstellungs-Fenster: auch wenn der Klang ausgeschaltet ist. */
-    static void preview(String id) {
+    static void preview(String name) {
+        String id = name.equals("voice") ? "voice_ada" : name;
         float vol = Math.max(0, Math.min(100, Theme.settings().soundVolume)) / 100f;
         if (vol > 0) {
             Minecraft.getInstance().getSoundManager().play(new SimpleSoundInstance(ResourceLocation.fromNamespaceAndPath(CityBuildMenu.MODID, id),

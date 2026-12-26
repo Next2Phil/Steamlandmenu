@@ -1,5 +1,5 @@
 {
-  "configVersion": 51,
+  "configVersion": 52,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -2141,6 +2141,49 @@
       "live": "mail"
     },
     {
+      "name": "Vereine & Kultur",
+      "icon": "citybuildmenu:icons/community_clubs",
+      "item": "minecraft:white_banner",
+      "type": "info",
+      "title": "Vereine & Kultur",
+      "text": [
+        "&dVereine: &fder Vorstand setzt Treffpunkt und Termine. Neue Termine stehen automatisch im Kalender der Mitglieder.",
+        "&6Quests von Spielern: &fder Lohn wird beim Ausschreiben hinterlegt. Wer die Aufgabe löst, bekommt ihn sicher."
+      ],
+      "buttons": [
+        {
+          "label": "&dVereine",
+          "type": "command",
+          "value": "vereine",
+          "icon": "minecraft:white_banner",
+          "tooltip": "Wappen, Kasse, Brett und Termine mit Gleichgesinnten"
+        },
+        {
+          "label": "&6Quests von Spielern",
+          "type": "command",
+          "value": "spielerquest",
+          "icon": "minecraft:writable_book",
+          "tooltip": "Aufgaben anderer Spieler annehmen oder selbst eine ausschreiben"
+        },
+        {
+          "label": "&eStadtbibliothek",
+          "type": "command",
+          "value": "bibliothek",
+          "icon": "minecraft:bookshelf",
+          "tooltip": "Bücher von Spielern ausleihen und eigene einreichen"
+        },
+        {
+          "label": "&bStadtradio",
+          "type": "command",
+          "value": "stadtradio",
+          "icon": "minecraft:jukebox",
+          "tooltip": "Lieder aus Notenblöcken aufnehmen und wünschen"
+        }
+      ],
+      "section": "Gemeinschaft",
+      "desc": "Vereine, Quests von Spielern, Bibliothek, Stadtradio"
+    },
+    {
       "name": "Spieler online",
       "icon": "citybuildmenu:icons/community_online",
       "item": "minecraft:player_head",
@@ -2641,6 +2684,13 @@
           "tooltip": "Für 2 bis 5 Spieler: jede Woche andere Räume, ein Boss und eigene Beute"
         },
         {
+          "label": "&bDie versunkene Linie",
+          "type": "command",
+          "value": "linie",
+          "icon": "minecraft:powered_rail",
+          "tooltip": "Rätsel für 2 bis 4 Spieler: Jeder sieht etwas anderes, redet miteinander"
+        },
+        {
           "label": "&6Monatsboss",
           "type": "command",
           "value": "monatsboss",
@@ -2663,7 +2713,7 @@
         }
       ],
       "section": "Events",
-      "desc": "Dungeon, Monatsboss, Karawane, Nachtzug-Krimi"
+      "desc": "Dungeon, versunkene Linie, Monatsboss, Karawane, Krimi"
     },
     {
       "name": "Arena",
@@ -3068,6 +3118,13 @@
               "h": "Dein Standort wird mitgeschickt"
             }
           ]
+        },
+        {
+          "label": "&eHandbuch",
+          "type": "command",
+          "value": "handbuch",
+          "icon": "minecraft:knowledge_book",
+          "tooltip": "Einstieg, Befehle, Berufe und Regeln zum Nachlesen im Browser"
         },
         {
           "label": "&cFehler melden",
@@ -4916,6 +4973,13 @@
           "value": "einrichtung",
           "icon": "minecraft:redstone_lamp",
           "tooltip": "Was ist fertig, was fehlt noch?"
+        },
+        {
+          "label": "&dFiguren der Stadt",
+          "type": "command",
+          "value": "figuren",
+          "icon": "minecraft:armor_stand",
+          "tooltip": "Ada, Bruno und Lotte aufstellen oder umsetzen"
         },
         {
           "label": "&6Einstellungen",

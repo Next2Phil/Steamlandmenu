@@ -38,6 +38,44 @@ def mix(length, *parts):
     return out
 
 
+def voice(seed, pitch, tract=1.0, speed=1.0, breath=0.05, syllables=5, fall=0.8):
+    """Gemurmelte Stimme ohne Worte: ein paar Silben mit wechselnden Vokalen und Satzmelodie."""
+    r = np.random.default_rng(seed)
+    vowels = ((730, 1090, 2440), (530, 1840, 2480), (270, 2290, 3010), (570, 840, 2410), (300, 870, 2240), (610, 1700, 2500))
+    out, last = [], None
+    for i in range(syllables):
+        v = vowels[r.integers(len(vowels))]
+        v = vowels[(vowels.index(v) + 1) % len(vowels)] if v is last else v
+        last = v
+        dur = r.uniform(0.09, 0.17) / speed * (1.5 if i == syllables - 1 else 1)
+        t = np.arange(int(SR * dur)) / SR
+        melody = 1 + 0.12 * np.sin(i * 1.7 + seed) + (fall - 1) * i / max(1, syllables - 1)
+        f0 = pitch * melody * (1 + 0.05 * np.sin(np.pi * t / dur) + 0.012 * np.sin(2 * np.pi * 5.5 * t))
+        phase = 2 * np.pi * np.cumsum(f0) / SR
+        sig = np.zeros_like(t)
+        for h in range(1, 42):
+            f = pitch * melody * h
+            if f > 7000:
+                break
+            amp = sum(a / (1 + ((f - c * tract) / (b * tract)) ** 2) for c, b, a in zip(v, (90, 120, 190), (1.0, 0.55, 0.25)))
+            sig += amp / h ** 0.35 * np.sin(phase * h)
+        hiss = np.convolve(r.normal(0, 1, t.size), np.ones(3) / 3, "same")
+        sig = sig / np.abs(sig).max() + breath * hiss
+        env = np.minimum(1, t / 0.018) * np.minimum(1, (dur - t) / 0.045)
+        # manche Silben beginnen mit einem weichen Mitlaut
+        if r.random() < 0.6:
+            n = int(SR * 0.02)
+            out.append(0.12 * r.normal(0, 1, n) * np.linspace(0, 1, n))
+        out.append(sig * env)
+        out.append(np.zeros(int(SR * r.uniform(0.008, 0.03) / speed)))
+    sig = np.concatenate(out + [np.zeros(int(SR * 0.05))])
+    return np.convolve(sig, np.ones(3) / 3, "same")
+
+
+VOICES = {"ada": dict(pitch=196, tract=1.08), "bruno": dict(pitch=98, tract=0.9, speed=0.9, breath=0.08), "lotte": dict(pitch=262, tract=1.16, speed=1.25, fall=1.1),
+          "kalle": dict(pitch=128, tract=0.96, speed=1.1), "nora": dict(pitch=228, tract=1.12, speed=1.05), "gustav": dict(pitch=112, tract=0.94, speed=0.75, breath=0.16, fall=0.72),
+          "kraehe": dict(pitch=174, tract=1.05, speed=0.85, breath=0.5, fall=0.85)}
+
 SOUNDS = {
     # zwei Münzen, die aneinanderschlagen
     "money": (0.45, mix(0.5, (0, 0.5, click(0.02, 220, 5200)), (0, 0.55, bell(2093, 0.4, 14, 1.3)), (0.075, 0.6, bell(2794, 0.42, 12, 1.3)))),
@@ -51,6 +89,11 @@ SOUNDS = {
     # Bahnhofsgong
     "arrive": (0.5, mix(1.3, (0, 0.6, bell(698.46, 0.9, 5, 0.6)), (0.24, 0.7, bell(523.25, 1.05, 4.5, 0.6)))),
 }
+
+
+for number, (who, how) in enumerate(VOICES.items()):
+    for take in range(3):
+        SOUNDS[f"voice_{who}_{take + 1}"] = (0.5, voice(number * 10 + take, syllables=4 + take, **how))
 
 
 def main(folder):

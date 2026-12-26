@@ -528,6 +528,7 @@
   "citybuildmenu.sound.quest": "Quest completed",
   "citybuildmenu.sound.post": "New parcel",
   "citybuildmenu.sound.arrive": "Arrived at the target",
+  "citybuildmenu.sound.voice": "Voices of the characters",
   "citybuildmenu.wheel.title": "Quick wheel",
   "citybuildmenu.wheel.info": "Hold the “%s” key in game, point at a slot and let go. Click a slot here to assign it. Slot 1 is at the top, then clockwise.",
   "citybuildmenu.wheel.nokey": "The quick wheel has no key yet. Set one under Options → Controls → Key Binds → Steamland.",

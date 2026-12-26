@@ -528,6 +528,7 @@
   "citybuildmenu.sound.quest": "Quest geschafft",
   "citybuildmenu.sound.post": "Neues Paket",
   "citybuildmenu.sound.arrive": "Am Ziel angekommen",
+  "citybuildmenu.sound.voice": "Stimmen der Figuren",
   "citybuildmenu.wheel.title": "Schnellrad",
   "citybuildmenu.wheel.info": "Halte im Spiel die Taste „%s“, zeig auf ein Feld und lass los. Klick hier ein Feld an, um es zu belegen. Feld 1 ist oben, dann geht es im Uhrzeigersinn weiter.",
   "citybuildmenu.wheel.nokey": "Dem Schnellrad ist noch keine Taste zugewiesen. Leg sie unter Optionen → Steuerung → Tastenbelegung → Steamland fest.",
