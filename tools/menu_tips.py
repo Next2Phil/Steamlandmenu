@@ -145,6 +145,10 @@ notfall start rohr | Spieler dichten gemeinsam das Rohr ab | Players seal the pi
 notfall start bank | Räuber überfallen die Bank | Robbers raid the bank
 zugladung start | Startet die gemeinsame Lieferung sofort | Starts the joint delivery right away
 dungeon stopp | Holt alle Gruppen aus dem Dungeon | Takes all groups out of the dungeon
+monatsboss start | Sucht einen Platz in der Farmwelt und lädt alle ein, Beginn nach zwei Minuten | Finds a place in the farm world and invites everyone, starts after two minutes
+monatsboss stopp | Der Rostkoloss verschwindet sofort | The Rust Colossus disappears at once
+karawane stopp | Beendet alle Karawanen, die gerade unterwegs sind | Ends all caravans currently on the road
+nachtzug stopp | Beendet alle laufenden Krimis | Ends all running mysteries
 projekt vorlage | Fertige Projekte aus den Einstellungen | Ready-made projects from the settings
 projekt neu {stunden} {bonus} {bonusstunden} {name} | Dauer, Lohn-Bonus und Name festlegen | Set duration, wage bonus and name
 projekt ziel {menge} | Item in die Hand und die Menge eingeben | Hold the item and enter the amount

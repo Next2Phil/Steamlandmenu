@@ -795,6 +795,7 @@ ICONS = {
     "Aufgaben & Kalender": "events_tasks",
     "Events & Feste": "events_fests",
     "Glück & Belohnungen": "events_luck",
+    "Abenteuer": "events_adventure",
     "Arena": "events_arena",
     "Wahl & Wettbewerb": "events_vote",
     "Mein Profil": "profile",
@@ -988,7 +989,9 @@ def restructure(old_tabs, team):
                      B("&6Bahntrassen", "&6Rail corridors", "bahntrasse", "minecraft:powered_rail",
                        "Strecken, die für Züge frei bleiben", "Routes that stay free for trains"),
                      B("&bMeine Luftschiffe", "&bMy airships", "luftschiff", "minecraft:elytra",
-                       "Zulassen, einlagern und zurückholen", "Register, store and bring back")],
+                       "Zulassen, einlagern und zurückholen", "Register, store and bring back"),
+                     B("&cStörungsmelder", "&cFault reporter", "stoerungen", "minecraft:minecart",
+                       "Welche deiner Züge stehen gerade fest?", "Which of your trains are stuck right now?")],
                     text_of('Welten')))
     tabs.append(sub(S, "Zuhause", "Homes", "minecraft:red_bed", "Homes setzen und hinreisen", "Set homes and travel there",
                     [grp("Zuhause", True)],
@@ -1031,8 +1034,8 @@ def restructure(old_tabs, team):
                        "Grüße und Likes deiner Besucher", "Greetings and likes from your visitors")],
                     text_of('Grundstück kurz'), live="plot"))
     tabs[-1]["buttons"][0]["label"] = L("&aZu meinem Grundstück", "&aTo my plot")
-    tabs.append(sub(S, "Bauen & Nachbarn", "Building & neighbours", "minecraft:bricks", "Straßen, Bautagebuch, Farbberater, Gemeinschaftsgarten",
-                    "Roads, building diary, colour adviser, community garden",
+    tabs.append(sub(S, "Bauen & Nachbarn", "Building & neighbours", "minecraft:bricks", "Bautagebuch, Farbberater, Straßen, Strom, Führungen",
+                    "Building diary, colour adviser, roads, power, tours",
                     [B("&bBautagebuch", "&bBuilding diary", "bautagebuch", "minecraft:spyglass",
                        "Bilder deines Grundstücks, vorher und nachher im Vergleich", "Pictures of your plot, before and after side by side"),
                      B("&dFarbberater", "&dColour adviser", "farben", "minecraft:brush",
@@ -1040,7 +1043,13 @@ def restructure(old_tabs, team):
                      B("&6Straßen der Stadt", "&6City roads", "strassen", "minecraft:lantern",
                        "Geplante und fertige Straßen mit Verlauf", "Planned and finished roads with their route"),
                      B("&aViertel-Garten", "&aCommunity garden", "garten", "minecraft:wheat",
-                       "Gemeinsam pflanzen und ernten, hilft deinem Viertel", "Plant and harvest together, helps your district")],
+                       "Gemeinsam pflanzen und ernten, hilft deinem Viertel", "Plant and harvest together, helps your district"),
+                     B("&eStrom", "&ePower", "strom", "minecraft:lightning_rod",
+                       "Übrige Energie an Nachbarn verkaufen oder bei ihnen einkaufen", "Sell spare energy to neighbours or buy from them"),
+                     B("&6Fabrik-Führungen", "&6Factory tours", "fuehrung", "create:cogwheel",
+                       "Technik anderer Spieler ansehen oder die eigene zeigen", "See other players' machines or show your own"),
+                     B("&bBahnhof-Baukasten", "&bStation kit", "bahnhof baukasten", "create:track_station",
+                       "Drei fertige Baupläne, passend für Create-Züge", "Three ready-made blueprints that fit Create trains")],
                     [L("&6Straßen: &fsobald genug Nachbarn nah beieinander wohnen, baut die Stadt von selbst eine Straße. 24 Stunden vorher wird sie angekündigt.",
                        "&6Roads: &fas soon as enough neighbours live close together, the city builds a road on its own. It is announced 24 hours ahead."),
                      L("&bBautagebuch: &fmach das zweite Bild mit „Gleicher Blick“, dann passt der Vergleich genau.",
@@ -1082,10 +1091,16 @@ def restructure(old_tabs, team):
                      B("&6Spezialisierung", "&6Specialisation", "spezialisierung", "minecraft:compass",
                        "Ab Level 25: einer von zwei Wegen, mehr Lohn", "From level 25: one of two paths, higher wages"),
                      btn("job auftraege"),
+                     B("&aPartnerauftrag", "&aPartner order", "partnerauftrag", "minecraft:writable_book",
+                       "Zwei passende Berufe erledigen zusammen einen kleinen Auftrag", "Two matching jobs complete a small order together"),
+                     B("&6Meisterprüfung", "&6Master exam", "meisterpruefung", "minecraft:gold_ingot",
+                       "Ab Level 50: drei Aufgaben, dafür Urkunde, Wandbehang und Titel", "From level 50: three tasks for a certificate, a wall banner and a title"),
                      B("&6Große Zugladung", "&6Big train load", "zugladung", "minecraft:chest_minecart",
                        "Einmal pro Woche liefern alle gemeinsam", "Once a week everyone delivers together"),
                      B("&6Güterbahnhof", "&6Freight yard", "gueterbahnhof", "minecraft:chest_minecart",
                        "Logistiker: Lieferungen hier abgeben", "Logisticians: hand in deliveries here"),
+                     B("&bLuftfracht", "&bAir freight", "luftfracht", "minecraft:feather",
+                       "Logistiker: Fracht mit dem eigenen Luftschiff fliegen", "Logisticians: fly cargo with your own airship"),
                      B("&eSchatzkarten-Sammlung", "&eTreasure map collection", "schatzkarte arten", "minecraft:brush",
                        "Alle Arten und deine Funde", "All kinds and your finds"),
                      grp("Beruf: mehr", True)],
@@ -1215,11 +1230,21 @@ def restructure(old_tabs, team):
                     [L("&6Belohnungskiste: &fSchlüssel gibt es fürs Voten, Spielzeit, Erfolge und Parkour. &eLotto: &fsonntags wird gezogen.",
                        "&6Reward crate: &fkeys come from voting, playtime, achievements and parkour. &eLottery: &fdrawn on Sundays.")]))
     ar = pool_t["Arena"]
-    tabs.append(sub(S, "Arena", "Arena", "minecraft:iron_sword", "Dungeon, PvP-Arena, Wellen-Arena, Bandenkrieg",
-                    "Dungeon, PvP arena, wave arena, gang war",
+    tabs.append(sub(S, "Abenteuer", "Adventures", "minecraft:lead", "Dungeon, Monatsboss, Karawane, Nachtzug-Krimi",
+                    "Dungeon, monthly boss, caravan, night train mystery",
                     [B("&6Dungeon", "&6Dungeon", "dungeon", "minecraft:blast_furnace",
-                       "Für 2 bis 5 Spieler: Rätsel, Boss und eigene Beute für jeden", "For 2 to 5 players: puzzles, a boss and loot for everyone"),
-                     grp("⚔ PvP-Arena"), btn("arena"), btn("arena beitreten"), btn("arena verlassen"), btn("bandenkrieg")],
+                       "Für 2 bis 5 Spieler: jede Woche andere Räume, ein Boss und eigene Beute", "For 2 to 5 players: new rooms every week, a boss and your own loot"),
+                     B("&6Monatsboss", "&6Monthly boss", "monatsboss", "minecraft:iron_block",
+                       "Am letzten Samstag im Monat kämpfen alle zusammen in der Farmwelt", "On the last Saturday of the month everyone fights together in the farm world"),
+                     B("&eKarawane", "&eCaravan", "karawane", "minecraft:lead",
+                       "Zu zweit bis zu sechst: ein Packtier durch die Farmwelt begleiten", "Two to six players: escort a pack animal through the farm world"),
+                     B("&dNachtzug-Krimi", "&dNight train mystery", "nachtzug", "minecraft:spyglass",
+                       "Ab vier Spielern im fahrenden Zug: Wer von euch ist der Täter?", "Four or more players on a moving train: which of you is the thief?")],
+                    [L("&6Zusammen spielen: &fEiner eröffnet eine Gruppe, die anderen klicken auf Mitmachen. Nach einer Minute geht es los.",
+                       "&6Play together: &fone player opens a group, the others click Join. It starts after one minute.")]))
+    tabs.append(sub(S, "Arena", "Arena", "minecraft:iron_sword", "PvP-Arena, Wellen-Arena, Bandenkrieg",
+                    "PvP arena, wave arena, gang war",
+                    [grp("⚔ PvP-Arena"), btn("arena"), btn("arena beitreten"), btn("arena verlassen"), btn("bandenkrieg")],
                     text_of('Arena kurz')))
     tabs.append(sub(S, "Wahl & Wettbewerb", "Election & contest", "minecraft:golden_helmet", "Bürgermeisterwahl und Bauwettbewerb",
                     "Mayor election and build contest", [grp("Wahl & Wettbewerb", True)], ev["text"][4:]))
@@ -1402,6 +1427,8 @@ def team_tabs():
           "Besitzer, Ort, einlagern und hinteleportieren", "Owner, location, store and teleport there"),
         B("&eMaschinenlast", "&eMachine load", "maschinen alle", "create:cogwheel",
           "Welche Grundstücke belasten den Server am meisten?", "Which plots strain the server the most?"),
+        B("&eLeistungsbericht", "&ePerformance report", "leistungsbericht", "minecraft:clock",
+          "Wann hat der Server diese Woche geruckelt und warum?", "When did the server lag this week and why?"),
         B("&6⛃ Wirtschaftsbericht", "&6⛃ Economy report", "wirtschaft bericht", "minecraft:gold_ingot",
           "Geldmenge, Verlauf, Quellen und Abflüsse mit Balken", "Money supply, trend, sources and sinks with bars"),
         B("&7⚙ Mod-Einstellungen ansehen", "&7⚙ View mod settings", "modeinstellungen", "minecraft:command_block",
@@ -1502,6 +1529,10 @@ def team_tabs():
             B("Bankraub auslösen", "Trigger bank robbery", "notfall start bank", "minecraft:crossbow", confirm=True),
             B("Zugladung starten", "Start train load", "zugladung start", "minecraft:chest_minecart", confirm=True),
             B("Dungeon-Gruppen beenden", "End dungeon groups", "dungeon stopp", "minecraft:barrier", confirm=True),
+            B("Monatsboss jetzt starten", "Start monthly boss now", "monatsboss start", "minecraft:iron_block", confirm=True),
+            B("Monatsboss beenden", "End monthly boss", "monatsboss stopp", "minecraft:barrier", confirm=True),
+            B("Karawanen beenden", "End caravans", "karawane stopp", "minecraft:barrier", confirm=True),
+            B("Nachtzug-Krimis beenden", "End night train mysteries", "nachtzug stopp", "minecraft:barrier", confirm=True),
         ]),
         G("&eGemeinschaftsprojekt", "&eCommunity project", "minecraft:beacon", "In drei Schritten ein Projekt starten", "Start a project in three steps", [
             B("&aAus Vorlage starten", "&aStart from template", "projekt vorlage", "minecraft:book"),
@@ -1664,7 +1695,7 @@ if __name__ == '__main__':
         src = json.load(open(OUT_SRC[lang], encoding='utf-8'))
         cfg = {k: v for k, v in src.items() if k != 'tabs'}
         cfg = {k: v for k, v in cfg.items() if k not in ('sections', 'simpleTabs')}
-        cfg['configVersion'] = 50
+        cfg['configVersion'] = 51
         cfg['serverAddress'] = 'city.steamland-n2p.de'
         cfg['firstJoinTab'] = 'Start'
         cfg['sections'], cfg['tabs'] = build()

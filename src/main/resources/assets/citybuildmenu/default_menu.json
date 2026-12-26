@@ -1,5 +1,5 @@
 {
-  "configVersion": 50,
+  "configVersion": 51,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -513,6 +513,13 @@
           "value": "luftschiff",
           "icon": "minecraft:elytra",
           "tooltip": "Zulassen, einlagern und zurückholen"
+        },
+        {
+          "label": "&cStörungsmelder",
+          "type": "command",
+          "value": "stoerungen",
+          "icon": "minecraft:minecart",
+          "tooltip": "Welche deiner Züge stehen gerade fest?"
         }
       ],
       "section": "Reisen",
@@ -824,10 +831,31 @@
           "value": "garten",
           "icon": "minecraft:wheat",
           "tooltip": "Gemeinsam pflanzen und ernten, hilft deinem Viertel"
+        },
+        {
+          "label": "&eStrom",
+          "type": "command",
+          "value": "strom",
+          "icon": "minecraft:lightning_rod",
+          "tooltip": "Übrige Energie an Nachbarn verkaufen oder bei ihnen einkaufen"
+        },
+        {
+          "label": "&6Fabrik-Führungen",
+          "type": "command",
+          "value": "fuehrung",
+          "icon": "create:cogwheel",
+          "tooltip": "Technik anderer Spieler ansehen oder die eigene zeigen"
+        },
+        {
+          "label": "&bBahnhof-Baukasten",
+          "type": "command",
+          "value": "bahnhof baukasten",
+          "icon": "create:track_station",
+          "tooltip": "Drei fertige Baupläne, passend für Create-Züge"
         }
       ],
       "section": "Grundstück",
-      "desc": "Straßen, Bautagebuch, Farbberater, Gemeinschaftsgarten"
+      "desc": "Bautagebuch, Farbberater, Straßen, Strom, Führungen"
     },
     {
       "name": "Kosten & Kasse",
@@ -1244,6 +1272,20 @@
           "tooltip": "3 neue jeden Tag"
         },
         {
+          "label": "&aPartnerauftrag",
+          "type": "command",
+          "value": "partnerauftrag",
+          "icon": "minecraft:writable_book",
+          "tooltip": "Zwei passende Berufe erledigen zusammen einen kleinen Auftrag"
+        },
+        {
+          "label": "&6Meisterprüfung",
+          "type": "command",
+          "value": "meisterpruefung",
+          "icon": "minecraft:gold_ingot",
+          "tooltip": "Ab Level 50: drei Aufgaben, dafür Urkunde, Wandbehang und Titel"
+        },
+        {
           "label": "&6Große Zugladung",
           "type": "command",
           "value": "zugladung",
@@ -1256,6 +1298,13 @@
           "value": "gueterbahnhof",
           "icon": "minecraft:chest_minecart",
           "tooltip": "Logistiker: Lieferungen hier abgeben"
+        },
+        {
+          "label": "&bLuftfracht",
+          "type": "command",
+          "value": "luftfracht",
+          "icon": "minecraft:feather",
+          "tooltip": "Logistiker: Fracht mit dem eigenen Luftschiff fliegen"
         },
         {
           "label": "&eSchatzkarten-Sammlung",
@@ -2575,6 +2624,48 @@
       "desc": "Kisten, Lotto, Voten, Parkour"
     },
     {
+      "name": "Abenteuer",
+      "icon": "citybuildmenu:icons/events_adventure",
+      "item": "minecraft:lead",
+      "type": "info",
+      "title": "Abenteuer",
+      "text": [
+        "&6Zusammen spielen: &fEiner eröffnet eine Gruppe, die anderen klicken auf Mitmachen. Nach einer Minute geht es los."
+      ],
+      "buttons": [
+        {
+          "label": "&6Dungeon",
+          "type": "command",
+          "value": "dungeon",
+          "icon": "minecraft:blast_furnace",
+          "tooltip": "Für 2 bis 5 Spieler: jede Woche andere Räume, ein Boss und eigene Beute"
+        },
+        {
+          "label": "&6Monatsboss",
+          "type": "command",
+          "value": "monatsboss",
+          "icon": "minecraft:iron_block",
+          "tooltip": "Am letzten Samstag im Monat kämpfen alle zusammen in der Farmwelt"
+        },
+        {
+          "label": "&eKarawane",
+          "type": "command",
+          "value": "karawane",
+          "icon": "minecraft:lead",
+          "tooltip": "Zu zweit bis zu sechst: ein Packtier durch die Farmwelt begleiten"
+        },
+        {
+          "label": "&dNachtzug-Krimi",
+          "type": "command",
+          "value": "nachtzug",
+          "icon": "minecraft:spyglass",
+          "tooltip": "Ab vier Spielern im fahrenden Zug: Wer von euch ist der Täter?"
+        }
+      ],
+      "section": "Events",
+      "desc": "Dungeon, Monatsboss, Karawane, Nachtzug-Krimi"
+    },
+    {
       "name": "Arena",
       "icon": "citybuildmenu:icons/events_arena",
       "item": "minecraft:iron_sword",
@@ -2586,13 +2677,6 @@
         "&6Dungeon: &f2 bis 5 Spieler, Rätsel, Boss und eigene Beute für jeden."
       ],
       "buttons": [
-        {
-          "label": "&6Dungeon",
-          "type": "command",
-          "value": "dungeon",
-          "icon": "minecraft:blast_furnace",
-          "tooltip": "Für 2 bis 5 Spieler: Rätsel, Boss und eigene Beute für jeden"
-        },
         {
           "label": "&6PvP-Arena",
           "type": "group",
@@ -2684,7 +2768,7 @@
         }
       ],
       "section": "Events",
-      "desc": "Dungeon, PvP-Arena, Wellen-Arena, Bandenkrieg"
+      "desc": "PvP-Arena, Wellen-Arena, Bandenkrieg"
     },
     {
       "name": "Wahl & Wettbewerb",
@@ -3804,6 +3888,13 @@
           "tooltip": "Welche Grundstücke belasten den Server am meisten?"
         },
         {
+          "label": "&eLeistungsbericht",
+          "type": "command",
+          "value": "leistungsbericht",
+          "icon": "minecraft:clock",
+          "tooltip": "Wann hat der Server diese Woche geruckelt und warum?"
+        },
+        {
           "label": "&6Wirtschaftsbericht",
           "type": "command",
           "value": "wirtschaft bericht",
@@ -4618,6 +4709,38 @@
               "value": "dungeon stopp",
               "icon": "minecraft:barrier",
               "tooltip": "Holt alle Gruppen aus dem Dungeon",
+              "confirm": true
+            },
+            {
+              "label": "Monatsboss jetzt starten",
+              "type": "command",
+              "value": "monatsboss start",
+              "icon": "minecraft:iron_block",
+              "tooltip": "Sucht einen Platz in der Farmwelt und lädt alle ein, Beginn nach zwei Minuten",
+              "confirm": true
+            },
+            {
+              "label": "Monatsboss beenden",
+              "type": "command",
+              "value": "monatsboss stopp",
+              "icon": "minecraft:barrier",
+              "tooltip": "Der Rostkoloss verschwindet sofort",
+              "confirm": true
+            },
+            {
+              "label": "Karawanen beenden",
+              "type": "command",
+              "value": "karawane stopp",
+              "icon": "minecraft:barrier",
+              "tooltip": "Beendet alle Karawanen, die gerade unterwegs sind",
+              "confirm": true
+            },
+            {
+              "label": "Nachtzug-Krimis beenden",
+              "type": "command",
+              "value": "nachtzug stopp",
+              "icon": "minecraft:barrier",
+              "tooltip": "Beendet alle laufenden Krimis",
               "confirm": true
             }
           ],

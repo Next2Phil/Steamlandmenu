@@ -78,6 +78,7 @@ public class CityBuildMenu {
             if (e.getStage() == net.neoforged.neoforge.client.event.RenderLevelStageEvent.Stage.AFTER_LEVEL) {
                 Camera.world(Minecraft.getInstance());
             }
+            Ghost.render(e);
         });
         NeoForge.EVENT_BUS.addListener(this::onScreenInit);
         NeoForge.EVENT_BUS.addListener(CityBuildMenu::onScreenPre);
@@ -121,6 +122,7 @@ public class CityBuildMenu {
             Live.clear();
             BugWindow.clear();
             Camera.clear();
+            Ghost.clear();
         });
     }
 
@@ -194,6 +196,7 @@ public class CityBuildMenu {
                 case "plans" -> PlanWindow.show(o);
                 case "bug" -> BugWindow.start();
                 case "camera" -> Camera.start();
+                case "ghost" -> Ghost.read(o);
                 case "diary" -> DiaryWindow.show(o);
                 case "palette" -> ColorWindow.show();
                 case "sound" -> Sounds.play(o.has("id") ? o.get("id").getAsString() : "");

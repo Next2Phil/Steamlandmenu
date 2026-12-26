@@ -1,5 +1,5 @@
 {
-  "configVersion": 50,
+  "configVersion": 51,
   "title": "&6&lSteamland",
   "subtitle": "&7Community Edition",
   "accentColor": "#E8A33D",
@@ -515,6 +515,13 @@
           "value": "luftschiff",
           "icon": "minecraft:elytra",
           "tooltip": "Register, store and bring back"
+        },
+        {
+          "label": "&cFault reporter",
+          "type": "command",
+          "value": "stoerungen",
+          "icon": "minecraft:minecart",
+          "tooltip": "Which of your trains are stuck right now?"
         }
       ],
       "section": "Travel",
@@ -826,10 +833,31 @@
           "value": "garten",
           "icon": "minecraft:wheat",
           "tooltip": "Plant and harvest together, helps your district"
+        },
+        {
+          "label": "&ePower",
+          "type": "command",
+          "value": "strom",
+          "icon": "minecraft:lightning_rod",
+          "tooltip": "Sell spare energy to neighbours or buy from them"
+        },
+        {
+          "label": "&6Factory tours",
+          "type": "command",
+          "value": "fuehrung",
+          "icon": "create:cogwheel",
+          "tooltip": "See other players' machines or show your own"
+        },
+        {
+          "label": "&bStation kit",
+          "type": "command",
+          "value": "bahnhof baukasten",
+          "icon": "create:track_station",
+          "tooltip": "Three ready-made blueprints that fit Create trains"
         }
       ],
       "section": "Plot",
-      "desc": "Roads, building diary, colour adviser, community garden"
+      "desc": "Building diary, colour adviser, roads, power, tours"
     },
     {
       "name": "Costs & fund",
@@ -1246,6 +1274,20 @@
           "tooltip": "3 new ones every day"
         },
         {
+          "label": "&aPartner order",
+          "type": "command",
+          "value": "partnerauftrag",
+          "icon": "minecraft:writable_book",
+          "tooltip": "Two matching jobs complete a small order together"
+        },
+        {
+          "label": "&6Master exam",
+          "type": "command",
+          "value": "meisterpruefung",
+          "icon": "minecraft:gold_ingot",
+          "tooltip": "From level 50: three tasks for a certificate, a wall banner and a title"
+        },
+        {
           "label": "&6Big train load",
           "type": "command",
           "value": "zugladung",
@@ -1258,6 +1300,13 @@
           "value": "gueterbahnhof",
           "icon": "minecraft:chest_minecart",
           "tooltip": "Logisticians: hand in deliveries here"
+        },
+        {
+          "label": "&bAir freight",
+          "type": "command",
+          "value": "luftfracht",
+          "icon": "minecraft:feather",
+          "tooltip": "Logisticians: fly cargo with your own airship"
         },
         {
           "label": "&eTreasure map collection",
@@ -2576,6 +2625,48 @@
       "desc": "Crates, lottery, voting, parkour"
     },
     {
+      "name": "Adventures",
+      "icon": "citybuildmenu:icons/events_adventure",
+      "item": "minecraft:lead",
+      "type": "info",
+      "title": "Adventures",
+      "text": [
+        "&6Play together: &fone player opens a group, the others click Join. It starts after one minute."
+      ],
+      "buttons": [
+        {
+          "label": "&6Dungeon",
+          "type": "command",
+          "value": "dungeon",
+          "icon": "minecraft:blast_furnace",
+          "tooltip": "For 2 to 5 players: new rooms every week, a boss and your own loot"
+        },
+        {
+          "label": "&6Monthly boss",
+          "type": "command",
+          "value": "monatsboss",
+          "icon": "minecraft:iron_block",
+          "tooltip": "On the last Saturday of the month everyone fights together in the farm world"
+        },
+        {
+          "label": "&eCaravan",
+          "type": "command",
+          "value": "karawane",
+          "icon": "minecraft:lead",
+          "tooltip": "Two to six players: escort a pack animal through the farm world"
+        },
+        {
+          "label": "&dNight train mystery",
+          "type": "command",
+          "value": "nachtzug",
+          "icon": "minecraft:spyglass",
+          "tooltip": "Four or more players on a moving train: which of you is the thief?"
+        }
+      ],
+      "section": "Events",
+      "desc": "Dungeon, monthly boss, caravan, night train mystery"
+    },
+    {
       "name": "Arena",
       "icon": "citybuildmenu:icons/events_arena",
       "item": "minecraft:iron_sword",
@@ -2587,13 +2678,6 @@
         "&6Dungeon: &f2 to 5 players, puzzles, a boss and loot for everyone."
       ],
       "buttons": [
-        {
-          "label": "&6Dungeon",
-          "type": "command",
-          "value": "dungeon",
-          "icon": "minecraft:blast_furnace",
-          "tooltip": "For 2 to 5 players: puzzles, a boss and loot for everyone"
-        },
         {
           "label": "&6PvP arena",
           "type": "group",
@@ -2685,7 +2769,7 @@
         }
       ],
       "section": "Events",
-      "desc": "Dungeon, PvP arena, wave arena, gang war"
+      "desc": "PvP arena, wave arena, gang war"
     },
     {
       "name": "Election & contest",
@@ -3805,6 +3889,13 @@
           "tooltip": "Which plots strain the server the most?"
         },
         {
+          "label": "&ePerformance report",
+          "type": "command",
+          "value": "leistungsbericht",
+          "icon": "minecraft:clock",
+          "tooltip": "When did the server lag this week and why?"
+        },
+        {
           "label": "&6Economy report",
           "type": "command",
           "value": "wirtschaft bericht",
@@ -4619,6 +4710,38 @@
               "value": "dungeon stopp",
               "icon": "minecraft:barrier",
               "tooltip": "Takes all groups out of the dungeon",
+              "confirm": true
+            },
+            {
+              "label": "Start monthly boss now",
+              "type": "command",
+              "value": "monatsboss start",
+              "icon": "minecraft:iron_block",
+              "tooltip": "Finds a place in the farm world and invites everyone, starts after two minutes",
+              "confirm": true
+            },
+            {
+              "label": "End monthly boss",
+              "type": "command",
+              "value": "monatsboss stopp",
+              "icon": "minecraft:barrier",
+              "tooltip": "The Rust Colossus disappears at once",
+              "confirm": true
+            },
+            {
+              "label": "End caravans",
+              "type": "command",
+              "value": "karawane stopp",
+              "icon": "minecraft:barrier",
+              "tooltip": "Ends all caravans currently on the road",
+              "confirm": true
+            },
+            {
+              "label": "End night train mysteries",
+              "type": "command",
+              "value": "nachtzug stopp",
+              "icon": "minecraft:barrier",
+              "tooltip": "Ends all running mysteries",
               "confirm": true
             }
           ],
