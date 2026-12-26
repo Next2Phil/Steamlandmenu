@@ -8,6 +8,7 @@ import net.minecraft.client.gui.components.PlayerFaceRenderer;
 import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
 /** Flacher, moderner Button im Stil des CityBuild-Menüs (Tabs, Aktionen, Icon-Buttons). */
@@ -16,11 +17,22 @@ public class FlatButton extends AbstractButton {
 
     private final Runnable action;
     private final ItemStack icon;
+    /** Eigenes Bild statt Item (32×32, wird verkleinert gezeichnet). */
+    private ResourceLocation tex;
+    /** Farbe des Bereichs: schmaler Streifen links am Knopf (0 = keiner). */
+    private int tint;
     private final Style style;
     private final int accent;
     private boolean selected;
     private PlayerSkin face;
     private boolean folder;
+    /** Zweite Zeile (Aktions-Knopf): kleiner, gedämpft – z. B. Erklärung oder Live-Wert. */
+    private String sub = "";
+    private String detail = "";
+    /** Seitenleiste: kleine Markierung rechts (Zahl oder "!"). */
+    private String badge = "";
+    /** Seitenleiste: Pfeil rechts (0 = keiner, 1 = zu, 2 = offen). */
+    private int chevron;
     /** Seitenleiste zeichnet den Auswahl-Balken selbst (gleitet zwischen den Tabs). */
     private boolean externalBar;
     // Animation
@@ -49,12 +61,61 @@ public class FlatButton extends AbstractButton {
         return this;
     }
 
+    public FlatButton sub(String text) {
+        this.sub = text == null ? "" : text;
+        return this;
+    }
+
+    /** Zweite, kleinere Angabe unter {@link #sub} (nur, wenn der Knopf hoch genug ist). */
+    public FlatButton detail(String text) {
+        this.detail = text == null ? "" : text;
+        return this;
+    }
+
+    public FlatButton badge(String text) {
+        this.badge = text == null ? "" : text;
+        return this;
+    }
+
+    public FlatButton texture(ResourceLocation texture) {
+        this.tex = texture;
+        return this;
+    }
+
+    public FlatButton tint(int rgb) {
+        this.tint = rgb;
+        return this;
+    }
+
+    private void drawTex(GuiGraphics g, ResourceLocation tex, int x, int y, int size, float alpha) {
+        if (Icons.glow()) {
+            // Icon-Stil "Leuchtend": sanft pulsierender Schein hinter dem Symbol
+            double t = (System.currentTimeMillis() % 2400L) / 2400.0 * Math.PI * 2;
+            float a = (float) (0.22 + 0.16 * Math.sin(t + (x + y) * 0.05));
+            int c = tint != 0 ? tint : accent;
+            Ui.round(g, x - 2, y - 2, size + 4, size + 4, 5, Ui.rgba(c, a * alpha));
+            Ui.round(g, x - 1, y - 1, size + 2, size + 2, 4, Ui.rgba(c, a * 0.8f * alpha));
+        }
+        Icons.smooth(tex);
+        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+        com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1f, 1f, 1f, alpha);
+        g.blit(tex, x, y, size, size, 0, 0, 64, 64, 64, 64);
+        com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
+        com.mojang.blaze3d.systems.RenderSystem.disableBlend();
+    }
+
+    public FlatButton chevron(boolean open) {
+        this.chevron = open ? 2 : 1;
+        return this;
+    }
+
     public FlatButton face(PlayerSkin skin) {
         this.face = skin;
         return this;
     }
 
-    private String tipText;
+    private String tipText, tipRest;
+    private boolean subComplete;
 
     /** Tooltip-Text (wird vom Menü im eigenen Design gezeichnet). */
     public FlatButton tip(String text) {
@@ -62,8 +123,15 @@ public class FlatButton extends AbstractButton {
         return this;
     }
 
+    /** Hinweis mit Beschreibung: Steht die schon vollständig auf dem Knopf, wird sie nicht wiederholt. */
+    public FlatButton tip(String description, String rest) {
+        this.tipText = description.isBlank() ? rest : rest.isBlank() ? description : description + "\n" + rest;
+        this.tipRest = rest;
+        return this;
+    }
+
     public String tipText() {
-        return tipText;
+        return subComplete && tipRest != null ? tipRest : tipText;
     }
 
     public FlatButton externalBar() {
@@ -143,7 +211,11 @@ public class FlatButton extends AbstractButton {
                     g.pose().translate(ht * 2f, 0, 0);
                 }
                 int textX = x + 8;
-                if (!icon.isEmpty() && h >= 16) {
+                if (tex != null && h >= 10) {
+                    int sz = Math.min(16, h - 2);
+                    drawTex(g, tex, x + 6, y + (h - sz) / 2, sz, in);
+                    textX = x + 10 + sz;
+                } else if (!icon.isEmpty() && h >= 16) {
                     g.renderItem(icon, x + 7, y + (h - 16) / 2);
                     textX = x + 28;
                 } else if (!icon.isEmpty() && h >= 10) {
@@ -158,12 +230,37 @@ public class FlatButton extends AbstractButton {
                 }
                 int color = selected ? t.tabSelected : Ui.mix(t.tabText, t.btnText, ht);
                 String label = getMessage().getString();
-                int maxW = x + w - 4 - textX;
+                int right = x + w - 4;
+                if (chevron > 0) {
+                    right -= 7;
+                    int ac = Ui.fade(chevron == 2 ? (0xFF000000 | accent) : Ui.mix(t.muted | 0xFF000000, t.btnText | 0xFF000000, hoverT), in);
+                    int cy = y + h / 2;
+                    for (int i = 0; i < 4; i++) { // eigener Pfeil: das Zeichen aus der Schrift ist winzig
+                        if (chevron == 2) {
+                            g.fill(right + i, cy - 2 + i, right + 7 - i, cy - 1 + i, ac);
+                        } else {
+                            g.fill(right + 2 + i, cy - 3 + i, right + 3 + i, cy + 4 - i, ac);
+                        }
+                    }
+                    right -= 3;
+                }
+                if (!badge.isEmpty()) {
+                    int bw = Math.max(9, font.width(badge) + 6);
+                    right -= bw;
+                    Ui.pill(g, right, y + (h - 10) / 2, bw, 10, Ui.rgba(0xE0453A, in));
+                    Ui.draw(g, font, badge, right + (bw - font.width(badge)) / 2, y + (h - 8) / 2 + 1, 0xFFFFFFFF, false);
+                    right -= 3;
+                }
+                int maxW = right - textX;
+                // passt es auch klein nicht, fallen ganze Wörter hinten weg (die Seite selbst nennt den vollen Namen)
+                for (int cut = label.lastIndexOf(' '); cut > 0 && font.width(label) * 0.8f > maxW; cut = label.lastIndexOf(' ')) {
+                    label = label.substring(0, cut).replaceAll("[ &–-]+$", "");
+                }
                 if (font.width(label) > maxW && font.width(label) * 0.8f <= maxW) {
                     g.pose().pushPose();
                     g.pose().translate(textX, y + (h - 7) / 2f, 0);
                     g.pose().scale(0.8f, 0.8f, 1f);
-                    g.drawString(font, label, 0, 0, color, false);
+                    Ui.draw(g, font, label, 0, 0, color, false);
                     g.pose().popPose();
                 } else {
                     drawFitted(g, font, label, textX, y + (h - 8) / 2, maxW, color);
@@ -193,8 +290,14 @@ public class FlatButton extends AbstractButton {
                     Ui.outline(g, x, y, w, h, 2, 0xFF000000 | accent);
                 }
                 Ui.ripple(g, x, y, w, h, pressX, pressY, pressedAt, accent);
+                if (tint != 0) {
+                    Ui.round(g, x, y + 2, 2, h - 4, 1, Ui.rgba(tint, (this.active ? 0.95f : 0.4f) * in));
+                }
                 int textX = x + 7;
-                if (face != null) {
+                if (tex != null) {
+                    drawTex(g, tex, x + 4, y + (h - 16) / 2 - 1, 16, in);
+                    textX = x + 24;
+                } else if (face != null) {
                     PlayerFaceRenderer.draw(g, face, x + 4, y + (h - 12) / 2 - 1, 12);
                     textX = x + 21;
                 } else if (!icon.isEmpty()) {
@@ -206,16 +309,44 @@ public class FlatButton extends AbstractButton {
                 int right = x + w - 5;
                 if (folder) {
                     // Ordner-Pfeil rechts
-                    g.drawString(font, "»", right - font.width("»") + (int) (ht * 2), y + (h - 9) / 2, Ui.mix(t.muted, 0xFF000000 | accent, ht), false);
+                    Ui.draw(g, font, "»", right - font.width("»") + (int) (ht * 2), y + (h - 9) / 2, Ui.mix(t.muted, 0xFF000000 | accent, ht), false);
                     right -= font.width("»") + 3;
                 }
-                drawLabel(g, font, msg, textX, y, h, right - textX, color);
+                if (!sub.isEmpty() && h >= 24) {
+                    // Name, darunter klein die Beschreibung: je höher der Knopf, desto mehr Zeilen
+                    int rows = Math.max(1, (h - 14) / 9), subW = (int) ((right - textX) / 0.8f);
+                    java.util.List<String> small = new java.util.ArrayList<>(WinView.wrap(font, Theme.adapt(sub), subW, detail.isEmpty() ? rows : 1));
+                    if (!detail.isEmpty() && small.size() < rows) {
+                        small.addAll(WinView.wrap(font, Theme.adapt(detail), subW, rows - small.size()));
+                    }
+                    subComplete = !small.isEmpty() && !small.get(small.size() - 1).endsWith("…");
+                    int ty = y + (h - 11 - small.size() * 9) / 2;
+                    int nameW = font.width(msg), roomW = right - textX;
+                    if (nameW > roomW && nameW * 0.8f <= roomW) {
+                        g.pose().pushPose();
+                        g.pose().translate(textX, ty + 1, 0);
+                        g.pose().scale(0.8f, 0.8f, 1f);
+                        Ui.draw(g, font, msg, 0, 0, color, false);
+                        g.pose().popPose();
+                    } else {
+                        drawFitted(g, font, msg, textX, ty, roomW, color);
+                    }
+                    g.pose().pushPose();
+                    g.pose().translate(textX, ty + 11, 0);
+                    g.pose().scale(0.8f, 0.8f, 1f);
+                    for (int i = 0; i < small.size(); i++) {
+                        Ui.draw(g, font, small.get(i), 0, Math.round(i * 9 / 0.8f), Ui.textAlpha(t.muted, in), false);
+                    }
+                    g.pose().popPose();
+                } else {
+                    drawLabel(g, font, msg, textX, y, h, right - textX, color);
+                }
             }
             case ICON -> {
                 if (ht > 0.01f) {
                     Ui.round(g, x, y, w, h, 3, Ui.rgba(0xFF5555, 0.35f * ht));
                 }
-                g.drawCenteredString(font, getMessage(), x + w / 2, y + (h - 8) / 2, Ui.mix(Theme.c().tabText, 0xFFFFFFFF, ht));
+                Ui.center(g, font, getMessage(), x + w / 2, y + (h - 8) / 2, Ui.mix(Theme.c().tabText, 0xFFFFFFFF, ht));
             }
         }
     }
@@ -227,7 +358,7 @@ public class FlatButton extends AbstractButton {
     private static void drawLabel(GuiGraphics g, Font font, String text, int x, int y, int h, int maxWidth, int color) {
         int full = font.width(text);
         if (full <= maxWidth) {
-            g.drawString(font, text, x, y + (h - 9) / 2, color, false);
+            Ui.draw(g, font, text, x, y + (h - 9) / 2, color, false);
             return;
         }
         float scale = 0.8f;
@@ -235,7 +366,7 @@ public class FlatButton extends AbstractButton {
             g.pose().pushPose();
             g.pose().translate(x, y + (h - 9 * scale) / 2f, 0);
             g.pose().scale(scale, scale, 1f);
-            g.drawString(font, text, 0, 0, color, false);
+            Ui.draw(g, font, text, 0, 0, color, false);
             g.pose().popPose();
             return;
         }
@@ -268,8 +399,8 @@ public class FlatButton extends AbstractButton {
         g.pose().pushPose();
         g.pose().translate(x, top, 0);
         g.pose().scale(scale, scale, 1f);
-        g.drawString(font, first, 0, 0, color, false);
-        g.drawString(font, second, 0, 10, color, false);
+        Ui.draw(g, font, first, 0, 0, color, false);
+        Ui.draw(g, font, second, 0, 10, color, false);
         g.pose().popPose();
     }
 
@@ -290,7 +421,7 @@ public class FlatButton extends AbstractButton {
         if (font.width(text) > maxWidth) {
             text = font.plainSubstrByWidth(text, Math.max(0, maxWidth - font.width("…"))) + "…";
         }
-        g.drawString(font, text, x, y, color, false);
+        Ui.draw(g, font, text, x, y, color, false);
     }
 
     @Override

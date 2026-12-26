@@ -225,6 +225,96 @@ public final class Ui {
         round(g, x, y, w, h, Math.min(3, h / 2), color);
     }
 
+    /** Minecraft-Farben, die auf dunklen bzw. hellen Designs kaum zu lesen sind, und ihr lesbarer Ersatz. */
+    private static final java.util.Map<Integer, net.minecraft.network.chat.TextColor> ON_DARK = new java.util.HashMap<>(), ON_LIGHT = new java.util.HashMap<>();
+
+    static {
+        ink(ON_DARK, net.minecraft.ChatFormatting.BLACK, 0x8E8898);
+        ink(ON_DARK, net.minecraft.ChatFormatting.DARK_GRAY, 0x9A94A4);
+        ink(ON_DARK, net.minecraft.ChatFormatting.DARK_BLUE, 0x6F86F0);
+        ink(ON_DARK, net.minecraft.ChatFormatting.BLUE, 0x8A9BFF);
+        ink(ON_DARK, net.minecraft.ChatFormatting.DARK_GREEN, 0x45C45A);
+        ink(ON_DARK, net.minecraft.ChatFormatting.DARK_AQUA, 0x35C2C2);
+        ink(ON_DARK, net.minecraft.ChatFormatting.DARK_RED, 0xE0463C);
+        ink(ON_DARK, net.minecraft.ChatFormatting.RED, 0xFF7070);
+        ink(ON_DARK, net.minecraft.ChatFormatting.DARK_PURPLE, 0xC467DA);
+
+        ink(ON_LIGHT, net.minecraft.ChatFormatting.WHITE, 0x15151C);
+        ink(ON_LIGHT, net.minecraft.ChatFormatting.GRAY, 0x5A5A66);
+        ink(ON_LIGHT, net.minecraft.ChatFormatting.DARK_GRAY, 0x5A5A66);
+        ink(ON_LIGHT, net.minecraft.ChatFormatting.YELLOW, 0x8F5F00);
+        ink(ON_LIGHT, net.minecraft.ChatFormatting.GOLD, 0xA85400);
+        ink(ON_LIGHT, net.minecraft.ChatFormatting.GREEN, 0x1C7A2C);
+        ink(ON_LIGHT, net.minecraft.ChatFormatting.DARK_GREEN, 0x1C7A2C);
+        ink(ON_LIGHT, net.minecraft.ChatFormatting.AQUA, 0x0B6F80);
+        ink(ON_LIGHT, net.minecraft.ChatFormatting.DARK_AQUA, 0x0B6F80);
+        ink(ON_LIGHT, net.minecraft.ChatFormatting.RED, 0xB3261E);
+        ink(ON_LIGHT, net.minecraft.ChatFormatting.DARK_RED, 0xB3261E);
+        ink(ON_LIGHT, net.minecraft.ChatFormatting.BLUE, 0x2F46C4);
+        ink(ON_LIGHT, net.minecraft.ChatFormatting.DARK_BLUE, 0x2F46C4);
+        ink(ON_LIGHT, net.minecraft.ChatFormatting.LIGHT_PURPLE, 0x9A2C9A);
+        ink(ON_LIGHT, net.minecraft.ChatFormatting.DARK_PURPLE, 0x9A2C9A);
+    }
+
+    private static void ink(java.util.Map<Integer, net.minecraft.network.chat.TextColor> map, net.minecraft.ChatFormatting from, int to) {
+        map.put(from.getColor(), net.minecraft.network.chat.TextColor.fromRgb(to));
+    }
+
+    /** Text mit §-Farben, für das aktuelle Design gut lesbar. */
+    public static FormattedCharSequence text(String s) {
+        return s == null ? FormattedCharSequence.EMPTY
+                : readable(sink -> net.minecraft.util.StringDecomposer.iterateFormatted(s, net.minecraft.network.chat.Style.EMPTY, sink));
+    }
+
+    public static FormattedCharSequence readable(FormattedCharSequence s) {
+        java.util.Map<Integer, net.minecraft.network.chat.TextColor> inks = Theme.c().light ? ON_LIGHT : ON_DARK;
+        return sink -> s.accept((index, style, code) -> {
+            boolean bar = code == '■' || code == '█'; // leere Balken sollen blass bleiben
+            net.minecraft.network.chat.TextColor c = bar || style.getColor() == null ? null : inks.get(style.getColor().getValue());
+            return sink.accept(index, c == null ? style : style.withColor(c), code);
+        });
+    }
+
+    /** Alle Texte des Menüs laufen hier durch, damit jede Farbe auf jedem Design lesbar ist. */
+    public static int draw(GuiGraphics g, Font font, String s, float x, float y, int color, boolean shadow) {
+        return g.drawString(font, text(s), x, y, color, shadow);
+    }
+
+    public static int draw(GuiGraphics g, Font font, Component s, float x, float y, int color, boolean shadow) {
+        return g.drawString(font, readable(s.getVisualOrderText()), x, y, color, shadow);
+    }
+
+    public static int draw(GuiGraphics g, Font font, FormattedCharSequence s, float x, float y, int color, boolean shadow) {
+        return g.drawString(font, readable(s), x, y, color, shadow);
+    }
+
+    public static void center(GuiGraphics g, Font font, String s, int x, int y, int color) {
+        g.drawString(font, text(s), x - font.width(s) / 2, y, color, !Theme.c().light);
+    }
+
+    public static void center(GuiGraphics g, Font font, Component s, int x, int y, int color) {
+        g.drawString(font, readable(s.getVisualOrderText()), x - font.width(s) / 2, y, color, !Theme.c().light);
+    }
+
+    /** Text neben dem Fenster: dort liegt die Spielwelt dahinter, deshalb immer hell mit Schatten. */
+    public static void outside(GuiGraphics g, Font font, String s, int x, int y) {
+        g.drawString(font, s, x, y, 0xFFE8E4EE, true);
+    }
+
+    /** Feste Farbe (z. B. Rollenfarbe) auf hellen Designs so weit abdunkeln, bis man sie gut lesen kann. */
+    public static int ink(int color) {
+        if (!Theme.c().light) {
+            return color;
+        }
+        double r = (color >> 16 & 255) / 255.0, gr = (color >> 8 & 255) / 255.0, b = (color & 255) / 255.0;
+        while (0.2126 * r * r + 0.7152 * gr * gr + 0.0722 * b * b > 0.17) {
+            r *= 0.93;
+            gr *= 0.93;
+            b *= 0.93;
+        }
+        return color & 0xFF000000 | (int) (r * 255) << 16 | (int) (gr * 255) << 8 | (int) (b * 255);
+    }
+
     /** Tooltip im Menü-Design: abgerundet, Akzentlinie links, erste Zeile hervorgehoben, nie außerhalb des Bildschirms. */
     public static void tooltip(GuiGraphics g, Font font, List<Component> lines, int mx, int my, int accent) {
         if (lines == null || lines.isEmpty()) {
@@ -237,6 +327,14 @@ public final class Ui {
             } else {
                 rows.addAll(font.split(c, 220));
             }
+        }
+        tooltipLines(g, font, rows, mx, my, accent);
+    }
+
+    /** Wie {@link #tooltip}, aber mit bereits umgebrochenen Zeilen. */
+    public static void tooltipLines(GuiGraphics g, Font font, List<FormattedCharSequence> rows, int mx, int my, int accent) {
+        if (rows == null || rows.isEmpty()) {
+            return;
         }
         int w = 0;
         for (FormattedCharSequence r : rows) {
@@ -258,9 +356,24 @@ public final class Ui {
         round(g, x - 6, y - 3, 2, h + 6, 1, 0xFF000000 | accent);
         int yy = y;
         for (int i = 0; i < rows.size(); i++) {
-            g.drawString(font, rows.get(i), x + 1, yy, i == 0 ? t.btnText : t.text, false);
+            g.drawString(font, readable(rows.get(i)), x + 1, yy, i == 0 ? t.btnText : t.text, false);
             yy += i == 0 && rows.size() > 1 ? 12 : 10;
         }
         g.pose().popPose();
+    }
+
+    /**
+     * Platzhalter-Text in ein Eingabefeld setzen, ohne dass er über den Rand hinausläuft:
+     * zu lange Hinweise werden mit „…“ gekürzt, der volle Text steht dann im Tooltip.
+     */
+    public static void hint(net.minecraft.client.gui.components.EditBox box, String color, String text) {
+        Font font = net.minecraft.client.Minecraft.getInstance().font;
+        int max = box.getInnerWidth() - 2;
+        String shown = text;
+        if (font.width(text) > max) {
+            shown = font.plainSubstrByWidth(text, Math.max(0, max - font.width("…"))).replaceAll("[ .…]+$", "") + "…";
+            box.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal(text)));
+        }
+        box.setHint(Component.literal(color + shown));
     }
 }

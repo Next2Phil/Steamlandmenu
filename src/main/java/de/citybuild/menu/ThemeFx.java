@@ -104,7 +104,7 @@ public final class ThemeFx {
         g.pose().translate(cx, cy, 0);
         g.pose().mulPose(Axis.ZP.rotationDegrees(angle));
         g.pose().scale(scale, scale, 1);
-        g.drawString(font, "⚙", -font.width("⚙") / 2f, -4.5f, color, false);
+        Ui.draw(g, font, "⚙", -font.width("⚙") / 2f, -4.5f, color, false);
         g.pose().popPose();
     }
 

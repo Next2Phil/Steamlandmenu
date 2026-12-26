@@ -28,10 +28,16 @@ public final class HudOverlay {
     private HudOverlay() {
     }
 
-    private record Row(String key, String type, String icon, String label, String value, double progress, int color, Long number, String group) {
+    private record Row(String key, String type, String icon, String label, String value, double progress, int color, Long number, String group,
+                       double x, double z, boolean manual) {
+        /** Wegweiser-Zeile, deren Ziel in dieser Welt liegt. */
+        boolean hasTarget() {
+            return type.equals("nav") && !Double.isNaN(x) && !Double.isNaN(z);
+        }
     }
 
     /** Animationszustand pro Zeile (über Updates hinweg, per Schlüssel). */
+    private static final boolean MINIMAP = net.neoforged.fml.ModList.get().isLoaded("ftbchunks");
     private static final class Anim {
         double shown;         // Balken: angezeigter Fortschritt
         double appear;        // 0..1 Einblenden der Zeile
@@ -76,7 +82,7 @@ public final class HudOverlay {
                 JsonObject r = e.getAsJsonObject();
                 String type = str(r, "t");
                 String icon = str(r, "i");
-                String base = (type.equals("row") || type.equals("alert")) ? type + "|" + icon : type + "|" + lastKey;
+                String base = (type.equals("row") || type.equals("alert") || type.equals("nav")) ? type + "|" + icon : type + "|" + lastKey;
                 int n = seen.merge(base, 1, Integer::sum);
                 String key = base + "|" + n;
                 if (type.equals("row") || type.equals("alert")) {
@@ -84,7 +90,9 @@ public final class HudOverlay {
                 }
                 list.add(new Row(key, type, icon, str(r, "l"), str(r, "v"),
                         r.has("p") ? r.get("p").getAsDouble() : 0, color(str(r, "c")),
-                        r.has("n") ? r.get("n").getAsLong() : null, str(r, "g")));
+                        r.has("n") ? r.get("n").getAsLong() : null, str(r, "g"),
+                        r.has("x") ? r.get("x").getAsDouble() : Double.NaN, r.has("z") ? r.get("z").getAsDouble() : Double.NaN,
+                        r.has("man") && r.get("man").getAsBoolean()));
             }
             diff(rows, list);
             rows = list;
@@ -131,11 +139,15 @@ public final class HudOverlay {
                             synchronized (FLOATERS) {
                                 FLOATERS.add(new Floater(r.key, money(d), a.flashColor, t));
                             }
+                            if (d > 0) {
+                                Sounds.play("money");
+                            }
                         } else if (d > 0) {
                             a.flashColor = 0xFFD27A; // Level-Aufstieg: gold
                             synchronized (FLOATERS) {
                                 FLOATERS.add(new Floater(r.key, "▲ " + r.number, 0xFFD27A, t));
                             }
+                            Sounds.play("level");
                         }
                     }
                 }
@@ -150,6 +162,9 @@ public final class HudOverlay {
         List<Row> out = new ArrayList<>();
         for (Row r : all) {
             if (!r.group.isEmpty() && hidden.contains(r.group)) {
+                continue;
+            }
+            if (Theme.settings().hudCompact && (r.type.equals("sub") || r.type.equals("bar"))) {
                 continue;
             }
             if (r.type.equals("sep") && (out.isEmpty() || out.get(out.size() - 1).type.equals("sep"))) {
@@ -196,13 +211,13 @@ public final class HudOverlay {
             return 0xE0A54A;
         }
         try {
-            return Integer.parseInt(hex.replace("#", ""), 16) & 0xFFFFFF;
+            return Theme.safe(0xFF000000 | Integer.parseInt(hex.replace("#", ""), 16)) & 0xFFFFFF;
         } catch (NumberFormatException e) {
             return 0xE0A54A;
         }
     }
 
-    private static ItemStack icon(String id) {
+    static ItemStack icon(String id) {
         return ICONS.computeIfAbsent(id, k -> {
             ResourceLocation rl = ResourceLocation.tryParse(k);
             if (rl == null || !BuiltInRegistries.ITEM.containsKey(rl)) {
@@ -214,7 +229,7 @@ public final class HudOverlay {
 
     private static int rowHeight(Row r) {
         return switch (r.type) {
-            case "row", "alert" -> 14;
+            case "row", "alert", "nav" -> 14;
             case "sub" -> 10;
             case "bar" -> r.value.isEmpty() ? 6 : 10;
             case "sep" -> 5;
@@ -250,6 +265,10 @@ public final class HudOverlay {
         boolean visible = !off && !rs.isEmpty() && mc.player != null && !mc.options.hideGui && Theme.settings().hud
                 && !mc.getDebugOverlay().showDebugScreen();
         panelShown = anim ? approach(panelShown, visible ? 1 : 0, dt, visible ? 7 : 12) : (visible ? 1 : 0);
+        if (mc.player != null && !mc.options.hideGui && !mc.getDebugOverlay().showDebugScreen()
+                && (!visible || rs.stream().noneMatch(r -> r.type.equals("nav")))) {
+            navPill(g, mc, delta.getGameTimeDeltaPartialTick(true));
+        }
         if (panelShown < 0.01 || rs.isEmpty() || mc.player == null) {
             return;
         }
@@ -262,6 +281,7 @@ public final class HudOverlay {
         for (Row r : rs) {
             int need = switch (r.type) {
                 case "row", "alert" -> ICON + 4 + font.width(r.label) + 10 + font.width(r.value);
+                case "nav" -> ICON + 4 + font.width(r.label) + 10 + font.width(navValue(mc, r));
                 case "sub" -> ICON + 4 + font.width(r.label);
                 case "chips" -> font.width(r.label);
                 case "bar" -> r.value.isEmpty() ? 0 : 60 + font.width(r.value);
@@ -298,6 +318,11 @@ public final class HudOverlay {
             case 2 -> Math.round(sh - h * scale - 4);
             default -> Math.round((sh - h * scale) / 2f);
         };
+        if (st.hudVertical == 1 && !left && MINIMAP) {
+            // Die Karte von FTB Chunks liegt oben rechts und ist rund 210 Bildpunkte hoch: Eine lange Leiste rutscht darunter
+            int below = (int) Math.ceil(212 / Minecraft.getInstance().getWindow().getGuiScale());
+            sy = Math.max(sy, Math.min(below, Math.round(sh - h * scale - 4)));
+        }
         double op = Math.max(0.2, Math.min(1, st.hudOpacity / 100.0));
 
         g.pose().pushPose();
@@ -349,7 +374,7 @@ public final class HudOverlay {
             String ch = String.valueOf(title.charAt(i));
             double dist = Math.abs(i - shine);
             int col = dist < 1 ? 0xFFFFFF : dist < 2 ? mix(base, 0xFFFFFF, 0.5) : base;
-            g.drawString(font, ch, tx, 4, 0xFF000000 | col, !t.light);
+            Ui.draw(g, font, ch, tx, 4, 0xFF000000 | col, !t.light);
             tx += font.width(ch);
         }
         float angle = anim ? (now % 3600) / 10f : 0;
@@ -390,7 +415,8 @@ public final class HudOverlay {
                     drawRow(g, font, r, a, y, inner, now);
                 }
                 case "row" -> drawRow(g, font, r, a, y, inner, now);
-                case "sub" -> g.drawString(font, Theme.adapt(cut(font, r.label, inner - ICON - 4)), PAD + ICON + 4, y + 1, t.muted, false);
+                case "nav" -> drawNav(g, mc, font, r, a, y, inner, now, delta.getGameTimeDeltaPartialTick(true));
+                case "sub" -> Ui.draw(g, font, Theme.adapt(cut(font, r.label, inner - ICON - 4)), PAD + ICON + 4, y + 1, t.muted, false);
                 case "bar" -> drawBar(g, font, r, a, y, inner, now, anim ? dt : 10, t, anim);
                 case "sep" -> {
                     for (int sx2 = PAD; sx2 < w - PAD; sx2 += 3) {
@@ -399,7 +425,7 @@ public final class HudOverlay {
                 }
                 case "chips" -> {
                     String s = cut(font, r.label, inner);
-                    g.drawString(font, Theme.adapt(s), (w - font.width(s)) / 2, y + 2, t.text, false);
+                    Ui.draw(g, font, Theme.adapt(s), (w - font.width(s)) / 2, y + 2, t.text, false);
                 }
                 default -> {
                 }
@@ -412,7 +438,7 @@ public final class HudOverlay {
             rowIndex++;
         }
         if (!foot.isEmpty()) {
-            g.drawString(font, Theme.adapt(foot), (w - font.width(foot)) / 2, y + 1, t.muted, false);
+            Ui.draw(g, font, Theme.adapt(foot), (w - font.width(foot)) / 2, y + 1, t.muted, false);
         }
         g.disableScissor();
         for (int[] fr : anim ? floatRows : List.<int[]>of()) {
@@ -426,7 +452,7 @@ public final class HudOverlay {
         g.pose().translate(cx, cy, 0);
         g.pose().mulPose(Axis.ZP.rotationDegrees(angle));
         String s = "⚙";
-        g.drawString(font, s, -font.width(s) / 2f, -4f, 0xFF000000 | color, false);
+        Ui.draw(g, font, s, -font.width(s) / 2f, -4f, 0xFF000000 | color, false);
         g.pose().popPose();
     }
 
@@ -444,8 +470,83 @@ public final class HudOverlay {
         g.pose().popPose();
         int vw = font.width(r.value);
         String label = cut(font, r.label, inner - ICON - 4 - vw - 6);
-        g.drawString(font, Theme.adapt(label), PAD + ICON + 4, y + 3, t.text, !t.light);
-        g.drawString(font, Theme.adapt(r.value), PAD + inner - vw, y + 3, t.text, !t.light);
+        Ui.draw(g, font, Theme.adapt(label), PAD + ICON + 4, y + 3, t.text, !t.light);
+        Ui.draw(g, font, Theme.adapt(r.value), PAD + inner - vw, y + 3, t.text, !t.light);
+    }
+
+    // ---- Wegweiser ------------------------------------------------------------------------------
+
+    /** Rechts in der Zeile: Entfernung, oder der Hinweis vom Server (andere Welt, passender Befehl). */
+    private static String navValue(Minecraft mc, Row r) {
+        if (!r.hasTarget() || mc.player == null) {
+            return r.value;
+        }
+        int d = (int) Math.round(Math.hypot(r.x - mc.player.getX(), r.z - mc.player.getZ()));
+        return d < 8 ? "§a✔" : "§f" + (d >= 10_000 ? d / 1000 + " km" : d + " m");
+    }
+
+    /** Pfeil um den Mittelpunkt: zeigt nach oben, wenn das Ziel genau vor einem liegt. */
+    private static void navArrow(GuiGraphics g, Minecraft mc, Row r, float cx, float cy, float size, float partial, int color) {
+        double dx = r.x - mc.player.getX(), dz = r.z - mc.player.getZ();
+        float target = (float) Math.toDegrees(Math.atan2(-dx, dz));
+        g.pose().pushPose();
+        g.pose().translate(cx, cy, 0);
+        g.pose().mulPose(Axis.ZP.rotationDegrees(target - mc.player.getViewYRot(partial)));
+        g.pose().scale(size, size, 1f);
+        // Spitze aus Zeilen, unten eingekerbt; ein dunkler Rand macht ihn auf jedem Design lesbar
+        for (int pass = 0; pass < 2; pass++) {
+            int c = pass == 0 ? 0xC0000000 : 0xFF000000 | color, o = pass == 0 ? 1 : 0;
+            for (int i = 0; i < 10; i++) {
+                int half = i / 2 + 1, gap = i > 6 ? i - 6 : 0;
+                int y = -6 + i;
+                if (gap == 0) {
+                    g.fill(-half - o, y - o, half + o, y + 1 + o, c);
+                } else {
+                    g.fill(-half - o, y - o, -gap + o, y + 1 + o, c);
+                    g.fill(gap - o, y - o, half + o, y + 1 + o, c);
+                }
+            }
+        }
+        g.pose().popPose();
+    }
+
+    private static void drawNav(GuiGraphics g, Minecraft mc, Font font, Row r, Anim a, int y, int inner, long now, float partial) {
+        if (!r.hasTarget()) {
+            drawRow(g, font, r, a, y, inner, now);
+            return;
+        }
+        Theme t = Theme.c();
+        String value = navValue(mc, r);
+        navArrow(g, mc, r, PAD + 6, y + 7, 0.75f, partial, 0x5FC8FF);
+        int vw = font.width(value);
+        Ui.draw(g, font, Theme.adapt(cut(font, r.label, inner - ICON - 4 - vw - 6)), PAD + ICON + 4, y + 3, t.text, !t.light);
+        Ui.draw(g, font, Theme.adapt(value), PAD + inner - vw, y + 3, t.text, !t.light);
+    }
+
+    /** Leiste aus oder Bereich ausgeblendet: Ein selbst gewähltes Ziel erscheint klein über der Hotbar. */
+    private static void navPill(GuiGraphics g, Minecraft mc, float partial) {
+        if (off) {
+            return;
+        }
+        for (Row r : rows) {
+            if (r.type.equals("nav") && r.manual) {
+                Font font = mc.font;
+                String text = r.label + "  " + navValue(mc, r);
+                int w = font.width(text) + 24, x = (g.guiWidth() - w) / 2, y = g.guiHeight() - 84;
+                Ui.round(g, x, y, w, 14, 4, 0xB0101018);
+                if (r.hasTarget()) {
+                    navArrow(g, mc, r, x + 10, y + 7, 0.75f, partial, 0x5FC8FF);
+                } else {
+                    g.pose().pushPose();
+                    g.pose().translate(x + 4, y + 1, 0);
+                    g.pose().scale(0.75f, 0.75f, 1f);
+                    g.renderItem(icon(r.icon), 0, 0);
+                    g.pose().popPose();
+                }
+                Ui.outside(g, font, text, x + 19, y + 3);
+                return;
+            }
+        }
     }
 
     private static void drawBar(GuiGraphics g, Font font, Row r, Anim a, int y, int inner, long now, double dt, Theme t, boolean anim) {
@@ -478,7 +579,7 @@ public final class HudOverlay {
             }
         }
         if (!r.value.isEmpty()) {
-            g.drawString(font, Theme.adapt(r.value), PAD + inner - font.width(r.value), y + 1, t.text, false);
+            Ui.draw(g, font, Theme.adapt(r.value), PAD + inner - font.width(r.value), y + 1, t.text, false);
         }
     }
 
@@ -502,7 +603,7 @@ public final class HudOverlay {
                 if (a > 8) {
                     g.pose().pushPose();
                     g.pose().translate(0, 0, 200);
-                    g.drawString(font, f.text, fx, fy, alpha(f.color, a), true);
+                    Ui.draw(g, font, f.text, fx, fy, alpha(f.color, a), true);
                     g.pose().popPose();
                 }
             }

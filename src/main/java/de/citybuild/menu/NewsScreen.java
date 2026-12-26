@@ -23,16 +23,17 @@ import java.util.List;
  * Übersicht mit Karten (Banner als Hintergrund, NEU, angeheftet, geplant), Klick öffnet die ganze Nachricht
  * mit Bildern, Umfrage und Knopf. Alles, was etwas ändert, läuft als Befehl über den Server (/news …).
  */
-public class NewsScreen extends Screen {
+public class NewsScreen extends Window {
     private record Card(JsonObject src, long id, String title, String meta, String kind, int color, boolean fresh,
-                        boolean pinned, boolean planned, String banner, List<FormattedCharSequence> lines, boolean more, String foot) {
+                        boolean pinned, boolean planned, String banner, List<FormattedCharSequence> lines, boolean more, String foot,
+                        java.util.Map<Integer, String> show) {
     }
 
     /** Klickfläche, die beim Zeichnen gemerkt wird (Karten, Umfrage-Antworten …). */
     private record Hit(int x, int y, int w, int h, Runnable run) {
     }
 
-    private static final int HEADER = 26, FOOT = 30, PAD = 10, LINE = 10, PREVIEW = 3;
+    private static final int FOOT = FOOTER, LINE = 10, PREVIEW = 3;
     private static final String[] KINDS = {"update", "wartung", "event", "info", "umfrage"};
 
     private JsonObject data;
@@ -41,10 +42,9 @@ public class NewsScreen extends Screen {
     private boolean team;
     private final List<Card> cards = new ArrayList<>();
     private final List<Hit> hits = new ArrayList<>();
-    private int left, top, panelW, panelH, listTop, listBottom;
+    private int listTop, listBottom;
     private int contentH;
     private float scroll, scrollAnim;
-    private final long openedAt = System.currentTimeMillis();
     private long tabAt = System.currentTimeMillis();
     private float tabSlide = -1;
     private long lastFrame;
@@ -53,7 +53,7 @@ public class NewsScreen extends Screen {
     private float overviewScroll;
 
     public NewsScreen(String json) {
-        super(Component.literal(Lang.tr("citybuildmenu.news.title")));
+        super(null, Component.literal(Lang.tr("citybuildmenu.news.title")));
         read(json);
     }
 
@@ -79,8 +79,24 @@ public class NewsScreen extends Screen {
         team = data.has("team") && data.get("team").getAsBoolean();
     }
 
-    private int accent() {
-        return Theme.accent(0xE0A54A);
+    @Override
+    protected Size size() {
+        return Size.M;
+    }
+
+    @Override
+    protected int wantHeight() {
+        return 320;
+    }
+
+    @Override
+    protected String icon() {
+        return "✉";
+    }
+
+    @Override
+    protected boolean hasBack() {
+        return detailId != null;
     }
 
     static int kindColor(String kind) {
@@ -137,10 +153,17 @@ public class NewsScreen extends Screen {
             for (JsonElement el : arr) {
                 JsonObject o = el.getAsJsonObject();
                 List<FormattedCharSequence> lines = new ArrayList<>();
-                for (JsonElement l : o.getAsJsonArray("lines")) {
-                    lines.addAll(this.font.split(Component.literal(MenuScreen.color("&8• &r" + l.getAsString())), textW));
+                java.util.Map<Integer, String> show = new java.util.HashMap<>();
+                JsonArray texts = o.getAsJsonArray("lines"), cmds = o.has("cmds") ? o.getAsJsonArray("cmds") : new JsonArray();
+                int pillW = this.font.width(Lang.tr("citybuildmenu.news.show")) + 16;
+                for (int i = 0; i < texts.size(); i++) {
+                    String cmd = i < cmds.size() ? cmds.get(i).getAsString() : "";
+                    if (!cmd.isBlank()) {
+                        show.put(lines.size(), cmd);
+                    }
+                    lines.addAll(this.font.split(Component.literal(MenuScreen.color("&8• &r" + texts.get(i).getAsString())), cmd.isBlank() ? textW : textW - pillW));
                 }
-                cards.add(new Card(o, 0, str(o, "version"), str(o, "date"), "", accent(), bool(o, "new"), false, false, "", lines, false, ""));
+                cards.add(new Card(o, 0, str(o, "version"), str(o, "date"), "", accent(), bool(o, "new"), false, false, "", lines, false, "", show));
             }
         } else {
             JsonArray arr = data.has("updates") ? data.getAsJsonArray("updates") : new JsonArray();
@@ -163,7 +186,7 @@ public class NewsScreen extends Screen {
                     foot = "§8" + Lang.tr("citybuildmenu.news.more");
                 }
                 cards.add(new Card(o, o.get("id").getAsLong(), str(o, "title"), meta, kind, kindColor(kind), bool(o, "new"),
-                        bool(o, "pinned"), bool(o, "planned"), str(o, "banner"), lines, more, foot));
+                        bool(o, "pinned"), bool(o, "planned"), str(o, "banner"), lines, more, foot, java.util.Map.of()));
             }
         }
         contentH = 0;
@@ -178,41 +201,27 @@ public class NewsScreen extends Screen {
     }
 
     @Override
-    protected void init() {
-        panelW = Math.min(480, this.width - 16);
-        panelH = Math.min(320, this.height - 16);
-        left = (this.width - panelW) / 2;
-        top = (this.height - panelH) / 2;
+    protected void build() {
         listTop = top + HEADER + 24;
         listBottom = top + panelH - FOOT;
         int acc = accent();
-        int by = top + panelH - FOOT + 6;
-        int bw = (panelW - 2 * PAD - 8) / 3;
-
-        addRenderableWidget(new FlatButton(left + panelW - 24, top + 5, 18, 16, Component.literal("✕"), ItemStack.EMPTY,
-                FlatButton.Style.ICON, acc, this::onClose));
 
         JsonObject d = detailId == null ? null : find(detailId);
         if (d != null) {
             contentH = 0; // wird beim Zeichnen ermittelt
-            addRenderableWidget(new FlatButton(left + PAD, top + HEADER + 3, 90, 16, Component.literal("« " + Lang.tr("citybuildmenu.news.back")),
-                    ItemStack.EMPTY, FlatButton.Style.ACTION, acc, this::back));
             if (team) {
                 addRenderableWidget(new FlatButton(left + panelW - PAD - 60, top + HEADER + 3, 28, 16, Component.literal("✎"), ItemStack.EMPTY,
                         FlatButton.Style.ACTION, acc, () -> command("news bearbeiten " + detailId)).tip(Lang.tr("citybuildmenu.news.edit")));
                 addRenderableWidget(new FlatButton(left + panelW - PAD - 28, top + HEADER + 3, 28, 16, Component.literal("§c✕"), ItemStack.EMPTY,
                         FlatButton.Style.ACTION, acc, () -> command("news loeschen " + detailId)).tip(Lang.tr("citybuildmenu.news.delete")));
             }
-            addRenderableWidget(new FlatButton(left + PAD, by, bw, 18, Component.literal("« " + Lang.tr("citybuildmenu.news.back")),
-                    new ItemStack(Items.ARROW), FlatButton.Style.ACTION, acc, this::back));
+            footButton(Lang.tr("citybuildmenu.news.back"), new ItemStack(Items.ARROW), this::back);
             String link = str(d, "link"), label = str(d, "button");
             if (!link.isEmpty()) {
-                addRenderableWidget(new FlatButton(left + PAD + bw + 4, by, bw, 18, Component.literal("§e" + (label.isEmpty() ? link : label)),
-                        new ItemStack(link.startsWith("/") ? Items.COMMAND_BLOCK : Items.COMPASS), FlatButton.Style.ACTION, acc,
-                        () -> action(link)).tip(link));
+                footButton("§e" + (label.isEmpty() ? link : label), new ItemStack(link.startsWith("/") ? Items.COMMAND_BLOCK : Items.COMPASS),
+                        () -> action(link)).tip(link);
             }
-            addRenderableWidget(new FlatButton(left + panelW - PAD - bw, by, bw, 18, Component.literal("§a" + Lang.tr("citybuildmenu.news.ok")),
-                    new ItemStack(Items.EMERALD), FlatButton.Style.ACTION, acc, this::onClose));
+            footMain(Lang.tr("citybuildmenu.news.ok"), this::onClose);
             return;
         }
         detailId = null;
@@ -226,24 +235,21 @@ public class NewsScreen extends Screen {
         addRenderableWidget(new FlatButton(left + PAD + tw + 4, top + HEADER + 3, tw, 16, Component.literal(Lang.tr("citybuildmenu.news.changelog")),
                 new ItemStack(Items.WRITABLE_BOOK), FlatButton.Style.TAB, acc, () -> switchTab("changelog")).selected("changelog".equals(tab)).externalBar());
 
-        addRenderableWidget(new FlatButton(left + PAD, by, bw, 18,
-                Component.literal(onJoin ? Lang.tr("citybuildmenu.news.onjoin.on") : Lang.tr("citybuildmenu.news.onjoin.off")),
-                new ItemStack(onJoin ? Items.LIME_DYE : Items.GRAY_DYE), FlatButton.Style.ACTION, acc, () -> {
+        footButton(onJoin ? Lang.tr("citybuildmenu.news.onjoin.on") : Lang.tr("citybuildmenu.news.onjoin.off"),
+                new ItemStack(onJoin ? Items.LIME_DYE : Items.GRAY_DYE), () -> {
                     onJoin = !onJoin;
                     command(onJoin ? "news an" : "news aus");
                     rebuildWidgets();
-                }));
+                });
         if (team && Minecraft.getInstance().getConnection() != null && Minecraft.getInstance().getConnection().hasChannel(ImgUpPayload.TYPE)) {
             addRenderableWidget(new FlatButton(left + panelW - 46, top + 5, 18, 16, Component.literal("⇪"), ItemStack.EMPTY,
                     FlatButton.Style.ICON, acc, () -> Minecraft.getInstance().setScreen(new UploadScreen(this)))
                     .tip(Lang.tr("citybuildmenu.upload.button")));
         }
         if (team) {
-            addRenderableWidget(new FlatButton(left + PAD + bw + 4, by, bw, 18, Component.literal(Lang.tr("citybuildmenu.news.write")),
-                    new ItemStack(Items.WRITABLE_BOOK), FlatButton.Style.ACTION, acc, () -> command("news schreiben")));
+            footButton(Lang.tr("citybuildmenu.news.write"), new ItemStack(Items.WRITABLE_BOOK), () -> command("news schreiben"));
         }
-        addRenderableWidget(new FlatButton(left + panelW - PAD - bw, by, bw, 18, Component.literal("§a" + Lang.tr("citybuildmenu.news.ok")),
-                new ItemStack(Items.EMERALD), FlatButton.Style.ACTION, acc, this::onClose));
+        footMain(Lang.tr("citybuildmenu.news.ok"), this::onClose);
     }
 
     private void openDetail(long id) {
@@ -256,7 +262,8 @@ public class NewsScreen extends Screen {
         rebuildWidgets();
     }
 
-    private void back() {
+    @Override
+    protected void back() {
         detailId = null;
         scroll = overviewScroll;
         scrollAnim = overviewScroll;
@@ -264,13 +271,49 @@ public class NewsScreen extends Screen {
         rebuildWidgets();
     }
 
+    private void showMe(String link) {
+        click();
+        String cmd = link.startsWith("/") ? link.substring(1) : link;
+        if (safeCommand(cmd)) {
+            MenuScreen.openWith(cmd, this);
+        } else {
+            action("/" + cmd);
+        }
+    }
+
     private void action(String link) {
         if (link.startsWith("/")) {
-            onClose();
-            command(link.substring(1));
+            String cmd = link.substring(1).trim();
+            if (safeCommand(cmd)) {
+                onClose();
+                command(cmd);
+                return;
+            }
+            // Unbekannte Befehle aus Neuigkeiten erst bestätigen lassen (z. B. nichts heimlich bezahlen)
+            Minecraft.getInstance().setScreen(new ConfirmWindow(this, Lang.tr("citybuildmenu.news.confirmcmd"), "§e/" + cmd, null, yes -> {
+                if (yes) {
+                    Minecraft.getInstance().setScreen(null);
+                    command(cmd);
+                } else {
+                    Minecraft.getInstance().setScreen(this);
+                }
+            }));
         } else if (link.startsWith("https://")) {
             ConfirmLinkScreen.confirmLinkNow(this, link);
         }
+    }
+
+    /** Befehle, die nur etwas anzeigen oder teleportieren – die laufen ohne Nachfrage. */
+    private static final java.util.Set<String> SAFE = java.util.Set.of("warp", "warps", "spawn", "besuchen", "event", "news", "regeln",
+            "hilfe", "faq", "shop", "ah", "laeden", "kalender", "aufgaben", "wahl", "wettbewerb", "arena", "projekt", "rangliste",
+            "saison", "lotto", "kisten", "vote", "spenden", "leitfaden", "befehle", "discord", "farmwelt", "stadt", "wochenware",
+            "sonderangebote", "restposten", "schaufenster", "brett", "profil", "erfolge", "dungeon", "notfall", "zugladung", "tageswettbewerb",
+            "spezialisierung", "rueckblick", "abholen", "lohnt", "wegweiser", "questwoche", "chronik", "danke", "ruhe", "fehler", "quests", "job", "bank",
+            "auktion", "laden", "firma", "kosten", "finanzen", "titel", "aufstieg", "galerie", "bahnhof", "rundfahrt", "termine", "museum");
+
+    static boolean safeCommand(String cmd) {
+        String first = cmd.split("\\s+", 2)[0].toLowerCase(java.util.Locale.ROOT);
+        return SAFE.contains(first) && !cmd.contains(";");
     }
 
     private void switchTab(String t) {
@@ -280,13 +323,6 @@ public class NewsScreen extends Screen {
             scroll = 0;
             scrollAnim = 0;
             rebuildWidgets();
-        }
-    }
-
-    private void command(String cmd) {
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.player != null) {
-            mc.player.connection.sendCommand(cmd);
         }
     }
 
@@ -330,25 +366,17 @@ public class NewsScreen extends Screen {
         Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
     }
 
-    @Override
-    public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        // in render()
-    }
+    private float dt;
 
     @Override
-    public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+    protected void renderBody(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         long now = System.currentTimeMillis();
-        float dt = lastFrame == 0 ? 0f : Math.min(0.1f, (now - lastFrame) / 1000f);
+        dt = lastFrame == 0 ? 0f : Math.min(0.1f, (now - lastFrame) / 1000f);
         lastFrame = now;
         scrollAnim = Ui.approach(scrollAnim, scroll, 14f, dt);
         Theme t = Theme.c();
         int acc = accent();
         hits.clear();
-        super.renderBackground(g, mouseX, mouseY, partialTick);
-        Ui.begin(g, openedAt, this.width / 2, this.height / 2);
-        Ui.panel(g, left, top, panelW, panelH, HEADER, 0, t, acc);
-        g.fill(left + 6, listBottom + 2, left + panelW - 6, listBottom + 3, t.border);
-
         JsonObject d = detailId == null ? null : find(detailId);
         if (d == null) {
             float target = "changelog".equals(tab) ? 114 : 0;
@@ -357,9 +385,13 @@ public class NewsScreen extends Screen {
             Ui.round(g, sx, top + HEADER + 3, 110, 16, 2, t.highlight);
             g.fill(sx + 4, top + HEADER + 18, sx + 106, top + HEADER + 20, 0xFF000000 | acc);
         }
+    }
 
-        super.render(g, mouseX, mouseY, partialTick);
-        g.drawString(this.font, "✉ " + this.title.getString(), left + PAD, top + 9, t.tabSelected, !t.light);
+    @Override
+    protected void renderOver(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+        Theme t = Theme.c();
+        int acc = accent();
+        JsonObject d = detailId == null ? null : find(detailId);
 
         if (d == null && "updates".equals(tab)) {
             drawLegend(g, t, mouseX, mouseY);
@@ -382,7 +414,7 @@ public class NewsScreen extends Screen {
                 i++;
             }
             if (cards.isEmpty()) {
-                g.drawCenteredString(this.font, Theme.adapt("§7" + Lang.tr("updates".equals(tab) ? "citybuildmenu.news.empty" : "citybuildmenu.news.emptylog")),
+                Ui.center(g, this.font, Theme.adapt("§7" + Lang.tr("updates".equals(tab) ? "citybuildmenu.news.empty" : "citybuildmenu.news.emptylog")),
                         left + panelW / 2, (listTop + listBottom) / 2 - 4, t.muted);
             }
         }
@@ -398,7 +430,6 @@ public class NewsScreen extends Screen {
             Ui.round(g, left + panelW - 5, listTop, 2, trackH, 1, t.hoverBg);
             Ui.round(g, left + panelW - 5, barY, 2, barH, 1, 0xFF000000 | acc);
         }
-        Ui.end(g);
     }
 
     /** Farblegende rechts neben den Reitern: welche Farbe welche Art ist. */
@@ -409,7 +440,7 @@ public class NewsScreen extends Screen {
             String n = kindName(KINDS[i]);
             int w = this.font.width(n);
             x -= w;
-            g.drawString(this.font, n, x, y, t.muted, false);
+            Ui.draw(g, this.font, n, x, y, t.muted, false);
             x -= 8;
             Ui.round(g, x, y + 1, 6, 6, 3, 0xFF000000 | kindColor(KINDS[i]));
             x -= 8;
@@ -436,34 +467,45 @@ public class NewsScreen extends Screen {
         g.fill(x + 4, y, x + w - 3, y + 1, Ui.rgba(0xFFFFFF, (t.light ? 0.5f : 0.05f) * in));
         int tx = x + 12;
         String title = (c.pinned() ? "&6⚑ &r" : "") + "&l" + c.title();
-        g.drawString(this.font, MenuScreen.color(title), tx, y + 6, Ui.textAlpha(t.btnText, in), false);
+        Ui.draw(g, this.font, MenuScreen.color(title), tx, y + 6, Ui.textAlpha(t.btnText, in), false);
         int after = tx + this.font.width(MenuScreen.color(title)) + 6;
         if (c.planned()) {
             String pl = Lang.tr("citybuildmenu.news.planned");
             int pw = this.font.width(pl) + 6;
             Ui.pill(g, after, y + 5, pw, 10, Ui.rgba(0x6A7280, in));
-            g.drawString(this.font, pl, after + 3, y + 6, Ui.textAlpha(0xFFFFFFFF, in), false);
+            Ui.draw(g, this.font, pl, after + 3, y + 6, Ui.textAlpha(0xFFFFFFFF, in), false);
             after += pw + 4;
         } else if (c.fresh()) {
             float pulse = Ui.animated() ? 0.7f + 0.3f * (float) Math.sin(System.currentTimeMillis() / 300.0) : 1f;
             String nw = Lang.tr("citybuildmenu.news.new");
             int nwW = this.font.width(nw) + 6;
             Ui.pill(g, after, y + 5, nwW, 10, Ui.rgba(0xE0453A, pulse * in));
-            g.drawString(this.font, nw, after + 3, y + 6, Ui.textAlpha(0xFFFFFFFF, in), false);
+            Ui.draw(g, this.font, nw, after + 3, y + 6, Ui.textAlpha(0xFFFFFFFF, in), false);
         }
         int metaW = this.font.width(c.meta());
-        g.drawString(this.font, c.meta(), x + w - 6 - metaW, y + 6, Ui.textAlpha(t.muted, in), false);
+        Ui.draw(g, this.font, c.meta(), x + w - 6 - metaW, y + 6, Ui.textAlpha(t.muted, in), false);
         int ly = y + 20;
+        int nr = 0;
         for (FormattedCharSequence line : c.lines()) {
-            g.drawString(this.font, line, tx, ly, Ui.textAlpha(t.text, in), false);
+            Ui.draw(g, this.font, line, tx, ly, Ui.textAlpha(t.text, in), false);
+            String cmd = c.show().get(nr++);
+            if (cmd != null) {
+                // „Zeig es mir“: springt direkt zur neuen Funktion
+                String label = Lang.tr("citybuildmenu.news.show");
+                int pw = this.font.width(label) + 10, px = x + w - 6 - pw, py = ly - 1;
+                boolean over = mx >= px && mx < px + pw && my >= Math.max(py, listTop) && my < Math.min(py + 11, listBottom);
+                Ui.pill(g, px, py, pw, 11, Ui.rgba(accent(), (over ? 1f : 0.75f) * in));
+                Ui.draw(g, this.font, label, px + 5, py + 2, Ui.textAlpha(0xFF111111, in), false);
+                hits.add(new Hit(px, py, pw, 11, () -> showMe(cmd)));
+            }
             ly += LINE;
         }
         if (!c.foot().isEmpty()) {
-            g.drawString(this.font, Theme.adapt(c.foot()), tx, ly + 2, Ui.textAlpha(t.muted, in), false);
+            Ui.draw(g, this.font, Theme.adapt(c.foot()), tx, ly + 2, Ui.textAlpha(t.muted, in), false);
         }
         if (clickable) {
             if (hover) {
-                g.drawString(this.font, "»", x + w - 12, y + h - 13, Ui.textAlpha(0xFF000000 | accent(), in), false);
+                Ui.draw(g, this.font, "»", x + w - 12, y + h - 13, Ui.textAlpha(0xFF000000 | accent(), in), false);
             }
             long id = c.id();
             hits.add(new Hit(x, y, w, h, () -> openDetail(id)));
@@ -486,24 +528,24 @@ public class NewsScreen extends Screen {
                 BgImage.cover(g, tex, x + 1, y + 1, w - 2, headH - 2);
                 g.fillGradient(x + 1, y + headH / 3, x + w - 1, y + headH - 1, Ui.rgba(t.panel & 0xFFFFFF, 0f), Ui.rgba(t.panel & 0xFFFFFF, 0.92f * in));
             } else if (!RemoteImage.failed(banner)) {
-                g.drawCenteredString(this.font, "…", x + w / 2, y + headH / 2 - 4, t.muted);
+                Ui.center(g, this.font, "…", x + w / 2, y + headH / 2 - 4, t.muted);
             }
         } else {
             Ui.round(g, x, y, w, headH, 3, Ui.fade(t.btn, in));
         }
         Ui.round(g, x, y + 2, 3, headH - 4, 1, Ui.rgba(col, in));
         String title = (bool(o, "pinned") ? "&6⚑ &r" : "") + "&l" + str(o, "title");
-        g.drawString(this.font, MenuScreen.color(title), x + 12, y + headH - 24, Ui.textAlpha(t.btnText, in), true);
+        Ui.draw(g, this.font, MenuScreen.color(title), x + 12, y + headH - 24, Ui.textAlpha(t.btnText, in), true);
         String kn = kindName(kind);
         int kw = this.font.width(kn) + 8;
         Ui.pill(g, x + 12, y + headH - 13, kw, 10, Ui.rgba(col, 0.85f * in));
-        g.drawString(this.font, kn, x + 16, y + headH - 12, Ui.textAlpha(0xFF111111, in), false);
+        Ui.draw(g, this.font, kn, x + 16, y + headH - 12, Ui.textAlpha(0xFF111111, in), false);
         String meta = (bool(o, "planned") ? "⏲ " : "") + str(o, "date") + (str(o, "author").isEmpty() ? "" : " · " + str(o, "author"));
-        g.drawString(this.font, meta, x + 12 + kw + 6, y + headH - 12, Ui.textAlpha(t.muted, in), false);
+        Ui.draw(g, this.font, meta, x + 12 + kw + 6, y + headH - 12, Ui.textAlpha(t.muted, in), false);
         y += headH + 8;
 
         for (FormattedCharSequence line : wrap(str(o, "text"), w - 12)) {
-            g.drawString(this.font, line, x + 6, y, Ui.textAlpha(t.text, in), false);
+            Ui.draw(g, this.font, line, x + 6, y, Ui.textAlpha(t.text, in), false);
             y += LINE;
         }
 
@@ -515,7 +557,7 @@ public class NewsScreen extends Screen {
                 BgImage.Tex tex = RemoteImage.get(url);
                 if (tex == null) {
                     Ui.round(g, x + 6, y, w - 12, 40, 3, Ui.fade(t.btn, in));
-                    g.drawCenteredString(this.font, RemoteImage.failed(url) ? "§7" + Lang.tr("citybuildmenu.news.imgfail") : "§7…",
+                    Ui.center(g, this.font, RemoteImage.failed(url) ? "§7" + Lang.tr("citybuildmenu.news.imgfail") : "§7…",
                             x + w / 2, y + 16, t.muted);
                     y += 40;
                     continue;
@@ -541,7 +583,7 @@ public class NewsScreen extends Screen {
             }
             int mine = o.has("myVote") ? o.get("myVote").getAsInt() : -1;
             boolean planned = bool(o, "planned");
-            g.drawString(this.font, Theme.adapt("§a▤ §f" + Lang.tr("citybuildmenu.news.poll") + " §8· " + Lang.tr("citybuildmenu.news.votes", total)),
+            Ui.draw(g, this.font, Theme.adapt("§a▤ §f" + Lang.tr("citybuildmenu.news.poll") + " §8· " + Lang.tr("citybuildmenu.news.votes", total)),
                     x + 6, y, t.text, false);
             y += 13;
             long id = o.get("id").getAsLong();
@@ -554,9 +596,9 @@ public class NewsScreen extends Screen {
                 if (bw > 2) {
                     Ui.round(g, x + 7, y + 1, bw, 16, 2, Ui.rgba(i == mine ? accent() : col, (i == mine ? 0.55f : 0.3f) * in));
                 }
-                g.drawString(this.font, (i == mine ? "§a✔ §f" : "§f") + opts.get(i).getAsString(), x + 12, y + 5, Ui.textAlpha(t.btnText, in), false);
+                Ui.draw(g, this.font, (i == mine ? "§a✔ §f" : "§f") + opts.get(i).getAsString(), x + 12, y + 5, Ui.textAlpha(t.btnText, in), false);
                 String pct = Math.round(share * 100) + " % §8(" + n + ")";
-                g.drawString(this.font, pct, x + w - 12 - this.font.width(pct), y + 5, Ui.textAlpha(t.muted, in), false);
+                Ui.draw(g, this.font, pct, x + w - 12 - this.font.width(pct), y + 5, Ui.textAlpha(t.muted, in), false);
                 if (!planned) {
                     int nr = i + 1;
                     hits.add(new Hit(x + 6, y, w - 12, 18, () -> {
@@ -567,7 +609,7 @@ public class NewsScreen extends Screen {
                 y += 21;
             }
             if (mine < 0 && !planned) {
-                g.drawString(this.font, Theme.adapt("§8" + Lang.tr("citybuildmenu.news.vote.hint")), x + 6, y + 1, t.muted, false);
+                Ui.draw(g, this.font, Theme.adapt("§8" + Lang.tr("citybuildmenu.news.vote.hint")), x + 6, y + 1, t.muted, false);
                 y += 12;
             }
         }

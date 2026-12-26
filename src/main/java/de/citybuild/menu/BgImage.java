@@ -133,6 +133,12 @@ public final class BgImage {
         IntBuffer w = ByteBuffer.allocateDirect(4).order(ByteOrder.nativeOrder()).asIntBuffer();
         IntBuffer h = ByteBuffer.allocateDirect(4).order(ByteOrder.nativeOrder()).asIntBuffer();
         IntBuffer c = ByteBuffer.allocateDirect(4).order(ByteOrder.nativeOrder()).asIntBuffer();
+        // Schutz vor "Bild-Bomben": riesige Maße erst gar nicht entpacken (max. 8192 × 8192)
+        Method info = stb.getMethod("stbi_info_from_memory", ByteBuffer.class, IntBuffer.class, IntBuffer.class, IntBuffer.class);
+        Object ok = info.invoke(null, in, w, h, c);
+        if (!Boolean.TRUE.equals(ok) || w.get(0) <= 0 || h.get(0) <= 0 || w.get(0) > 8192 || h.get(0) > 8192) {
+            return null;
+        }
         ByteBuffer px = (ByteBuffer) loadM.invoke(null, in, w, h, c, 4);
         if (px == null) {
             return null;

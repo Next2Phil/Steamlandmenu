@@ -1,0 +1,100 @@
+{
+  "money": {
+    "category": "master",
+    "subtitle": "citybuildmenu.sound.money",
+    "sounds": [
+      "citybuildmenu:money"
+    ]
+  },
+  "level": {
+    "category": "master",
+    "subtitle": "citybuildmenu.sound.level",
+    "sounds": [
+      "citybuildmenu:level"
+    ]
+  },
+  "quest": {
+    "category": "master",
+    "subtitle": "citybuildmenu.sound.quest",
+    "sounds": [
+      "citybuildmenu:quest"
+    ]
+  },
+  "post": {
+    "category": "master",
+    "subtitle": "citybuildmenu.sound.post",
+    "sounds": [
+      "citybuildmenu:post"
+    ]
+  },
+  "arrive": {
+    "category": "master",
+    "subtitle": "citybuildmenu.sound.arrive",
+    "sounds": [
+      "citybuildmenu:arrive"
+    ]
+  },
+  "voice_ada": {
+    "category": "master",
+    "subtitle": "citybuildmenu.sound.voice",
+    "sounds": [
+      "citybuildmenu:voice_ada_1",
+      "citybuildmenu:voice_ada_2",
+      "citybuildmenu:voice_ada_3"
+    ]
+  },
+  "voice_bruno": {
+    "category": "master",
+    "subtitle": "citybuildmenu.sound.voice",
+    "sounds": [
+      "citybuildmenu:voice_bruno_1",
+      "citybuildmenu:voice_bruno_2",
+      "citybuildmenu:voice_bruno_3"
+    ]
+  },
+  "voice_lotte": {
+    "category": "master",
+    "subtitle": "citybuildmenu.sound.voice",
+    "sounds": [
+      "citybuildmenu:voice_lotte_1",
+      "citybuildmenu:voice_lotte_2",
+      "citybuildmenu:voice_lotte_3"
+    ]
+  },
+  "voice_kalle": {
+    "category": "master",
+    "subtitle": "citybuildmenu.sound.voice",
+    "sounds": [
+      "citybuildmenu:voice_kalle_1",
+      "citybuildmenu:voice_kalle_2",
+      "citybuildmenu:voice_kalle_3"
+    ]
+  },
+  "voice_nora": {
+    "category": "master",
+    "subtitle": "citybuildmenu.sound.voice",
+    "sounds": [
+      "citybuildmenu:voice_nora_1",
+      "citybuildmenu:voice_nora_2",
+      "citybuildmenu:voice_nora_3"
+    ]
+  },
+  "voice_gustav": {
+    "category": "master",
+    "subtitle": "citybuildmenu.sound.voice",
+    "sounds": [
+      "citybuildmenu:voice_gustav_1",
+      "citybuildmenu:voice_gustav_2",
+      "citybuildmenu:voice_gustav_3"
+    ]
+  },
+  "voice_kraehe": {
+    "category": "master",
+    "subtitle": "citybuildmenu.sound.voice",
+    "sounds": [
+      "citybuildmenu:voice_kraehe_1",
+      "citybuildmenu:voice_kraehe_2",
+      "citybuildmenu:voice_kraehe_3"
+    ]
+  }
+}
